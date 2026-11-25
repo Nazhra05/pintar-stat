@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Logo Pilar Kilau Data PINTAR-STAT">
+  <!-- Pillar 1 (BPS Blue): Continuous P spine curving into upper-right shoulder so P silhouette is unmistakable at 16px -->
+  <path d="M10 16C10 12.134 13.134 9 17 9H34C41.8 9 47.5 13.8 48.3 21.2C48.4 22.1 47.7 22.9 46.8 22.9H40.3C39.5 22.9 38.8 22.3 38.6 21.5C38 19.4 36.1 18.2 33.4 18.2H20.5V51C20.5 53.7614 18.2614 56 15.5 56H15C12.2386 56 10 53.7614 10 51V16Z" fill="#0093DD"/>
+  <!-- Crisp solid depth facets (Linear/Stripe precision, zero blur) -->
+  <path d="M20.5 18.2H26.5L20.5 24.2V18.2Z" fill="#0070AD"/>
+  <path d="M15 56H15.5C18.2614 56 20.5 53.7614 20.5 51V44.5L13.5 55.7C13.98 55.9 14.48 56 15 56Z" fill="#0070AD"/>
+
+  <!-- Statistical Bar 2 (BPS Green): Mid-height rising bar forming the lower bowl floor -->
+  <path d="M23.5 32C23.5 30.6193 24.6193 29.5 26 29.5H33.5C34.8807 29.5 36 30.6193 36 32V37C36 38.3807 34.8807 39.5 33.5 39.5H26C24.6193 39.5 23.5 38.3807 23.5 37V32Z" fill="#68B92E"/>
+  <path d="M23.5 36.8V37C23.5 38.3807 24.6193 39.5 26 39.5H33.5C34.8807 39.5 36 38.3807 36 37V36.8H23.5Z" fill="#4E9420"/>
+
+  <!-- Statistical Bar 3 (BPS Orange): Rising right wall completing the P bowl cleanly beneath the Blue shoulder -->
+  <path d="M38.5 27.5C38.5 26.1193 39.6193 25 41 25H46C47.3807 25 48.5 26.1193 48.5 27.5V31.5C48.5 35.9183 44.9183 39.5 40.5 39.5H40C39.1716 39.5 38.5 38.8284 38.5 38V27.5Z" fill="#EB891B"/>
+  <path d="M45 25H46C47.3807 25 48.5 26.1193 48.5 27.5V31.5C48.5 35.9183 44.9183 39.5 40.5 39.5H40.2C43.2 38.1 45 35.1 45 31.5V25Z" fill="#C96E0B"/>
+
+  <!-- Insight Spark ("Pintar"): Razor-sharp 4-point star crowning the upper-right crest outside the closed P -->
+  <path d="M51 6L52.8 10.7L57.5 12.5L52.8 14.3L51 19L49.2 14.3L44.5 12.5L49.2 10.7L51 6Z" fill="#EB891B"/>
+  <path d="M51 6L52.8 10.7L57.5 12.5H51V6Z" fill="#C96E0B" opacity="0.25"/>
+</svg>

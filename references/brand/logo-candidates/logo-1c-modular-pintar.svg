@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Logo Modular Pintar-Stat PINTAR-STAT">
+  <!-- Frame Spine (BPS Blue): Bold modular P stem + top bridge with exact 45-deg miter hugging the diamond -->
+  <path d="M10.5 15C10.5 11.6863 13.1863 9 16.5 9H39L31.5 16.5L34 19H21V51C21 53.7614 18.7614 56 16 56H15C12.5147 56 10.5 53.9853 10.5 51.5V15Z" fill="#0093DD"/>
+  <path d="M10.5 45H21V51C21 53.7614 18.7614 56 16 56H15C12.5147 56 10.5 53.9853 10.5 51.5V45Z" fill="#0070AD" opacity="0.35"/>
+
+  <!-- Internal Ascending Staircase (BPS Green): 2-step geometric data staircase cleanly framed inside the bowl -->
+  <path d="M23.5 33.5C23.5 32.3954 24.3954 31.5 25.5 31.5H29.5V28.5C29.5 27.3954 30.3954 26.5 31.5 26.5H35.5C36.6046 26.5 37.5 27.3954 37.5 28.5V37C37.5 38.1046 36.6046 39 35.5 39H25.5C24.3954 39 23.5 38.1046 23.5 37V33.5Z" fill="#68B92E"/>
+  <path d="M23.5 36.3V37C23.5 38.1046 24.3954 39 25.5 39H35.5C36.6046 39 37.5 38.1046 37.5 37V36.3H23.5Z" fill="#4E9420"/>
+
+  <!-- Interlocking Right Pillar (BPS Orange): Exact 45-deg miter hugging the diamond's lower-right edge -->
+  <path d="M40 25L42.5 27.5L50 20V32C50 35.866 46.866 39 43 39H42C40.8954 39 40 38.1046 40 37V25Z" fill="#EB891B"/>
+  <path d="M46.5 23.5L50 20V32C50 35.866 46.866 39 43 39H42.5C44.9 37.4 46.5 34.8 46.5 32V23.5Z" fill="#C96E0B"/>
+
+  <!-- Apex Insight Diamond ("Pintar"): Tightly interlocking faceted gem forming the upper-right P shoulder -->
+  <path d="M42.5 9L50 16.5L42.5 24L35 16.5L42.5 9Z" fill="#EB891B"/>
+  <path d="M42.5 9L50 16.5L42.5 24V9Z" fill="#C96E0B" opacity="0.28"/>
+</svg>
