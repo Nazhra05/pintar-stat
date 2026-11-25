@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kandidat Logo PINTAR-STAT — BPS Kabupaten Solok Selatan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F5F7;
+      --surface: #FFFFFF;
+      --surface-dark: #0F172A;
+      --ink: #1E293B;
+      --muted: #64748B;
+      --border: #E5E7EB;
+      --accent: #0093DD;
+      --font-display: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px 32px 64px;
+    }
+
+    .header {
+      max-width: 720px;
+      margin-bottom: 40px;
+    }
+
+    .header-kicker {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+
+    .header-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3vw, 36px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }
+
+    .header-desc {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 0;
+      max-width: 62ch;
+    }
+
+    .palette-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      margin-top: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .swatch-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch-chip {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .candidates-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .candidate-sheet {
+      background-color: var(--surface);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .candidate-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .candidate-tag {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .candidate-name {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .candidate-rationale {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 4px 0 0;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .scale-stage {
+      background-color: var(--bg);
+      border-radius: 14px;
+      padding: 24px 20px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .scale-sample {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .scale-frame {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 64px;
+    }
+
+    .scale-size {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lockup-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lockup-light {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 76px;
+    }
+
+    .lockup-dark {
+      background-color: var(--surface-dark);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 76px;
+    }
+
+    .lockup-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .lockup-wordmark {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .lockup-subtitle {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--muted);
+    }
+
+    .lockup-dark .lockup-wordmark {
+      color: #F8FAFC;
+    }
+
+    .lockup-dark .lockup-subtitle {
+      color: #CBD5E1;
+    }
+
+    .mark-64 { width: 64px; height: 64px; display: block; flex-shrink: 0; }
+    .mark-40 { width: 40px; height: 40px; display: block; flex-shrink: 0; }
+    .mark-32 { width: 32px; height: 32px; display: block; flex-shrink: 0; }
+    .mark-16 { width: 16px; height: 16px; display: block; flex-shrink: 0; }
+
+    .mono-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .mono-samples {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mono-chip {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mono-chip--light {
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    .mono-chip--dark {
+      background-color: var(--surface-dark);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 1024px) {
+      .candidates-grid {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 24px 16px 48px;
+      }
+
+      .header {
+        margin-bottom: 28px;
+      }
+
+      .candidate-sheet {
+        padding: 20px;
+        gap: 20px;
+      }
+
+      .scale-stage {
+        padding: 18px 14px;
+      }
+
+      .lockup-light,
+      .lockup-dark {
+        padding: 14px 16px;
+      }
+
+      .lockup-wordmark {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <p class="header-kicker">Identitas Visual PINTAR-STAT</p>
+      <h1 class="header-title">Tiga Kandidat Logo Bertema Statistik &amp; Data</h1>
+      <p class="header-desc">
+        Perbandingan tiga arah bentuk sederhana dengan warna resmi BPS untuk dipilih sebelum ekspor ke ikon PWA dan header aplikasi.
+      </p>
+      <div class="palette-row" aria-label="Palet warna resmi BPS">
+        <span class="swatch-item"><span class="swatch-chip" style="background:#0093DD"></span>BPS Blue #0093DD</span>
+        <span class="swatch-item"><span class="swatch-chip" style="background:#68B92E"></span>BPS Green #68B92E</span>
+        <span class="swatch-item"><span class="swatch-chip" style="background:#EB891B"></span>BPS Orange #EB891B</span>
+      </div>
+    </header>
+
+    <section class="candidates-grid" aria-label="Daftar kandidat logo">
+      <!-- Kandidat 1 -->
+      <article class="candidate-sheet">
+        <div class="candidate-head">
+          <span class="candidate-tag">Kandidat 1 · Presisi Geometris</span>
+          <h2 class="candidate-name">Tangga Data</h2>
+          <p class="candidate-rationale">
+            Tiga batang tangga naik membentuk huruf P yang tegas dan langsung terbaca sebagai pertumbuhan kualitas data.
+          </p>
+        </div>
+
+        <div>
+          <p class="section-label">Uji Skala Ikon</p>
+          <div class="scale-stage">
+            <div class="scale-sample">
+              <div class="scale-frame">
+                <img class="mark-64" src="./logo-1-tangga-data.svg" alt="Tangga Data 64px" />
+              </div>
+              <span class="scale-size">64px</span>
+            </div>
+            <div class="scale-sample">
+              <div class="scale-frame">
+                <img class="mark-32" src="./logo-1-tangga-data.svg" alt="Tangga Data 32px" />
+              </div>
+              <span class="scale-size">32px</span>
+            </div>
+            <div class="scale-sample">
+              <div class="scale-frame">
+                <img class="mark-16" src="./logo-1-tangga-data.svg" alt="Tangga Data 16px" />
+              </div>
+              <span class="scale-size">16px</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lockup-block">
+          <p class="section-label">Lockup Horizontal &amp; Kontras Latar</p>
+          <div class="lockup-light">
+            <img class="mark-40" src="./logo-1-tangga-data.svg" alt="Tangga Data di latar putih" />
+            <div class="lockup-text">
+              <span class="lockup-wordmark">PINTAR-STAT</span>
+              <span class="lockup-subtitle">BPS Kabupaten Solok Selatan</span>
+            </div>
+          </div>
+          <div class="lockup-dark">
+            <img class="mark-40" src="./logo-1-tangga-data.svg" alt="Tangga Data di latar gelap" />
+            <div class="lockup-text">
+              <span class="lockup-wordmark">PINTAR-STAT</span>
+              <span class="lockup-subtitle">BPS Kabupaten Solok Selatan</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kandidat 2 -->
+      <article class="candidate-sheet">
+        <div class="candidate-head">
+          <span class="candidate-tag">Kandidat 2 · Taktil &amp; Ramah</span>
+          <h2 class="candidate-name">Lensa Data</h2>
+          <p class="candidate-rationale">
+            Ikon squircle biru BPS yang hangat membingkai grafik tiga batang putih dan kilau tren naik agar siap tampil sebagai ikon aplikasi.
+          </p>
+        </div>
+
+        <div>
+          <p class="section-label">Uji Skala Ikon</p>
+          <div class="scale-stage">
+            <div class="scale-sample">
+              <div class="scale-frame">
+                <img class="mark-64" src="./logo-2-lensa-data.svg" alt="Lensa Data 64px" />
+              </div>
+              <span class="scale-size">64px</span>
+            </div>
+            <div class="scale-sample">
+              <div class="scale-frame">
+                <img class="mark-32" src="./logo-2-lensa-data.svg" alt="Lensa Data 32px" />
+              </div>
+              <span class="scale-size">32px</span>
+            </div>
+            <div class="scale-sample">
+              <div class="scale-frame">
+                <img class="mark-16" src="./logo-2-lensa-data.svg" alt="Lensa Data 16px" />
+              </div>
+              <span class="scale-size">16px</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lockup-block">
+          <p class="section-label">Lockup Horizontal &amp; Kontras Latar</p>
+          <div class="lockup-light">
+            <img class="mark-40" src="./logo-2-lensa-data.svg" alt="Lensa Data di latar putih" />
+            <div class="lockup-text">
+              <span class="lockup-wordmark">PINTAR-STAT</span>
+              <span class="lockup-subtitle">BPS Kabupaten Solok Selatan</span>
+            </div>
+          </div>
+          <div class="lockup-dark">
+            <img class="mark-40" src="./logo-2-lensa-data.svg" alt="Lensa Data di latar gelap" />
+            <div class="lockup-text">
+              <span class="lockup-wordmark">PINTAR-STAT</span>
+              <span class="lockup-subtitle">BPS Kabupaten Solok Selatan</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kandidat 3 -->
+      <article class="candidate-sheet">
+        <div class="candidate-head">
+          <span class="candidate-tag">Kandidat 3 · Minimalis Institusional</span>
+          <h2 class="candidate-name">Monogram P-Stat</h2>
+          <p class="candidate-rationale">
+            Siluet huruf P dari batang vertikal dan busur diagram donat tiga segmen ini tetap tajam di warna penuh maupun monokrom.
+          </p>
+        </div>
+
+        <div>
+          <p class="section-label">Uji Skala Ikon</p>
+          <div class="scale-stage">
+            <div class="scale-sample">
+              <div class="scale-frame">
+                <img class="mark-64" src="./logo-3-monogram-p.svg" alt="Monogram P-Stat 64px" />
+              </div>
+              <span class="scale-size">64px</span>
+            </div>
+            <div class="scale-sample">
+              <div class="scale-frame">
+                <img class="mark-32" src="./logo-3-monogram-p.svg" alt="Monogram P-Stat 32px" />
+              </div>
+              <span class="scale-size">32px</span>
+            </div>
+            <div class="scale-sample">
+              <div class="scale-frame">
+                <img class="mark-16" src="./logo-3-monogram-p.svg" alt="Monogram P-Stat 16px" />
+              </div>
+              <span class="scale-size">16px</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lockup-block">
+          <p class="section-label">Lockup Horizontal &amp; Kontras Latar</p>
+          <div class="lockup-light">
+            <img class="mark-40" src="./logo-3-monogram-p.svg" alt="Monogram P-Stat di latar putih" />
+            <div class="lockup-text">
+              <span class="lockup-wordmark">PINTAR-STAT</span>
+              <span class="lockup-subtitle">BPS Kabupaten Solok Selatan</span>
+            </div>
+          </div>
+          <div class="lockup-dark">
+            <img class="mark-40" src="./logo-3-monogram-p.svg" alt="Monogram P-Stat di latar gelap" />
+            <div class="lockup-text">
+              <span class="lockup-wordmark">PINTAR-STAT</span>
+              <span class="lockup-subtitle">BPS Kabupaten Solok Selatan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mono-row">
+          <span>Uji Monokrom</span>
+          <div class="mono-samples">
+            <div class="mono-chip mono-chip--light" title="Monokrom gelap">
+              <svg viewBox="0 0 64 64" width="22" height="22" fill="none" aria-label="Monogram monokrom gelap">
+                <rect x="13" y="8" width="10.5" height="48" rx="3" fill="currentColor"/>
+                <path d="M26.5 13H34.5A11.5 11.5 0 0 1 44.65 19.1" stroke="currentColor" stroke-width="10.5" stroke-linecap="butt"/>
+                <path d="M45.66 21.72A11.5 11.5 0 0 1 42.49 32.77" stroke="currentColor" stroke-width="10.5" stroke-linecap="butt"/>
+                <path d="M40.25 34.46A11.5 11.5 0 0 1 34.5 36H26.5" stroke="currentColor" stroke-width="10.5" stroke-linecap="butt"/>
+              </svg>
+            </div>
+            <div class="mono-chip mono-chip--dark" title="Monokrom putih">
+              <svg viewBox="0 0 64 64" width="22" height="22" fill="none" aria-label="Monogram monokrom putih">
+                <rect x="13" y="8" width="10.5" height="48" rx="3" fill="currentColor"/>
+                <path d="M26.5 13H34.5A11.5 11.5 0 0 1 44.65 19.1" stroke="currentColor" stroke-width="10.5" stroke-linecap="butt"/>
+                <path d="M45.66 21.72A11.5 11.5 0 0 1 42.49 32.77" stroke="currentColor" stroke-width="10.5" stroke-linecap="butt"/>
+                <path d="M40.25 34.46A11.5 11.5 0 0 1 34.5 36H26.5" stroke="currentColor" stroke-width="10.5" stroke-linecap="butt"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

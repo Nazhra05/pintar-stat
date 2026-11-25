@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Logo Tangga Data PINTAR-STAT">
+  <!-- Pillar 1 (BPS Blue): Vertical stem with rounded outer top-left and pill bottom -->
+  <path d="M12 14C12 10.6863 14.6863 8 18 8H23.5V50.25C23.5 53.4256 20.9256 56 17.75 56C14.5744 56 12 53.4256 12 50.25V14Z" fill="#0093DD"/>
+  <!-- Step 2 (BPS Green): Mid-level horizontal bar forming lower floor of P bowl -->
+  <rect x="26" y="28.5" width="13" height="10.5" rx="2.5" fill="#68B92E"/>
+  <!-- Step 3 (BPS Orange): Precision rounded P bowl arch rising above the green step -->
+  <path d="M26 8H37A15.5 15.5 0 0 1 52.5 23.5A15.5 15.5 0 0 1 41.5 38.33V25.68A5 5 0 0 0 37 18.5H26V8Z" fill="#EB891B"/>
+</svg>
