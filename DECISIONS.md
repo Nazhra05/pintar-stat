@@ -91,8 +91,50 @@ Setiap aturan ditambahkan setelah kegagalan nyata dalam pemakaian. Buktinya ditu
 - **Keputusan:** Router berjalan di model sesi utama pilihan pemilik; `designer`, `worker`, `tester`, dan `reviewer` risiko tinggi (auth/session/otorisasi/keamanan) menggunakan `Model: "inherit"`; `reviewer` logika/test biasa menggunakan `Model: "flash"`; `Explore` dan `scoper` tetap `Model: "flash_lite"`.
 - **Konsekuensi:** `WORKFLOW.md`, `.agents/skills/router/SKILL.md`.
 
+### D-10 Verifikasi warna resmi logo BPS dan spesifikasi 3-mockup UI gate dengan maskot BPS (Decided, 2026-11-24; menutup D-01 dan memperbarui D-02)
+- **Alasan:** Pemilik menempatkan aset resmi Logo BPS, sheet maskot resmi BPS (`Pandu`, `Tani`, `Susi`), dan 6 screenshot inspirasi di `references/`, serta menetapkan arah 3-mockup UI gate berbasis mekanika Duolingo yang didewasakan untuk ASN OPD.
+- **Keputusan:**
+  1. Warna utama resmi BPS diverifikasi langsung dari pixel `references/brand/Logo BPS-no bg.png`: Blue `#0093DD`, Orange `#EB891B`, dan Green `#68B92E` (ditambah Navy gelap yang diturunkan dari spektrum biru BPS untuk teks dan kontras WCAG AA).
+  2. Memperbarui D-02: maskot kartun sembarangan/baru tetap dilarang, namun **maskot resmi BPS** (`Pandu`, `Tani`, `Susi`) diolah menjadi aset pose/adegan turunan yang menyatu dengan desain (bukan sekadar tempel crop mentah, tetap tanpa arcade, sound effect, atau spin-wheel).
+  3. 3-mockup UI gate (`U-01`) memproduksi 3 tampilan **aplikasi web dashboard layar penuh yang production-ready** (full-viewport desktop `1440x900` yang responsif rapi ke mobile `390x844`, dengan navigasi interaktif antara `S1 Home Dashboard Peserta` dan `S2 Module Player [Teks | Video ±3 menit | Kuis]`): Opsi A `Duolingo Adaptif` (`A-`), Opsi B `Clean Professional` (`B-`), dan Opsi C `Data-Playful Hybrid` (`C-`), beserta usulan tipografis wordmark PINTAR-STAT ("USULAN - perlu persetujuan").
+- **Konsekuensi:** `DESIGN.md`, `TODO.md` (`D-01` selesai, `U-01` dipecah menjadi `U-01a`..`U-01c`).
+
+### D-11 Pola Hybrid Swarm Efektif di bawah kendali Router (Decided, 2026-11-24; melengkapi W-04 dan W-10)
+- **Alasan:** Pekerjaan besar yang paralel dan kreatif (seperti riset visual + pengolahan pose karakter + 3 tampilan aplikasi lengkap) terlalu sempit bila dipaksakan pada satu subagent tunggal, namun swarm bebas tanpa kendali boros token dan berisiko melemahkan pagar kualitas.
+- **Keputusan:** Router tetap menjadi koordinator tunggal (mengatur ticket, brief, pembagian kerja, verifikasi, merge, dan penutupan worker), tetapi boleh mengaktifkan `swarm` secara selektif untuk pekerjaan paralel besar dengan pola efisien:
+  1. **Riset satu pintu lalu `fork`:** 1 worker melakukan riset/inspeksi aset dan browsing dulu, lalu worker paralel di-`fork` dari histori riset tersebut agar tidak mengulang pembacaan aset besar.
+  2. **Layanan spesialis bersama:** peran spesialis (misalnya `mascot-artist` untuk pose karakter BPS) berjalan sebagai satu worker bersama di papan Swarm yang bisa diminta oleh beberapa designer lewat `@mention`.
+  3. **Helper turunan terbatas:** worker utama boleh merekrut maksimal 1 sampai 2 helper komponen lewat `swarm add` hanya untuk sub-komponen kompleks, dan wajib mematikannya/merapikannya setelah tugas selesai.
+  4. **Pagar kualitas tetap wajib:** seluruh perubahan kode tetap tunduk pada `tools/guard.sh` dan `tools/verify.sh`; seluruh hasil UI tetap diverifikasi di browser nyata (`1440x900` dan `390x844`) sebelum diajukan ke pemilik.
+- **Konsekuensi:** `WORKFLOW.md`, `.agents/skills/router/SKILL.md`, `TODO.md`.
+
+### D-12 Tech stack PWA modern, PostgreSQL lokal, target deploy VPS Hostinger, serta DDD + TDD (Decided, 2026-11-25; menutup A-01)
+- **Alasan:** PINTAR-STAT mengejar pengalaman *fun learning* berbasis vektor, animasi mulus 60 fps, dan maskot bergerak yang ringan di jaringan 4G (< 3 detik) serta kompatibel dengan browser desktop/mobile dan integrasi LTI Warkop. Flutter Web berat di muat awal dan kurang natural untuk teks/tabel web; kombinasi web modern (meniru pola produksi Brilliant & Duolingo dengan React/TS + SVG + Motion + Rive) paling stabil dan siap dibungkus Capacitor bila suatu hari butuh Play Store. Pemilik sudah memiliki PostgreSQL lokal untuk pengembangan dan VPS Hostinger untuk deploy produksi nanti, serta menghendaki struktur domain DDD dipadukan dengan disiplin TDD.
+- **Keputusan:**
+  1. **Framework & UI:** Next.js (App Router, TypeScript) dengan **`npm`** (lingkungan lokal Node.js `v24.22.1` / `npm 11.19.1`, tanpa pnpm) + Tailwind CSS + `Motion` (Framer Motion) + Inline `SVG` + dukungan siap pakai `Rive` (`@rive-app/react-canvas`) untuk animasi maskot vektor bertahap; disiapkan sebagai PWA (siap `Capacitor` di masa depan).
+  2. **Database & ORM:** PostgreSQL lokal saat pengembangan + Drizzle ORM (`pg`), dengan target hosting produksi di **VPS Hostinger** (Node/Docker + PostgreSQL).
+  3. **Test & Kualitas:** **Vitest** (unit/domain TDD) + **Playwright** (E2E browser test, memakai Microsoft Edge lokal di Windows) + verifikasi visual `agent-browser`.
+  4. **Arsitektur kode:** *Domain-Driven Design* (DDD) ringan (`src/domain/`, `src/application/`, `src/infrastructure/`, `src/app/`) dikombinasikan dengan TDD (W-01, W-03).
+- **Konsekuensi:** `AGENTS.md`, `TODO.md` (`A-01` selesai, `A-02` dan `A-03` disiapkan), `HANDOFF.md`.
+
+### D-13 Arah desain bertahap berbasis acuan `prefix-A`, nama resmi maskot `Jojo`, dan catatan `Concept Lab` (Decided, 2026-11-25; memperbarui D-10 dan menutup fase eksplorasi U-01c)
+- **Alasan:** Pemilik menginginkan arah desain khas PINTAR-STAT yang hidup (animasi, vektor, karakter bergerak) sehingga tidak mengunci secara kaku dari 3 mockup statis sekaligus, melainkan menjadikan `prefix-A` (Jalur Taktil) sebagai acuan awal sambil mengeksekusi dan memoles arah khasnya satu per satu secara bertahap. Selain itu, nama resmi maskot hijau diubah dari `Tani` menjadi `Jojo`, dan arsitektur pembelajaran *Concept-first Learning* disimpan sebagai rujukan fase pembelajaran.
+- **Keputusan:**
+  1. Menjadikan Opsi A (`prefix-A` / `Jalur Taktil`) sebagai acuan dasar kerangka luar (`DESIGN.md` berstatus `Baseline Active`), lalu membangun arah khas PINTAR-STAT secara bertahap lewat ticket `U-02` sampai `U-04` (mematuhi standar anti-slop di `.agents/skills/ui-design/SKILL.md`).
+  2. Menetapkan nama resmi trio maskot BPS Solok Selatan: **Pandu** (Biru - pemandu jalur & sapaan), **Jojo** (Hijau - mentor analitis & dokumentasi, menggantikan nama lama Tani), dan **Susi** (Oren - selebrasi & cerita dampak data), dibungkus 1 *component* `<Mascot />` agar mudah di-upgrade bertahap dari pose + `Motion` ke `.riv` (Rive).
+  3. Menyimpan hipotesis pedagogi *Concept-first Learning* (5 ketukan *Learning Loop*, 6 *Interaction Archetypes*, 4-layer *Content Engine*) di `docs/concept-lab-architecture.md` sebagai rujukan saat memasuki fase `P-02a` dan `P-02b` setelah kerangka luar selesai.
+- **Konsekuensi:** `DESIGN.md`, `TODO.md`, `HANDOFF.md`, `docs/concept-lab-architecture.md`.
+
+### D-14 Kebijakan pemilihan model agent: Gemini 4 Neon (High) untuk vital & Gemini 4 Hydrogen (High/Medium) untuk eksekusi/ringan (Decided, 2026-11-25; memperbarui D-09)
+- **Alasan:** Pemilik menetapkan pembagian model agar pekerjaan berisiko tinggi mendapat penalaran terbaik sementara tugas eksekusi dan tugas ringan memakai kapasitas yang lebih efisien, serta secara tegas melarang model *orchestrator* (`gemini-pro-orchestrator*`) untuk pekerjaan vital.
+- **Keputusan:**
+  1. **Pekerjaan vital & penting (plans, check, review, security, auth/otorisasi, arsitektur):** gunakan **`gemini-4-neon-high`** (`Gemini 4 Neon (High)`), **bukan** model orchestrator.
+  2. **Pekerjaan sedang (eksekusi implementasi / `worker`, `tester`, `designer`):** gunakan **`gemini-4-hydrogen-high`** (`Gemini 4 Hydrogen (High)`).
+  3. **Pekerjaan ringan (pencarian lokasi `Explore`, `scoper`, `worker`/review ringan):** gunakan **`gemini-4-hydrogen-medium`** (`Gemini 4 Hydrogen (Medium)`).
+  4. **Pemetaan tool:** Pada `swarm` (`swarm add` / `swarm model`) dan pemilih model sesi utama, gunakan nama model persis (`gemini-4-neon-high`, `gemini-4-hydrogen-high`, `gemini-4-hydrogen-medium`). Pada `invoke_subagent` (yang enum `Model`-nya hanya mendukung `inherit | pro | flash | flash_lite`), gunakan `inherit` (dari sesi utama `Gemini 4 Neon (High)`) atau `pro` untuk tugas vital/check/review/security, `flash` untuk eksekusi sedang (atau gunakan `swarm add` jika perlu mengunci tepat ke `gemini-4-hydrogen-high`/`medium`), dan `flash_lite` untuk pencarian ringan (`Explore`, `scoper`).
+- **Konsekuensi:** `AGENTS.md`, `WORKFLOW.md`, `.agents/skills/router/SKILL.md`.
+
 ## C. Menunggu pemilik
-- **Tech stack aplikasi (`A-01`):** Pilihan frontend PWA, backend/integrasi LTI, database, dan hosting belum diputuskan.
-- **Kode hex resmi warna BPS (`D-01`):** Palet memakai Navy, Blue, Green, Orange BPS, namun BPS tidak mempublikasikan satu lembar hex resmi terbuka secara seragam di web. Perlu verifikasi hex resmi dari pedoman identitas visual BPS atau file vektor logo resmi BPS (simpan di `references/brand/`) sebelum 3-mockup gate `U-01`.
-- **Verifikasi teknis LMS Warkop & notifikasi (`I-01`):** Versi Moodle & LTI 1.1/1.3, kebijakan token/Web Services Pusdiklat, keberadaan IdP enterprise BPS, format impor CSV Gradebook fallback, serta layanan WhatsApp Gateway/email yang diizinkan (`PRD.md` Bagian 7).
+- **Verifikasi teknis LMS Warkop & notifikasi (`I-01`):** Versi Moodle & LTI 1.1/1.3, kebijakan token/Web Services Pusdiklat, keberadaan IdP enterprise BPS, format impor CSV Gradebook fallback, serta layanan WhatsApp Gateway/email yang diizinkan (`PRD.md` Bagian 7). Tidak memblokir pembangunan kerangka luar (`A-02` s.d. `U-04`) maupun prototipe *Concept Lab* (`P-02a`, `P-02b`).
 - **Remote repository Git:** URL remote repository bila sudah siap ditambahkan ke repo lokal.
+- **Persetujuan akhir logo & wordmark `PINTAR-STAT` (`D-02`) serta penyesuaian `PRD.md`:** Kandidat logo simple bertema "Statistik" / "Data" khas BPS disiapkan di ticket `D-02`, dan `PRD.md` diselaraskan bertahap saat kerangka luar (`U-02`..`U-04`) serta uji coba *Concept Lab* (`P-02b`) berjalan.

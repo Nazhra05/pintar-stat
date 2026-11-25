@@ -1,0 +1,3062 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PINTAR-STAT | Opsi A: Jalur Taktil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Surface & neutral ink */
+      --bg: #FFFFFF;
+      --surface-subtle: #F3F5F7;
+      --border: #E5E7EB;
+      --border-strong: #CBD5E1;
+      --ink: #1E293B;
+      --ink-secondary: #475569;
+      --muted: #64748B;
+
+      /* Single Primary Accent: BPS Blue */
+      --accent: #0093DD;
+      --accent-deep: #0070AD;
+      --accent-tint: #E8F5FD;
+      --accent-border: #9CD6F5;
+
+      /* Strictly Semantic Feedback (Completed Checkmarks & Quiz States Only) */
+      --correct: #2E9E47;
+      --correct-deep: #227A35;
+      --correct-tint: #ECFDF3;
+      --correct-border: #BBF7D0;
+      --correct-ink: #166534;
+
+      --hint: #D97706;
+      --hint-deep: #B45309;
+      --hint-tint: #FFFBEB;
+      --hint-border: #FDE68A;
+      --hint-ink: #92400E;
+
+      /* Typography */
+      --font-display: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Radii & layout */
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --rail-w: 232px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--accent-border);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+       APP SHELL (Hidden in Player Mode)
+    ===================================================================== */
+    .app-shell {
+      min-height: 100vh;
+      display: block;
+    }
+
+    body.mode-player .app-shell {
+      display: none;
+    }
+
+    /* Left Navigation Rail (Desktop) */
+    .nav-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--rail-w);
+      background: var(--bg);
+      border-right: 2px solid var(--border);
+      padding: 24px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 2px 8px 26px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      height: 36px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--accent);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      background: transparent;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ink-secondary);
+      text-align: left;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .nav-item:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .nav-item.is-active {
+      background: var(--accent-tint);
+      border-color: var(--accent-border);
+      color: var(--accent-deep);
+    }
+
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .rail-profile {
+      margin-top: auto;
+      padding: 14px 10px 4px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .profile-initials {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface-subtle);
+      border: 2px solid var(--border);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-name {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .profile-opd {
+      font-size: 12.5px;
+      line-height: 1.3;
+      color: var(--muted);
+    }
+
+    /* Mobile Header & Bottom Tab Bar (Hidden on Desktop) */
+    .mobile-topbar {
+      display: none;
+    }
+
+    .mobile-tabbar {
+      display: none;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      margin-left: var(--rail-w);
+      min-height: 100vh;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.is-active {
+      display: block;
+    }
+
+    /* =====================================================================
+       VIEW 1: BELAJAR (Tactile Winding Path + Minimal Right Column)
+    ===================================================================== */
+    .learn-layout {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 36px 80px;
+      display: grid;
+      grid-template-columns: minmax(0, 620px) 300px;
+      gap: 48px;
+      align-items: start;
+      justify-content: center;
+    }
+
+    .learn-main {
+      min-width: 0;
+    }
+
+    /* Unit Header Banner */
+    .unit-banner {
+      background: var(--accent);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 0 var(--accent-deep);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: #FFFFFF;
+    }
+
+    .unit-kicker {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.84);
+      line-height: 1.2;
+    }
+
+    .unit-title {
+      margin: 4px 0 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 22px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .btn-banner-outline {
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 3px 0 rgba(0, 74, 118, 0.42);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 110ms ease, box-shadow 110ms ease, background-color 140ms ease;
+    }
+
+    .btn-banner-outline:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 rgba(0, 74, 118, 0.42);
+    }
+
+    .btn-banner-outline:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 rgba(0, 74, 118, 0.42);
+    }
+
+    /* Open Winding Path Stage (Zero wrapping boxes!) */
+    .path-stage {
+      position: relative;
+      padding: 46px 0 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .path-node-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 2;
+    }
+
+    /* Gentle S-curve offsets, slightly left of center so Pandu breathes freely on right */
+    .path-node-wrap[data-step="1"] { transform: translateX(-28px); }
+    .path-node-wrap[data-step="2"] { transform: translateX(-76px); }
+    .path-node-wrap[data-step="3"] { transform: translateX(-92px); margin-top: 44px; }
+    .path-node-wrap[data-step="4"] { transform: translateX(-44px); }
+    .path-node-wrap[data-step="5"] { transform: translateX(8px); }
+
+    /* Floating Bouncing Start Label above Active Node */
+    .start-callout {
+      position: absolute;
+      bottom: calc(100% + 16px);
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      box-shadow: 0 3px 0 var(--border);
+      border-radius: 12px;
+      padding: 6px 14px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      animation: floatBounce 2.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .start-callout::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      width: 12px;
+      height: 12px;
+      background: #FFFFFF;
+      border-right: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+      transform: translateX(-50%) rotate(45deg);
+    }
+
+    @keyframes floatBounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50% { transform: translate(-50%, -6px); }
+    }
+
+    /* Outer Progress Ring for Active Node */
+    .node-ring-shell {
+      position: relative;
+      width: 98px;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .node-progress-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Chunky 3D Tactile Stepping-Stone Disc */
+    .path-node {
+      position: relative;
+      width: 74px;
+      height: 66px;
+      border-radius: 50% / 46%;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 100ms ease, box-shadow 100ms ease, filter 120ms ease;
+    }
+
+    .path-node svg {
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+
+    /* State: Completed (Calm soft surface + subtle semantic green checkmark) */
+    .path-node.is-done {
+      background: #EEF7FD;
+      border: 2px solid #C6E3F7;
+      box-shadow: 0 6px 0 #BCE0F7;
+      color: var(--correct);
+    }
+
+    .path-node.is-done:hover {
+      transform: translateY(2px);
+      box-shadow: 0 4px 0 #BCE0F7;
+    }
+
+    .path-node.is-done:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 #BCE0F7;
+    }
+
+    /* State: Active (Vibrant BPS Blue tactile 3D button) */
+    .path-node.is-active {
+      background: var(--accent);
+      box-shadow: 0 6px 0 var(--accent-deep), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+    }
+
+    .path-node.is-active:hover {
+      transform: translateY(2px);
+      box-shadow: 0 4px 0 var(--accent-deep), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+      filter: brightness(1.03);
+    }
+
+    .path-node.is-active:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 var(--accent-deep), inset 0 2px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    /* State: Upcoming (Soft neutral tactile button) */
+    .path-node.is-upcoming {
+      background: var(--border);
+      box-shadow: 0 6px 0 var(--border-strong);
+      color: #94A3B8;
+    }
+
+    .path-node.is-upcoming:hover {
+      transform: translateY(2px);
+      box-shadow: 0 4px 0 var(--border-strong);
+    }
+
+    .path-node.is-upcoming:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 var(--border-strong);
+    }
+
+    .node-label {
+      margin-top: 12px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      line-height: 1.3;
+      color: var(--muted);
+      text-align: center;
+      max-width: 190px;
+    }
+
+    .path-node-wrap.is-active-wrap .node-label {
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* Inline Node Popover (for completed / upcoming nodes) */
+    .node-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 248px;
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      z-index: 20;
+      display: none;
+      text-align: left;
+    }
+
+    .node-popover.is-open {
+      display: block;
+    }
+
+    .popover-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+
+    .popover-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 12px;
+      line-height: 1.45;
+    }
+
+    /* Pandu Standing Freely in Open White Space beside Path */
+    .pandu-path-figure {
+      position: absolute;
+      right: 16px;
+      top: 164px;
+      width: 196px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .pandu-path-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      animation: panduBreathe 4.2s ease-in-out infinite;
+    }
+
+    @keyframes panduBreathe {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* Minimal Right Column */
+    .right-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 32px;
+    }
+
+    .quiet-stats {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 24px;
+      padding: 4px 4px 4px;
+    }
+
+    .stat-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .stat-pair svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .tactile-block {
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .block-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .block-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .block-meta {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--accent);
+    }
+
+    .link-quiet {
+      border: none;
+      background: none;
+      padding: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    .link-quiet:hover {
+      color: var(--accent-deep);
+      text-decoration: underline;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25);
+      transition: width 260ms ease;
+    }
+
+    .block-note {
+      margin: 12px 0 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .mini-rank-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mini-rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      margin: 0 -10px;
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .mini-rank-row.is-me {
+      background: var(--accent-tint);
+      color: var(--accent-deep);
+      font-weight: 600;
+    }
+
+    .mini-rank-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mini-rank-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      width: 18px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .mini-rank-row.is-me .mini-rank-num {
+      color: var(--accent);
+    }
+
+    .mini-rank-pct {
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .mini-rank-row.is-me .mini-rank-pct {
+      color: var(--accent-deep);
+    }
+
+    /* =====================================================================
+       SECONDARY VIEWS (Peringkat OPD, Pencapaian, Utilitas)
+    ===================================================================== */
+    .secondary-container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 36px 32px 80px;
+    }
+
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .page-subtitle {
+      margin: 6px 0 0;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    /* Leaderboard Table Surface (Single crisp border, zero nested cards) */
+    .rank-surface {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .rank-row {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) 160px 54px;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .rank-row:last-child {
+      border-bottom: none;
+    }
+
+    .rank-row.is-me {
+      background: var(--accent-tint);
+    }
+
+    .rank-pos {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .rank-row.is-me .rank-pos {
+      color: var(--accent);
+    }
+
+    .rank-opd-name {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .rank-row.is-me .rank-opd-name {
+      color: var(--accent-deep);
+      font-weight: 700;
+    }
+
+    .rank-opd-tag {
+      margin-left: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .rank-bar-track {
+      height: 10px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .rank-row.is-me .rank-bar-track {
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .rank-bar-fill {
+      height: 100%;
+      background: #94C5E6;
+      border-radius: 999px;
+    }
+
+    .rank-row.is-me .rank-bar-fill {
+      background: var(--accent);
+    }
+
+    .rank-score {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .rank-row.is-me .rank-score {
+      color: var(--accent-deep);
+    }
+
+    /* Pencapaian Section */
+    .section-heading {
+      margin: 28px 0 14px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .section-heading:first-of-type {
+      margin-top: 0;
+    }
+
+    .achievement-list {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .achievement-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .achievement-row:last-child {
+      border-bottom: none;
+    }
+
+    .badge-emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--accent-tint);
+      border: 2px solid var(--accent-border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .badge-emblem.is-locked {
+      background: var(--surface-subtle);
+      border-color: var(--border);
+      color: #94A3B8;
+    }
+
+    .badge-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .badge-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 15.5px;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .badge-desc {
+      margin: 3px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .badge-progress-wrap {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-progress-wrap .progress-track {
+      max-width: 220px;
+      height: 8px;
+    }
+
+    .badge-progress-text {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Utilitas View */
+    .utility-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .utility-item {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: #FFFFFF;
+    }
+
+    .utility-lead {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .utility-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--accent-tint);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .utility-icon.is-muted {
+      background: var(--surface-subtle);
+      color: var(--muted);
+    }
+
+    .utility-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .utility-desc {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 44ch;
+    }
+
+    .utility-meter {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .utility-meter .progress-track {
+      width: 180px;
+      height: 10px;
+    }
+
+    .utility-toast {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--accent-tint);
+      color: var(--accent-deep);
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .utility-toast.is-visible {
+      display: block;
+    }
+
+    /* Tactile Buttons (Shared) */
+    .btn-primary {
+      min-height: 44px;
+      padding: 11px 22px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--accent);
+      box-shadow: 0 4px 0 var(--accent-deep);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 100ms ease, box-shadow 100ms ease, filter 120ms ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: 0 3px 0 var(--accent-deep);
+      filter: brightness(1.03);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--accent-deep);
+    }
+
+    .btn-primary:disabled {
+      background: var(--border);
+      box-shadow: 0 4px 0 var(--border-strong);
+      color: #94A3B8;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      box-shadow: 0 3px 0 var(--border);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 100ms ease, box-shadow 100ms ease, background-color 120ms ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 var(--border);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 var(--border);
+    }
+
+    .btn-correct {
+      min-height: 46px;
+      padding: 11px 28px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--correct);
+      box-shadow: 0 4px 0 var(--correct-deep);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 15px;
+      transition: transform 100ms ease, box-shadow 100ms ease;
+    }
+
+    .btn-correct:hover {
+      transform: translateY(1px);
+      box-shadow: 0 3px 0 var(--correct-deep);
+    }
+
+    .btn-correct:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--correct-deep);
+    }
+
+    .btn-hint {
+      min-height: 46px;
+      padding: 11px 28px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--hint);
+      box-shadow: 0 4px 0 var(--hint-deep);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 15px;
+      transition: transform 100ms ease, box-shadow 100ms ease;
+    }
+
+    .btn-hint:hover {
+      transform: translateY(1px);
+      box-shadow: 0 3px 0 var(--hint-deep);
+    }
+
+    .btn-hint:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--hint-deep);
+    }
+
+    /* =====================================================================
+       S2 MICROLEARNING PLAYER (Distraction-Free Full-Screen Stage)
+    ===================================================================== */
+    .player-shell {
+      display: none;
+      min-height: 100vh;
+      background: #FFFFFF;
+    }
+
+    body.mode-player .player-shell {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .player-topbar {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 24px 12px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .btn-close-player {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .btn-close-player:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+
+    .player-progress-track {
+      flex: 1;
+      height: 14px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .player-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.28);
+      transition: width 300ms ease;
+    }
+
+    .player-step-label {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .player-stage {
+      width: 100%;
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 12px 24px 148px;
+      flex: 1;
+    }
+
+    .player-kicker {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .player-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    /* Clean Tactile Mode Tabs */
+    .mode-tabs {
+      display: inline-flex;
+      gap: 8px;
+      margin: 20px 0 28px;
+    }
+
+    .mode-tab {
+      min-height: 44px;
+      padding: 9px 18px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      box-shadow: 0 3px 0 var(--border);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      transition: transform 100ms ease, box-shadow 100ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .mode-tab:hover {
+      background: var(--surface-subtle);
+    }
+
+    .mode-tab.is-active {
+      background: var(--accent-tint);
+      border-color: var(--accent-border);
+      box-shadow: 0 3px 0 var(--accent-border);
+      color: var(--accent-deep);
+    }
+
+    .player-pane {
+      display: none;
+    }
+
+    .player-pane.is-active {
+      display: block;
+    }
+
+    /* Pane 1: Ringkasan */
+    .reading-prose {
+      font-size: 16px;
+      line-height: 1.65;
+      max-width: 62ch;
+      color: var(--ink);
+    }
+
+    .reading-prose p {
+      margin: 0 0 18px;
+    }
+
+    .concept-list {
+      margin: 24px 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .concept-list li {
+      padding: 18px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-subtle);
+    }
+
+    .concept-term {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .concept-text {
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    .reading-tip {
+      margin: 24px 0 30px;
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--accent-tint);
+      color: var(--accent-deep);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* Pane 2: Video 3 mnt */
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      background: #0F172A;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      color: #FFFFFF;
+    }
+
+    .video-visual-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .video-diagram {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .video-node-chip {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .video-node-chip.is-highlight {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-video-play {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      box-shadow: 0 5px 0 var(--accent-deep);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 100ms ease, box-shadow 100ms ease;
+    }
+
+    .btn-video-play:hover {
+      transform: translateY(1px);
+      box-shadow: 0 4px 0 var(--accent-deep);
+    }
+
+    .btn-video-play:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--accent-deep);
+    }
+
+    .video-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-mini-play {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .video-scrub-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      overflow: hidden;
+    }
+
+    .video-scrub-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 300ms linear;
+    }
+
+    .video-time {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.86);
+      flex-shrink: 0;
+    }
+
+    .video-actions {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .transcript-panel {
+      display: none;
+      margin-top: 18px;
+      padding: 20px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-subtle);
+      max-width: 62ch;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+
+    .transcript-panel.is-open {
+      display: block;
+    }
+
+    .transcript-line {
+      margin: 0 0 12px;
+    }
+
+    .transcript-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .transcript-ts {
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: var(--accent-deep);
+      margin-right: 8px;
+    }
+
+    /* Pane 3: Latihan (2 Real OPD Questions) */
+    .quiz-counter {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .quiz-prompt {
+      margin: 0 0 24px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 20px;
+      line-height: 1.38;
+      color: var(--ink);
+      max-width: 56ch;
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .choice-card {
+      width: 100%;
+      min-height: 58px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      box-shadow: 0 3px 0 var(--border);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      font-size: 15.5px;
+      line-height: 1.45;
+      color: var(--ink);
+      transition: transform 100ms ease, box-shadow 100ms ease, border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .choice-card:hover:not(:disabled) {
+      background: #F8FAFC;
+      border-color: var(--border-strong);
+    }
+
+    .choice-card:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+
+    .choice-card.is-selected {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      box-shadow: 0 3px 0 var(--accent);
+      color: var(--accent-deep);
+    }
+
+    .choice-card.is-correct {
+      background: var(--correct-tint);
+      border-color: var(--correct);
+      box-shadow: 0 3px 0 var(--correct);
+      color: var(--correct-ink);
+    }
+
+    .choice-card.is-wrong {
+      background: var(--hint-tint);
+      border-color: var(--hint);
+      box-shadow: 0 3px 0 var(--hint);
+      color: var(--hint-ink);
+    }
+
+    .choice-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-card.is-selected .choice-key {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #FFFFFF;
+    }
+
+    .choice-card.is-correct .choice-key {
+      border-color: var(--correct);
+      color: var(--correct);
+      background: #FFFFFF;
+    }
+
+    .choice-card.is-wrong .choice-key {
+      border-color: var(--hint);
+      color: var(--hint);
+      background: #FFFFFF;
+    }
+
+    /* Lesson Completed Summary */
+    .quiz-complete {
+      display: none;
+      text-align: center;
+      padding: 20px 0 12px;
+    }
+
+    .quiz-complete.is-visible {
+      display: block;
+    }
+
+    .quiz-complete img {
+      width: 156px;
+      height: auto;
+      display: block;
+      margin: 0 auto 18px;
+    }
+
+    .quiz-complete-title {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 26px;
+      color: var(--ink);
+    }
+
+    .quiz-complete-desc {
+      margin: 0 auto 20px;
+      max-width: 44ch;
+      font-size: 15.5px;
+      color: var(--muted);
+    }
+
+    .quiz-complete-stats {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 28px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--accent-deep);
+    }
+
+    /* Full-Width Bottom Action & Feedback Drawer */
+    .player-footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #FFFFFF;
+      border-top: 2px solid var(--border);
+      z-index: 40;
+      display: none;
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    body.mode-player .player-footer.is-shown {
+      display: block;
+    }
+
+    .player-footer.state-correct {
+      background: var(--correct-tint);
+      border-top-color: var(--correct-border);
+    }
+
+    .player-footer.state-hint {
+      background: var(--hint-tint);
+      border-top-color: var(--hint-border);
+    }
+
+    .player-footer-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .feedback-media {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .feedback-pandu {
+      height: 82px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .feedback-heading {
+      margin: 0 0 3px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .player-footer.state-correct .feedback-heading {
+      color: var(--correct-ink);
+    }
+
+    .player-footer.state-hint .feedback-heading {
+      color: var(--hint-ink);
+    }
+
+    .feedback-text {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.5;
+      max-width: 48ch;
+      color: var(--ink-secondary);
+    }
+
+    .player-footer.state-correct .feedback-text {
+      color: #166534;
+    }
+
+    .player-footer.state-hint .feedback-text {
+      color: #92400E;
+    }
+
+    .footer-check-note {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* =====================================================================
+       PANDUAN UNIT MODAL (Clean, Lightweight)
+    ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .modal-body {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      margin: 0 0 22px;
+    }
+
+    .modal-points {
+      margin: 14px 0 0;
+      padding-left: 18px;
+    }
+
+    .modal-points li {
+      margin-bottom: 8px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       RESPONSIVE: MOBILE (<= 1023px, Verified for 390x844)
+    ===================================================================== */
+    @media (max-width: 1023px) {
+      .nav-rail {
+        display: none;
+      }
+
+      .mobile-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 58px;
+        padding: 0 16px;
+        background: #FFFFFF;
+        border-bottom: 2px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 25;
+      }
+
+      .mobile-topbar .brand {
+        padding: 0;
+        gap: 8px;
+      }
+
+      .mobile-topbar .brand img {
+        height: 28px;
+      }
+
+      .mobile-topbar .brand-wordmark {
+        font-size: 17px;
+      }
+
+      .mobile-stats {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .mobile-stats .stat-pair {
+        font-size: 13.5px;
+        gap: 5px;
+      }
+
+      .mobile-stats .stat-pair svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      .workspace {
+        margin-left: 0;
+      }
+
+      .learn-layout {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 20px 16px 96px;
+        gap: 28px;
+      }
+
+      .right-rail {
+        position: static;
+      }
+
+      .right-rail .quiet-stats {
+        display: none;
+      }
+
+      .unit-banner {
+        padding: 16px 18px;
+        gap: 12px;
+      }
+
+      .unit-title {
+        font-size: 18.5px;
+      }
+
+      .btn-banner-outline {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .path-stage {
+        padding: 44px 0 16px;
+        gap: 36px;
+      }
+
+      /* Mobile S-curve: plenty of horizontal margin inside 358px, Pandu framed cleanly on right */
+      .path-node-wrap[data-step="1"] { transform: translateX(-20px); }
+      .path-node-wrap[data-step="2"] { transform: translateX(-52px); }
+      .path-node-wrap[data-step="3"] { transform: translateX(-58px); }
+      .path-node-wrap[data-step="4"] { transform: translateX(-24px); }
+      .path-node-wrap[data-step="5"] { transform: translateX(12px); }
+
+      .node-label {
+        max-width: 160px;
+        font-size: 13px;
+      }
+
+      .pandu-path-figure {
+        width: 112px;
+        right: 0;
+        top: 204px;
+      }
+
+      /* Secondary views mobile */
+      .secondary-container {
+        padding: 22px 16px 96px;
+      }
+
+      .page-title {
+        font-size: 22px;
+      }
+
+      .rank-row {
+        grid-template-columns: 28px minmax(0, 1fr) 76px 46px;
+        gap: 10px;
+        padding: 14px 14px;
+      }
+
+      .rank-opd-name {
+        font-size: 14px;
+      }
+
+      .rank-opd-tag {
+        display: block;
+        margin-left: 0;
+        font-size: 12px;
+      }
+
+      .utility-item {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px;
+      }
+
+      .utility-item .btn-primary,
+      .utility-item .btn-secondary {
+        width: 100%;
+      }
+
+      /* Mobile Bottom Tab Bar */
+      .mobile-tabbar {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 68px;
+        background: #FFFFFF;
+        border-top: 2px solid var(--border);
+        padding: 4px 6px;
+        z-index: 30;
+      }
+
+      .tab-btn {
+        border: 2px solid transparent;
+        border-radius: 12px;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 11px;
+        color: var(--muted);
+        min-height: 44px;
+        padding: 4px 2px;
+      }
+
+      .tab-btn svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .tab-btn.is-active {
+        background: var(--accent-tint);
+        border-color: var(--accent-border);
+        color: var(--accent-deep);
+      }
+
+      /* Player responsive */
+      .player-topbar {
+        padding: 14px 16px 8px;
+        gap: 12px;
+      }
+
+      .player-stage {
+        padding: 10px 16px 210px;
+      }
+
+      .player-title {
+        font-size: 21px;
+      }
+
+      .mode-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        gap: 6px;
+        margin: 16px 0 22px;
+      }
+
+      .mode-tab {
+        padding: 8px 6px;
+        font-size: 13px;
+      }
+
+      .video-frame {
+        padding: 16px;
+      }
+
+      .video-diagram {
+        gap: 6px;
+        font-size: 12px;
+      }
+
+      .video-node-chip {
+        padding: 6px 8px;
+      }
+
+      .btn-video-play {
+        width: 56px;
+        height: 56px;
+      }
+
+      .quiz-prompt {
+        font-size: 18px;
+      }
+
+      .player-footer-inner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px 16px;
+        gap: 12px;
+      }
+
+      .feedback-pandu {
+        height: 64px;
+      }
+
+      .player-footer-inner button {
+        width: 100%;
+      }
+
+      .footer-check-note {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .start-callout,
+      .pandu-path-figure img {
+        animation: none;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       APP SHELL (Left Rail + Mobile Chrome + Switchable Views)
+  ===================================================================== -->
+  <div class="app-shell">
+    <!-- Desktop Left Navigation Rail -->
+    <aside class="nav-rail" aria-label="Navigasi utama">
+      <div class="brand">
+        <img src="../brand/Logo BPS-no bg.png" alt="Logo BPS Kabupaten Solok Selatan" />
+        <span class="brand-wordmark">PINTAR-STAT</span>
+      </div>
+
+      <nav class="nav-list">
+        <button type="button" class="nav-item is-active" data-nav="belajar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>Belajar</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="peringkat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 20V10" />
+            <path d="M12 20V4" />
+            <path d="M6 20v-6" />
+          </svg>
+          <span>Peringkat OPD</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="pencapaian">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="6" />
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+          </svg>
+          <span>Pencapaian</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="utilitas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+          </svg>
+          <span>Utilitas</span>
+        </button>
+      </nav>
+
+      <div class="rail-profile">
+        <div class="profile-initials" aria-hidden="true">RM</div>
+        <div>
+          <div class="profile-name">Rina Marlina</div>
+          <div class="profile-opd">Dinas Kesehatan</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Compact Topbar -->
+    <header class="mobile-topbar">
+      <div class="brand">
+        <img src="../brand/Logo BPS-no bg.png" alt="Logo BPS Kabupaten Solok Selatan" />
+        <span class="brand-wordmark">PINTAR-STAT</span>
+      </div>
+      <div class="mobile-stats">
+        <span class="stat-pair tabular">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+          </svg>
+          4 hari
+        </span>
+        <span class="stat-pair tabular">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <span class="js-points">420</span> poin
+        </span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- ==================== VIEW: BELAJAR ==================== -->
+      <section id="view-belajar" class="view-panel is-active" aria-label="Jalur belajar">
+        <div class="learn-layout">
+          <div class="learn-main">
+            <!-- Bold Unit Header Banner -->
+            <header class="unit-banner">
+              <div>
+                <div class="unit-kicker">Unit 2</div>
+                <h1 class="unit-title">Standar Metadata Sektoral</h1>
+              </div>
+              <button type="button" class="btn-banner-outline" id="btn-open-guide">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+                <span>Panduan</span>
+              </button>
+            </header>
+
+            <!-- True Winding Vertical 3D Stepping-Stone Path (Open Pure-White Space) -->
+            <div class="path-stage" id="path-stage">
+              <!-- Node 1: Selesai -->
+              <div class="path-node-wrap" data-step="1">
+                <button type="button" class="path-node is-done" data-popover="pop-1" aria-label="Prinsip Satu Data, selesai">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </button>
+                <span class="node-label">Prinsip Satu Data</span>
+                <div class="node-popover" id="pop-1">
+                  <h3 class="popover-title">Prinsip Satu Data</h3>
+                  <p class="popover-desc">Materi ini sudah Anda selesaikan. Anda dapat meninjaunya kembali kapan saja.</p>
+                  <button type="button" class="btn-secondary" style="width: 100%;" data-open-player="ringkasan">Tinjau Ringkasan</button>
+                </div>
+              </div>
+
+              <!-- Node 2: Selesai -->
+              <div class="path-node-wrap" data-step="2">
+                <button type="button" class="path-node is-done" data-popover="pop-2" aria-label="Metadata Kegiatan, selesai">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </button>
+                <span class="node-label">Metadata Kegiatan</span>
+                <div class="node-popover" id="pop-2">
+                  <h3 class="popover-title">Metadata Kegiatan</h3>
+                  <p class="popover-desc">Selesai dikerjakan. Lanjutkan ke materi berikutnya untuk menuntaskan Unit 2.</p>
+                  <button type="button" class="btn-secondary" style="width: 100%;" data-open-player="ringkasan">Buka Materi Berikutnya</button>
+                </div>
+              </div>
+
+              <!-- Node 3: ACTIVE (BPS Blue + Outer Progress Ring + Floating Start Callout) -->
+              <div class="path-node-wrap is-active-wrap" data-step="3" id="active-node-wrap">
+                <div class="start-callout tabular" id="active-callout">MULAI · 4 mnt</div>
+                <div class="node-ring-shell">
+                  <svg class="node-progress-svg" viewBox="0 0 98 90" aria-hidden="true">
+                    <path d="M 49 6 A 44 40 0 1 1 48.99 6" fill="none" stroke="#E5E7EB" stroke-width="5" />
+                    <path d="M 49 6 A 44 40 0 1 1 48.99 6" fill="none" stroke="#0093DD" stroke-width="5" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="92" />
+                  </svg>
+                  <button type="button" class="path-node is-active" id="active-node-btn" data-view="player" aria-label="Mulai Metadata Variabel dan Indikator, 4 menit">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="8 5 19 12 8 19 8 5" />
+                    </svg>
+                  </button>
+                </div>
+                <span class="node-label">Metadata Variabel &amp; Indikator</span>
+              </div>
+
+              <!-- Node 4: Berikutnya -->
+              <div class="path-node-wrap" data-step="4">
+                <button type="button" class="path-node is-upcoming" data-popover="pop-4" aria-label="Validasi Tabel Sektoral, tahap berikutnya">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <path d="M3 9h18" />
+                    <path d="M9 21V9" />
+                  </svg>
+                </button>
+                <span class="node-label">Validasi Tabel Sektoral</span>
+                <div class="node-popover" id="pop-4">
+                  <h3 class="popover-title">Validasi Tabel Sektoral</h3>
+                  <p class="popover-desc">Terbuka setelah Anda menyelesaikan Metadata Variabel &amp; Indikator.</p>
+                  <button type="button" class="btn-primary" style="width: 100%;" data-open-player="ringkasan">Mulai Materi Aktif</button>
+                </div>
+              </div>
+
+              <!-- Node 5: Berikutnya -->
+              <div class="path-node-wrap" data-step="5">
+                <button type="button" class="path-node is-upcoming" data-popover="pop-5" aria-label="Interoperabilitas Data, tahap berikutnya">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+                    <line x1="4" y1="22" x2="4" y2="15" />
+                  </svg>
+                </button>
+                <span class="node-label">Interoperabilitas Data</span>
+                <div class="node-popover" id="pop-5">
+                  <h3 class="popover-title">Interoperabilitas Data</h3>
+                  <p class="popover-desc">Materi penutup Unit 2 untuk memastikan data OPD mudah dibagipakaikan.</p>
+                  <button type="button" class="btn-primary" style="width: 100%;" data-open-player="ringkasan">Mulai Materi Aktif</button>
+                </div>
+              </div>
+
+              <!-- Pandu Standing Freely in Open White Space beside Path -->
+              <div class="pandu-path-figure" aria-hidden="true">
+                <img src="../brand/generated/pandu-a-hero.png" alt="Pandu BPS Solok Selatan memandu Unit 2" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Minimal Right Column (Quiet Stats + Only 2 Calm Tactile Blocks) -->
+          <aside class="right-rail" aria-label="Ringkasan progres">
+            <div class="quiet-stats">
+              <span class="stat-pair tabular">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+                </svg>
+                <span id="streak-days">4 hari</span>
+              </span>
+              <span class="stat-pair tabular">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                <span><span class="js-points">420</span> poin</span>
+              </span>
+            </div>
+
+            <!-- Block 1: Target Minggu Ini -->
+            <div class="tactile-block">
+              <div class="block-head">
+                <h2 class="block-title">Target Minggu Ini</h2>
+                <span class="block-meta tabular" id="weekly-ratio">4 dari 5 hari</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuenow="4" aria-valuemin="0" aria-valuemax="5">
+                <div class="progress-fill" id="weekly-bar" style="width: 80%;"></div>
+              </div>
+              <p class="block-note" id="weekly-note">1 sesi lagi untuk capai target minggu ini.</p>
+            </div>
+
+            <!-- Block 2: OPD Solok Selatan -->
+            <div class="tactile-block">
+              <div class="block-head">
+                <h2 class="block-title">OPD Solok Selatan</h2>
+                <button type="button" class="link-quiet" data-nav-jump="peringkat">Lihat semua</button>
+              </div>
+              <ol class="mini-rank-list">
+                <li class="mini-rank-row is-me">
+                  <span class="mini-rank-left">
+                    <span class="mini-rank-num tabular">1.</span>
+                    <span>Dinas Kesehatan</span>
+                  </span>
+                  <span class="mini-rank-pct tabular">88%</span>
+                </li>
+                <li class="mini-rank-row">
+                  <span class="mini-rank-left">
+                    <span class="mini-rank-num tabular">2.</span>
+                    <span>Bappeda</span>
+                  </span>
+                  <span class="mini-rank-pct tabular">84%</span>
+                </li>
+                <li class="mini-rank-row">
+                  <span class="mini-rank-left">
+                    <span class="mini-rank-num tabular">3.</span>
+                    <span>Dinas Pendidikan</span>
+                  </span>
+                  <span class="mini-rank-pct tabular">76%</span>
+                </li>
+              </ol>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: PERINGKAT OPD ==================== -->
+      <section id="view-peringkat" class="view-panel" aria-label="Peringkat OPD">
+        <div class="secondary-container">
+          <header class="page-head">
+            <div>
+              <h1 class="page-title">Peringkat OPD Solok Selatan</h1>
+              <p class="page-subtitle">Capaian belajar bersama perangkat daerah bulan ini.</p>
+            </div>
+          </header>
+
+          <div class="rank-surface" role="list">
+            <div class="rank-row is-me" role="listitem">
+              <div class="rank-pos tabular">1</div>
+              <div class="rank-opd-name">Dinas Kesehatan <span class="rank-opd-tag">OPD Anda</span></div>
+              <div class="rank-bar-track"><div class="rank-bar-fill" style="width: 88%;"></div></div>
+              <div class="rank-score tabular">88%</div>
+            </div>
+
+            <div class="rank-row" role="listitem">
+              <div class="rank-pos tabular">2</div>
+              <div class="rank-opd-name">Bappeda</div>
+              <div class="rank-bar-track"><div class="rank-bar-fill" style="width: 84%;"></div></div>
+              <div class="rank-score tabular">84%</div>
+            </div>
+
+            <div class="rank-row" role="listitem">
+              <div class="rank-pos tabular">3</div>
+              <div class="rank-opd-name">Dinas Pendidikan</div>
+              <div class="rank-bar-track"><div class="rank-bar-fill" style="width: 76%;"></div></div>
+              <div class="rank-score tabular">76%</div>
+            </div>
+
+            <div class="rank-row" role="listitem">
+              <div class="rank-pos tabular">4</div>
+              <div class="rank-opd-name">Diskominfo</div>
+              <div class="rank-bar-track"><div class="rank-bar-fill" style="width: 71%;"></div></div>
+              <div class="rank-score tabular">71%</div>
+            </div>
+
+            <div class="rank-row" role="listitem">
+              <div class="rank-pos tabular">5</div>
+              <div class="rank-opd-name">Dinas Pertanian</div>
+              <div class="rank-bar-track"><div class="rank-bar-fill" style="width: 64%;"></div></div>
+              <div class="rank-score tabular">64%</div>
+            </div>
+
+            <div class="rank-row" role="listitem">
+              <div class="rank-pos tabular">6</div>
+              <div class="rank-opd-name">Dinas PUPR</div>
+              <div class="rank-bar-track"><div class="rank-bar-fill" style="width: 58%;"></div></div>
+              <div class="rank-score tabular">58%</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: PENCAPAIAN ==================== -->
+      <section id="view-pencapaian" class="view-panel" aria-label="Pencapaian kompetensi">
+        <div class="secondary-container">
+          <header class="page-head">
+            <div>
+              <h1 class="page-title">Pencapaian Kompetensi</h1>
+              <p class="page-subtitle">Ringkasan penguasaan materi statistik sektoral Anda.</p>
+            </div>
+          </header>
+
+          <h2 class="section-heading">Telah Diraih</h2>
+          <div class="achievement-list">
+            <div class="achievement-row">
+              <div class="badge-emblem" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7l3-7z" />
+                </svg>
+              </div>
+              <div class="badge-info">
+                <h3 class="badge-name">Fondasi Satu Data</h3>
+                <p class="badge-desc">Memahami prinsip standar data, metadata, dan kode referensi dalam tata kelola OPD.</p>
+              </div>
+            </div>
+
+            <div class="achievement-row">
+              <div class="badge-emblem" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+              <div class="badge-info">
+                <h3 class="badge-name">Penyusun Metadata Kegiatan</h3>
+                <p class="badge-desc">Mampu mendokumentasikan tujuan, cakupan, dan jadwal kegiatan pengumpulan data.</p>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="section-heading">Tahap Berikutnya</h2>
+          <div class="achievement-list">
+            <div class="achievement-row">
+              <div class="badge-emblem is-locked" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+              </div>
+              <div class="badge-info">
+                <h3 class="badge-name">Analis Variabel &amp; Indikator</h3>
+                <p class="badge-desc">Selesaikan modul Metadata Variabel &amp; Indikator pada Unit 2.</p>
+                <div class="badge-progress-wrap">
+                  <div class="progress-track"><div class="progress-fill" style="width: 50%;"></div></div>
+                  <span class="badge-progress-text tabular">1 / 2 sesi</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="achievement-row">
+              <div class="badge-emblem is-locked" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M3 9h18" />
+                  <path d="M9 21V9" />
+                </svg>
+              </div>
+              <div class="badge-info">
+                <h3 class="badge-name">Penjaga Kualitas Tabel</h3>
+                <p class="badge-desc">Selesaikan modul Validasi Tabel Sektoral dan Interoperabilitas Data.</p>
+                <div class="badge-progress-wrap">
+                  <div class="progress-track"><div class="progress-fill" style="width: 0%;"></div></div>
+                  <span class="badge-progress-text tabular">0 / 2 sesi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW: UTILITAS ==================== -->
+      <section id="view-utilitas" class="view-panel" aria-label="Utilitas kerja">
+        <div class="secondary-container">
+          <header class="page-head">
+            <div>
+              <h1 class="page-title">Utilitas Kerja OPD</h1>
+              <p class="page-subtitle">Perangkat siap pakai untuk mempercepat pengolahan data harian Anda.</p>
+            </div>
+          </header>
+
+          <div class="utility-stack">
+            <div class="utility-item">
+              <div class="utility-lead">
+                <div class="utility-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="12" y1="18" x2="12" y2="12" />
+                    <polyline points="9 15 12 18 15 15" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="utility-title">Template Excel Validasi MS-Var</h2>
+                  <p class="utility-desc">Lembar kerja siap pakai untuk mengecek kelengkapan definisi, satuan, dan rentang nilai variabel sebelum dikirim ke walidata.</p>
+                </div>
+              </div>
+              <button type="button" class="btn-primary" id="btn-download-template">Unduh Template</button>
+            </div>
+
+            <div class="utility-item">
+              <div class="utility-lead">
+                <div class="utility-icon is-muted" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="utility-title">Klinik Konsultasi BPS</h2>
+                  <p class="utility-desc">Jadwalkan diskusi singkat bersama pembina statistik BPS Solok Selatan untuk meninjau tabel sektoral OPD Anda.</p>
+                  <div class="utility-meter">
+                    <div class="progress-track"><div class="progress-fill" style="width: 75%;"></div></div>
+                    <span class="badge-progress-text tabular">3 / 4 modul</span>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="btn-secondary" data-open-player="ringkasan">Selesaikan 1 Modul</button>
+            </div>
+          </div>
+
+          <div class="utility-toast" id="utility-toast" role="status" aria-live="polite">
+            Template_Validasi_MS-Var_Solsel.xlsx berhasil disiapkan untuk diunduh.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="mobile-tabbar" aria-label="Navigasi bawah">
+      <button type="button" class="tab-btn is-active" data-nav="belajar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+        <span>Belajar</span>
+      </button>
+
+      <button type="button" class="tab-btn" data-nav="peringkat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 20V10" />
+          <path d="M12 20V4" />
+          <path d="M6 20v-6" />
+        </svg>
+        <span>Peringkat</span>
+      </button>
+
+      <button type="button" class="tab-btn" data-nav="pencapaian">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="6" />
+          <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+        </svg>
+        <span>Capaian</span>
+      </button>
+
+      <button type="button" class="tab-btn" data-nav="utilitas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+        </svg>
+        <span>Utilitas</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =====================================================================
+       S2 MICROLEARNING PLAYER (Distraction-Free Stage)
+  ===================================================================== -->
+  <section class="player-shell" id="player-shell" aria-label="Sesi microlearning">
+    <header class="player-topbar">
+      <button type="button" class="btn-close-player" id="btn-close-player" aria-label="Tutup sesi belajar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+
+      <div class="player-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33" id="player-progress-aria">
+        <div class="player-progress-fill" id="player-progress-fill" style="width: 33%;"></div>
+      </div>
+
+      <span class="player-step-label tabular" id="player-step-label">1 / 3</span>
+    </header>
+
+    <div class="player-stage">
+      <div class="player-kicker">Unit 2</div>
+      <h1 class="player-title">Metadata Variabel &amp; Indikator</h1>
+
+      <div class="mode-tabs" role="tablist" aria-label="Format materi">
+        <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-player-tab="ringkasan">Ringkasan</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-player-tab="video">Video 3 mnt</button>
+        <button type="button" class="mode-tab" role="tab" aria-selected="false" data-player-tab="latihan">Latihan</button>
+      </div>
+
+      <!-- TAB 1: RINGKASAN -->
+      <div class="player-pane is-active" id="pane-ringkasan" role="tabpanel">
+        <div class="reading-prose">
+          <p>
+            Saat Dinas Kesehatan merekap laporan bulanan dari puskesmas di Solok Selatan, angka mentah layanan sering tercampur dengan persentase capaian program. Tanpa pemisahan yang jelas, dua petugas bisa menghitung angka yang berbeda dari data yang sama.
+          </p>
+
+          <ul class="concept-list">
+            <li>
+              <span class="concept-term">Variabel (MS-Var)</span>
+              <span class="concept-text">Besaran atau atribut dasar yang dicatat langsung dari kegiatan lapangan, seperti jumlah balita sasaran dan jumlah balita penerima imunisasi lengkap.</span>
+            </li>
+            <li>
+              <span class="concept-term">Indikator (MS-Ind)</span>
+              <span class="concept-text">Ukuran turunan yang menggambarkan capaian kinerja, dihitung dari variabel menggunakan rumus baku, seperti cakupan imunisasi dasar lengkap (%).</span>
+            </li>
+          </ul>
+
+          <div class="reading-tip">
+            <strong>Kunci praktis:</strong> selalu sertakan definisi operasional, satuan ukur, dan rumus penghitungan agar tabel OPD mudah dipahami lintas instansi meski terjadi rotasi pengelola data.
+          </div>
+
+          <button type="button" class="btn-primary" data-jump-tab="video">Lanjut ke Video 3 mnt</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: VIDEO 3 MNT -->
+      <div class="player-pane" id="pane-video" role="tabpanel">
+        <div class="video-frame">
+          <div class="video-visual-stage">
+            <div class="video-diagram" aria-hidden="true">
+              <span class="video-node-chip">Variabel Dasar</span>
+              <span>&rarr;</span>
+              <span class="video-node-chip">Rumus Baku</span>
+              <span>&rarr;</span>
+              <span class="video-node-chip is-highlight">Indikator Kinerja</span>
+            </div>
+
+            <button type="button" class="btn-video-play" id="btn-video-center" aria-label="Putar atau jeda video">
+              <svg id="icon-center-play" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="8 5 19 12 8 19 8 5" />
+              </svg>
+              <svg id="icon-center-pause" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="display: none;" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="video-controls">
+            <button type="button" class="btn-mini-play" id="btn-video-mini" aria-label="Putar atau jeda video">
+              <svg id="icon-mini-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="8 5 19 12 8 19 8 5" />
+              </svg>
+              <svg id="icon-mini-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="display: none;" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+              </svg>
+            </button>
+
+            <div class="video-scrub-track">
+              <div class="video-scrub-fill" id="video-scrub-fill" style="width: 37%;"></div>
+            </div>
+
+            <span class="video-time tabular" id="video-time-label">01:12 / 03:15</span>
+          </div>
+        </div>
+
+        <div class="video-actions">
+          <button type="button" class="btn-secondary" id="btn-toggle-transcript" aria-expanded="false" aria-controls="transcript-panel">
+            Transkrip Teks
+          </button>
+          <button type="button" class="btn-primary" data-jump-tab="latihan">Lanjut ke Latihan</button>
+        </div>
+
+        <div class="transcript-panel" id="transcript-panel">
+          <p class="transcript-line">
+            <span class="transcript-ts tabular">00:00</span>
+            Halo Bapak dan Ibu pengelola data. Hari ini kita membahas cara cepat membedakan variabel dan indikator pada laporan rutin OPD.
+          </p>
+          <p class="transcript-line">
+            <span class="transcript-ts tabular">01:05</span>
+            Bayangkan laporan puskesmas: jumlah balita yang diimunisasi adalah variabel karena dicatat langsung saat layanan berlangsung.
+          </p>
+          <p class="transcript-line">
+            <span class="transcript-ts tabular">02:10</span>
+            Ketika angka tersebut dibagi total sasaran balita lalu dikali seratus persen, hasilnya menjadi indikator cakupan yang siap dibandingkan antar kecamatan.
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB 3: LATIHAN -->
+      <div class="player-pane" id="pane-latihan" role="tabpanel">
+        <div id="quiz-active-box">
+          <div class="quiz-counter tabular" id="quiz-counter">Pertanyaan 1 dari 2</div>
+          <h2 class="quiz-prompt" id="quiz-prompt"></h2>
+          <div class="choice-list" id="quiz-choices" role="radiogroup" aria-labelledby="quiz-prompt"></div>
+        </div>
+
+        <div class="quiz-complete" id="quiz-complete">
+          <img src="../brand/generated/pandu-a-celebrate.png" alt="Pandu merayakan penyelesaian materi" />
+          <h2 class="quiz-complete-title">Materi Selesai!</h2>
+          <p class="quiz-complete-desc">Anda berhasil menuntaskan Metadata Variabel &amp; Indikator. Progres belajar dan poin Anda telah diperbarui.</p>
+          <div class="quiz-complete-stats tabular">
+            <span>+60 poin</span>
+            <span>4 menit</span>
+          </div>
+          <div>
+            <button type="button" class="btn-primary" id="btn-finish-return">Kembali ke Jalur Belajar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Width Bottom Action & Feedback Drawer (Active in Latihan Tab) -->
+    <footer class="player-footer" id="player-footer">
+      <div class="player-footer-inner" id="footer-default">
+        <span class="footer-check-note">Pilih jawaban yang paling tepat sesuai praktik data OPD.</span>
+        <button type="button" class="btn-primary" id="btn-check-answer" disabled>Periksa Jawaban</button>
+      </div>
+
+      <div class="player-footer-inner" id="footer-correct" style="display: none;">
+        <div class="feedback-media">
+          <img class="feedback-pandu" src="../brand/generated/pandu-a-celebrate.png" alt="Pandu memberi jempol" />
+          <div>
+            <h3 class="feedback-heading">Tepat sekali!</h3>
+            <p class="feedback-text" id="correct-explain"></p>
+          </div>
+        </div>
+        <button type="button" class="btn-correct" id="btn-next-question">Lanjut</button>
+      </div>
+
+      <div class="player-footer-inner" id="footer-hint" style="display: none;">
+        <div class="feedback-media">
+          <img class="feedback-pandu" src="../brand/generated/pandu-a-hint.png" alt="Pandu memberi petunjuk" />
+          <div>
+            <h3 class="feedback-heading">Belum tepat, coba perhatikan lagi</h3>
+            <p class="feedback-text" id="hint-explain"></p>
+          </div>
+        </div>
+        <button type="button" class="btn-hint" id="btn-retry-question">Coba Lagi</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- =====================================================================
+       PANDUAN UNIT 2 MODAL
+  ===================================================================== -->
+  <div class="modal-backdrop" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2 class="modal-title" id="guide-modal-title">Panduan Unit 2: Standar Metadata Sektoral</h2>
+        <button type="button" class="btn-close-player" id="btn-close-guide" aria-label="Tutup panduan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        Unit ini membantu pengelola data OPD menyusun metadata yang seragam sehingga data tetap mudah dibaca, divalidasi, dan dilanjutkan kapan pun terjadi pergantian pegawai.
+        <ul class="modal-points">
+          <li><strong>Metadata Kegiatan:</strong> menjelaskan tujuan dan jadwal pengumpulan data.</li>
+          <li><strong>Variabel &amp; Indikator:</strong> membedakan catatan mentah dari ukuran kinerja.</li>
+          <li><strong>Validasi Tabel:</strong> mengecek satuan, konsistensi angka, dan kode wilayah.</li>
+        </ul>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btn-close-guide-2">Tutup</button>
+        <button type="button" class="btn-primary" id="btn-guide-start">Mulai Materi Aktif</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* -------------------------------------------------------------------
+         1. Primary Navigation (Desktop Rail + Mobile Tabbar + Quick Links)
+      ------------------------------------------------------------------- */
+      const navButtons = document.querySelectorAll('[data-nav]');
+      const viewPanels = document.querySelectorAll('.view-panel');
+
+      function switchMainView(target) {
+        document.body.classList.remove('mode-player');
+        navButtons.forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.nav === target);
+        });
+        viewPanels.forEach((panel) => {
+          panel.classList.toggle('is-active', panel.id === 'view-' + target);
+        });
+        closeAllPopovers();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener('click', () => switchMainView(btn.dataset.nav));
+      });
+
+      document.querySelectorAll('[data-nav-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => switchMainView(btn.dataset.navJump));
+      });
+
+      /* -------------------------------------------------------------------
+         2. Stepping-Stone Popovers & Panduan Modal
+      ------------------------------------------------------------------- */
+      function closeAllPopovers() {
+        document.querySelectorAll('.node-popover.is-open').forEach((el) => {
+          el.classList.remove('is-open');
+        });
+      }
+
+      document.querySelectorAll('[data-popover]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const targetId = btn.dataset.popover;
+          const pop = document.getElementById(targetId);
+          const wasOpen = pop.classList.contains('is-open');
+          closeAllPopovers();
+          if (!wasOpen) pop.classList.add('is-open');
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.path-node-wrap')) {
+          closeAllPopovers();
+        }
+      });
+
+      const guideModal = document.getElementById('guide-modal');
+      function setGuideModal(open) {
+        guideModal.classList.toggle('is-open', open);
+      }
+
+      document.getElementById('btn-open-guide').addEventListener('click', () => setGuideModal(true));
+      document.getElementById('btn-close-guide').addEventListener('click', () => setGuideModal(false));
+      document.getElementById('btn-close-guide-2').addEventListener('click', () => setGuideModal(false));
+      guideModal.addEventListener('click', (e) => {
+        if (e.target === guideModal) setGuideModal(false);
+      });
+      document.getElementById('btn-guide-start').addEventListener('click', () => {
+        setGuideModal(false);
+        openPlayer('ringkasan');
+      });
+
+      /* Utilitas download feedback */
+      document.getElementById('btn-download-template').addEventListener('click', () => {
+        const toast = document.getElementById('utility-toast');
+        toast.classList.add('is-visible');
+      });
+
+      /* -------------------------------------------------------------------
+         3. S2 Microlearning Player State & Tabs
+      ------------------------------------------------------------------- */
+      const playerTabs = document.querySelectorAll('[data-player-tab]');
+      const playerPanes = document.querySelectorAll('.player-pane');
+      const playerFooter = document.getElementById('player-footer');
+      const progressFill = document.getElementById('player-progress-fill');
+      const progressAria = document.getElementById('player-progress-aria');
+      const stepLabel = document.getElementById('player-step-label');
+
+      let currentPlayerTab = 'ringkasan';
+      let lessonCompleted = false;
+
+      function updatePlayerProgress(pct, label) {
+        progressFill.style.width = pct + '%';
+        progressAria.setAttribute('aria-valuenow', String(pct));
+        stepLabel.textContent = label;
+      }
+
+      function switchPlayerTab(tabName) {
+        currentPlayerTab = tabName;
+        playerTabs.forEach((tab) => {
+          const active = tab.dataset.playerTab === tabName;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        playerPanes.forEach((pane) => {
+          pane.classList.toggle('is-active', pane.id === 'pane-' + tabName);
+        });
+
+        if (tabName === 'ringkasan') {
+          pauseVideo();
+          playerFooter.classList.remove('is-shown');
+          updatePlayerProgress(33, '1 / 3');
+        } else if (tabName === 'video') {
+          playerFooter.classList.remove('is-shown');
+          updatePlayerProgress(66, '2 / 3');
+        } else if (tabName === 'latihan') {
+          pauseVideo();
+          if (quizDone) {
+            playerFooter.classList.remove('is-shown');
+            updatePlayerProgress(100, 'Selesai');
+          } else {
+            playerFooter.classList.add('is-shown');
+            updatePlayerProgress(quizIndex === 0 ? 80 : 92, '3 / 3');
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function openPlayer(initialTab) {
+        closeAllPopovers();
+        document.body.classList.add('mode-player');
+        switchPlayerTab(initialTab || 'ringkasan');
+      }
+
+      function closePlayer() {
+        pauseVideo();
+        document.body.classList.remove('mode-player');
+      }
+
+      document.getElementById('active-node-btn').addEventListener('click', () => openPlayer('ringkasan'));
+      document.getElementById('btn-close-player').addEventListener('click', closePlayer);
+
+      document.querySelectorAll('[data-open-player]').forEach((btn) => {
+        btn.addEventListener('click', () => openPlayer(btn.dataset.openPlayer));
+      });
+
+      playerTabs.forEach((tab) => {
+        tab.addEventListener('click', () => switchPlayerTab(tab.dataset.playerTab));
+      });
+
+      document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => switchPlayerTab(btn.dataset.jumpTab));
+      });
+
+      /* -------------------------------------------------------------------
+         4. Simulated Video Player + Transcript Toggle
+      ------------------------------------------------------------------- */
+      let videoSeconds = 72; // 01:12
+      const videoDuration = 195; // 03:15
+      let videoTimer = null;
+
+      const videoTimeLabel = document.getElementById('video-time-label');
+      const videoScrubFill = document.getElementById('video-scrub-fill');
+      const iconCenterPlay = document.getElementById('icon-center-play');
+      const iconCenterPause = document.getElementById('icon-center-pause');
+      const iconMiniPlay = document.getElementById('icon-mini-play');
+      const iconMiniPause = document.getElementById('icon-mini-pause');
+
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      function renderVideoState(playing) {
+        videoTimeLabel.textContent = formatTime(videoSeconds) + ' / ' + formatTime(videoDuration);
+        videoScrubFill.style.width = Math.min(100, Math.round((videoSeconds / videoDuration) * 100)) + '%';
+        iconCenterPlay.style.display = playing ? 'none' : 'block';
+        iconCenterPause.style.display = playing ? 'block' : 'none';
+        iconMiniPlay.style.display = playing ? 'none' : 'block';
+        iconMiniPause.style.display = playing ? 'block' : 'none';
+      }
+
+      function pauseVideo() {
+        if (videoTimer) {
+          clearInterval(videoTimer);
+          videoTimer = null;
+        }
+        renderVideoState(false);
+      }
+
+      function toggleVideo() {
+        if (videoTimer) {
+          pauseVideo();
+          return;
+        }
+        if (videoSeconds >= videoDuration) videoSeconds = 0;
+        renderVideoState(true);
+        videoTimer = setInterval(() => {
+          videoSeconds += 1;
+          if (videoSeconds >= videoDuration) {
+            pauseVideo();
+          } else {
+            renderVideoState(true);
+          }
+        }, 1000);
+      }
+
+      document.getElementById('btn-video-center').addEventListener('click', toggleVideo);
+      document.getElementById('btn-video-mini').addEventListener('click', toggleVideo);
+
+      const btnTranscript = document.getElementById('btn-toggle-transcript');
+      const transcriptPanel = document.getElementById('transcript-panel');
+      btnTranscript.addEventListener('click', () => {
+        const isOpen = transcriptPanel.classList.toggle('is-open');
+        btnTranscript.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        btnTranscript.textContent = isOpen ? 'Sembunyikan Transkrip' : 'Transkrip Teks';
+      });
+
+      /* -------------------------------------------------------------------
+         5. Latihan Quiz Engine (2 Real OPD Metadata Questions)
+      ------------------------------------------------------------------- */
+      const questions = [
+        {
+          prompt: 'Dinas Kesehatan Solok Selatan menerima laporan bulanan dari 7 puskesmas. Manakah yang termasuk Indikator dalam metadata sektoral?',
+          choices: [
+            { key: 'A', text: 'Jumlah balita yang menerima imunisasi campak pada bulan berjalan' },
+            { key: 'B', text: 'Persentase cakupan imunisasi dasar lengkap terhadap sasaran balita' },
+            { key: 'C', text: 'Nama puskesmas dan tanggal pencatatan layanan di lapangan' }
+          ],
+          correctIdx: 1,
+          correctExplain: 'Persentase cakupan adalah Indikator karena dihitung dari variabel dasar menggunakan rumus baku untuk menilai capaian layanan.',
+          hintExplain: 'Ingat bedanya: catatan langsung dari layanan adalah Variabel, sedangkan Indikator selalu berupa ukuran turunan hasil perbandingan atau rumus.'
+        },
+        {
+          prompt: 'Saat menyusun tabel publikasi kecamatan, kolom "Rata-rata Kunjungan Pasien per Hari" belum mencantumkan satuan dan periode acuan. Bagian metadata apa yang wajib dilengkapi agar data tidak salah tafsir?',
+          choices: [
+            { key: 'A', text: 'Daftar nama seluruh petugas pengumpul data di setiap nagari' },
+            { key: 'B', text: 'Rincian anggaran operasional tahunan milik puskesmas' },
+            { key: 'C', text: 'Definisi operasional, satuan ukur, dan rumus penghitungan' }
+          ],
+          correctIdx: 2,
+          correctExplain: 'Definisi operasional, satuan ukur, dan rumus memastikan setiap pengguna data memahami makna angka secara konsisten lintas periode.',
+          hintExplain: 'Fokus pada informasi yang membantu pembaca mengerti arti angka dan cara menghitungnya, bukan administrasi internal instansi.'
+        }
+      ];
+
+      let quizIndex = 0;
+      let selectedIdx = null;
+      let quizLocked = false;
+      let quizDone = false;
+
+      const quizActiveBox = document.getElementById('quiz-active-box');
+      const quizCompleteBox = document.getElementById('quiz-complete');
+      const quizCounter = document.getElementById('quiz-counter');
+      const quizPrompt = document.getElementById('quiz-prompt');
+      const quizChoices = document.getElementById('quiz-choices');
+
+      const footerDefault = document.getElementById('footer-default');
+      const footerCorrect = document.getElementById('footer-correct');
+      const footerHint = document.getElementById('footer-hint');
+      const btnCheck = document.getElementById('btn-check-answer');
+      const correctExplain = document.getElementById('correct-explain');
+      const hintExplain = document.getElementById('hint-explain');
+
+      function setFooterState(state) {
+        playerFooter.classList.remove('state-correct', 'state-hint');
+        footerDefault.style.display = state === 'default' ? 'flex' : 'none';
+        footerCorrect.style.display = state === 'correct' ? 'flex' : 'none';
+        footerHint.style.display = state === 'hint' ? 'flex' : 'none';
+        if (state === 'correct') playerFooter.classList.add('state-correct');
+        if (state === 'hint') playerFooter.classList.add('state-hint');
+      }
+
+      function renderQuestion() {
+        const q = questions[quizIndex];
+        selectedIdx = null;
+        quizLocked = false;
+        btnCheck.disabled = true;
+        setFooterState('default');
+
+        quizCounter.textContent = 'Pertanyaan ' + (quizIndex + 1) + ' dari ' + questions.length;
+        quizPrompt.textContent = q.prompt;
+        quizChoices.innerHTML = '';
+
+        q.choices.forEach((choice, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-card';
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', 'false');
+          btn.innerHTML =
+            '<span class="choice-key">' + choice.key + '</span>' +
+            '<span>' + choice.text + '</span>';
+
+          btn.addEventListener('click', () => {
+            if (quizLocked) return;
+            selectedIdx = idx;
+            btnCheck.disabled = false;
+            quizChoices.querySelectorAll('.choice-card').forEach((card, cIdx) => {
+              const chosen = cIdx === idx;
+              card.classList.toggle('is-selected', chosen);
+              card.setAttribute('aria-checked', chosen ? 'true' : 'false');
+            });
+          });
+
+          quizChoices.appendChild(btn);
+        });
+      }
+
+      btnCheck.addEventListener('click', () => {
+        if (selectedIdx === null || quizLocked) return;
+        quizLocked = true;
+        const q = questions[quizIndex];
+        const cards = quizChoices.querySelectorAll('.choice-card');
+        cards.forEach((card) => { card.disabled = true; });
+
+        if (selectedIdx === q.correctIdx) {
+          cards[selectedIdx].classList.remove('is-selected');
+          cards[selectedIdx].classList.add('is-correct');
+          correctExplain.textContent = q.correctExplain;
+          setFooterState('correct');
+        } else {
+          cards[selectedIdx].classList.remove('is-selected');
+          cards[selectedIdx].classList.add('is-wrong');
+          hintExplain.textContent = q.hintExplain;
+          setFooterState('hint');
+        }
+      });
+
+      document.getElementById('btn-retry-question').addEventListener('click', () => {
+        renderQuestion();
+      });
+
+      document.getElementById('btn-next-question').addEventListener('click', () => {
+        if (quizIndex < questions.length - 1) {
+          quizIndex += 1;
+          updatePlayerProgress(92, '3 / 3');
+          renderQuestion();
+        } else {
+          quizDone = true;
+          quizActiveBox.style.display = 'none';
+          quizCompleteBox.classList.add('is-visible');
+          playerFooter.classList.remove('is-shown');
+          updatePlayerProgress(100, 'Selesai');
+
+          if (!lessonCompleted) {
+            lessonCompleted = true;
+            document.querySelectorAll('.js-points').forEach((el) => {
+              el.textContent = '480';
+            });
+            document.getElementById('weekly-ratio').textContent = '5 dari 5 hari';
+            document.getElementById('weekly-bar').style.width = '100%';
+            document.getElementById('weekly-note').textContent = 'Target minggu ini tercapai. Kerja bagus!';
+          }
+        }
+      });
+
+      document.getElementById('btn-finish-return').addEventListener('click', () => {
+        closePlayer();
+        switchMainView('belajar');
+      });
+
+      /* Initial quiz render */
+      renderQuestion();
+    })();
+  </script>
+</body>
+</html>

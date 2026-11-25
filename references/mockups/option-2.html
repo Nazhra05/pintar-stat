@@ -1,0 +1,2758 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PINTAR-STAT: Ruang Tenang Editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-stone: #F2EFEA;
+      --surface-stone-deep: #EAE6DF;
+      --ink: #14181F;
+      --ink-secondary: #3C434F;
+      --muted: #5E6673;
+      --hairline: rgba(15, 23, 42, 0.08);
+      --hairline-strong: rgba(15, 23, 42, 0.14);
+
+      --accent: #0B4F7A;
+      --accent-hover: #083C5E;
+      --accent-tint: #EDF5FA;
+      --accent-ink: #0A3E60;
+
+      --shadow-lift: 0 2px 14px rgba(15, 23, 42, 0.05);
+      --shadow-lift-hover: 0 6px 22px rgba(15, 23, 42, 0.07);
+
+      --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+
+      --canvas-max: 960px;
+      --reading-max: 680px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+
+    button, input, a {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* ============================================================
+       TOP NAVIGATION BAR (Minimal, blended into #FAF9F6)
+       ============================================================ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .topbar-inner {
+      max-width: var(--canvas-max);
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 64px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      justify-self: start;
+      min-height: 44px;
+    }
+
+    .brand img {
+      height: 26px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: stretch;
+      gap: 28px;
+      height: 64px;
+      justify-self: center;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0 2px;
+      min-height: 44px;
+      transition: color 150ms ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+    }
+
+    .nav-link[aria-current="page"] {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .nav-link[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: var(--accent);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .identity {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      justify-self: end;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .identity-name {
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .monogram {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: var(--surface-stone-deep);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       MAIN EDITORIAL CANVAS
+       ============================================================ */
+    .canvas {
+      max-width: var(--canvas-max);
+      margin: 0 auto;
+      padding: 48px 32px 88px;
+    }
+
+    /* ============================================================
+       S1 HERO ROW (Asymmetric 62% / 38%, NO outer border box)
+       ============================================================ */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 62%) minmax(0, 38%);
+      align-items: center;
+      gap: 40px;
+      padding-bottom: 16px;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-weight: 500;
+      font-size: 40px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      margin: 14px 0 28px;
+      font-size: 16px;
+      line-height: 1.62;
+      color: var(--muted);
+      max-width: 46ch;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 46px;
+      padding: 0 22px;
+      border-radius: var(--radius-md);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary svg,
+    .btn-subtle svg,
+    .text-action svg {
+      transition: transform 150ms ease;
+      flex-shrink: 0;
+    }
+
+    .btn-primary:hover svg,
+    .btn-subtle:hover svg,
+    .text-action:hover svg {
+      transform: translateX(3px);
+    }
+
+    .hero-meta {
+      margin: 18px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.005em;
+    }
+
+    .hero-meta .slash {
+      margin: 0 10px;
+      color: rgba(15, 23, 42, 0.24);
+    }
+
+    .hero-figure {
+      justify-self: end;
+      width: 100%;
+      max-width: 280px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .tani-stage {
+      position: relative;
+      width: 248px;
+      height: 224px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .tani-stage::before {
+      content: "";
+      position: absolute;
+      inset: 22px 8px 0 8px;
+      background-color: var(--surface-stone);
+      border-radius: 54% 46% 36% 42% / 58% 54% 24% 26%;
+      z-index: 0;
+    }
+
+    .tani-stage img {
+      position: relative;
+      z-index: 1;
+      height: 220px;
+      width: auto;
+      max-width: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    /* ============================================================
+       BORDERLESS CURRICULUM LIST ("Jalur Kompetensi")
+       ============================================================ */
+    .curriculum-section {
+      margin-top: 52px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .section-meta {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .module-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .module-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 6px;
+      border-bottom: 1px solid var(--hairline);
+      transition: background-color 150ms ease;
+    }
+
+    .module-row.is-clickable {
+      cursor: pointer;
+    }
+
+    .module-row.is-clickable:hover .module-name {
+      color: var(--accent);
+    }
+
+    .module-row.no-bottom-hairline {
+      border-bottom-color: transparent;
+    }
+
+    .module-info {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      min-width: 0;
+    }
+
+    .module-name {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--ink);
+      transition: color 150ms ease;
+    }
+
+    .module-row.is-upcoming .module-name {
+      color: var(--ink-secondary);
+      font-weight: 400;
+    }
+
+    .module-duration {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .module-sep {
+      color: rgba(15, 23, 42, 0.25);
+      user-select: none;
+    }
+
+    .module-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .module-status svg {
+      color: var(--muted);
+    }
+
+    /* ACTIVE MODULE ROW: gently lifted on pure white */
+    .module-row.is-active {
+      margin: 8px -18px;
+      padding: 22px 24px;
+      background-color: var(--surface);
+      border-radius: var(--radius-lg);
+      border-bottom: none;
+      box-shadow: var(--shadow-lift);
+      transition: box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .module-row.is-active:hover {
+      box-shadow: var(--shadow-lift-hover);
+    }
+
+    .module-active-body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .module-row.is-active .module-name {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .inline-progress {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 340px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 4px;
+      border-radius: 999px;
+      background-color: rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      min-width: 96px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background-color: var(--accent);
+      transition: width 320ms ease;
+    }
+
+    .progress-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .btn-subtle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-tint);
+      color: var(--accent-ink);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-subtle:hover {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Quiet editorial footer strip */
+    .onboarding-strip {
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .onboarding-text {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .onboarding-text strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .text-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+      transition: color 150ms ease;
+    }
+
+    .text-action:hover {
+      color: var(--accent-hover);
+    }
+
+    /* ============================================================
+       ONBOARDING MUTASI SUB-VIEW (Progressive Disclosure)
+       ============================================================ */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 16px;
+      transition: color 150ms ease;
+    }
+
+    .back-link:hover {
+      color: var(--ink);
+    }
+
+    /* ============================================================
+       SECONDARY VIEWS: PERINGKAT OPD & PENCAPAIAN
+       ============================================================ */
+    .page-header {
+      margin-bottom: 36px;
+      max-width: 62ch;
+    }
+
+    .page-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-weight: 500;
+      font-size: 34px;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .page-lead {
+      margin: 12px 0 0;
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+
+    /* Editorial Table for Peringkat OPD */
+    .rank-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .rank-table thead th {
+      text-align: left;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0 12px 14px;
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .rank-table thead th:first-child {
+      padding-left: 16px;
+      width: 52px;
+    }
+
+    .rank-table thead th.col-pct {
+      text-align: right;
+      padding-right: 16px;
+      width: 88px;
+    }
+
+    .rank-table tbody tr {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .rank-table tbody tr.is-own {
+      background-color: var(--accent-tint);
+    }
+
+    .rank-table tbody tr.is-own td:first-child {
+      border-top-left-radius: var(--radius-md);
+      border-bottom-left-radius: var(--radius-md);
+    }
+
+    .rank-table tbody tr.is-own td:last-child {
+      border-top-right-radius: var(--radius-md);
+      border-bottom-right-radius: var(--radius-md);
+    }
+
+    .rank-table tbody td {
+      padding: 18px 12px;
+      vertical-align: middle;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .rank-table tbody td:first-child {
+      padding-left: 16px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    .rank-table tbody tr.is-own td:first-child {
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .opd-name {
+      font-weight: 500;
+      color: var(--ink);
+      display: block;
+    }
+
+    .rank-table tbody tr.is-own .opd-name {
+      font-weight: 600;
+      color: var(--accent-ink);
+    }
+
+    .opd-note {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .rank-table tbody tr.is-own .opd-note {
+      color: var(--accent-ink);
+      opacity: 0.82;
+    }
+
+    .rank-bar-cell {
+      width: 220px;
+    }
+
+    .rank-bar-track {
+      height: 5px;
+      border-radius: 999px;
+      background-color: rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    .rank-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background-color: rgba(20, 24, 31, 0.34);
+    }
+
+    .rank-table tbody tr.is-own .rank-bar-track {
+      background-color: rgba(11, 79, 122, 0.14);
+    }
+
+    .rank-table tbody tr.is-own .rank-bar-fill {
+      background-color: var(--accent);
+    }
+
+    .rank-pct {
+      text-align: right;
+      padding-right: 16px !important;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .rank-table tbody tr.is-own .rank-pct {
+      color: var(--accent-ink);
+    }
+
+    .ips-context {
+      margin-top: 28px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 20px 24px;
+      border-radius: var(--radius-lg);
+      background-color: var(--surface-stone);
+    }
+
+    .ips-context-text {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+    }
+
+    .ips-figure {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .ips-figure span {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 6px;
+    }
+
+    /* Pencapaian View */
+    .credential-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .credential-item {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-lift);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .credential-item.is-pending {
+      background-color: var(--surface-stone);
+      box-shadow: none;
+    }
+
+    .credential-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .credential-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .credential-item.is-pending .credential-title {
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .credential-icon {
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .credential-item.is-pending .credential-icon {
+      color: var(--muted);
+      opacity: 0.6;
+    }
+
+    .credential-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .credential-meta {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .utility-section {
+      margin-top: 52px;
+    }
+
+    .utility-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .utility-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 4px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .utility-copy {
+      max-width: 54ch;
+    }
+
+    .utility-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .utility-desc {
+      margin: 6px 0 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .utility-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      min-width: 170px;
+      flex-shrink: 0;
+    }
+
+    .utility-progress-text {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .utility-progress-wrap .progress-track {
+      width: 160px;
+    }
+
+    .download-feedback {
+      font-size: 13px;
+      color: var(--accent-ink);
+      margin-top: 6px;
+    }
+
+    /* ============================================================
+       S2 MICROLEARNING PLAYER (Distraction-Free Reading Room)
+       ============================================================ */
+    .player-shell {
+      min-height: 100vh;
+      background-color: var(--bg);
+    }
+
+    .player-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(250, 249, 246, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .player-progress-rail {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background-color: rgba(15, 23, 42, 0.06);
+    }
+
+    .player-progress-fill {
+      height: 100%;
+      background-color: var(--accent);
+      transition: width 320ms ease;
+    }
+
+    .player-topbar-inner {
+      max-width: var(--canvas-max);
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .player-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      transition: color 150ms ease;
+    }
+
+    .player-back:hover {
+      color: var(--accent);
+    }
+
+    .player-bar-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .player-bar-pct {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .reading-room {
+      max-width: var(--reading-max);
+      margin: 0 auto;
+      padding: 44px 24px 96px;
+    }
+
+    .lesson-kicker {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lesson-heading {
+      margin: 0;
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-weight: 500;
+      font-size: 34px;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    /* Crisp underline tabs */
+    .player-tabs {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-top: 28px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .player-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: color 150ms ease;
+    }
+
+    .player-tab:hover {
+      color: var(--ink);
+    }
+
+    .player-tab[aria-selected="true"] {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .player-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: var(--accent);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .tab-panel {
+      padding-top: 32px;
+    }
+
+    /* Tab 1: Bacaan (book-grade editorial reading) */
+    .prose {
+      max-width: 62ch;
+      font-size: 17px;
+      line-height: 1.72;
+      color: var(--ink);
+    }
+
+    .prose p {
+      margin: 0 0 22px;
+    }
+
+    .prose h2 {
+      margin: 34px 0 12px;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 23px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .prose strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .editorial-table-wrap {
+      margin: 28px 0 32px;
+    }
+
+    .editorial-table-caption {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .editorial-table thead th {
+      text-align: left;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0 12px 12px 0;
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .editorial-table tbody td {
+      padding: 14px 12px 14px 0;
+      vertical-align: top;
+      border-bottom: 1px solid var(--hairline);
+      color: var(--ink);
+    }
+
+    .editorial-table tbody td:first-child {
+      font-weight: 600;
+      color: var(--ink);
+      width: 28%;
+    }
+
+    .editorial-table tbody td:last-child {
+      padding-right: 0;
+      color: var(--muted);
+    }
+
+    .reading-note {
+      margin: 28px 0 0;
+      padding: 20px 24px;
+      border-radius: var(--radius-lg);
+      background-color: var(--surface-stone);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+
+    .reading-note strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .panel-footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Tab 2: Video 3 mnt */
+    .video-stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      border-radius: var(--radius-xl);
+      background-color: #162432;
+      color: #F4F7FA;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 28px;
+    }
+
+    .video-top-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: rgba(244, 247, 250, 0.72);
+    }
+
+    .video-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .video-play-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.96);
+      color: #14181F;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 150ms ease, background-color 150ms ease;
+    }
+
+    .video-play-btn:hover {
+      transform: scale(1.04);
+      background-color: #FFFFFF;
+    }
+
+    .video-caption-overlay {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 34ch;
+      line-height: 1.3;
+    }
+
+    .video-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .video-mini-toggle {
+      min-width: 36px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      border-radius: 8px;
+    }
+
+    .video-mini-toggle:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .video-scrubber {
+      flex: 1;
+      height: 4px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.22);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .video-scrubber-fill {
+      height: 100%;
+      border-radius: 999px;
+      background-color: #FFFFFF;
+      transition: width 200ms linear;
+    }
+
+    .video-time {
+      font-size: 13px;
+      color: rgba(244, 247, 250, 0.85);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .transcript-block {
+      margin-top: 24px;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .transcript-toggle {
+      width: 100%;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .transcript-toggle svg {
+      color: var(--muted);
+      transition: transform 180ms ease;
+    }
+
+    .transcript-toggle[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .transcript-body {
+      padding: 0 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .transcript-line {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 12px;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+    }
+
+    .transcript-ts {
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      padding-top: 2px;
+    }
+
+    /* Tab 3: Kuis Singkat */
+    .quiz-step-meta {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quiz-question {
+      margin: 0 0 24px;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 23px;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 16px 20px;
+      min-height: 54px;
+      border-radius: var(--radius-lg);
+      background-color: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--ink);
+      transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background-color: var(--accent-tint);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-key {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .choice-btn.is-selected {
+      border-color: var(--accent);
+      background-color: var(--accent-tint);
+      color: var(--accent-ink);
+    }
+
+    .choice-btn.is-selected .choice-key {
+      color: var(--accent-ink);
+    }
+
+    .choice-btn.is-correct-reveal {
+      border-color: var(--accent);
+      background-color: var(--accent-tint);
+    }
+
+    .choice-btn.is-dimmed {
+      opacity: 0.52;
+      background-color: transparent;
+    }
+
+    /* Warm narrative feedback panel: soft tonal fill, no side stripe */
+    .feedback-panel {
+      margin-top: 24px;
+      border-radius: var(--radius-xl);
+      background-color: var(--surface-stone);
+      padding: 24px 26px 0;
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      align-items: end;
+      gap: 24px;
+      overflow: hidden;
+    }
+
+    .feedback-panel.is-positive {
+      background-color: var(--accent-tint);
+    }
+
+    .feedback-tani {
+      width: 112px;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      align-self: end;
+    }
+
+    .feedback-content {
+      padding-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .feedback-heading {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 21px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .feedback-panel.is-positive .feedback-heading {
+      color: var(--accent-ink);
+    }
+
+    .feedback-body {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+    }
+
+    .feedback-panel.is-positive .feedback-body {
+      color: #1E4460;
+    }
+
+    .feedback-content .btn-primary {
+      margin-top: 6px;
+    }
+
+    /* Completion screen inside S2 */
+    .quiz-complete {
+      padding: 32px 28px 0;
+      border-radius: var(--radius-xl);
+      background-color: var(--surface-stone);
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      align-items: end;
+      gap: 28px;
+      overflow: hidden;
+    }
+
+    .quiz-complete img {
+      width: 132px;
+      height: auto;
+      display: block;
+    }
+
+    .quiz-complete-body {
+      padding-bottom: 32px;
+    }
+
+    .quiz-complete-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 28px;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .quiz-complete-text {
+      margin: 10px 0 22px;
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--ink-secondary);
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS (Mobile 390x844, 0 overflow)
+       ============================================================ */
+    @media (max-width: 768px) {
+      .topbar-inner {
+        padding: 0 16px;
+        height: auto;
+        grid-template-columns: 1fr auto;
+        row-gap: 0;
+      }
+
+      .brand {
+        height: 52px;
+        grid-row: 1;
+        grid-column: 1;
+      }
+
+      .identity {
+        height: 52px;
+        grid-row: 1;
+        grid-column: 2;
+        justify-self: end;
+      }
+
+      .identity-name {
+        display: none;
+      }
+
+      .nav-links {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        justify-self: stretch;
+        height: 44px;
+        gap: 22px;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .nav-link {
+        font-size: 13.5px;
+      }
+
+      .canvas {
+        padding: 28px 16px 64px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .hero-title {
+        font-size: 32px;
+      }
+
+      .hero-lead {
+        margin: 12px 0 22px;
+        font-size: 15px;
+      }
+
+      .btn-primary {
+        width: 100%;
+      }
+
+      .hero-meta {
+        font-size: 13px;
+      }
+
+      .hero-figure {
+        justify-self: center;
+        max-width: 220px;
+      }
+
+      .tani-stage {
+        width: 210px;
+        height: 178px;
+      }
+
+      .tani-stage img {
+        height: 174px;
+      }
+
+      .curriculum-section {
+        margin-top: 36px;
+      }
+
+      .section-title {
+        font-size: 22px;
+      }
+
+      .module-row {
+        padding: 18px 2px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .module-row.is-active {
+        margin: 8px 0;
+        padding: 20px 18px;
+        align-items: stretch;
+        gap: 16px;
+      }
+
+      .inline-progress {
+        max-width: none;
+      }
+
+      .btn-subtle {
+        width: 100%;
+      }
+
+      .onboarding-strip {
+        margin-top: 28px;
+        gap: 8px;
+      }
+
+      /* Secondary views mobile */
+      .page-title {
+        font-size: 28px;
+      }
+
+      .rank-bar-cell {
+        display: none;
+      }
+
+      .rank-table thead th:first-child,
+      .rank-table tbody td:first-child {
+        padding-left: 10px;
+        width: 36px;
+      }
+
+      .rank-table thead th.col-pct,
+      .rank-pct {
+        padding-right: 10px !important;
+      }
+
+      .credential-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .utility-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .utility-progress-wrap {
+        align-items: flex-start;
+        width: 100%;
+      }
+
+      .utility-progress-wrap .progress-track {
+        width: 100%;
+      }
+
+      /* S2 Player mobile */
+      .player-topbar-inner {
+        padding: 0 16px;
+        height: 56px;
+        gap: 10px;
+      }
+
+      .player-bar-title {
+        font-size: 13px;
+      }
+
+      .reading-room {
+        padding: 28px 16px 72px;
+      }
+
+      .lesson-heading {
+        font-size: 26px;
+      }
+
+      .player-tabs {
+        gap: 20px;
+      }
+
+      .player-tab {
+        font-size: 14px;
+      }
+
+      .prose {
+        font-size: 16px;
+      }
+
+      .editorial-table {
+        font-size: 13.5px;
+      }
+
+      .editorial-table thead th,
+      .editorial-table tbody td {
+        padding: 12px 8px 12px 0;
+      }
+
+      .video-stage {
+        padding: 16px;
+      }
+
+      .video-caption-overlay {
+        font-size: 16px;
+      }
+
+      .video-play-btn {
+        width: 50px;
+        height: 50px;
+      }
+
+      .feedback-panel,
+      .quiz-complete {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 22px 20px 0;
+      }
+
+      .feedback-tani,
+      .quiz-complete img {
+        order: 2;
+        width: 96px;
+        justify-self: end;
+      }
+
+      .feedback-content,
+      .quiz-complete-body {
+        order: 1;
+        padding-bottom: 0;
+      }
+
+      .panel-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .panel-footer .text-action {
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       MAIN WORKSPACE SHELL (S1 + Secondary Views)
+       ============================================================ -->
+  <div id="workspace-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#belajar" class="brand" data-nav="belajar" aria-label="PINTAR-STAT Beranda">
+          <img src="../brand/Logo BPS-no bg.png" alt="Logo BPS Kabupaten Solok Selatan">
+          <span class="brand-name">PINTAR-STAT</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navigasi utama">
+          <button type="button" class="nav-link" data-nav="belajar" aria-current="page">Belajar</button>
+          <button type="button" class="nav-link" data-nav="peringkat">Peringkat OPD</button>
+          <button type="button" class="nav-link" data-nav="pencapaian">Pencapaian</button>
+        </nav>
+
+        <div class="identity" aria-label="Pengguna aktif: Rina Marlina">
+          <span class="identity-name">Rina Marlina</span>
+          <span class="monogram" aria-hidden="true">RM</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="canvas">
+      <!-- ========================================================
+           VIEW 1: BELAJAR (S1 Home)
+           ======================================================== -->
+      <section id="view-belajar" aria-labelledby="hero-heading">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1 id="hero-heading" class="hero-title">Selamat pagi, Rina.</h1>
+            <p class="hero-lead">Satu sesi 4 menit hari ini untuk merampungkan standar metadata variabel Dinas Kesehatan.</p>
+            <button type="button" class="btn-primary" id="hero-continue-btn">
+              <span id="hero-cta-label">Lanjutkan: Metadata Variabel</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <p class="hero-meta" id="hero-status-line">
+              4 hari aktif minggu ini<span class="slash" aria-hidden="true">/</span><span id="hero-done-count">2 dari 5 modul selesai</span>
+            </p>
+          </div>
+
+          <div class="hero-figure">
+            <div class="tani-stage">
+              <img src="../brand/generated/tani-editorial-welcome.png" alt="Tani, pendamping belajar PINTAR-STAT">
+            </div>
+          </div>
+        </div>
+
+        <div class="curriculum-section" aria-labelledby="curriculum-heading">
+          <div class="section-header">
+            <h2 id="curriculum-heading" class="section-title">Jalur Kompetensi</h2>
+            <span class="section-meta" id="curriculum-meta">2 dari 5 selesai</span>
+          </div>
+
+          <ol class="module-list" id="module-list">
+            <li class="module-row is-clickable" data-open-module="ms-var" tabindex="0">
+              <div class="module-info">
+                <span class="module-name">Prinsip Satu Data Indonesia</span>
+                <span class="module-sep" aria-hidden="true">·</span>
+                <span class="module-duration">4 mnt</span>
+              </div>
+              <span class="module-status">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Selesai
+              </span>
+            </li>
+
+            <li class="module-row is-clickable no-bottom-hairline" data-open-module="ms-var" tabindex="0">
+              <div class="module-info">
+                <span class="module-name">Metadata Kegiatan Statistik (MS-Keg)</span>
+                <span class="module-sep" aria-hidden="true">·</span>
+                <span class="module-duration">5 mnt</span>
+              </div>
+              <span class="module-status">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Selesai
+              </span>
+            </li>
+
+            <li class="module-row is-active" id="active-module-row">
+              <div class="module-active-body">
+                <div class="module-info">
+                  <span class="module-name">Metadata Variabel &amp; Indikator (MS-Var)</span>
+                  <span class="module-sep" aria-hidden="true">·</span>
+                  <span class="module-duration">4 mnt</span>
+                </div>
+                <div class="inline-progress">
+                  <div class="progress-track" aria-hidden="true">
+                    <div class="progress-fill" id="active-row-fill" style="width: 65%;"></div>
+                  </div>
+                  <span class="progress-label" id="active-row-pct">65%</span>
+                </div>
+              </div>
+              <button type="button" class="btn-subtle" id="row-continue-btn">
+                <span id="row-cta-label">Lanjutkan</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </li>
+
+            <li class="module-row is-upcoming">
+              <div class="module-info">
+                <span class="module-name">Pemeriksaan Konsistensi Tabel Sektoral</span>
+                <span class="module-sep" aria-hidden="true">·</span>
+                <span class="module-duration">5 mnt</span>
+              </div>
+              <span class="module-status">Berikutnya</span>
+            </li>
+
+            <li class="module-row is-upcoming">
+              <div class="module-info">
+                <span class="module-name">Kode Referensi &amp; Interoperabilitas</span>
+                <span class="module-sep" aria-hidden="true">·</span>
+                <span class="module-duration">4 mnt</span>
+              </div>
+              <span class="module-status">Berikutnya</span>
+            </li>
+          </ol>
+
+          <footer class="onboarding-strip">
+            <p class="onboarding-text">
+              <strong>Onboarding Mutasi:</strong> Serah Terima Aset Data OPD · 3 sesi ringkas
+            </p>
+            <button type="button" class="text-action" id="open-onboarding-btn">
+              Buka jalur
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           SUB-VIEW: ONBOARDING MUTASI (Opened from footer strip)
+           ======================================================== -->
+      <section id="view-onboarding" hidden aria-labelledby="onboarding-heading">
+        <button type="button" class="back-link" id="back-from-onboarding">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M12.5 8H3.5M3.5 8L7.5 4M3.5 8L7.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Kembali ke Jalur Utama
+        </button>
+
+        <div class="page-header">
+          <h1 id="onboarding-heading" class="page-title">Onboarding Mutasi: Serah Terima Aset Data</h1>
+          <p class="page-lead">Panduan ringkas 3 sesi bagi pengelola data baru atau pegawai yang baru berpindah tugas agar dokumentasi statistik OPD tetap terjaga tanpa terputus.</p>
+        </div>
+
+        <ol class="module-list">
+          <li class="module-row is-clickable" data-open-module="ms-var" tabindex="0">
+            <div class="module-info">
+              <span class="module-name">Inventarisasi Daftar Data &amp; Penanggung Jawab OPD</span>
+              <span class="module-sep" aria-hidden="true">·</span>
+              <span class="module-duration">3 mnt</span>
+            </div>
+            <span class="module-status">Siap dibaca</span>
+          </li>
+          <li class="module-row is-clickable" data-open-module="ms-var" tabindex="0">
+            <div class="module-info">
+              <span class="module-name">Membaca Arsip Metadata Kegiatan &amp; Variabel Tahun Lalu</span>
+              <span class="module-sep" aria-hidden="true">·</span>
+              <span class="module-duration">4 mnt</span>
+            </div>
+            <span class="module-status">Siap dibaca</span>
+          </li>
+          <li class="module-row is-clickable" data-open-module="ms-var" tabindex="0">
+            <div class="module-info">
+              <span class="module-name">Daftar Periksa Serah Terima Data Sebelum Rotasi Tugas</span>
+              <span class="module-sep" aria-hidden="true">·</span>
+              <span class="module-duration">3 mnt</span>
+            </div>
+            <span class="module-status">Siap dibaca</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ========================================================
+           VIEW 2: PERINGKAT OPD
+           ======================================================== -->
+      <section id="view-peringkat" hidden aria-labelledby="peringkat-heading">
+        <div class="page-header">
+          <h1 id="peringkat-heading" class="page-title">Peringkat Kesiapan OPD</h1>
+          <p class="page-lead">Ringkasan penyelesaian modul pengelola data di Kabupaten Solok Selatan sebagai bagian dari pembinaan statistik sektoral.</p>
+        </div>
+
+        <table class="rank-table" aria-label="Peringkat penyelesaian belajar OPD Solok Selatan">
+          <thead>
+            <tr>
+              <th scope="col">No</th>
+              <th scope="col">Perangkat Daerah</th>
+              <th scope="col" class="rank-bar-cell">Kemajuan</th>
+              <th scope="col" class="col-pct">Capaian</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>
+                <span class="opd-name">Bappeda Kabupaten Solok Selatan</span>
+                <span class="opd-note">14 dari 16 sesi pengelola data selesai</span>
+              </td>
+              <td class="rank-bar-cell">
+                <div class="rank-bar-track" aria-hidden="true">
+                  <div class="rank-bar-fill" style="width: 88%;"></div>
+                </div>
+              </td>
+              <td class="rank-pct">88%</td>
+            </tr>
+            <tr class="is-own">
+              <td>2</td>
+              <td>
+                <span class="opd-name">Dinas Kesehatan</span>
+                <span class="opd-note">OPD Anda · 13 dari 16 sesi selesai</span>
+              </td>
+              <td class="rank-bar-cell">
+                <div class="rank-bar-track" aria-hidden="true">
+                  <div class="rank-bar-fill" style="width: 82%;"></div>
+                </div>
+              </td>
+              <td class="rank-pct">82%</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>
+                <span class="opd-name">Dinas Pendidikan</span>
+                <span class="opd-note">12 dari 16 sesi pengelola data selesai</span>
+              </td>
+              <td class="rank-bar-cell">
+                <div class="rank-bar-track" aria-hidden="true">
+                  <div class="rank-bar-fill" style="width: 76%;"></div>
+                </div>
+              </td>
+              <td class="rank-pct">76%</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>
+                <span class="opd-name">Dinas Pertanian</span>
+                <span class="opd-note">11 dari 16 sesi pengelola data selesai</span>
+              </td>
+              <td class="rank-bar-cell">
+                <div class="rank-bar-track" aria-hidden="true">
+                  <div class="rank-bar-fill" style="width: 71%;"></div>
+                </div>
+              </td>
+              <td class="rank-pct">71%</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>
+                <span class="opd-name">Dinas Kependudukan dan Pencatatan Sipil</span>
+                <span class="opd-note">10 dari 16 sesi pengelola data selesai</span>
+              </td>
+              <td class="rank-bar-cell">
+                <div class="rank-bar-track" aria-hidden="true">
+                  <div class="rank-bar-fill" style="width: 64%;"></div>
+                </div>
+              </td>
+              <td class="rank-pct">64%</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>
+                <span class="opd-name">Dinas Sosial</span>
+                <span class="opd-note">9 dari 16 sesi pengelola data selesai</span>
+              </td>
+              <td class="rank-bar-cell">
+                <div class="rank-bar-track" aria-hidden="true">
+                  <div class="rank-bar-fill" style="width: 58%;"></div>
+                </div>
+              </td>
+              <td class="rank-pct">58%</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="ips-context">
+          <p class="ips-context-text">
+            IPS Solok Selatan <strong>2,49</strong> menuju target <strong>&gt; 2,60</strong>. Konsistensi pengelola data OPD dalam melengkapi metadata statistik berperan langsung menjaga kualitas evaluasi tahunan.
+          </p>
+          <div class="ips-figure">2,49 <span>→ &gt; 2,60</span></div>
+        </div>
+      </section>
+
+      <!-- ========================================================
+           VIEW 3: PENCAPAIAN
+           ======================================================== -->
+      <section id="view-pencapaian" hidden aria-labelledby="pencapaian-heading">
+        <div class="page-header">
+          <h1 id="pencapaian-heading" class="page-title">Pencapaian &amp; Perangkat Kerja</h1>
+          <p class="page-lead">Kompetensi yang telah Anda selesaikan serta perangkat bantu yang terbuka untuk mendukung pengelolaan data Dinas Kesehatan.</p>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">Kompetensi Tercapai</h2>
+          <span class="section-meta" id="cred-count-meta">2 dari 4 diperoleh</span>
+        </div>
+
+        <div class="credential-grid">
+          <article class="credential-item">
+            <div class="credential-header">
+              <h3 class="credential-title">Fondasi Satu Data Indonesia</h3>
+              <svg class="credential-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 2.5L12.3 7.1L17.4 7.8L13.7 11.4L14.6 16.5L10 14.1L5.4 16.5L6.3 11.4L2.6 7.8L7.7 7.1L10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="credential-desc">Memahami prinsip standar data, metadata, interoperabilitas, dan kode referensi di lingkungan OPD.</p>
+            <p class="credential-meta">Diperoleh 18 Nov 2026 · Tercatat di Warkop</p>
+          </article>
+
+          <article class="credential-item">
+            <div class="credential-header">
+              <h3 class="credential-title">Penyusun Metadata Kegiatan (MS-Keg)</h3>
+              <svg class="credential-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 2.5L12.3 7.1L17.4 7.8L13.7 11.4L14.6 16.5L10 14.1L5.4 16.5L6.3 11.4L2.6 7.8L7.7 7.1L10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="credential-desc">Mampu mendokumentasikan cakupan, jadwal, dan metode pengumpulan kegiatan statistik sektoral.</p>
+            <p class="credential-meta">Diperoleh 21 Nov 2026 · Tercatat di Warkop</p>
+          </article>
+
+          <article class="credential-item is-pending" id="cred-msvar">
+            <div class="credential-header">
+              <h3 class="credential-title">Penyusun Metadata Variabel (MS-Var)</h3>
+              <svg class="credential-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10 6.5V10L12.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="credential-desc">Menetapkan konsep, definisi, tipe data, dan satuan indikator secara konsisten pada tabel OPD.</p>
+            <p class="credential-meta" id="cred-msvar-meta">Sedang berlangsung · 65% selesai</p>
+          </article>
+
+          <article class="credential-item is-pending">
+            <div class="credential-header">
+              <h3 class="credential-title">Penjaga Konsistensi Tabel Sektoral</h3>
+              <svg class="credential-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10 6.5V10L12.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="credential-desc">Memeriksa kesesuaian jumlah baris, rentang tahun, dan klasifikasi sebelum publikasi data.</p>
+            <p class="credential-meta">Terbuka pada modul ke-4</p>
+          </article>
+        </div>
+
+        <div class="utility-section" aria-labelledby="utility-heading">
+          <div class="section-header">
+            <h2 id="utility-heading" class="section-title">Perangkat Bantu &amp; Pendampingan</h2>
+            <span class="section-meta">Tersedia dari capaian belajar</span>
+          </div>
+
+          <ul class="utility-list">
+            <li class="utility-row">
+              <div class="utility-copy">
+                <h3 class="utility-title">Template Excel Validasi MS-Var</h3>
+                <p class="utility-desc">Lembar kerja siap pakai berisi daftar periksa otomatis untuk konsep, satuan, dan kelengkapan isian metadata variabel OPD.</p>
+                <div class="download-feedback" id="download-feedback" hidden>Berkas template siap digunakan: Template_Validasi_MSVar_Solsel.xlsx</div>
+              </div>
+              <button type="button" class="btn-subtle" id="download-template-btn">
+                Unduh .xlsx
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 3V10.5M8 10.5L4.8 7.3M8 10.5L11.2 7.3M3 13H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </li>
+
+            <li class="utility-row">
+              <div class="utility-copy">
+                <h3 class="utility-title">Klinik Konsultasi BPS</h3>
+                <p class="utility-desc">Sesi pendampingan tatap muka atau daring selama 20 menit bersama pembina statistik BPS Solok Selatan untuk meninjau tabel OPD Anda.</p>
+              </div>
+              <div class="utility-progress-wrap">
+                <span class="utility-progress-text" id="clinic-progress-text">3/4 modul</span>
+                <div class="progress-track" aria-hidden="true">
+                  <div class="progress-fill" id="clinic-progress-fill" style="width: 75%;"></div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================================================
+       S2 MICROLEARNING PLAYER (Distraction-Free Reading Room)
+       ============================================================ -->
+  <div id="player-shell" class="player-shell" hidden>
+    <header class="player-topbar">
+      <div class="player-progress-rail" aria-hidden="true">
+        <div class="player-progress-fill" id="player-top-progress" style="width: 45%;"></div>
+      </div>
+      <div class="player-topbar-inner">
+        <button type="button" class="player-back" id="player-back-btn">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M12.5 8H3.5M3.5 8L7.5 4M3.5 8L7.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Kembali ke Beranda
+        </button>
+
+        <span class="player-bar-title">Metadata Variabel &amp; Indikator (MS-Var)</span>
+        <span class="player-bar-pct" id="player-bar-pct">65%</span>
+      </div>
+    </header>
+
+    <main class="reading-room">
+      <p class="lesson-kicker">Modul 3 · Perkiraan waktu 4 menit</p>
+      <h1 class="lesson-heading">Metadata Variabel &amp; Indikator (MS-Var)</h1>
+
+      <div class="player-tabs" role="tablist" aria-label="Format belajar modul">
+        <button type="button" class="player-tab" role="tab" id="tab-btn-bacaan" aria-controls="panel-bacaan" aria-selected="true" data-tab="bacaan">Bacaan</button>
+        <button type="button" class="player-tab" role="tab" id="tab-btn-video" aria-controls="panel-video" aria-selected="false" data-tab="video">Video 3 mnt</button>
+        <button type="button" class="player-tab" role="tab" id="tab-btn-kuis" aria-controls="panel-kuis" aria-selected="false" data-tab="kuis">Kuis Singkat</button>
+      </div>
+
+      <!-- TAB 1: BACAAN -->
+      <section id="panel-bacaan" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-bacaan">
+        <article class="prose">
+          <p>Setiap kolom angka dalam laporan OPD menyimpan makna yang sangat spesifik. Tanpa catatan <strong>Metadata Variabel (MS-Var)</strong>, angka yang sama mudah disalahpahami saat pegawai pengelola data berganti tugas atau ketika tabel digabungkan antarinstansi.</p>
+
+          <p>Dalam penyusunan statistik sektoral, bedakan dengan jelas antara <strong>variabel</strong> (besaran dasar yang dicatat langsung dari lapangan) dan <strong>indikator</strong> (angka turunan yang dihasilkan dari perhitungan dua atau lebih variabel, seperti cakupan atau rasio).</p>
+
+          <h2>Contoh Pencatatan di Dinas Kesehatan</h2>
+          <p>Perhatikan bagaimana satu tabel imunisasi di puskesmas menjadi jauh lebih jernih ketika konsep, definisi, dan satuannya ditulis secara terpisah dan baku:</p>
+
+          <div class="editorial-table-wrap">
+            <p class="editorial-table-caption">Ringkasan isian MS-Var: Layanan Kesehatan Dasar</p>
+            <table class="editorial-table">
+              <thead>
+                <tr>
+                  <th scope="col">Elemen</th>
+                  <th scope="col">Isian Tepat</th>
+                  <th scope="col">Alasan Praktis</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Nama Variabel</td>
+                  <td>Anak Penerima Imunisasi Dasar Lengkap</td>
+                  <td>Menyebut subjek dengan tegas, bukan singkatan internal.</td>
+                </tr>
+                <tr>
+                  <td>Konsep &amp; Batasan</td>
+                  <td>Bayi usia 0–11 bulan yang menyelesaikan seluruh dosis dasar</td>
+                  <td>Mencegah pencampuran dengan imunisasi lanjutan usia sekolah.</td>
+                </tr>
+                <tr>
+                  <td>Satuan</td>
+                  <td>Anak</td>
+                  <td>Satu kolom hanya memuat satu satuan agar dapat dijumlahkan.</td>
+                </tr>
+                <tr>
+                  <td>Indikator Turunan</td>
+                  <td>Cakupan Imunisasi Dasar Lengkap (%)</td>
+                  <td>Pembilang dibagi sasaran bayi, ditulis bersama sumber sasaran.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="reading-note">
+            <strong>Kunci cepat sebelum mengirim tabel</strong>
+            Pastikan setiap judul kolom yang mengandung kata "jumlah", "rata-rata", atau "persentase" memiliki catatan pembilang, penyebut, serta periode pengumpulan yang eksplisit.
+          </div>
+        </article>
+
+        <div class="panel-footer">
+          <span class="section-meta">Bagian 1 dari 3</span>
+          <button type="button" class="btn-primary" data-go-tab="video">
+            Lanjut ke Video 3 mnt
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: VIDEO 3 MNT -->
+      <section id="panel-video" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-video" hidden>
+        <div class="video-stage">
+          <div class="video-top-label">
+            <span>Penjelasan Praktis MS-Var</span>
+            <span class="tabular">3 mnt 15 dtk</span>
+          </div>
+
+          <div class="video-center">
+            <button type="button" class="video-play-btn" id="video-main-toggle" aria-label="Putar video">
+              <svg id="video-main-icon-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.5v13l11-6.5-11-6.5z"/>
+              </svg>
+              <svg id="video-main-icon-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                <path d="M7 5h4v14H7V5zm6 0h4v14h-4V5z"/>
+              </svg>
+            </button>
+            <div class="video-caption-overlay" id="video-subtitle-line">
+              “Satu kolom angka sebaiknya hanya memiliki satu satuan yang tetap dari tahun ke tahun.”
+            </div>
+          </div>
+
+          <div class="video-controls">
+            <button type="button" class="video-mini-toggle" id="video-mini-toggle" aria-label="Putar atau jeda">
+              <svg id="video-mini-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.5v13l11-6.5-11-6.5z"/>
+              </svg>
+              <svg id="video-mini-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+                <path d="M7 5h4v14H7V5zm6 0h4v14h-4V5z"/>
+              </svg>
+            </button>
+            <div class="video-scrubber" id="video-scrubber" role="slider" aria-label="Posisi pemutaran video" aria-valuemin="0" aria-valuemax="195" aria-valuenow="72" tabindex="0">
+              <div class="video-scrubber-fill" id="video-scrubber-fill" style="width: 37%;"></div>
+            </div>
+            <span class="video-time" id="video-time-display">01:12 / 03:15</span>
+          </div>
+        </div>
+
+        <div class="transcript-block">
+          <button type="button" class="transcript-toggle" id="transcript-toggle" aria-expanded="false" aria-controls="transcript-body">
+            <span>Transkrip Teks</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div id="transcript-body" class="transcript-body" hidden>
+            <div class="transcript-line">
+              <span class="transcript-ts">00:00</span>
+              <span>Selamat datang di sesi ringkas MS-Var. Kita akan melihat cara merapikan kolom tabel agar tetap mudah dibaca lintas tahun.</span>
+            </div>
+            <div class="transcript-line">
+              <span class="transcript-ts">00:48</span>
+              <span>Kesalahan paling sering muncul ketika satuan digabung di dalam sel angka atau singkatan internal ditulis tanpa keterangan definisi.</span>
+            </div>
+            <div class="transcript-line">
+              <span class="transcript-ts">01:12</span>
+              <span>Satu kolom angka sebaiknya hanya memiliki satu satuan yang tetap dari tahun ke tahun, lalu tuliskan rumusnya pada baris indikator turunan.</span>
+            </div>
+            <div class="transcript-line">
+              <span class="transcript-ts">02:20</span>
+              <span>Dengan catatan MS-Var yang lengkap, pegawai baru yang menerima serah terima data langsung memahami makna setiap angka tanpa menebak ulang.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <button type="button" class="text-action" data-go-tab="bacaan">
+            ← Kembali ke Bacaan
+          </button>
+          <button type="button" class="btn-primary" data-go-tab="kuis">
+            Lanjut ke Kuis Singkat
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 3: KUIS SINGKAT -->
+      <section id="panel-kuis" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-kuis" hidden>
+        <div id="quiz-active-area">
+          <p class="quiz-step-meta" id="quiz-step-meta">Pertanyaan 1 dari 2</p>
+          <h2 class="quiz-question" id="quiz-question-text"></h2>
+          <div class="choice-list" id="quiz-choices"></div>
+
+          <div class="feedback-panel" id="quiz-feedback" hidden>
+            <img src="../brand/generated/tani-calm-guidance.png" alt="Tani memberi penjelasan" class="feedback-tani">
+            <div class="feedback-content">
+              <h3 class="feedback-heading" id="feedback-heading"></h3>
+              <p class="feedback-body" id="feedback-body"></p>
+              <button type="button" class="btn-primary" id="quiz-next-btn">
+                <span id="quiz-next-label">Lanjut</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="quiz-complete-area" class="quiz-complete" hidden>
+          <img src="../brand/generated/tani-calm-guidance.png" alt="Tani menyambut penyelesaian modul">
+          <div class="quiz-complete-body">
+            <h2 class="quiz-complete-title">Modul selesai dengan baik.</h2>
+            <p class="quiz-complete-text" id="quiz-complete-summary">
+              Pemahaman Anda tentang pencatatan variabel, satuan, dan rumus indikator MS-Var sudah tercatat untuk Dinas Kesehatan.
+            </p>
+            <button type="button" class="btn-primary" id="finish-module-btn">
+              Kembali ke Beranda
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const workspaceShell = document.getElementById('workspace-shell');
+      const playerShell = document.getElementById('player-shell');
+
+      const views = {
+        belajar: document.getElementById('view-belajar'),
+        onboarding: document.getElementById('view-onboarding'),
+        peringkat: document.getElementById('view-peringkat'),
+        pencapaian: document.getElementById('view-pencapaian')
+      };
+
+      const navButtons = document.querySelectorAll('.nav-link[data-nav]');
+
+      function showWorkspaceView(name) {
+        playerShell.hidden = true;
+        workspaceShell.hidden = false;
+
+        Object.keys(views).forEach(function (key) {
+          views[key].hidden = key !== name;
+        });
+
+        const activeNav = name === 'onboarding' ? 'belajar' : name;
+        navButtons.forEach(function (btn) {
+          if (btn.getAttribute('data-nav') === activeNav) {
+            btn.setAttribute('aria-current', 'page');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      document.querySelectorAll('[data-nav]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+          e.preventDefault();
+          showWorkspaceView(el.getAttribute('data-nav'));
+        });
+      });
+
+      document.getElementById('open-onboarding-btn').addEventListener('click', function () {
+        showWorkspaceView('onboarding');
+      });
+
+      document.getElementById('back-from-onboarding').addEventListener('click', function () {
+        showWorkspaceView('belajar');
+      });
+
+      /* ============================================================
+         PENCAPAIAN: Download feedback
+         ============================================================ */
+      const downloadBtn = document.getElementById('download-template-btn');
+      const downloadFeedback = document.getElementById('download-feedback');
+      downloadBtn.addEventListener('click', function () {
+        downloadFeedback.hidden = false;
+      });
+
+      /* ============================================================
+         S2 MICROLEARNING PLAYER
+         ============================================================ */
+      const playerTopProgress = document.getElementById('player-top-progress');
+      const playerBarPct = document.getElementById('player-bar-pct');
+      const tabButtons = document.querySelectorAll('.player-tab');
+      const tabPanels = {
+        bacaan: document.getElementById('panel-bacaan'),
+        video: document.getElementById('panel-video'),
+        kuis: document.getElementById('panel-kuis')
+      };
+
+      let moduleCompleted = false;
+
+      function setPlayerProgress(pct) {
+        const value = moduleCompleted ? 100 : pct;
+        playerTopProgress.style.width = value + '%';
+        playerBarPct.textContent = value + '%';
+      }
+
+      function switchPlayerTab(tabName) {
+        tabButtons.forEach(function (btn) {
+          btn.setAttribute('aria-selected', btn.getAttribute('data-tab') === tabName ? 'true' : 'false');
+        });
+        Object.keys(tabPanels).forEach(function (key) {
+          tabPanels[key].hidden = key !== tabName;
+        });
+
+        if (tabName === 'bacaan') {
+          setPlayerProgress(65);
+        } else if (tabName === 'video') {
+          setPlayerProgress(80);
+        } else if (tabName === 'kuis') {
+          setPlayerProgress(moduleCompleted ? 100 : 90);
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function openPlayer(initialTab) {
+        workspaceShell.hidden = true;
+        playerShell.hidden = false;
+        switchPlayerTab(initialTab || 'bacaan');
+      }
+
+      document.getElementById('hero-continue-btn').addEventListener('click', function () {
+        openPlayer('bacaan');
+      });
+
+      document.getElementById('row-continue-btn').addEventListener('click', function () {
+        openPlayer('bacaan');
+      });
+
+      document.querySelectorAll('[data-open-module]').forEach(function (row) {
+        row.addEventListener('click', function () {
+          openPlayer('bacaan');
+        });
+        row.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openPlayer('bacaan');
+          }
+        });
+      });
+
+      document.getElementById('player-back-btn').addEventListener('click', function () {
+        pauseVideo();
+        showWorkspaceView('belajar');
+      });
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.getAttribute('data-tab') !== 'video') {
+            pauseVideo();
+          }
+          switchPlayerTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      document.querySelectorAll('[data-go-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          pauseVideo();
+          switchPlayerTab(btn.getAttribute('data-go-tab'));
+        });
+      });
+
+      /* ============================================================
+         VIDEO PLAYER INTERACTION (01:12 / 03:15)
+         ============================================================ */
+      const totalSeconds = 195;
+      let currentSeconds = 72;
+      let videoPlaying = false;
+      let videoTimer = null;
+
+      const mainIconPlay = document.getElementById('video-main-icon-play');
+      const mainIconPause = document.getElementById('video-main-icon-pause');
+      const miniIconPlay = document.getElementById('video-mini-play');
+      const miniIconPause = document.getElementById('video-mini-pause');
+      const scrubberFill = document.getElementById('video-scrubber-fill');
+      const scrubberEl = document.getElementById('video-scrubber');
+      const timeDisplay = document.getElementById('video-time-display');
+      const subtitleLine = document.getElementById('video-subtitle-line');
+
+      const subtitles = [
+        { at: 0, text: '“Mari lihat bagaimana struktur MS-Var menjaga makna kolom tabel lintas tahun.”' },
+        { at: 48, text: '“Hindari menggabung dua satuan berbeda atau singkatan tanpa definisi di satu kolom.”' },
+        { at: 72, text: '“Satu kolom angka sebaiknya hanya memiliki satu satuan yang tetap dari tahun ke tahun.”' },
+        { at: 140, text: '“Catatan rumus yang jelas memudahkan pegawai pengganti saat terjadi mutasi tugas.”' }
+      ];
+
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return m + ':' + s;
+      }
+
+      function renderVideoState() {
+        const pct = Math.min(100, (currentSeconds / totalSeconds) * 100);
+        scrubberFill.style.width = pct.toFixed(1) + '%';
+        scrubberEl.setAttribute('aria-valuenow', String(currentSeconds));
+        timeDisplay.textContent = formatTime(currentSeconds) + ' / 03:15';
+
+        let activeSub = subtitles[0].text;
+        for (let i = 0; i < subtitles.length; i++) {
+          if (currentSeconds >= subtitles[i].at) {
+            activeSub = subtitles[i].text;
+          }
+        }
+        subtitleLine.textContent = activeSub;
+
+        mainIconPlay.hidden = videoPlaying;
+        mainIconPause.hidden = !videoPlaying;
+        miniIconPlay.hidden = videoPlaying;
+        miniIconPause.hidden = !videoPlaying;
+      }
+
+      function pauseVideo() {
+        videoPlaying = false;
+        if (videoTimer) {
+          clearInterval(videoTimer);
+          videoTimer = null;
+        }
+        renderVideoState();
+      }
+
+      function toggleVideo() {
+        if (videoPlaying) {
+          pauseVideo();
+        } else {
+          if (currentSeconds >= totalSeconds) {
+            currentSeconds = 0;
+          }
+          videoPlaying = true;
+          renderVideoState();
+          videoTimer = setInterval(function () {
+            currentSeconds += 1;
+            if (currentSeconds >= totalSeconds) {
+              currentSeconds = totalSeconds;
+              pauseVideo();
+            } else {
+              renderVideoState();
+            }
+          }, 1000);
+        }
+      }
+
+      document.getElementById('video-main-toggle').addEventListener('click', toggleVideo);
+      document.getElementById('video-mini-toggle').addEventListener('click', toggleVideo);
+
+      scrubberEl.addEventListener('click', function (e) {
+        const rect = scrubberEl.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        currentSeconds = Math.round(ratio * totalSeconds);
+        renderVideoState();
+      });
+
+      const transcriptToggle = document.getElementById('transcript-toggle');
+      const transcriptBody = document.getElementById('transcript-body');
+      transcriptToggle.addEventListener('click', function () {
+        const expanded = transcriptToggle.getAttribute('aria-expanded') === 'true';
+        transcriptToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        transcriptBody.hidden = expanded;
+      });
+
+      /* ============================================================
+         KUIS SINGKAT (2 Real OPD Scenarios)
+         ============================================================ */
+      const questions = [
+        {
+          prompt: 'Dinas Kesehatan mencatat kolom "Jumlah Imunisasi Dasar Lengkap" per puskesmas. Agar tidak salah tafsir saat pergantian staf, pasangan konsep dan satuan mana yang paling tepat di lembar MS-Var?',
+          choices: [
+            {
+              key: 'A',
+              text: 'Konsep: Bayi usia 0–11 bulan yang menyelesaikan seluruh dosis dasar · Satuan: Anak',
+              correct: true
+            },
+            {
+              key: 'B',
+              text: 'Konsep: Total kunjungan posyandu bulanan · Satuan: Persen',
+              correct: false
+            },
+            {
+              key: 'C',
+              text: 'Konsep: Stok vaksin yang tersedia di gudang dinas · Satuan: Dosis',
+              correct: false
+            }
+          ],
+          feedbackCorrect: {
+            heading: 'Tepat sekali.',
+            body: 'Batasan usia 0–11 bulan dan satuan "Anak" membuat angka mudah diverifikasi serta tidak tercampur dengan layanan imunisasi lanjutan.'
+          },
+          feedbackGuide: {
+            heading: 'Mari kita luruskan sedikit.',
+            body: 'Kolom jumlah penerima imunisasi dasar perlu merujuk pada subjek bayinya (usia 0–11 bulan) dengan satuan "Anak", bukan kunjungan atau stok vaksin. Pilihan A mencatat keduanya secara tepat.'
+          }
+        },
+        {
+          prompt: 'Saat menyusun indikator "Cakupan Persalinan di Fasilitas Kesehatan (%)", bagaimana cara mencatat rumus turunannya agar transparan di MS-Var?',
+          choices: [
+            {
+              key: 'A',
+              text: 'Menulis angka persentase akhir saja karena sudah umum digunakan tiap tahun.',
+              correct: false
+            },
+            {
+              key: 'B',
+              text: 'Menulis pembilang (persalinan di faskes) dibagi penyebut (sasaran ibu bersalin) beserta sumber datanya.',
+              correct: true
+            },
+            {
+              key: 'C',
+              text: 'Menggabungkan satuan "persen" dan "orang" dalam satu kolom tabel yang sama.',
+              correct: false
+            }
+          ],
+          feedbackCorrect: {
+            heading: 'Sangat rapi.',
+            body: 'Mencantumkan pembilang, penyebut, dan sumber sasaran memastikan perhitungan cakupan selalu konsisten ketika diperiksa lintas periode.'
+          },
+          feedbackGuide: {
+            heading: 'Perlu dilengkapi satu langkah lagi.',
+            body: 'Indikator persentase membutuhkan kejelasan pembilang dan penyebutnya. Dengan mencatat keduanya beserta sumber sasaran seperti pada pilihan B, angka cakupan dapat ditelusuri kembali kapan saja.'
+          }
+        }
+      ];
+
+      let currentQuestionIndex = 0;
+      let correctCount = 0;
+
+      const quizActiveArea = document.getElementById('quiz-active-area');
+      const quizCompleteArea = document.getElementById('quiz-complete-area');
+      const quizStepMeta = document.getElementById('quiz-step-meta');
+      const quizQuestionText = document.getElementById('quiz-question-text');
+      const quizChoicesEl = document.getElementById('quiz-choices');
+      const quizFeedbackEl = document.getElementById('quiz-feedback');
+      const feedbackHeading = document.getElementById('feedback-heading');
+      const feedbackBody = document.getElementById('feedback-body');
+      const quizNextBtn = document.getElementById('quiz-next-btn');
+      const quizNextLabel = document.getElementById('quiz-next-label');
+
+      function renderQuestion() {
+        const q = questions[currentQuestionIndex];
+        quizStepMeta.textContent = 'Pertanyaan ' + (currentQuestionIndex + 1) + ' dari ' + questions.length;
+        quizQuestionText.textContent = q.prompt;
+        quizChoicesEl.innerHTML = '';
+        quizFeedbackEl.hidden = true;
+        quizFeedbackEl.classList.remove('is-positive');
+
+        q.choices.forEach(function (choice, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'choice-btn';
+          btn.innerHTML = '<span class="choice-key">' + choice.key + '</span><span>' + choice.text + '</span>';
+          btn.addEventListener('click', function () {
+            handleChoice(idx);
+          });
+          quizChoicesEl.appendChild(btn);
+        });
+      }
+
+      function handleChoice(selectedIdx) {
+        const q = questions[currentQuestionIndex];
+        const buttons = quizChoicesEl.querySelectorAll('.choice-btn');
+        const chosen = q.choices[selectedIdx];
+
+        if (chosen.correct) {
+          correctCount += 1;
+        }
+
+        buttons.forEach(function (btn, idx) {
+          btn.disabled = true;
+          if (idx === selectedIdx) {
+            btn.classList.add('is-selected');
+          } else if (q.choices[idx].correct) {
+            btn.classList.add('is-correct-reveal');
+          } else {
+            btn.classList.add('is-dimmed');
+          }
+        });
+
+        const fb = chosen.correct ? q.feedbackCorrect : q.feedbackGuide;
+        feedbackHeading.textContent = fb.heading;
+        feedbackBody.textContent = fb.body;
+        quizFeedbackEl.classList.toggle('is-positive', chosen.correct);
+        quizNextLabel.textContent = currentQuestionIndex < questions.length - 1 ? 'Lanjut' : 'Selesaikan Modul';
+        quizFeedbackEl.hidden = false;
+
+        if (currentQuestionIndex === questions.length - 1) {
+          setPlayerProgress(100);
+        } else {
+          setPlayerProgress(95);
+        }
+      }
+
+      quizNextBtn.addEventListener('click', function () {
+        if (currentQuestionIndex < questions.length - 1) {
+          currentQuestionIndex += 1;
+          renderQuestion();
+        } else {
+          moduleCompleted = true;
+          setPlayerProgress(100);
+          quizActiveArea.hidden = true;
+          quizCompleteArea.hidden = false;
+          document.getElementById('quiz-complete-summary').textContent =
+            'Anda menjawab ' + correctCount + ' dari ' + questions.length +
+            ' skenario dengan tepat. Progres modul Metadata Variabel & Indikator kini tercatat penuh untuk Dinas Kesehatan.';
+          updateHomeAfterCompletion();
+        }
+      });
+
+      function updateHomeAfterCompletion() {
+        document.getElementById('hero-done-count').textContent = '3 dari 5 modul selesai';
+        document.getElementById('curriculum-meta').textContent = '3 dari 5 selesai';
+        document.getElementById('active-row-fill').style.width = '100%';
+        document.getElementById('active-row-pct').textContent = '100%';
+        document.getElementById('row-cta-label').textContent = 'Tinjau ulang';
+        document.getElementById('hero-cta-label').textContent = 'Tinjau: Metadata Variabel';
+        document.getElementById('cred-count-meta').textContent = '3 dari 4 diperoleh';
+        const credMsVar = document.getElementById('cred-msvar');
+        credMsVar.classList.remove('is-pending');
+        document.getElementById('cred-msvar-meta').textContent = 'Diperoleh hari ini · Tercatat di Warkop';
+        document.getElementById('clinic-progress-text').textContent = '4/4 modul · Siap dijadwalkan';
+        document.getElementById('clinic-progress-fill').style.width = '100%';
+      }
+
+      document.getElementById('finish-module-btn').addEventListener('click', function () {
+        showWorkspaceView('belajar');
+      });
+
+      renderQuestion();
+      renderVideoState();
+    })();
+  </script>
+</body>
+</html>
