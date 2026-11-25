@@ -29,6 +29,7 @@
     "e2e/**/*.ts",
     "vitest.config.ts",
     "playwright.config.ts",
+    "drizzle.config.ts",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
