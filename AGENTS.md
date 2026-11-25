@@ -10,7 +10,7 @@ PINTAR-STAT adalah aplikasi web mandiri (Progressive Web App) untuk menunjang pe
 |---|---|---|---|
 | app | . | Next.js (App Router, TypeScript, npm), Tailwind CSS, Motion, SVG/Rive, PWA, PostgreSQL + Drizzle ORM, Vitest + Playwright E2E (DDD + TDD) | main |
 
-Sumber kebenaran nama (tabel, kolom, route, type): Schema Drizzle (`src/infrastructure/db/schema.ts`, akan dibuat di `A-03`), entitas domain (`src/domain/`, mulai `A-02`), dan rujukan persyaratan di `PRD.md`.
+Sumber kebenaran nama (tabel, kolom, route, type): Schema Drizzle (`src/infrastructure/db/schema.ts`), entitas domain (`src/domain/`), dan rujukan persyaratan di `PRD.md`.
 
 ## Cara bekerja dengan saya (pemilik: pengembang tunggal / solo developer)
 1. **Diskusi vs eksekusi.** Default-nya diskusi: kalau saya bertanya, berdiskusi, atau membandingkan, jawab saja dan jangan mengubah file. Eksekusi hanya setelah ada perintah kerja yang jelas. Ragu? Tanyakan dalam satu kalimat.
@@ -42,10 +42,12 @@ Berlaku untuk balasan, laporan, dan dokumen. Gunakan Bahasa Indonesia yang natur
 | Reward Vault | brankas hadiah |
 
 ## Perintah (diverifikasi 2026-11-25)
+- Init `.env` aman (copy `.env.example` + 32-byte hex secret): `npm run env:init`
 - Dev server: `npm run dev`
+- DB migration & seed lokal: `npm run db:generate`, `npm run db:migrate`, `npm run db:seed`
 - Type-check: `npm run type-check` (`next typegen && tsc --noEmit`)
 - Lint: `npm run lint` (`eslint`)
-- Unit / domain TDD (Vitest): `npm test` (atau `npm run test:watch`)
+- Unit + DB integration TDD (Vitest): `npm test` (atau `npm run test:watch`)
 - E2E browser Microsoft Edge (`1440x900` & `390x844`): `npm run test:e2e`
 - Production build: `npm run build`
 
