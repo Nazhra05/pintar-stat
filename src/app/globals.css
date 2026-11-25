@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-nunito), sans-serif;
+  --font-body: var(--font-jakarta), sans-serif;
+  --color-canvas: #ffffff;
+  --color-surface: #f3f5f7;
+  --color-border: #e5e7eb;
+  --color-ink: #1e293b;
+  --color-muted: #64748b;
+  --color-accent: #0093dd;
+  --color-accent-deep: #0070ad;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
