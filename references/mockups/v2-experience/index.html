@@ -1,0 +1,4227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PINTAR-STAT v2 · Studio Hub & Concept Lab Interaktif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../brand/design-system-v2/tokens-v2.css" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: var(--lh-body);
+      color: var(--ink-body);
+      background-color: var(--canvas);
+      overflow-x: clip;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ========================================================================
+       APP SHELL (S1 Studio Hub - Desktop Left Rail + Mobile Top/Bottom Nav)
+       ======================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    body.mode-lab .app-shell,
+    body.mode-lab .desktop-rail,
+    body.mode-lab .mobile-topbar,
+    body.mode-lab .mobile-bottomnav,
+    body.mode-lab .s1-main {
+      display: none !important;
+    }
+
+    .desktop-rail {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 236px;
+      flex-shrink: 0;
+      background-color: var(--surface);
+      border-right: 1px solid var(--border-subtle);
+      padding: 24px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      z-index: 20;
+    }
+
+    .rail-brand {
+      display: flex;
+      align-items: center;
+      padding: 4px 8px 16px;
+    }
+
+    .rail-brand img {
+      height: 40px;
+      width: auto;
+    }
+
+    .rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--ink-body);
+      font-size: var(--text-ui);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      transition: background-color var(--duration-fast) var(--ease-out-quart),
+                  color var(--duration-fast) var(--ease-out-quart),
+                  transform var(--duration-fast) var(--ease-out-quart);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--canvas-subtle);
+      color: var(--ink-primary);
+    }
+
+    .nav-btn.is-active {
+      background-color: var(--domain-sky-bg);
+      color: var(--domain-sky-ink);
+      font-weight: 700;
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .rail-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background-color: var(--canvas);
+    }
+
+    .user-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-pill);
+      background-color: var(--domain-sky-solid);
+      color: var(--ink-inverse);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .user-meta {
+      min-width: 0;
+    }
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-opd {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    .reminder-trigger {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--link-ink);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color var(--duration-fast) var(--ease-out-quart);
+    }
+
+    .reminder-trigger:hover {
+      background-color: var(--domain-sky-bg);
+    }
+
+    /* Mobile Topbar & Bottom Bar */
+    .mobile-topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 56px;
+      padding: 0 16px;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-brand img {
+      height: 28px;
+      width: 28px;
+    }
+
+    .mobile-brand-name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+    }
+
+    .mobile-brand-name span {
+      color: var(--cta-primary);
+    }
+
+    .mobile-rhythm {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--domain-meadow-ink);
+      background-color: var(--domain-meadow-bg);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mobile-bottomnav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      height: 66px;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-subtle);
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .mob-tab {
+      min-height: 48px;
+      border: 0;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px;
+    }
+
+    .mob-tab svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .mob-tab.is-active {
+      color: var(--domain-sky-ink);
+      background-color: var(--domain-sky-bg);
+      font-weight: 700;
+    }
+
+    /* ========================================================================
+       S1 MAIN WORKSPACE
+       ======================================================================== */
+    .s1-main {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 36px 56px;
+    }
+
+    .s1-container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .s1-view {
+      display: none;
+      animation: viewReveal 260ms var(--ease-out-quart);
+    }
+
+    .s1-view.is-active {
+      display: block;
+    }
+
+    @keyframes viewReveal {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Asymmetric Studio Hub Grid (68 / 32) */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 316px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .hub-primary {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      min-width: 0;
+    }
+
+    .hub-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    /* ========================================================================
+       SUNLIT HERO (Highland Daylight Modernism - Max 1 Sky Wash / Viewport)
+       ======================================================================== */
+    .sunlit-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background: var(--hero-gradient);
+      padding: 28px 32px 26px;
+      min-height: 236px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 16px;
+      align-items: end;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-gonjong {
+      position: absolute;
+      right: 12px;
+      bottom: -2px;
+      width: 340px;
+      height: auto;
+      pointer-events: none;
+      color: var(--motif-gonjong-color);
+      opacity: var(--motif-gonjong-opacity);
+      z-index: 0;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 4px;
+    }
+
+    .hero-greeting {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--domain-sky-ink);
+      letter-spacing: 0.005em;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: var(--text-hero);
+      font-weight: 800;
+      line-height: var(--lh-hero);
+      letter-spacing: var(--tracking-hero);
+      color: var(--ink-primary);
+      max-width: 18ch;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink-body);
+      max-width: 44ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      min-height: 46px;
+      padding: 11px 22px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background-color: var(--cta-primary);
+      color: var(--ink-inverse);
+      font-size: var(--text-ui);
+      font-weight: 700;
+      line-height: var(--lh-ui);
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-cta);
+      transition: background-color var(--duration-fast) var(--ease-out-quart),
+                  transform var(--duration-fast) var(--ease-out-quart),
+                  box-shadow var(--duration-fast) var(--ease-out-quart);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--cta-primary-hover);
+      box-shadow: var(--shadow-cta-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      background-color: var(--cta-primary-active);
+      box-shadow: var(--shadow-cta-active);
+      transform: translateY(2px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: 10px 18px;
+      border: 1px solid var(--cta-secondary-border);
+      border-radius: var(--radius-pill);
+      background-color: var(--cta-secondary-bg);
+      color: var(--cta-secondary-ink);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-cta-secondary);
+      transition: background-color var(--duration-fast) var(--ease-out-quart),
+                  transform var(--duration-fast) var(--ease-out-quart);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--cta-secondary-bg-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(2px);
+    }
+
+    .hero-progress-wrap {
+      margin-top: 8px;
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hero-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--domain-sky-ink);
+    }
+
+    .progress-track {
+      height: 8px;
+      width: 100%;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.78);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background-color: var(--track-fill-primary);
+      transition: width 420ms var(--ease-out-quart), background-color 300ms ease;
+    }
+
+    .progress-fill.is-complete {
+      background-color: var(--track-fill-complete);
+    }
+
+    /* Grounded Living Mascot */
+    .hero-mascot-stage {
+      position: relative;
+      z-index: 2;
+      align-self: end;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: -26px;
+    }
+
+    .hero-mascot-btn {
+      position: relative;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      display: block;
+      width: 196px;
+      cursor: pointer;
+    }
+
+    .mascot-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform-origin: bottom center;
+      animation: mascotBreathe 3.8s ease-in-out infinite;
+      will-change: transform;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .mascot-img.is-pop {
+      animation: mascotPop 340ms var(--ease-spring-snappy), mascotBreathe 3.8s ease-in-out 340ms infinite;
+    }
+
+    @keyframes mascotBreathe {
+      0%, 100% {
+        transform: translateY(0) scaleY(1);
+      }
+      50% {
+        transform: translateY(-2.5px) scaleY(1.014);
+      }
+    }
+
+    @keyframes mascotPop {
+      0% {
+        transform: scale(0.95) translateY(4px);
+      }
+      55% {
+        transform: scale(1.03) translateY(-3px);
+      }
+      100% {
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .hero-speech {
+      position: absolute;
+      right: 178px;
+      top: 18px;
+      width: 210px;
+      padding: 10px 14px;
+      border-radius: 16px 16px 4px 16px;
+      background-color: var(--surface);
+      color: var(--ink-primary);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      box-shadow: var(--shadow-popover);
+      opacity: 0;
+      transform: translateY(6px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 220ms var(--ease-out-quart), transform 220ms var(--ease-out-quart);
+      z-index: 4;
+    }
+
+    .hero-speech.is-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ========================================================================
+       SECTION HEADINGS & DOMAIN MODULE GRID (Equal-Lightness OKLCH Pastels)
+       ======================================================================== */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: var(--text-h2);
+      font-weight: 800;
+      line-height: var(--lh-h2);
+      letter-spacing: var(--tracking-h2);
+      color: var(--ink-primary);
+    }
+
+    .section-meta {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--link-ink);
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .module-card {
+      position: relative;
+      border: 0;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 168px;
+      transition: transform var(--duration-base) var(--ease-out-quart),
+                  background-color var(--duration-fast) var(--ease-out-quart),
+                  box-shadow var(--duration-base) var(--ease-out-quart);
+    }
+
+    .module-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .module-card:active {
+      transform: translateY(1px);
+    }
+
+    .module-card--sky {
+      background-color: var(--domain-sky-bg);
+      color: var(--domain-sky-ink);
+    }
+    .module-card--sky:hover {
+      background-color: var(--domain-sky-bg-hover);
+    }
+
+    .module-card--meadow {
+      background-color: var(--domain-meadow-bg);
+      color: var(--domain-meadow-ink);
+      box-shadow: inset 0 0 0 2px var(--domain-meadow-border);
+    }
+    .module-card--meadow:hover {
+      background-color: var(--domain-meadow-bg-hover);
+    }
+
+    .module-card--saffron {
+      background-color: var(--domain-saffron-bg);
+      color: var(--domain-saffron-ink);
+    }
+    .module-card--saffron:hover {
+      background-color: var(--domain-saffron-bg-hover);
+    }
+
+    .module-card--teal {
+      background-color: var(--domain-teal-bg);
+      color: var(--domain-teal-ink);
+    }
+    .module-card--teal:hover {
+      background-color: var(--domain-teal-bg-hover);
+    }
+
+    .module-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .domain-squircle {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      color: var(--ink-inverse);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .domain-squircle--sky { background-color: var(--domain-sky-solid); }
+    .domain-squircle--meadow { background-color: var(--domain-meadow-solid); }
+    .domain-squircle--saffron { background-color: var(--domain-saffron-solid); }
+    .domain-squircle--gold { background-color: var(--domain-gold-solid); }
+    .domain-squircle--teal { background-color: var(--domain-teal-solid); }
+
+    .module-status-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: inherit;
+    }
+
+    .module-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .module-title {
+      margin: 0;
+      font-size: var(--text-h3);
+      font-weight: 700;
+      line-height: var(--lh-h3);
+      letter-spacing: var(--tracking-h3);
+      color: var(--ink-primary);
+    }
+
+    .module-desc {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: inherit;
+    }
+
+    .module-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: inherit;
+    }
+
+    .module-mini-bar {
+      flex: 1;
+      max-width: 112px;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(11, 37, 69, 0.10);
+      overflow: hidden;
+    }
+
+    .module-mini-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+    }
+
+    /* ========================================================================
+       ASIDE PANELS (Calm, Borderless Surface + Ambient Shadow)
+       ======================================================================== */
+    .surface-panel {
+      background-color: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .panel-link {
+      border: 0;
+      background: transparent;
+      padding: 4px 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--link-ink);
+    }
+
+    .panel-link:hover {
+      text-decoration: underline;
+    }
+
+    .rhythm-big {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--ink-primary);
+    }
+
+    .rhythm-days {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .day-pill {
+      min-height: 54px;
+      border: 0;
+      border-radius: 13px;
+      background-color: var(--canvas-subtle);
+      color: var(--ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: transform var(--duration-fast) var(--ease-out-quart),
+                  background-color var(--duration-fast) ease;
+    }
+
+    .day-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .day-pill.is-done {
+      background-color: var(--domain-meadow-bg);
+      color: var(--domain-meadow-ink);
+    }
+
+    .rhythm-note {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink-body);
+    }
+
+    /* OPD Mini List */
+    .opd-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .opd-mini-row {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) 36px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .opd-rank-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .opd-rank-num.is-top {
+      color: var(--domain-gold-ink);
+    }
+
+    .opd-mini-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .opd-mini-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .opd-mini-bar {
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background-color: var(--track-bg);
+      overflow: hidden;
+    }
+
+    .opd-mini-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background-color: var(--bps-blue);
+    }
+
+    .opd-mini-score {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      text-align: right;
+    }
+
+    .ips-target-line {
+      margin: 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ips-target-line strong {
+      color: var(--domain-sky-ink);
+    }
+
+    /* Onboarding Mutasi Shortcut (Teal Pastel) */
+    .mutation-shortcut {
+      width: 100%;
+      border: 0;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background-color: var(--domain-teal-bg);
+      color: var(--domain-teal-ink);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background-color var(--duration-fast) ease, transform var(--duration-fast) ease;
+    }
+
+    .mutation-shortcut:hover {
+      background-color: var(--domain-teal-bg-hover);
+      transform: translateY(-1px);
+    }
+
+    .mutation-shortcut-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .mutation-shortcut-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--domain-teal-ink);
+    }
+
+    /* ========================================================================
+       SECONDARY VIEWS (Peringkat OPD, Pencapaian Songket, Utilitas Vault)
+       ======================================================================== */
+    .view-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Songket Header Card (Exclusive to Credentials & OPD Awarding) */
+    .songket-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background-color: var(--domain-gold-bg);
+      color: var(--domain-gold-ink);
+      padding: 24px 30px 22px;
+      min-height: 172px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 158px;
+      gap: 20px;
+      align-items: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .songket-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 11px;
+      background-repeat: repeat-x;
+      background-size: 48px 11px;
+      opacity: 0.30;
+      pointer-events: none;
+    }
+
+    .banner-mascot-wrap {
+      align-self: end;
+      margin-top: -18px;
+      margin-bottom: -22px;
+      width: 152px;
+      justify-self: end;
+    }
+
+    .banner-eyebrow {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: inherit;
+    }
+
+    .banner-title {
+      margin: 6px 0 6px;
+      font-family: var(--font-display);
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+    }
+
+    .banner-sub {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+      color: inherit;
+      max-width: 52ch;
+    }
+
+    .segmented-switch {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background-color: var(--canvas-subtle);
+      gap: 4px;
+    }
+
+    .seg-btn {
+      min-height: 38px;
+      padding: 6px 16px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+    }
+
+    .seg-btn.is-active {
+      background-color: var(--surface);
+      color: var(--ink-primary);
+      box-shadow: 0 2px 8px rgba(11, 37, 69, 0.08);
+    }
+
+    /* Normalized OPD Leaderboard Table */
+    .opd-table-card {
+      background-color: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .opd-table-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .opd-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opd-row {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1.4fr) minmax(110px, 1fr) 86px 76px;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--canvas);
+    }
+
+    .opd-row.is-mine {
+      background-color: var(--domain-sky-bg);
+    }
+
+    .opd-row-head {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1.4fr) minmax(110px, 1fr) 86px 76px;
+      gap: 14px;
+      padding: 0 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .opd-name-wrap {
+      min-width: 0;
+    }
+
+    .opd-row-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .opd-row-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .opd-row.is-mine .opd-row-note {
+      color: var(--domain-sky-ink);
+    }
+
+    .opd-metric-right {
+      text-align: right;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    /* Credentials Grid & 5 Domain Mastery */
+    .mastery-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mastery-tile {
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mastery-tile--sky { background-color: var(--domain-sky-bg); color: var(--domain-sky-ink); }
+    .mastery-tile--meadow { background-color: var(--domain-meadow-bg); color: var(--domain-meadow-ink); }
+    .mastery-tile--saffron { background-color: var(--domain-saffron-bg); color: var(--domain-saffron-ink); }
+    .mastery-tile--gold { background-color: var(--domain-gold-bg); color: var(--domain-gold-ink); }
+    .mastery-tile--teal { background-color: var(--domain-teal-bg); color: var(--domain-teal-ink); }
+
+    .mastery-pct {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink-primary);
+    }
+
+    .mastery-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: inherit;
+    }
+
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cred-card {
+      background-color: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .cred-card.is-unlocked {
+      background-color: var(--domain-gold-bg);
+      color: var(--domain-gold-ink);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cred-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .cred-desc {
+      margin: 6px 0 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-body);
+    }
+
+    .cred-card.is-unlocked .cred-desc {
+      color: var(--domain-gold-ink);
+    }
+
+    .cred-state {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .cred-card.is-unlocked .cred-state {
+      color: var(--domain-gold-ink);
+    }
+
+    /* Utilitas Banner & Reward Vault */
+    .teal-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background-color: var(--domain-teal-bg);
+      color: var(--domain-teal-ink);
+      padding: 24px 30px 22px;
+      min-height: 172px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 158px;
+      gap: 20px;
+      align-items: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .vault-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .vault-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .vault-item {
+      background-color: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .vault-item.is-just-unlocked {
+      background-color: var(--domain-meadow-bg);
+      color: var(--domain-meadow-ink);
+    }
+
+    .vault-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .vault-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .vault-sub {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--ink-body);
+    }
+
+    .vault-item.is-just-unlocked .vault-sub {
+      color: var(--domain-meadow-ink);
+    }
+
+    .onboarding-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .onb-step {
+      width: 100%;
+      border: 0;
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      background-color: var(--canvas);
+      color: var(--ink-primary);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color var(--duration-fast) ease;
+    }
+
+    .onb-step.is-checked {
+      background-color: var(--domain-meadow-bg);
+      color: var(--domain-meadow-ink);
+    }
+
+    .onb-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--border-interactive);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background-color: var(--surface);
+    }
+
+    .onb-step.is-checked .onb-box {
+      border-color: var(--domain-meadow-solid);
+      background-color: var(--domain-meadow-solid);
+      color: var(--ink-inverse);
+    }
+
+    /* ========================================================================
+       S2 CONCEPT LAB (FOCUS MODE - 4 KETUKAN VISUAL, NOL MCQ)
+       ======================================================================== */
+    .lab-screen {
+      display: none;
+      min-height: 100vh;
+      background-color: var(--canvas);
+      flex-direction: column;
+    }
+
+    body.mode-lab .lab-screen {
+      display: flex;
+    }
+
+    .lab-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 60px;
+      padding: 0 28px;
+      background-color: rgba(245, 249, 253, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .lab-back {
+      min-height: 40px;
+      padding: 6px 12px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lab-back:hover {
+      background-color: var(--canvas-subtle);
+    }
+
+    .lab-progress-group {
+      flex: 1;
+      max-width: 440px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lab-segments {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .lab-seg {
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background-color: var(--track-bg);
+      overflow: hidden;
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+    }
+
+    .lab-seg > span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: var(--radius-pill);
+      background-color: var(--bps-blue);
+      transition: width 320ms var(--ease-out-quart), background-color 240ms ease;
+    }
+
+    .lab-seg.is-done > span {
+      width: 100%;
+      background-color: var(--track-fill-complete);
+    }
+
+    .lab-seg.is-current > span {
+      width: 100%;
+      background-color: var(--bps-blue);
+    }
+
+    .lab-step-count {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .lab-hint-btn {
+      min-height: 38px;
+      padding: 6px 14px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background-color: var(--domain-saffron-bg);
+      color: var(--domain-saffron-ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .lab-hint-btn:hover {
+      background-color: var(--domain-saffron-bg-hover);
+    }
+
+    .lab-body {
+      flex: 1;
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 28px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* 2-Column Asymmetric Concept Lab Stage (36% Guide + 64% Interactive Canvas) */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(290px, 36%) minmax(0, 64%);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .lab-guide-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .lab-prompt-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lab-topic-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--link-ink);
+    }
+
+    .lab-beat-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+    }
+
+    .lab-beat-inst {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.5;
+      color: var(--ink-body);
+    }
+
+    .lab-hint-box {
+      display: none;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--domain-saffron-bg);
+      color: var(--domain-saffron-ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .lab-hint-box.is-open {
+      display: block;
+    }
+
+    /* Mascot Companion Dock inside S2 */
+    .companion-dock {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px 0;
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      gap: 14px;
+      align-items: end;
+      overflow: hidden;
+      min-height: 138px;
+    }
+
+    .companion-dock--sky { background-color: var(--domain-sky-bg); color: var(--domain-sky-ink); }
+    .companion-dock--meadow { background-color: var(--domain-meadow-bg); color: var(--domain-meadow-ink); }
+    .companion-dock--saffron { background-color: var(--domain-saffron-bg); color: var(--domain-saffron-ink); }
+    .companion-dock--gold { background-color: var(--domain-gold-bg); color: var(--domain-gold-ink); }
+
+    .companion-avatar-wrap {
+      width: 108px;
+      align-self: end;
+    }
+
+    .companion-bubble {
+      align-self: center;
+      padding: 0 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .companion-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: inherit;
+    }
+
+    .companion-text {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink-primary);
+    }
+
+    .lab-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    .lab-status-inline {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .lab-status-inline.is-ready {
+      color: var(--domain-meadow-ink);
+    }
+
+    /* Interactive Visual Stage (Right 64% on Desktop, Top Above-The-Fold on Mobile) */
+    .lab-stage-card {
+      background-color: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 470px;
+      position: relative;
+    }
+
+    /* ========================================================================
+       BEAT 1: LIVE X-RAY LENS
+       ======================================================================== */
+    .xray-artifact {
+      border-radius: var(--radius-lg);
+      background-color: var(--canvas);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: background-color 280ms ease;
+    }
+
+    .xray-artifact.is-clear {
+      background-color: var(--surface-tinted);
+      box-shadow: inset 0 0 0 2px var(--domain-meadow-border);
+    }
+
+    .xray-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .xray-number-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .xray-big-num {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 1.7rem + 1.4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink-primary);
+      letter-spacing: -0.03em;
+    }
+
+    .xray-unit-tag {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      transition: color 220ms ease;
+    }
+
+    .xray-unit-tag.is-revealed {
+      color: var(--domain-sky-ink);
+    }
+
+    .xray-source-stamp {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--canvas-subtle);
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 240ms var(--ease-out-quart);
+    }
+
+    .xray-source-stamp.is-revealed {
+      background-color: var(--domain-meadow-bg);
+      color: var(--domain-meadow-ink);
+    }
+
+    .xray-chart-wrap {
+      position: relative;
+      height: 196px;
+      display: flex;
+      align-items: flex-end;
+      padding: 16px 8px 4px;
+    }
+
+    .xray-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .xray-bar {
+      transition: height 320ms var(--ease-out-quart), y 320ms var(--ease-out-quart), fill 240ms ease, opacity 240ms ease;
+    }
+
+    .xray-blur-layer {
+      transition: filter 280ms var(--ease-out-quart), opacity 280ms ease;
+    }
+
+    .xray-blur-layer.is-blur {
+      filter: blur(4px);
+      opacity: 0.45;
+    }
+
+    .lens-dock {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .lens-btn {
+      min-height: 50px;
+      padding: 10px 14px;
+      border: 2px solid var(--border-interactive);
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all var(--duration-fast) var(--ease-out-quart);
+    }
+
+    .lens-btn:hover {
+      background-color: var(--domain-sky-bg);
+      border-color: var(--domain-sky-solid);
+    }
+
+    .lens-btn.is-on {
+      background-color: var(--domain-sky-bg);
+      border-color: var(--domain-sky-solid);
+      color: var(--domain-sky-ink);
+    }
+
+    /* ========================================================================
+       BEAT 2: PARAMETER SLIDER & LIVE 7-KECAMATAN CHART
+       ======================================================================== */
+    .chart-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-body);
+    }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 14px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .diff-readout {
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--domain-saffron-bg);
+      color: var(--domain-saffron-ink);
+      font-size: 14px;
+      font-weight: 800;
+      transition: background-color 240ms ease, color 240ms ease;
+    }
+
+    .diff-readout.is-matched {
+      background-color: var(--domain-meadow-bg);
+      color: var(--domain-meadow-ink);
+    }
+
+    .kec-chart-box {
+      background-color: var(--canvas);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px 12px;
+    }
+
+    .kec-svg {
+      width: 100%;
+      height: 224px;
+      overflow: visible;
+    }
+
+    .kec-bar-live {
+      transition: y 150ms var(--ease-out-quart), height 150ms var(--ease-out-quart), fill 200ms ease;
+    }
+
+    .param-controls {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .param-card {
+      background-color: var(--canvas);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .param-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .param-label strong {
+      color: var(--ink-primary);
+    }
+
+    .cutoff-slider {
+      width: 100%;
+      height: 36px;
+      accent-color: var(--cta-primary);
+      cursor: pointer;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .toggle-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 3px;
+      background-color: var(--surface);
+      border-radius: 10px;
+    }
+
+    .toggle-opt {
+      min-height: 40px;
+      padding: 6px 8px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: all var(--duration-fast) ease;
+    }
+
+    .toggle-opt.is-active {
+      background-color: var(--domain-sky-bg);
+      color: var(--domain-sky-ink);
+    }
+
+    /* ========================================================================
+       BEAT 3: INLINE CONCEPT ANNOTATION (MS-Keg, MS-Var, MS-Ind Pinned on Chart)
+       ======================================================================== */
+    .annotate-stage {
+      position: relative;
+      background-color: var(--canvas);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .annotate-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 14px;
+      row-gap: 10px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      transition: box-shadow 200ms ease, background-color 200ms ease;
+    }
+
+    .annotate-row.is-pinned {
+      background-color: var(--domain-meadow-bg);
+      color: var(--domain-meadow-ink);
+    }
+
+    .annotate-artifact-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .annotate-artifact-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .annotate-row.is-pinned .annotate-artifact-kicker {
+      color: var(--domain-meadow-ink);
+    }
+
+    .annotate-artifact-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .pin-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 2px solid var(--domain-sky-solid);
+      border-radius: var(--radius-pill);
+      background-color: var(--domain-sky-bg);
+      color: var(--domain-sky-ink);
+      font-size: 13.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all var(--duration-fast) var(--ease-spring-snappy);
+    }
+
+    .pin-btn:hover {
+      transform: scale(1.03);
+    }
+
+    .pin-btn.is-open {
+      border-color: var(--domain-meadow-solid);
+      background-color: var(--domain-meadow-solid);
+      color: var(--ink-inverse);
+    }
+
+    .pin-reveal {
+      grid-column: 1 / -1;
+      width: 100%;
+      padding-top: 10px;
+      border-top: 1px solid rgba(35, 94, 21, 0.16);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--domain-meadow-ink);
+      display: none;
+    }
+
+    .annotate-row.is-pinned .pin-reveal {
+      display: block;
+      animation: viewReveal 220ms var(--ease-out-quart);
+    }
+
+    /* ========================================================================
+       BEAT 4: DIRECT ARTIFACT RED-PEN AUDIT (Real PUPR Road Table)
+       ======================================================================== */
+    .sheet-shell {
+      border-radius: var(--radius-lg);
+      background-color: var(--canvas);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sheet-title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+    }
+
+    .sheet-doc-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .audit-target {
+      border: 2px dashed var(--domain-saffron-accent);
+      background-color: var(--domain-saffron-bg);
+      color: var(--domain-saffron-ink);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: left;
+      min-height: 40px;
+      transition: all 180ms var(--ease-out-quart);
+    }
+
+    .audit-target:hover {
+      background-color: var(--domain-saffron-bg-hover);
+      transform: translateY(-1px);
+    }
+
+    .audit-target.is-selected {
+      box-shadow: var(--focus-ring);
+      border-style: solid;
+      border-color: var(--cta-primary);
+    }
+
+    .audit-target.is-fixed {
+      border: 2px solid var(--domain-meadow-border);
+      background-color: var(--domain-meadow-bg);
+      color: var(--domain-meadow-ink);
+    }
+
+    .audit-clean-cell {
+      border: 0;
+      background: transparent;
+      color: var(--ink-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 8px;
+      text-align: left;
+      border-radius: 8px;
+      min-height: 40px;
+    }
+
+    .audit-clean-cell:hover {
+      background-color: var(--canvas-subtle);
+    }
+
+    .sheet-table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+    }
+
+    .sheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .sheet-table th {
+      text-align: left;
+      padding: 10px 12px;
+      background-color: var(--canvas-subtle);
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .sheet-table td {
+      padding: 8px 10px;
+      border-top: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    .inline-fix-bar {
+      display: none;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--domain-sky-bg);
+      color: var(--domain-sky-ink);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      animation: viewReveal 200ms var(--ease-out-quart);
+    }
+
+    .inline-fix-bar.is-open {
+      display: flex;
+    }
+
+    .inline-fix-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .inline-fix-options {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fix-action-btn {
+      min-height: 40px;
+      padding: 8px 14px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background-color: var(--cta-primary);
+      color: var(--ink-inverse);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .fix-action-btn:hover {
+      background-color: var(--cta-primary-hover);
+    }
+
+    .audit-meter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-body);
+    }
+
+    /* ========================================================================
+       BEAT 5: SUSI CELEBRATION (^ ^) SHINE SCREEN
+       ======================================================================== */
+    .celebrate-stage {
+      display: none;
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background: var(--hero-gradient);
+      padding: 36px 40px;
+      box-shadow: var(--shadow-card);
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+      grid-template-columns: minmax(0, 1.25fr) 260px;
+      gap: 28px;
+      align-items: end;
+    }
+
+    .celebrate-stage.is-active {
+      display: grid;
+      animation: viewReveal 320ms var(--ease-out-quart);
+    }
+
+    .celebrate-copy {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .celebrate-kicker {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--domain-meadow-ink);
+    }
+
+    .celebrate-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+    }
+
+    .celebrate-lead {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink-body);
+      max-width: 48ch;
+    }
+
+    .reward-unlock-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .unlock-tile {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .unlock-tile--meadow {
+      background-color: var(--domain-meadow-bg);
+      color: var(--domain-meadow-ink);
+    }
+
+    .unlock-tile--gold {
+      background-color: var(--domain-gold-bg);
+      color: var(--domain-gold-ink);
+    }
+
+    .unlock-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: inherit;
+    }
+
+    .unlock-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .celebrate-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .celebrate-susi-wrap {
+      position: relative;
+      z-index: 2;
+      align-self: end;
+      margin-bottom: -36px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .celebrate-glow {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254, 248, 226, 0.95) 0%, rgba(254, 248, 226, 0) 70%);
+      top: 10px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .celebrate-susi-wrap img {
+      position: relative;
+      z-index: 1;
+      width: 238px;
+    }
+
+    /* ========================================================================
+       SIMPLE MODAL (Reminder Settings FR-08 / Preview Drawer)
+       ======================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(11, 37, 69, 0.36);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-popover);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .modal-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-body);
+    }
+
+    .channel-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .channel-btn {
+      min-height: 44px;
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background-color: var(--canvas);
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .channel-btn.is-active {
+      border-color: var(--domain-sky-solid);
+      background-color: var(--domain-sky-bg);
+      color: var(--domain-sky-ink);
+    }
+
+    .toast-banner {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background-color: var(--ink-primary);
+      color: var(--ink-inverse);
+      padding: 12px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: var(--shadow-popover);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms var(--ease-out-quart);
+      z-index: 70;
+    }
+
+    .toast-banner.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ========================================================================
+       RESPONSIVE BREAKPOINTS (1024px & 390x844 Mobile First-Class)
+       ======================================================================== */
+    @media (max-width: 1120px) {
+      .hub-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hub-aside {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .mastery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .badge-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .vault-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lab-stage-card {
+        order: -1;
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 840px) {
+      .desktop-rail {
+        display: none;
+      }
+
+      .mobile-topbar {
+        display: flex;
+      }
+
+      .mobile-bottomnav {
+        display: grid;
+      }
+
+      .s1-main {
+        padding: 16px 16px 86px;
+      }
+
+      .hub-grid {
+        gap: 20px;
+      }
+
+      .hub-aside {
+        grid-template-columns: 1fr;
+      }
+
+      .sunlit-hero {
+        grid-template-columns: minmax(0, 1fr) 114px;
+        padding: 20px 18px 18px;
+        min-height: 206px;
+        gap: 8px;
+      }
+
+      .hero-title {
+        font-size: 23px;
+      }
+
+      .hero-sub {
+        font-size: 14.5px;
+      }
+
+      .hero-mascot-stage {
+        margin-bottom: -18px;
+      }
+
+      .hero-mascot-btn {
+        width: 112px;
+      }
+
+      .hero-speech {
+        display: none;
+      }
+
+      .hero-gonjong {
+        width: 210px;
+      }
+
+      .module-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .module-card {
+        min-height: 138px;
+        padding: 16px 18px;
+      }
+
+      .songket-banner,
+      .teal-banner {
+        grid-template-columns: minmax(0, 1fr) 106px;
+        padding: 20px 18px 18px;
+        gap: 10px;
+      }
+
+      .banner-mascot-wrap {
+        width: 104px;
+        margin-bottom: -18px;
+      }
+
+      .opd-row-head {
+        display: none;
+      }
+
+      .opd-row {
+        grid-template-columns: 28px minmax(0, 1fr) 54px;
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .opd-col-hide-sm {
+        display: none;
+      }
+
+      .mastery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .badge-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .vault-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      /* Mobile Concept Lab: Prompt -> Visual Stage Above The Fold -> Mascot -> CTA */
+      .lab-header {
+        height: 52px;
+        padding: 0 12px;
+        gap: 10px;
+      }
+
+      .lab-back span:last-child {
+        display: none;
+      }
+
+      .lab-body {
+        padding: 12px 14px 24px;
+        justify-content: flex-start;
+      }
+
+      .lab-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .lab-guide-col {
+        display: contents;
+      }
+
+      .lab-prompt-block {
+        order: 1;
+        gap: 4px;
+      }
+
+      .lab-stage-card {
+        order: 2;
+        padding: 14px;
+        border-radius: var(--radius-lg);
+        gap: 12px;
+        min-height: auto;
+      }
+
+      .companion-dock {
+        order: 3;
+        grid-template-columns: 74px minmax(0, 1fr);
+        min-height: 90px;
+        padding: 8px 14px 0;
+        gap: 10px;
+      }
+
+      .lab-cta-row {
+        order: 4;
+        padding-top: 2px;
+      }
+
+      .lab-beat-title {
+        font-size: 19px;
+      }
+
+      .lab-beat-inst {
+        font-size: 13.5px;
+      }
+
+      .param-controls {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .lens-dock {
+        gap: 8px;
+      }
+
+      .lens-btn {
+        font-size: 13px;
+        padding: 8px 6px;
+      }
+
+      .companion-avatar-wrap {
+        width: 74px;
+      }
+
+      .companion-bubble {
+        padding-bottom: 10px;
+      }
+
+      .companion-text {
+        font-size: 13px;
+      }
+
+      .sheet-table th,
+      .sheet-table td {
+        padding: 7px 6px;
+        font-size: 12.5px;
+      }
+
+      .audit-target,
+      .audit-clean-cell {
+        font-size: 12.5px;
+        padding: 6px 8px;
+        min-height: 36px;
+      }
+
+      .celebrate-stage {
+        grid-template-columns: 1fr;
+        padding: 24px 18px 20px;
+      }
+
+      .reward-unlock-row {
+        grid-template-columns: 1fr;
+      }
+
+      .celebrate-susi-wrap {
+        margin-bottom: -20px;
+      }
+
+      .celebrate-susi-wrap img {
+        width: 170px;
+      }
+
+      .toast-banner {
+        bottom: 78px;
+        max-width: calc(100vw - 32px);
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile Top Header -->
+  <header class="mobile-topbar">
+    <div class="mobile-brand">
+      <img src="../../../public/brand/logo-pintar-stat.svg" alt="Logo PINTAR-STAT" width="28" height="28" />
+      <span class="mobile-brand-name">PINTAR<span>-STAT</span></span>
+    </div>
+    <span class="mobile-rhythm tabular-nums" id="mob-rhythm-pill">2 / 3 hari</span>
+  </header>
+
+  <div class="app-shell">
+    <!-- Desktop Left Navigation Rail -->
+    <aside class="desktop-rail" aria-label="Navigasi utama">
+      <div>
+        <div class="rail-brand">
+          <img src="../../../public/brand/logo-pintar-stat-wordmark.svg" alt="PINTAR-STAT BPS Kabupaten Solok Selatan" width="200" height="40" />
+        </div>
+        <nav class="rail-nav">
+          <button class="nav-btn is-active" data-nav="beranda" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10.5 12 3l9 7.5" />
+              <path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5" />
+            </svg>
+            <span>Beranda</span>
+          </button>
+          <button class="nav-btn" data-nav="peringkat" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="12" width="4.5" height="9" rx="1.5" />
+              <rect x="9.75" y="7" width="4.5" height="14" rx="1.5" />
+              <rect x="16.5" y="3" width="4.5" height="18" rx="1.5" />
+            </svg>
+            <span>Peringkat OPD</span>
+          </button>
+          <button class="nav-btn" data-nav="pencapaian" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="9" r="5.5" />
+              <path d="M8.5 13.8 7 21l5-2.6L17 21l-1.5-7.2" />
+            </svg>
+            <span>Pencapaian</span>
+          </button>
+          <button class="nav-btn" data-nav="utilitas" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="3" />
+              <path d="m8.5 12 2.3 2.3 4.7-4.8" />
+            </svg>
+            <span>Utilitas</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="rail-footer">
+        <div class="user-chip">
+          <div class="user-avatar" aria-hidden="true">RS</div>
+          <div class="user-meta">
+            <div class="user-name">Rina Sari</div>
+            <div class="user-opd">Dinas Kesehatan</div>
+          </div>
+        </div>
+        <button class="reminder-trigger" id="open-reminder-btn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span>Atur pengingat lembut</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         S1 WORKSPACE (4 Progressive-Disclosure Views)
+         ====================================================================== -->
+    <main class="s1-main">
+      <div class="s1-container">
+
+        <!-- VIEW 1: BERANDA STUDIO HUB -->
+        <section class="s1-view is-active" id="view-beranda" aria-label="Beranda Studio Hub">
+          <div class="hub-grid">
+            <div class="hub-primary">
+              <!-- Sunlit Hero Banner (Proportional Adaptation of banner.jpeg) -->
+              <article class="sunlit-hero">
+                <svg class="hero-gonjong" viewBox="0 0 360 150" fill="currentColor" aria-hidden="true">
+                  <path d="M12 148 Q56 128 74 42 Q88 106 138 122 Q166 106 184 18 Q202 106 238 120 Q278 102 296 46 Q314 126 354 148 Z" />
+                  <path d="M48 148 L48 122 L318 122 L318 148 Z" opacity="0.65" />
+                </svg>
+
+                <div class="hero-copy">
+                  <div class="hero-greeting">Halo, Rina · Dinas Kesehatan</div>
+                  <h1 class="hero-title" id="hero-title-text">Lanjutkan 4 menit hari ini</h1>
+                  <p class="hero-sub" id="hero-sub-text">Metadata Variabel agar tabel OPD langsung rapi tanpa revisi.</p>
+                  <div class="hero-actions">
+                    <button class="btn-primary" id="start-lab-btn" type="button">
+                      <span id="hero-cta-label">Lanjutkan · 4 mnt</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                  <div class="hero-progress-wrap">
+                    <div class="hero-progress-meta tabular-nums">
+                      <span id="hero-progress-label">Progres belajar</span>
+                      <strong id="hero-progress-pct">42%</strong>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill" id="hero-progress-fill" style="width: 42%;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="hero-mascot-stage">
+                  <div class="hero-speech" id="hero-speech">Siap bereskan tabel 4 menit bareng saya, Rina?</div>
+                  <button class="hero-mascot-btn" id="hero-pandu-btn" type="button" aria-label="Sapa Pandu">
+                    <img class="mascot-img" id="hero-pandu-img" src="../../../public/mascots/pandu-greeting.png" alt="Pandu BPS Solok Selatan menyapa" width="420" height="560" />
+                  </button>
+                </div>
+              </article>
+
+              <!-- 4 Conceptual Domain Cards (Non-Duolingo, Equal-Lightness OKLCH) -->
+              <div>
+                <div class="section-head">
+                  <h2 class="section-title">Studio Konsep Statistik</h2>
+                  <span class="section-meta tabular-nums" id="completed-count-label">1 dari 4 lab tuntas</span>
+                </div>
+
+                <div class="module-grid">
+                  <!-- Card 1: Sky -->
+                  <button class="module-card module-card--sky" type="button" data-open-lab="0">
+                    <div class="module-top">
+                      <span class="domain-squircle domain-squircle--sky" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="11" cy="11" r="7" />
+                          <path d="m20 20-3.5-3.5" />
+                        </svg>
+                      </span>
+                      <span class="module-status-text tabular-nums">Tuntas · 3 mnt</span>
+                    </div>
+                    <div class="module-body">
+                      <h3 class="module-title">Sadar Data &amp; SDI</h3>
+                      <p class="module-desc">Bedakan catatan mentah dan statistik resmi.</p>
+                    </div>
+                    <div class="module-foot">
+                      <div class="module-mini-bar">
+                        <div class="module-mini-fill" style="width: 100%; background-color: var(--domain-sky-solid);"></div>
+                      </div>
+                      <span>Ulas cepat →</span>
+                    </div>
+                  </button>
+
+                  <!-- Card 2: Meadow (Active Focus -> S2 Concept Lab) -->
+                  <button class="module-card module-card--meadow" id="card-metadata" type="button" data-open-lab="0">
+                    <div class="module-top">
+                      <span class="domain-squircle domain-squircle--meadow" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M4 6h16M4 12h10M4 18h7" />
+                          <circle cx="17.5" cy="15.5" r="3" />
+                        </svg>
+                      </span>
+                      <span class="module-status-text tabular-nums" id="card-metadata-status">Sedang jalan · 4 mnt</span>
+                    </div>
+                    <div class="module-body">
+                      <h3 class="module-title">Metadata Statistik Sektoral</h3>
+                      <p class="module-desc">Satu definisi, bebas beda tafsir di rapat.</p>
+                    </div>
+                    <div class="module-foot">
+                      <div class="module-mini-bar">
+                        <div class="module-mini-fill" id="card-metadata-bar" style="width: 65%; background-color: var(--domain-meadow-solid);"></div>
+                      </div>
+                      <span id="card-metadata-cta">Buka Lab →</span>
+                    </div>
+                  </button>
+
+                  <!-- Card 3: Saffron (Jump directly to Red-Pen Audit Beat 4) -->
+                  <button class="module-card module-card--saffron" type="button" data-open-lab="3">
+                    <div class="module-top">
+                      <span class="domain-squircle domain-squircle--saffron" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 3 4 7v5c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V7l-8-4Z" />
+                          <path d="m9 12 2 2 4-4" />
+                        </svg>
+                      </span>
+                      <span class="module-status-text tabular-nums">Siap · 4 mnt</span>
+                    </div>
+                    <div class="module-body">
+                      <h3 class="module-title">Audit Kualitas Tabel</h3>
+                      <p class="module-desc">Cegah salah satuan sebelum kirim Walidata.</p>
+                    </div>
+                    <div class="module-foot">
+                      <div class="module-mini-bar">
+                        <div class="module-mini-fill" style="width: 30%; background-color: var(--domain-saffron-solid);"></div>
+                      </div>
+                      <span>Coba Audit →</span>
+                    </div>
+                  </button>
+
+                  <!-- Card 4: Mint Teal -->
+                  <button class="module-card module-card--teal" type="button" data-nav-jump="utilitas">
+                    <div class="module-top">
+                      <span class="domain-squircle domain-squircle--teal" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="3" y="5" width="7" height="6" rx="1.5" />
+                          <rect x="14" y="13" width="7" height="6" rx="1.5" />
+                          <path d="M10 8h4a2 2 0 0 1 2 2v3" />
+                        </svg>
+                      </span>
+                      <span class="module-status-text tabular-nums">Siap · 5 mnt</span>
+                    </div>
+                    <div class="module-body">
+                      <h3 class="module-title">Alur Kerja Tahan Mutasi</h3>
+                      <p class="module-desc">Dokumentasi ringkas bagi penerus data OPD.</p>
+                    </div>
+                    <div class="module-foot">
+                      <div class="module-mini-bar">
+                        <div class="module-mini-fill" style="width: 15%; background-color: var(--domain-teal-solid);"></div>
+                      </div>
+                      <span>Lihat Panduan →</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Aside (Strictly 2 Calm Blocks - Miller's Law) -->
+            <aside class="hub-aside" aria-label="Ringkasan ritme dan OPD">
+              <!-- Block 1: Flexible Weekly Rhythm -->
+              <section class="surface-panel">
+                <div class="panel-head">
+                  <h2 class="panel-title">Ritme Minggu Ini</h2>
+                  <span class="rhythm-big tabular-nums" id="rhythm-counter">2 / 3</span>
+                </div>
+                <div class="rhythm-days" id="rhythm-days">
+                  <button class="day-pill is-done" type="button" data-day="0" aria-pressed="true">
+                    <span>Sen</span>
+                    <span aria-hidden="true">✓</span>
+                  </button>
+                  <button class="day-pill" type="button" data-day="1" aria-pressed="false">
+                    <span>Sel</span>
+                    <span aria-hidden="true">·</span>
+                  </button>
+                  <button class="day-pill is-done" type="button" data-day="2" aria-pressed="true">
+                    <span>Rab</span>
+                    <span aria-hidden="true">✓</span>
+                  </button>
+                  <button class="day-pill" type="button" data-day="3" aria-pressed="false">
+                    <span>Kam</span>
+                    <span aria-hidden="true">·</span>
+                  </button>
+                  <button class="day-pill" type="button" data-day="4" aria-pressed="false">
+                    <span>Jum</span>
+                    <span aria-hidden="true">·</span>
+                  </button>
+                </div>
+                <p class="rhythm-note" id="rhythm-note">1 sesi lagi membuka Template Metadata.xlsx.</p>
+              </section>
+
+              <!-- Block 2: Normalized OPD Top 3 + Onboarding Mutasi Shortcut -->
+              <section class="surface-panel">
+                <div class="panel-head">
+                  <h2 class="panel-title">OPD Solok Selatan</h2>
+                  <button class="panel-link" type="button" data-nav-jump="peringkat">Lihat semua</button>
+                </div>
+
+                <div class="opd-mini-list">
+                  <div class="opd-mini-row">
+                    <span class="opd-rank-num is-top tabular-nums">1</span>
+                    <div class="opd-mini-info">
+                      <span class="opd-mini-name">Dinas Kesehatan</span>
+                      <div class="opd-mini-bar"><span style="width: 86%; background-color: var(--bps-green);"></span></div>
+                    </div>
+                    <span class="opd-mini-score tabular-nums">86</span>
+                  </div>
+                  <div class="opd-mini-row">
+                    <span class="opd-rank-num tabular-nums">2</span>
+                    <div class="opd-mini-info">
+                      <span class="opd-mini-name">Bappeda</span>
+                      <div class="opd-mini-bar"><span style="width: 81%;"></span></div>
+                    </div>
+                    <span class="opd-mini-score tabular-nums">81</span>
+                  </div>
+                  <div class="opd-mini-row">
+                    <span class="opd-rank-num tabular-nums">3</span>
+                    <div class="opd-mini-info">
+                      <span class="opd-mini-name">Diskominfo</span>
+                      <div class="opd-mini-bar"><span style="width: 78%;"></span></div>
+                    </div>
+                    <span class="opd-mini-score tabular-nums">78</span>
+                  </div>
+                </div>
+
+                <p class="ips-target-line tabular-nums">
+                  <span>Target IPS Daerah</span>
+                  <strong>2,49 → &gt; 2,60</strong>
+                </p>
+
+                <button class="mutation-shortcut" type="button" data-nav-jump="utilitas">
+                  <div>
+                    <div class="mutation-shortcut-title">Baru Mutasi Pegang Data?</div>
+                    <div class="mutation-shortcut-sub">Jalur ringkas 3 sesi + ceklis awal</div>
+                  </div>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW 2: PERINGKAT OPD (Normalized Collective Leaderboard) -->
+        <section class="s1-view" id="view-peringkat" aria-label="Peringkat OPD Solok Selatan">
+          <div class="view-stack">
+            <article class="songket-banner">
+              <div class="songket-strip" id="songket-strip-1" aria-hidden="true"></div>
+              <div>
+                <div class="banner-eyebrow">Apresiasi Kolektif · Triwulan II</div>
+                <h1 class="banner-title">Peringkat Kesiapan OPD</h1>
+                <p class="banner-sub">Skor dihitung dari proporsi ASN aktif agar OPD kecil dan besar bersaing setara.</p>
+              </div>
+              <div class="banner-mascot-wrap">
+                <img class="mascot-img" src="../../../public/mascots/susi-present.png" alt="Susi memaparkan peringkat OPD" width="420" height="560" />
+              </div>
+            </article>
+
+            <div class="opd-table-card">
+              <div class="opd-table-head">
+                <h2 class="section-title">7 OPD Teraktif Solok Selatan</h2>
+                <div class="segmented-switch" role="tablist" aria-label="Periode peringkat">
+                  <button class="seg-btn is-active" type="button" data-period="pekan">Pekan Ini</button>
+                  <button class="seg-btn" type="button" data-period="triwulan">Triwulan II</button>
+                </div>
+              </div>
+
+              <div class="opd-row-head" aria-hidden="true">
+                <span>#</span>
+                <span>Nama OPD</span>
+                <span>Partisipasi ASN</span>
+                <span style="text-align: right;">Domain</span>
+                <span style="text-align: right;">Indeks</span>
+              </div>
+
+              <div class="opd-list" id="opd-leaderboard-rows"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: PENCAPAIAN (Dompet Kredensial bersongket + 5 Domain IPS) -->
+        <section class="s1-view" id="view-pencapaian" aria-label="Dompet Kredensial dan Pencapaian">
+          <div class="view-stack">
+            <article class="songket-banner">
+              <div class="songket-strip" id="songket-strip-2" aria-hidden="true"></div>
+              <div>
+                <div class="banner-eyebrow">Dompet Kredensial · Tersambung ke Warkop BPS</div>
+                <h1 class="banner-title">Bukti Kompetensi Siap Papar</h1>
+                <p class="banner-sub" id="cred-summary-line">1,2 dari 2 JP tercatat otomatis. Setiap badge merangkum keahlian nyata di meja kerja.</p>
+              </div>
+              <div class="banner-mascot-wrap">
+                <img class="mascot-img" id="cred-susi-img" src="../../../public/mascots/susi-welcome.png" alt="Susi mendampingi dompet kredensial" width="420" height="560" />
+              </div>
+            </article>
+
+            <div>
+              <div class="section-head">
+                <h2 class="section-title">Peta 5 Domain IPS Anda</h2>
+                <span class="section-meta tabular-nums" id="ips-ready-meta">Rata-rata 47%</span>
+              </div>
+              <div class="mastery-grid">
+                <div class="mastery-tile mastery-tile--sky">
+                  <span class="mastery-pct tabular-nums">72%</span>
+                  <span class="mastery-name">Satu Data Indonesia</span>
+                </div>
+                <div class="mastery-tile mastery-tile--meadow">
+                  <span class="mastery-pct tabular-nums" id="mastery-metadata-pct">65%</span>
+                  <span class="mastery-name">Metadata &amp; Dokumentasi</span>
+                </div>
+                <div class="mastery-tile mastery-tile--saffron">
+                  <span class="mastery-pct tabular-nums">45%</span>
+                  <span class="mastery-name">Kualitas Data</span>
+                </div>
+                <div class="mastery-tile mastery-tile--teal">
+                  <span class="mastery-pct tabular-nums">30%</span>
+                  <span class="mastery-name">Proses GSBPM</span>
+                </div>
+                <div class="mastery-tile mastery-tile--gold">
+                  <span class="mastery-pct tabular-nums">25%</span>
+                  <span class="mastery-name">Kelembagaan &amp; SSN</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="section-head">
+                <h2 class="section-title">Badge Kompetensi Formal</h2>
+                <span class="section-meta tabular-nums" id="badge-count-meta">1 dari 3 tercapai</span>
+              </div>
+              <div class="badge-grid">
+                <article class="cred-card is-unlocked">
+                  <div class="songket-strip" id="songket-strip-3" aria-hidden="true"></div>
+                  <div>
+                    <h3 class="cred-title">Penjaga Prinsip SDI</h3>
+                    <p class="cred-desc">Mampu membedakan register operasional dan statistik sektoral terstandar.</p>
+                  </div>
+                  <div class="cred-state">Tercapai · Tersinkron ke Warkop</div>
+                </article>
+
+                <article class="cred-card" id="cred-metadata-card">
+                  <div>
+                    <h3 class="cred-title">Kurator Metadata Variabel</h3>
+                    <p class="cred-desc">Mampu menyusun catatan MS-Keg, MS-Var, dan MS-Ind agar tabel tahan mutasi.</p>
+                  </div>
+                  <div class="cred-state" id="cred-metadata-state">Tuntaskan Lab Metadata untuk membuka</div>
+                </article>
+
+                <article class="cred-card">
+                  <div>
+                    <h3 class="cred-title">Auditor Kualitas Tabel OPD</h3>
+                    <p class="cred-desc">Mampu mendeteksi campur satuan dan kode wilayah sebelum kirim ke Walidata.</p>
+                  </div>
+                  <div class="cred-state tabular-nums">Progres 45% · 1 lab lagi</div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: UTILITAS (Reward Vault + Onboarding Mutasi) -->
+        <section class="s1-view" id="view-utilitas" aria-label="Utilitas Kerja dan Onboarding Mutasi">
+          <div class="view-stack">
+            <article class="teal-banner">
+              <div>
+                <div class="banner-eyebrow">Reward Vault &amp; Panduan Kerja</div>
+                <h1 class="banner-title">Alat Bantu Meja Kerja OPD</h1>
+                <p class="banner-sub">Setiap modul yang tuntas langsung membuka template siap pakai besok pagi di kantor.</p>
+              </div>
+              <div class="banner-mascot-wrap">
+                <img class="mascot-img" src="../../../public/mascots/jojo-calm.png" alt="Jojo mendampingi utilitas kerja" width="420" height="560" />
+              </div>
+            </article>
+
+            <div class="vault-layout">
+              <div class="vault-list">
+                <div class="section-head" style="margin-bottom: 2px;">
+                  <h2 class="section-title">Reward Vault</h2>
+                  <span class="section-meta tabular-nums" id="vault-unlocked-meta">2 dari 3 terbuka</span>
+                </div>
+
+                <article class="vault-item">
+                  <div class="vault-info">
+                    <span class="domain-squircle domain-squircle--teal" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11l3 3L22 4" />
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 class="vault-title">Ceklis Review Tabel Pra-Walidata</h3>
+                      <p class="vault-sub">7 poin periksa cepat sebelum berkas CSV dikirim ke Diskominfo.</p>
+                    </div>
+                  </div>
+                  <button class="btn-secondary" type="button" data-toast="Ceklis Pra-Walidata.pdf siap disimpan.">Unduh</button>
+                </article>
+
+                <article class="vault-item" id="vault-metadata-item">
+                  <div class="vault-info">
+                    <span class="domain-squircle domain-squircle--meadow" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <path d="M3 10h18M9 4v16" />
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 class="vault-title">Template Ringkas MS-Keg &amp; MS-Var.xlsx</h3>
+                      <p class="vault-sub" id="vault-metadata-sub">Tuntaskan 1 lab Metadata untuk langsung membuka berkas Excel ini.</p>
+                    </div>
+                  </div>
+                  <button class="btn-secondary" id="vault-metadata-btn" type="button" data-open-lab="0">Buka Lab</button>
+                </article>
+
+                <article class="vault-item">
+                  <div class="vault-info">
+                    <span class="domain-squircle domain-squircle--sky" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <path d="M8 2v4M16 2v4M3 10h18" />
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 class="vault-title">Tiket Klinik Konsultasi 15 Mnt BPS</h3>
+                      <p class="vault-sub">Diskusi cepat tabel sektoral bersama Coach BPS Solok Selatan.</p>
+                    </div>
+                  </div>
+                  <button class="btn-secondary" type="button" data-toast="Permintaan jadwal klinik 15 menit dicatat untuk Coach BPS.">Ajukan</button>
+                </article>
+              </div>
+
+              <!-- Onboarding Mutasi Panel (P3 Endowed Progress) -->
+              <section class="surface-panel">
+                <div class="panel-head">
+                  <h2 class="panel-title">Jalur Onboarding Mutasi</h2>
+                  <span class="section-meta tabular-nums" id="onb-pct-label">33%</span>
+                </div>
+                <p class="rhythm-note">Khusus ASN yang baru memegang data OPD. Mulai dari fondasi yang sudah Anda miliki.</p>
+                <div class="progress-track" style="background-color: var(--canvas-subtle);">
+                  <div class="progress-fill is-complete" id="onb-progress-bar" style="width: 33%;"></div>
+                </div>
+                <div class="onboarding-steps" id="onboarding-steps">
+                  <button class="onb-step is-checked" type="button" data-onb="0">
+                    <span class="onb-box" aria-hidden="true">✓</span>
+                    <span>Peran pengelola data OPD tercatat (kredit awal)</span>
+                  </button>
+                  <button class="onb-step" type="button" data-onb="1">
+                    <span class="onb-box" aria-hidden="true"></span>
+                    <span>Kenali 3 catatan metadata di Concept Lab (4 mnt)</span>
+                  </button>
+                  <button class="onb-step" type="button" data-onb="2">
+                    <span class="onb-box" aria-hidden="true"></span>
+                    <span>Simpan ceklis review tabel sebelum rapat bidang</span>
+                  </button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Tab Bar (4 Tabs, >= 48px Touch Target) -->
+  <nav class="mobile-bottomnav" aria-label="Navigasi bawah">
+    <button class="mob-tab is-active" data-nav="beranda" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5" />
+        <path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5" />
+      </svg>
+      <span>Beranda</span>
+    </button>
+    <button class="mob-tab" data-nav="peringkat" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="12" width="4.5" height="9" rx="1.5" />
+        <rect x="9.75" y="7" width="4.5" height="14" rx="1.5" />
+        <rect x="16.5" y="3" width="4.5" height="18" rx="1.5" />
+      </svg>
+      <span>Peringkat</span>
+    </button>
+    <button class="mob-tab" data-nav="pencapaian" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="9" r="5.5" />
+        <path d="M8.5 13.8 7 21l5-2.6L17 21l-1.5-7.2" />
+      </svg>
+      <span>Pencapaian</span>
+    </button>
+    <button class="mob-tab" data-nav="utilitas" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="4" width="16" height="16" rx="3" />
+        <path d="m8.5 12 2.3 2.3 4.7-4.8" />
+      </svg>
+      <span>Utilitas</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================================
+       S2 CONCEPT LAB (FOCUS MODE - 4 KETUKAN VISUAL + SUSI CELEBRATION)
+       ======================================================================== -->
+  <div class="lab-screen" id="lab-screen" aria-label="Concept Lab Metadata Statistik Sektoral">
+    <header class="lab-header">
+      <button class="lab-back" id="exit-lab-btn" type="button">
+        <span aria-hidden="true">←</span>
+        <span>Beranda</span>
+      </button>
+
+      <div class="lab-progress-group">
+        <div class="lab-segments" id="lab-segments">
+          <button class="lab-seg is-current" type="button" data-beat="0" aria-label="Ketukan 1"><span></span></button>
+          <button class="lab-seg" type="button" data-beat="1" aria-label="Ketukan 2"><span></span></button>
+          <button class="lab-seg" type="button" data-beat="2" aria-label="Ketukan 3"><span></span></button>
+          <button class="lab-seg" type="button" data-beat="3" aria-label="Ketukan 4"><span></span></button>
+        </div>
+        <span class="lab-step-count tabular-nums" id="lab-step-count">1 / 4</span>
+      </div>
+
+      <button class="lab-hint-btn" id="lab-hint-btn" type="button">Petunjuk</button>
+    </header>
+
+    <div class="lab-body">
+      <!-- Active 4-Beat Interactive Lab Grid -->
+      <div class="lab-grid" id="lab-grid">
+        <!-- Left Guide Column (36% Desktop) -->
+        <div class="lab-guide-col">
+          <div class="lab-prompt-block">
+            <div class="lab-topic-label">Metadata Statistik Sektoral</div>
+            <h1 class="lab-beat-title" id="lab-beat-title">Angka siapa yang benar?</h1>
+            <p class="lab-beat-inst" id="lab-beat-inst">Ketuk 3 lensa di samping untuk menjernihkan angka laporan ini.</p>
+            <div class="lab-hint-box" id="lab-hint-box"></div>
+          </div>
+
+          <!-- Living Mascot Companion Dock -->
+          <div class="companion-dock companion-dock--sky" id="companion-dock">
+            <div class="companion-avatar-wrap">
+              <img class="mascot-img" id="companion-img" src="../../../public/mascots/pandu-curious.png" alt="Pandu mendampingi sesi" width="420" height="560" />
+            </div>
+            <div class="companion-bubble">
+              <div class="companion-name" id="companion-name">Pandu</div>
+              <p class="companion-text" id="companion-text">Angka 1.420 ini belum punya satuan. Ketuk lensa di atas, lihat bedanya!</p>
+            </div>
+          </div>
+
+          <div class="lab-cta-row">
+            <span class="lab-status-inline" id="lab-status-inline">Aktifkan lensa untuk melanjutkan</span>
+            <button class="btn-primary" id="lab-next-btn" type="button" disabled>
+              <span id="lab-next-label">Lanjut</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Visual Interactive Stage (64% Desktop, Above-The-Fold on Mobile) -->
+        <section class="lab-stage-card" id="lab-stage-card" aria-live="polite">
+          <!-- Rendered dynamically per beat (0..3) -->
+        </section>
+      </div>
+
+      <!-- Beat 5: Susi Celebration (^ ^) Shine Screen -->
+      <section class="celebrate-stage" id="celebrate-stage" aria-label="Selebrasi selesai lab">
+        <svg class="hero-gonjong" viewBox="0 0 360 150" fill="currentColor" aria-hidden="true">
+          <path d="M12 148 Q56 128 74 42 Q88 106 138 122 Q166 106 184 18 Q202 106 238 120 Q278 102 296 46 Q314 126 354 148 Z" />
+          <path d="M48 148 L48 122 L318 122 L318 148 Z" opacity="0.65" />
+        </svg>
+
+        <div class="celebrate-copy">
+          <div class="celebrate-kicker">Sesi Tuntas · 4 Menit</div>
+          <h1 class="celebrate-title">Tabel siap dipaparkan tanpa revisi</h1>
+          <p class="celebrate-lead">Anda menguasai MS-Keg, MS-Var, dan MS-Ind untuk mencegah beda tafsir di rapat OPD.</p>
+
+          <div class="reward-unlock-row">
+            <div class="unlock-tile unlock-tile--meadow">
+              <span class="unlock-kicker">Domain Metadata IPS</span>
+              <span class="unlock-val tabular-nums">65% → 100%</span>
+            </div>
+            <div class="unlock-tile unlock-tile--gold">
+              <span class="unlock-kicker">Reward Vault Terbuka</span>
+              <span class="unlock-val">Template MS-Keg &amp; MS-Var.xlsx</span>
+            </div>
+          </div>
+
+          <div class="celebrate-actions">
+            <button class="btn-primary" id="celebrate-vault-btn" type="button">
+              <span>Ambil Template di Utilitas</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button class="btn-secondary" id="celebrate-home-btn" type="button">Kembali ke Beranda</button>
+          </div>
+        </div>
+
+        <div class="celebrate-susi-wrap">
+          <div class="celebrate-glow" aria-hidden="true"></div>
+          <img class="mascot-img is-pop" src="../../../public/mascots/susi-celebrate.png" alt="Susi tersenyum merayakan keberhasilan" width="420" height="560" />
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Reminder Modal (FR-08 Progressive Disclosure) -->
+  <div class="modal-backdrop" id="reminder-modal" role="dialog" aria-modal="true" aria-labelledby="reminder-modal-title">
+    <div class="modal-card">
+      <h2 class="modal-title" id="reminder-modal-title">Pengingat Lembut Mingguan</h2>
+      <p class="modal-desc">Pilih kanal pengingat singkat maksimal 2 kali sepekan, sesuai ritme kerja Anda.</p>
+      <div class="channel-row" id="channel-row">
+        <button class="channel-btn is-active" type="button" data-channel="WhatsApp">WhatsApp</button>
+        <button class="channel-btn" type="button" data-channel="Email">Email</button>
+        <button class="channel-btn" type="button" data-channel="Nonaktif">Nonaktif</button>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button class="btn-secondary" id="close-reminder-btn" type="button">Tutup</button>
+        <button class="btn-primary" id="save-reminder-btn" type="button">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const MASCOT_BASE = '../../../public/mascots/';
+
+      /* Preload all active mascot poses so live expression swaps are instant (0ms) */
+      [
+        'pandu-greeting.png', 'pandu-curious.png', 'pandu-point.png', 'pandu-alert.png',
+        'jojo-calm.png', 'jojo-focus.png', 'jojo-guidance.png', 'jojo-celebrate.png',
+        'susi-welcome.png', 'susi-present.png', 'susi-celebrate.png',
+      ].forEach((file) => {
+        const pre = new Image();
+        pre.src = MASCOT_BASE + file;
+      });
+
+      /* Geometric Songket Hairline Data URI (Gold #8D6200 / #D99B00) */
+      const songketSvg = encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="11" viewBox="0 0 48 11" fill="none">' +
+        '<path d="M0 5.5L6 1L12 5.5L6 10Z M24 5.5L30 1L36 5.5L30 10Z" fill="#8D6200"/>' +
+        '<path d="M12 5.5L18 2L24 5.5L18 9Z M36 5.5L42 2L48 5.5L42 9Z" fill="#D99B00"/>' +
+        '</svg>'
+      );
+      document.querySelectorAll('.songket-strip').forEach((el) => {
+        el.style.backgroundImage = `url("data:image/svg+xml,${songketSvg}")`;
+      });
+
+      /* ======================================================================
+         APP STATE
+         ====================================================================== */
+      const state = {
+        activeNav: 'beranda',
+        labCompleted: false,
+        rhythmDays: [true, false, true, false, false],
+        opdPeriod: 'pekan',
+        onbChecks: [true, false, false],
+        reminderChannel: 'WhatsApp',
+        beat: 0,
+        /* Beat 1: X-Ray Lens */
+        lenses: { satuan: false, periode: false, sumber: false },
+        /* Beat 2: 7-Kecamatan Live Chart */
+        cutoffIdx: 0,      // 0 = 25 Mar, 1 = 28 Mar, 2 = 31 Mar (target)
+        scopeMode: 'ktp',  // 'ktp' vs 'semua' (target)
+        defMode: 'ulang',  // 'ulang' vs 'unik' (target)
+        /* Beat 3: Inline Concept Pins */
+        pins: { keg: false, var: false, ind: false },
+        /* Beat 4: Red-Pen Audit */
+        auditFixes: { periode: false, satuan: false, kode: false },
+        activeAuditId: null,
+      };
+
+      const OPD_DATA = {
+        pekan: [
+          { name: 'Dinas Kesehatan', note: 'OPD Anda · 17/20 ASN aktif', pct: 85, domain: '4/5', score: 86, mine: true },
+          { name: 'Bappeda', note: '13/16 ASN aktif', pct: 81, domain: '4/5', score: 81, mine: false },
+          { name: 'Diskominfo', note: '11/14 ASN aktif', pct: 79, domain: '3/5', score: 78, mine: false },
+          { name: 'Dinas PUPR', note: '13/18 ASN aktif', pct: 72, domain: '3/5', score: 74, mine: false },
+          { name: 'Dinas Pertanian', note: '10/15 ASN aktif', pct: 67, domain: '3/5', score: 69, mine: false },
+          { name: 'Dinas Pendidikan', note: '14/22 ASN aktif', pct: 64, domain: '2/5', score: 65, mine: false },
+          { name: 'Dinas Dukcapil', note: '7/12 ASN aktif', pct: 58, domain: '2/5', score: 61, mine: false },
+        ],
+        triwulan: [
+          { name: 'Bappeda', note: '15/16 ASN aktif', pct: 94, domain: '5/5', score: 91, mine: false },
+          { name: 'Dinas Kesehatan', note: 'OPD Anda · 18/20 ASN aktif', pct: 90, domain: '4/5', score: 89, mine: true },
+          { name: 'Diskominfo', note: '12/14 ASN aktif', pct: 86, domain: '4/5', score: 85, mine: false },
+          { name: 'Dinas PUPR', note: '14/18 ASN aktif', pct: 78, domain: '4/5', score: 79, mine: false },
+          { name: 'Dinas Pendidikan', note: '17/22 ASN aktif', pct: 77, domain: '3/5', score: 76, mine: false },
+          { name: 'Dinas Pertanian', note: '11/15 ASN aktif', pct: 73, domain: '3/5', score: 72, mine: false },
+          { name: 'Dinas Dukcapil', note: '8/12 ASN aktif', pct: 67, domain: '3/5', score: 68, mine: false },
+        ],
+      };
+
+      /* 7 Real Kecamatan in Kabupaten Solok Selatan */
+      const KECAMATAN_7 = [
+        { short: 'Sangir', full: 'Sangir', target: 310 },
+        { short: 'S. Jujuan', full: 'Sangir Jujuan', target: 165 },
+        { short: 'S. B. Hari', full: 'Sangir Batang Hari', target: 190 },
+        { short: 'S. B. Janggo', full: 'Sangir Balai Janggo', target: 175 },
+        { short: 'Sungai Pagu', full: 'Sungai Pagu', target: 255 },
+        { short: 'Pauh Duo', full: 'Pauh Duo', target: 145 },
+        { short: 'KPGD', full: 'Koto Parik Gadang Diateh', target: 180 },
+      ];
+
+      /* ======================================================================
+         TOAST UTILITY
+         ====================================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast-banner');
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('is-show'), 2600);
+      }
+
+      /* ======================================================================
+         S1 NAVIGATION & DYNAMIC RENDERS
+         ====================================================================== */
+      function switchNav(target) {
+        state.activeNav = target;
+        document.body.classList.remove('mode-lab');
+        document.querySelectorAll('.s1-view').forEach((v) => {
+          v.classList.toggle('is-active', v.id === `view-${target}`);
+        });
+        document.querySelectorAll('[data-nav]').forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.nav === target);
+        });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.addEventListener('click', () => switchNav(btn.dataset.nav));
+      });
+
+      document.querySelectorAll('[data-nav-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => switchNav(btn.dataset.navJump));
+      });
+
+      function renderOpdLeaderboard() {
+        const list = OPD_DATA[state.opdPeriod];
+        const container = document.getElementById('opd-leaderboard-rows');
+        container.innerHTML = list.map((row, i) => `
+          <div class="opd-row ${row.mine ? 'is-mine' : ''}">
+            <span class="opd-rank-num ${i === 0 ? 'is-top' : ''} tabular-nums">${i + 1}</span>
+            <div class="opd-name-wrap">
+              <div class="opd-row-name">${row.name}</div>
+              <div class="opd-row-note">${row.note}</div>
+            </div>
+            <div class="opd-col-hide-sm">
+              <div class="opd-mini-bar" style="height: 8px;">
+                <span style="width: ${row.pct}%; background-color: ${row.mine ? 'var(--bps-green)' : 'var(--bps-blue)'};"></span>
+              </div>
+            </div>
+            <div class="opd-metric-right opd-col-hide-sm tabular-nums">${row.domain}</div>
+            <div class="opd-metric-right tabular-nums">${row.score}</div>
+          </div>
+        `).join('');
+      }
+
+      document.querySelectorAll('[data-period]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.opdPeriod = btn.dataset.period;
+          document.querySelectorAll('[data-period]').forEach((b) => b.classList.toggle('is-active', b === btn));
+          renderOpdLeaderboard();
+        });
+      });
+
+      /* Rhythm Days Toggle (Non-Punitive) */
+      function renderRhythm() {
+        const count = state.rhythmDays.filter(Boolean).length;
+        document.getElementById('rhythm-counter').textContent = `${count} / 3`;
+        document.getElementById('mob-rhythm-pill').textContent = `${count} / 3 hari`;
+        const noteEl = document.getElementById('rhythm-note');
+        if (count >= 3) {
+          noteEl.textContent = 'Target pekan ini tercapai! Ritme belajar OPD terjaga.';
+        } else {
+          const left = 3 - count;
+          noteEl.textContent = `${left} sesi lagi membuka Template Metadata.xlsx.`;
+        }
+        document.querySelectorAll('#rhythm-days .day-pill').forEach((btn) => {
+          const idx = Number(btn.dataset.day);
+          const done = state.rhythmDays[idx];
+          btn.classList.toggle('is-done', done);
+          btn.setAttribute('aria-pressed', String(done));
+          btn.lastElementChild.textContent = done ? '✓' : '·';
+        });
+      }
+
+      document.querySelectorAll('#rhythm-days .day-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.day);
+          state.rhythmDays[idx] = !state.rhythmDays[idx];
+          renderRhythm();
+        });
+      });
+
+      /* Onboarding Mutasi Steps */
+      function renderOnboarding() {
+        const done = state.onbChecks.filter(Boolean).length;
+        const pct = Math.round((done / state.onbChecks.length) * 100);
+        document.getElementById('onb-pct-label').textContent = `${pct}%`;
+        document.getElementById('onb-progress-bar').style.width = `${pct}%`;
+        document.querySelectorAll('#onboarding-steps .onb-step').forEach((btn) => {
+          const idx = Number(btn.dataset.onb);
+          const checked = state.onbChecks[idx];
+          btn.classList.toggle('is-checked', checked);
+          btn.querySelector('.onb-box').textContent = checked ? '✓' : '';
+        });
+      }
+
+      document.querySelectorAll('#onboarding-steps .onb-step').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.onb);
+          state.onbChecks[idx] = !state.onbChecks[idx];
+          renderOnboarding();
+        });
+      });
+
+      /* Hero Pandu Living Interaction */
+      const heroPanduBtn = document.getElementById('hero-pandu-btn');
+      const heroPanduImg = document.getElementById('hero-pandu-img');
+      const heroSpeech = document.getElementById('hero-speech');
+      let speechTimer = null;
+      const panduLines = [
+        'Siap bereskan tabel 4 menit bareng saya, Rina?',
+        'Ketuk tombol biru di kiri, grafik langsung bisa digeser!',
+        'Satu modul lagi, Template Metadata.xlsx langsung terbuka.',
+      ];
+      let panduLineIdx = 0;
+
+      heroPanduBtn.addEventListener('click', () => {
+        panduLineIdx = (panduLineIdx + 1) % panduLines.length;
+        heroSpeech.textContent = panduLines[panduLineIdx];
+        heroSpeech.classList.add('is-open');
+        heroPanduImg.src = MASCOT_BASE + (panduLineIdx % 2 === 1 ? 'pandu-point.png' : 'pandu-greeting.png');
+        heroPanduImg.classList.remove('is-pop');
+        void heroPanduImg.offsetWidth;
+        heroPanduImg.classList.add('is-pop');
+        clearTimeout(speechTimer);
+        speechTimer = setTimeout(() => {
+          heroSpeech.classList.remove('is-open');
+          heroPanduImg.src = MASCOT_BASE + 'pandu-greeting.png';
+        }, 3200);
+      });
+
+      /* Toast buttons */
+      document.querySelectorAll('[data-toast]').forEach((btn) => {
+        btn.addEventListener('click', () => showToast(btn.dataset.toast));
+      });
+
+      /* Reminder Modal */
+      const reminderModal = document.getElementById('reminder-modal');
+      document.getElementById('open-reminder-btn').addEventListener('click', () => {
+        reminderModal.classList.add('is-open');
+      });
+      document.getElementById('close-reminder-btn').addEventListener('click', () => {
+        reminderModal.classList.remove('is-open');
+      });
+      reminderModal.addEventListener('click', (e) => {
+        if (e.target === reminderModal) reminderModal.classList.remove('is-open');
+      });
+      document.querySelectorAll('#channel-row .channel-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.reminderChannel = btn.dataset.channel;
+          document.querySelectorAll('#channel-row .channel-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+        });
+      });
+      document.getElementById('save-reminder-btn').addEventListener('click', () => {
+        reminderModal.classList.remove('is-open');
+        showToast(`Pengingat lembut diatur ke: ${state.reminderChannel}.`);
+      });
+
+      /* ======================================================================
+         S2 CONCEPT LAB ENGINE (4 KETUKAN VISUAL + SUSI CELEBRATE)
+         ====================================================================== */
+      const BEAT_META = [
+        {
+          title: 'Angka siapa yang benar?',
+          inst: 'Ketuk 3 lensa untuk menjernihkan angka laporan ini.',
+          hint: 'Mulai dari lensa Satuan dan Periode untuk memecah angka 1.420 menjadi tren bulanan.',
+          dockClass: 'companion-dock--sky',
+          mascotName: 'Pandu',
+          mascotFile: 'pandu-curious.png',
+          mascotText: 'Angka 1.420 ini belum punya satuan. Ketuk lensa di panggung, lihat bedanya!',
+          nextLabel: 'Lanjut ke Grafik',
+        },
+        {
+          title: 'Mengapa dua bidang beda angka?',
+          inst: 'Geser batas tanggal dan kriteria agar grafik Dinkes sejajar dengan Bappeda.',
+          hint: 'Cocokkan batas tanggal ke 31 Maret, cakupan Semua Layanan, dan hitungan Pasien Unik.',
+          dockClass: 'companion-dock--meadow',
+          mascotName: 'Jojo',
+          mascotFile: 'jojo-focus.png',
+          mascotText: 'Geser parameter di bawah. Perhatikan selisih 7 kecamatan di grafik.',
+          nextLabel: 'Beri Nama Konsep',
+        },
+        {
+          title: 'Beri nama bagian yang baru rapi',
+          inst: 'Ketuk 3 pin pada artefak untuk melihat istilah resmi metadatanya.',
+          hint: 'Ketuk seluruh tombol pin biru (MS-Keg, MS-Var, MS-Ind) untuk membuka catatan ringkasnya.',
+          dockClass: 'companion-dock--gold',
+          mascotName: 'Susi',
+          mascotFile: 'susi-present.png',
+          mascotText: 'Ketuk tiap pin. Tiga catatan ini menjaga data OPD tetap paham walau mutasi.',
+          nextLabel: 'Uji Audit Tabel',
+        },
+        {
+          title: 'Audit cepat tabel Kondisi Jalan',
+          inst: 'Ketuk langsung 3 sel cacat pada tabel PUPR, lalu pilih perbaikannya.',
+          hint: 'Periksa bagian bertanda oranye: periode tajuk, satuan meter pada Sangir Jujuan, dan singkatan KPGD.',
+          dockClass: 'companion-dock--saffron',
+          mascotName: 'Jojo',
+          mascotFile: 'jojo-guidance.png',
+          mascotText: 'Ketuk langsung bagian yang janggal di tabel untuk memperbaikinya di tempat.',
+          nextLabel: 'Selesaikan Lab',
+        },
+      ];
+
+      function setCompanion(name, file, text, dockClass) {
+        const dock = document.getElementById('companion-dock');
+        if (dockClass) {
+          dock.className = `companion-dock ${dockClass}`;
+        }
+        const img = document.getElementById('companion-img');
+        const nextSrc = MASCOT_BASE + file;
+        if (!img.src.endsWith(file)) {
+          img.src = nextSrc;
+          img.classList.remove('is-pop');
+          void img.offsetWidth;
+          img.classList.add('is-pop');
+        }
+        document.getElementById('companion-name').textContent = name;
+        document.getElementById('companion-text').textContent = text;
+      }
+
+      function openLab(beatIndex = 0) {
+        state.beat = beatIndex;
+        document.body.classList.add('mode-lab');
+        document.getElementById('lab-grid').style.display = '';
+        document.getElementById('celebrate-stage').classList.remove('is-active');
+        document.getElementById('lab-hint-box').classList.remove('is-open');
+        renderBeat();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      document.getElementById('start-lab-btn').addEventListener('click', () => openLab(0));
+      document.querySelectorAll('[data-open-lab]').forEach((btn) => {
+        btn.addEventListener('click', () => openLab(Number(btn.dataset.openLab)));
+      });
+
+      document.getElementById('exit-lab-btn').addEventListener('click', () => {
+        document.body.classList.remove('mode-lab');
+        switchNav(state.activeNav);
+      });
+
+      document.getElementById('lab-hint-btn').addEventListener('click', () => {
+        const box = document.getElementById('lab-hint-box');
+        if (state.beat < 4) {
+          box.textContent = BEAT_META[state.beat].hint;
+          box.classList.toggle('is-open');
+        }
+      });
+
+      document.querySelectorAll('#lab-segments .lab-seg').forEach((seg) => {
+        seg.addEventListener('click', () => {
+          const b = Number(seg.dataset.beat);
+          state.beat = b;
+          document.getElementById('lab-grid').style.display = '';
+          document.getElementById('celebrate-stage').classList.remove('is-active');
+          document.getElementById('lab-hint-box').classList.remove('is-open');
+          renderBeat();
+        });
+      });
+
+      function updateHeaderProgress() {
+        const segs = document.querySelectorAll('#lab-segments .lab-seg');
+        segs.forEach((seg, idx) => {
+          seg.classList.toggle('is-done', idx < state.beat || state.beat === 4);
+          seg.classList.toggle('is-current', idx === state.beat);
+        });
+        document.getElementById('lab-step-count').textContent = state.beat < 4 ? `${state.beat + 1} / 4` : 'Selesai';
+        document.getElementById('lab-hint-btn').style.visibility = state.beat < 4 ? 'visible' : 'hidden';
+      }
+
+      function renderBeat() {
+        updateHeaderProgress();
+        if (state.beat >= 4) {
+          showCelebration();
+          return;
+        }
+        const meta = BEAT_META[state.beat];
+        document.getElementById('lab-beat-title').textContent = meta.title;
+        document.getElementById('lab-beat-inst').textContent = meta.inst;
+        document.getElementById('lab-next-label').textContent = meta.nextLabel;
+        document.getElementById('lab-hint-box').classList.remove('is-open');
+        setCompanion(meta.mascotName, meta.mascotFile, meta.mascotText, meta.dockClass);
+
+        if (state.beat === 0) renderBeat1Xray();
+        else if (state.beat === 1) renderBeat2SliderChart();
+        else if (state.beat === 2) renderBeat3Annotations();
+        else if (state.beat === 3) renderBeat4Audit();
+      }
+
+      /* ----------------------------------------------------------------------
+         BEAT 1: LIVE X-RAY LENS (Trigger Visual)
+         ---------------------------------------------------------------------- */
+      function renderBeat1Xray() {
+        const stage = document.getElementById('lab-stage-card');
+        const { satuan, periode, sumber } = state.lenses;
+        const activeCount = [satuan, periode, sumber].filter(Boolean).length;
+        const clearAll = activeCount === 3;
+
+        /* Heights adapt live when periode lens splits total into 3 months */
+        const bars = periode
+          ? [
+              { label: 'Jan 2026', val: 440, h: 102, color: 'var(--bps-blue)' },
+              { label: 'Feb 2026', val: 465, h: 112, color: 'var(--bps-blue)' },
+              { label: 'Mar 2026', val: 515, h: 132, color: 'var(--bps-green)' },
+            ]
+          : [
+              { label: '?', val: 1420, h: 124, color: '#94B8D8' },
+              { label: '?', val: null, h: 72, color: '#C8DDF0' },
+              { label: '?', val: null, h: 94, color: '#C8DDF0' },
+            ];
+
+        const unitText = satuan ? 'kunjungan balita (orang)' : 'satuan belum jelas';
+        const sourceText = sumber
+          ? 'Sumber: Register 7 Puskesmas · Dinkes Solok Selatan'
+          : 'Sumber & cakupan belum tercatat';
+
+        stage.innerHTML = `
+          <div class="xray-artifact ${clearAll ? 'is-clear' : ''}">
+            <div class="xray-top">
+              <div>
+                <div class="xray-number-wrap">
+                  <span class="xray-big-num tabular-nums">1.420</span>
+                  <span class="xray-unit-tag ${satuan ? 'is-revealed' : ''}">${unitText}</span>
+                </div>
+              </div>
+              <div class="xray-source-stamp ${sumber ? 'is-revealed' : ''}">${sourceText}</div>
+            </div>
+
+            <div class="xray-chart-wrap">
+              <svg class="xray-svg" viewBox="0 0 460 176" role="img" aria-label="Grafik laporan kunjungan 1.420">
+                <line x1="44" y1="20" x2="44" y2="146" stroke="#C4D9EC" stroke-width="1.5" />
+                <line x1="44" y1="146" x2="440" y2="146" stroke="#C4D9EC" stroke-width="1.5" />
+                <text x="36" y="28" text-anchor="end" font-size="11.5" font-weight="700" fill="${satuan ? '#005485' : '#8AA1B8'}">${satuan ? '600 org' : '?'}</text>
+                <text x="36" y="88" text-anchor="end" font-size="11.5" font-weight="700" fill="${satuan ? '#005485' : '#8AA1B8'}">${satuan ? '300 org' : '?'}</text>
+                <text x="36" y="148" text-anchor="end" font-size="11.5" font-weight="700" fill="#475D78">0</text>
+                <g class="xray-blur-layer ${!satuan && !periode ? 'is-blur' : ''}">
+                  ${bars.map((b, idx) => {
+                    const x = 92 + idx * 116;
+                    const y = 146 - b.h;
+                    return `
+                      <rect class="xray-bar" x="${x}" y="${y}" width="64" height="${b.h}" rx="10" fill="${b.color}" />
+                      <text x="${x + 32}" y="${y - 8}" text-anchor="middle" font-size="13" font-weight="800" fill="#0B2545" class="tabular-nums">${b.val !== null ? b.val : '?'}</text>
+                      <text x="${x + 32}" y="166" text-anchor="middle" font-size="12.5" font-weight="700" fill="${periode ? '#0B2545' : '#8AA1B8'}">${b.label}</text>
+                    `;
+                  }).join('')}
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="lens-dock" role="group" aria-label="Lensa X-Ray">
+            <button class="lens-btn ${satuan ? 'is-on' : ''}" type="button" data-lens="satuan">
+              <span>${satuan ? '✓' : '◎'}</span>
+              <span>Satuan</span>
+            </button>
+            <button class="lens-btn ${periode ? 'is-on' : ''}" type="button" data-lens="periode">
+              <span>${periode ? '✓' : '◎'}</span>
+              <span>Periode</span>
+            </button>
+            <button class="lens-btn ${sumber ? 'is-on' : ''}" type="button" data-lens="sumber">
+              <span>${sumber ? '✓' : '◎'}</span>
+              <span>Sumber</span>
+            </button>
+          </div>
+        `;
+
+        stage.querySelectorAll('[data-lens]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.dataset.lens;
+            state.lenses[key] = !state.lenses[key];
+            renderBeat1Xray();
+          });
+        });
+
+        const nextBtn = document.getElementById('lab-next-btn');
+        const statusEl = document.getElementById('lab-status-inline');
+        if (clearAll) {
+          setCompanion('Pandu', 'pandu-point.png', 'Nah! Begitu satuan, periode, dan sumber jelas, angka 1.420 langsung bisa dipakai rapat.', 'companion-dock--meadow');
+          statusEl.textContent = '3 lensa aktif · Grafik sudah jernih';
+          statusEl.classList.add('is-ready');
+          nextBtn.disabled = false;
+        } else if (activeCount > 0) {
+          const msg = satuan && !periode
+            ? 'Satuan sudah jelas! Ketuk lensa Periode agar tren bulanan terpecah.'
+            : periode && !sumber
+            ? 'Tren Triwulan I muncul! Tambahkan lensa Sumber agar datanya dapat diverifikasi.'
+            : 'Bagus! Aktifkan sisa lensa untuk melihat gambar lengkapnya.';
+          setCompanion('Pandu', 'pandu-point.png', msg, 'companion-dock--sky');
+          statusEl.textContent = `${activeCount} dari 3 lensa aktif`;
+          statusEl.classList.remove('is-ready');
+          nextBtn.disabled = activeCount < 2;
+        } else {
+          setCompanion('Pandu', 'pandu-curious.png', 'Angka 1.420 ini belum punya satuan. Ketuk lensa di atas, lihat bedanya!', 'companion-dock--sky');
+          statusEl.textContent = 'Aktifkan lensa untuk melanjutkan';
+          statusEl.classList.remove('is-ready');
+          nextBtn.disabled = true;
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         BEAT 2: PARAMETER SLIDER & LIVE 7-KECAMATAN SVG CHART
+         ---------------------------------------------------------------------- */
+      function computeLiveKecamatan() {
+        const cutFactors = [0.84, 0.93, 1.0];
+        const scopeFactor = state.scopeMode === 'semua' ? 1.0 : 0.88;
+        const defFactor = state.defMode === 'unik' ? 1.0 : 1.18;
+        const mult = cutFactors[state.cutoffIdx] * scopeFactor * defFactor;
+
+        return KECAMATAN_7.map((k) => {
+          const live = state.cutoffIdx === 2 && state.scopeMode === 'semua' && state.defMode === 'unik'
+            ? k.target
+            : Math.round(k.target * mult);
+          return { ...k, live };
+        });
+      }
+
+      function renderBeat2SliderChart() {
+        const stage = document.getElementById('lab-stage-card');
+        const rows = computeLiveKecamatan();
+        const totalLive = rows.reduce((s, r) => s + r.live, 0);
+        const totalTarget = rows.reduce((s, r) => s + r.target, 0);
+        const diff = totalLive - totalTarget;
+        const matched = state.cutoffIdx === 2 && state.scopeMode === 'semua' && state.defMode === 'unik';
+        const cutLabels = ['25 Maret', '28 Maret', '31 Maret'];
+        const maxVal = 380;
+
+        stage.innerHTML = `
+          <div class="chart-header-bar">
+            <div class="chart-legend">
+              <span><i class="legend-swatch" style="background: ${matched ? 'var(--bps-green)' : 'var(--bps-blue)'};"></i>Dinkes (${totalLive.toLocaleString('id-ID')})</span>
+              <span><i class="legend-swatch" style="background: #F5D7AE; border: 1.5px solid var(--bps-orange);"></i>Acuan Bappeda (${totalTarget.toLocaleString('id-ID')})</span>
+            </div>
+            <div class="diff-readout tabular-nums ${matched ? 'is-matched' : ''}">
+              ${matched ? 'Selisih: 0 · Sejajar!' : `Selisih: ${diff > 0 ? '+' : ''}${diff} orang`}
+            </div>
+          </div>
+
+          <div class="kec-chart-box">
+            <svg class="kec-svg" viewBox="0 0 600 220" role="img" aria-label="Grafik batang 7 kecamatan Solok Selatan">
+              <line x1="38" y1="20" x2="588" y2="20" stroke="#E4EFFA" stroke-dasharray="4 4" />
+              <line x1="38" y1="94" x2="588" y2="94" stroke="#E4EFFA" stroke-dasharray="4 4" />
+              <line x1="38" y1="168" x2="588" y2="168" stroke="#C4D9EC" stroke-width="1.5" />
+              <text x="30" y="24" text-anchor="end" font-size="11" font-weight="600" fill="#475D78">360</text>
+              <text x="30" y="98" text-anchor="end" font-size="11" font-weight="600" fill="#475D78">180</text>
+              <text x="30" y="172" text-anchor="end" font-size="11" font-weight="600" fill="#475D78">0</text>
+
+              ${rows.map((r, idx) => {
+                const slotW = 78;
+                const cx = 52 + idx * slotW;
+                const hTarget = Math.round((r.target / maxVal) * 148);
+                const hLive = Math.min(152, Math.round((r.live / maxVal) * 148));
+                const yTarget = 168 - hTarget;
+                const yLive = 168 - hLive;
+                return `
+                  <rect x="${cx + 28}" y="${yTarget}" width="22" height="${hTarget}" rx="5" fill="#FFF4E5" stroke="#EB891B" stroke-width="1.6" />
+                  <rect class="kec-bar-live" x="${cx + 2}" y="${yLive}" width="24" height="${hLive}" rx="6" fill="${matched ? '#68B92E' : '#0093DD'}" />
+                  <text x="${cx + 14}" y="${yLive - 6}" text-anchor="middle" font-size="11" font-weight="800" fill="#0B2545" class="tabular-nums">${r.live}</text>
+                  <text x="${cx + 26}" y="188" text-anchor="middle" font-size="11" font-weight="700" fill="#2D435E">${r.short}</text>
+                `;
+              }).join('')}
+            </svg>
+          </div>
+
+          <div class="param-controls">
+            <div class="param-card">
+              <div class="param-label">
+                <span>Batas Tanggal</span>
+                <strong class="tabular-nums">${cutLabels[state.cutoffIdx]}</strong>
+              </div>
+              <input class="cutoff-slider" id="cutoff-slider" type="range" min="0" max="2" step="1" value="${state.cutoffIdx}" aria-label="Batas tanggal potong laporan" />
+              <div class="slider-ticks tabular-nums">
+                <span>25 Mar</span>
+                <span>28 Mar</span>
+                <span>31 Mar</span>
+              </div>
+            </div>
+
+            <div class="param-card">
+              <div class="param-label"><span>Cakupan Wilayah</span></div>
+              <div class="toggle-pair">
+                <button class="toggle-opt ${state.scopeMode === 'ktp' ? 'is-active' : ''}" type="button" data-scope="ktp">KTP Lokal</button>
+                <button class="toggle-opt ${state.scopeMode === 'semua' ? 'is-active' : ''}" type="button" data-scope="semua">Semua Layanan</button>
+              </div>
+            </div>
+
+            <div class="param-card">
+              <div class="param-label"><span>Hitungan Pasien</span></div>
+              <div class="toggle-pair">
+                <button class="toggle-opt ${state.defMode === 'ulang' ? 'is-active' : ''}" type="button" data-def="ulang">Berulang</button>
+                <button class="toggle-opt ${state.defMode === 'unik' ? 'is-active' : ''}" type="button" data-def="unik">Pasien Unik</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        stage.querySelector('#cutoff-slider').addEventListener('input', (e) => {
+          state.cutoffIdx = Number(e.target.value);
+          renderBeat2SliderChart();
+        });
+
+        stage.querySelectorAll('[data-scope]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.scopeMode = btn.dataset.scope;
+            renderBeat2SliderChart();
+          });
+        });
+
+        stage.querySelectorAll('[data-def]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.defMode = btn.dataset.def;
+            renderBeat2SliderChart();
+          });
+        });
+
+        const nextBtn = document.getElementById('lab-next-btn');
+        const statusEl = document.getElementById('lab-status-inline');
+        if (matched) {
+          setCompanion('Jojo', 'jojo-celebrate.png', 'Tepat! Batas tanggal dan definisi yang seragam langsung mengakhiri debat angka.', 'companion-dock--meadow');
+          statusEl.textContent = '7 kecamatan sejajar sempurna';
+          statusEl.classList.add('is-ready');
+          nextBtn.disabled = false;
+        } else {
+          const rightCount = (state.cutoffIdx === 2 ? 1 : 0) + (state.scopeMode === 'semua' ? 1 : 0) + (state.defMode === 'unik' ? 1 : 0);
+          const msg = rightCount === 0
+            ? 'Geser batas tanggal dan kriteria. Perhatikan selisih 7 kecamatan di grafik.'
+            : rightCount === 1
+            ? 'Mulai mendekat! Cek dua kriteria lain agar batang biru sejajar garis oranye.'
+            : 'Satu langkah lagi! Samakan parameter terakhir untuk menghapus sisa selisih.';
+          setCompanion('Jojo', rightCount > 0 ? 'jojo-guidance.png' : 'jojo-focus.png', msg, 'companion-dock--meadow');
+          statusEl.textContent = `${rightCount} dari 3 parameter selaras`;
+          statusEl.classList.remove('is-ready');
+          nextBtn.disabled = true;
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         BEAT 3: INLINE CONCEPT ANNOTATION (MS-Keg, MS-Var, MS-Ind Pinned)
+         ---------------------------------------------------------------------- */
+      function renderBeat3Annotations() {
+        const stage = document.getElementById('lab-stage-card');
+        const items = [
+          {
+            key: 'keg',
+            kicker: 'Tajuk & Penyelenggara Laporan',
+            val: 'Rekap Layanan 7 Puskesmas · Dinkes Solok Selatan · Cut-off 31 Maret',
+            code: 'MS-Keg',
+            explain: 'Metadata Kegiatan: mencatat penyelenggara, jadwal potong, dan cara pengumpulan agar proses mudah ditelusuri.',
+          },
+          {
+            key: 'var',
+            kicker: 'Definisi & Satuan Tiap Kolom',
+            val: 'Pasien Unik (berbasis NIK) · Satuan: Orang · Semua Pasien Layanan',
+            code: 'MS-Var',
+            explain: 'Metadata Variabel: mengunci definisi operasional dan satuan sehingga tiap bidang menghitung hal yang sama.',
+          },
+          {
+            key: 'ind',
+            kicker: 'Angka Capaian yang Dipaparkan',
+            val: 'Cakupan Layanan Balita: 84,2% (1.420 dari 1.686 sasaran)',
+            code: 'MS-Ind',
+            explain: 'Metadata Indikator: menjelaskan rumus hitung dan cara membaca capaian untuk keputusan pimpinan.',
+          },
+        ];
+
+        const opened = Object.values(state.pins).filter(Boolean).length;
+
+        stage.innerHTML = `
+          <div class="annotate-stage">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+              <strong style="font-size: 14.5px; color: var(--ink-primary);">Artefak Dinkes Solok Selatan (Sudah Sejajar)</strong>
+              <span class="tabular-nums" style="font-size: 13px; font-weight: 700; color: var(--domain-meadow-ink);">${opened} / 3 pin terbuka</span>
+            </div>
+
+            ${items.map((it) => {
+              const isOpen = state.pins[it.key];
+              return `
+                <div class="annotate-row ${isOpen ? 'is-pinned' : ''}">
+                  <div class="annotate-artifact-text">
+                    <span class="annotate-artifact-kicker">${it.kicker}</span>
+                    <span class="annotate-artifact-val">${it.val}</span>
+                  </div>
+                  <button class="pin-btn ${isOpen ? 'is-open' : ''}" type="button" data-pin="${it.key}">
+                    <span>${isOpen ? '✓' : '+'}</span>
+                    <span>${it.code}</span>
+                  </button>
+                  <div class="pin-reveal">${it.explain}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        stage.querySelectorAll('[data-pin]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const k = btn.dataset.pin;
+            state.pins[k] = !state.pins[k];
+            renderBeat3Annotations();
+          });
+        });
+
+        const nextBtn = document.getElementById('lab-next-btn');
+        const statusEl = document.getElementById('lab-status-inline');
+        if (opened === 3) {
+          setCompanion('Susi', 'susi-welcome.png', 'Lengkap! Penerus OPD tahun depan cukup baca tiga catatan ini tanpa menebak ulang.', 'companion-dock--meadow');
+          statusEl.textContent = '3 istilah resmi dipetakan';
+          statusEl.classList.add('is-ready');
+          nextBtn.disabled = false;
+        } else {
+          setCompanion('Susi', 'susi-present.png', 'Ketuk tiap pin. Tiga catatan ini menjaga data OPD tetap paham walau mutasi.', 'companion-dock--gold');
+          statusEl.textContent = `Ketuk ${3 - opened} pin lagi`;
+          statusEl.classList.remove('is-ready');
+          nextBtn.disabled = true;
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         BEAT 4: DIRECT ARTIFACT RED-PEN AUDIT (Real PUPR Road Table)
+         ---------------------------------------------------------------------- */
+      const AUDIT_PROMPTS = {
+        periode: {
+          label: 'Tajuk belum mencantumkan periode data:',
+          fixLabel: 'Isi "Keadaan Desember 2025"',
+          feedback: 'Mantap! Periode rujukan jelas sehingga tidak tertukar dengan laporan tahun lalu.',
+        },
+        satuan: {
+          label: 'Baris Sangir Jujuan masih memakai meter (m), bukan kilometer:',
+          fixLabel: 'Bakukan jadi "14,5 km"',
+          feedback: 'Tepat! Kini seluruh baris memakai satuan km dan total panjang jalan valid dijumlahkan.',
+        },
+        kode: {
+          label: 'Nama wilayah masih singkatan tidak baku ("KPGD"):',
+          fixLabel: 'Ganti "1311070 · Koto Parik Gadang Diateh"',
+          feedback: 'Beres! Kode wilayah baku siap dibaca otomatis oleh Portal Satu Data.',
+        },
+      };
+
+      function renderBeat4Audit() {
+        const stage = document.getElementById('lab-stage-card');
+        const { periode, satuan, kode } = state.auditFixes;
+        const fixedCount = [periode, satuan, kode].filter(Boolean).length;
+        const allFixed = fixedCount === 3;
+        const totalKm = satuan ? '61,8 km' : 'Tak bisa dijumlahkan';
+
+        const activePrompt = state.activeAuditId ? AUDIT_PROMPTS[state.activeAuditId] : null;
+
+        stage.innerHTML = `
+          <div class="sheet-shell">
+            <div class="sheet-title-bar">
+              <span class="sheet-doc-title">Kondisi Jalan Kabupaten · Dinas PUPR</span>
+              <button class="audit-target ${periode ? 'is-fixed' : ''} ${state.activeAuditId === 'periode' ? 'is-selected' : ''}" type="button" data-audit="periode">
+                ${periode ? '✓ Keadaan Desember 2025' : 'Periode belum diisi'}
+              </button>
+            </div>
+
+            <div class="sheet-table-wrap">
+              <table class="sheet-table">
+                <thead>
+                  <tr>
+                    <th>Kode &amp; Kecamatan</th>
+                    <th>Jalan Mantap</th>
+                    <th>Sumber</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><button class="audit-clean-cell" type="button" data-clean="true">1311040 · Sangir</button></td>
+                    <td><button class="audit-clean-cell tabular-nums" type="button" data-clean="true">28,4 km</button></td>
+                    <td><button class="audit-clean-cell" type="button" data-clean="true">Bidang Bina Marga</button></td>
+                  </tr>
+                  <tr>
+                    <td><button class="audit-clean-cell" type="button" data-clean="true">1311050 · Sangir Jujuan</button></td>
+                    <td>
+                      <button class="audit-target tabular-nums ${satuan ? 'is-fixed' : ''} ${state.activeAuditId === 'satuan' ? 'is-selected' : ''}" type="button" data-audit="satuan">
+                        ${satuan ? '✓ 14,5 km' : '14.500 m'}
+                      </button>
+                    </td>
+                    <td><button class="audit-clean-cell" type="button" data-clean="true">Bidang Bina Marga</button></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <button class="audit-target ${kode ? 'is-fixed' : ''} ${state.activeAuditId === 'kode' ? 'is-selected' : ''}" type="button" data-audit="kode">
+                        ${kode ? '✓ 1311070 · Koto Parik Gadang Diateh' : 'KPGD (singkatan)'}
+                      </button>
+                    </td>
+                    <td><button class="audit-clean-cell tabular-nums" type="button" data-clean="true">18,9 km</button></td>
+                    <td><button class="audit-clean-cell" type="button" data-clean="true">Bidang Bina Marga</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="inline-fix-bar ${activePrompt ? 'is-open' : ''}">
+              <span class="inline-fix-text">${activePrompt ? activePrompt.label : ''}</span>
+              <div class="inline-fix-options">
+                ${activePrompt ? `<button class="fix-action-btn" id="apply-audit-fix" type="button">${activePrompt.fixLabel}</button>` : ''}
+              </div>
+            </div>
+
+            <div class="audit-meter-row tabular-nums">
+              <span>Total Jalan Mantap: <strong style="color: ${satuan ? 'var(--domain-meadow-ink)' : 'var(--domain-saffron-ink)'};">${totalKm}</strong></span>
+              <span>Perbaikan: <strong>${fixedCount} / 3</strong></span>
+            </div>
+          </div>
+        `;
+
+        stage.querySelectorAll('[data-audit]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.audit;
+            if (state.auditFixes[id]) return;
+            state.activeAuditId = id;
+            if (id === 'satuan') {
+              setCompanion('Pandu', 'pandu-alert.png', 'Tahan dulu! Meter dan kilometer tidak bisa dijumlahkan langsung. Klik tombol perbaikan.', 'companion-dock--saffron');
+            } else {
+              setCompanion('Jojo', 'jojo-guidance.png', 'Bagus, titik lemahnya ketemu! Pilih perbaikan baku di bawah tabel.', 'companion-dock--sky');
+            }
+            renderBeat4Audit();
+          });
+        });
+
+        stage.querySelectorAll('[data-clean]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            setCompanion('Jojo', 'jojo-calm.png', 'Sel ini sudah rapi dan baku. Coba periksa bagian yang bertanda oranye.', 'companion-dock--meadow');
+          });
+        });
+
+        const applyBtn = stage.querySelector('#apply-audit-fix');
+        if (applyBtn && state.activeAuditId) {
+          applyBtn.addEventListener('click', () => {
+            const id = state.activeAuditId;
+            state.auditFixes[id] = true;
+            state.activeAuditId = null;
+            const fb = AUDIT_PROMPTS[id].feedback;
+            const totalNow = Object.values(state.auditFixes).filter(Boolean).length;
+            if (totalNow === 3) {
+              setCompanion('Susi', 'susi-celebrate.png', 'Tuntas 3 dari 3! Tabel Dinas PUPR kini bersih dan siap masuk Portal SDI.', 'companion-dock--meadow');
+            } else {
+              setCompanion('Jojo', 'jojo-celebrate.png', fb, 'companion-dock--meadow');
+            }
+            renderBeat4Audit();
+          });
+        }
+
+        const nextBtn = document.getElementById('lab-next-btn');
+        const statusEl = document.getElementById('lab-status-inline');
+        if (allFixed) {
+          statusEl.textContent = '3 dari 3 cacat diperbaiki · Tabel siap!';
+          statusEl.classList.add('is-ready');
+          nextBtn.disabled = false;
+        } else {
+          statusEl.textContent = `${fixedCount} dari 3 bagian diperbaiki`;
+          statusEl.classList.remove('is-ready');
+          nextBtn.disabled = true;
+        }
+      }
+
+      /* Advance Beat Button */
+      document.getElementById('lab-next-btn').addEventListener('click', () => {
+        if (state.beat < 3) {
+          state.beat += 1;
+          renderBeat();
+        } else {
+          state.beat = 4;
+          showCelebration();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         CELEBRATION SCREEN (SUSI ^ ^) & LIVE PROGRESSION UPDATE TO S1
+         ---------------------------------------------------------------------- */
+      function showCelebration() {
+        updateHeaderProgress();
+        document.getElementById('lab-grid').style.display = 'none';
+        document.getElementById('celebrate-stage').classList.add('is-active');
+
+        if (!state.labCompleted) {
+          state.labCompleted = true;
+          /* Update S1 state to reflect true Core Gamification Loop */
+          state.rhythmDays[3] = true;
+          state.onbChecks[1] = true;
+          renderRhythm();
+          renderOnboarding();
+
+          document.getElementById('hero-title-text').textContent = 'Metadata tuntas! Siap lanjut?';
+          document.getElementById('hero-sub-text').textContent = 'Template MS-Keg & MS-Var.xlsx kini terbuka di Utilitas.';
+          document.getElementById('hero-cta-label').textContent = 'Ulangi Lab · 4 mnt';
+          document.getElementById('hero-progress-pct').textContent = '68%';
+          document.getElementById('hero-progress-fill').style.width = '68%';
+          document.getElementById('hero-progress-fill').classList.add('is-complete');
+          document.getElementById('completed-count-label').textContent = '2 dari 4 lab tuntas';
+
+          document.getElementById('card-metadata-status').textContent = 'Tuntas · 4 mnt';
+          document.getElementById('card-metadata-bar').style.width = '100%';
+          document.getElementById('card-metadata-cta').textContent = 'Ulas ulang →';
+
+          /* Unlock Credential & Mastery */
+          document.getElementById('mastery-metadata-pct').textContent = '100%';
+          document.getElementById('ips-ready-meta').textContent = 'Rata-rata 54%';
+          document.getElementById('badge-count-meta').textContent = '2 dari 3 tercapai';
+          document.getElementById('cred-summary-line').textContent = '1,6 dari 2 JP tercatat otomatis. Badge Kurator Metadata kini aktif.';
+          document.getElementById('cred-susi-img').src = MASCOT_BASE + 'susi-celebrate.png';
+          const credCard = document.getElementById('cred-metadata-card');
+          credCard.classList.add('is-unlocked');
+          document.getElementById('cred-metadata-state').textContent = 'Tercapai hari ini · Tersinkron ke Warkop';
+
+          /* Unlock Reward Vault Item */
+          const vaultItem = document.getElementById('vault-metadata-item');
+          vaultItem.classList.add('is-just-unlocked');
+          document.getElementById('vault-unlocked-meta').textContent = '3 dari 3 terbuka';
+          document.getElementById('vault-metadata-sub').textContent = 'Baru terbuka! Lembar kerja Excel siap dipakai di rapat OPD.';
+          const vaultBtn = document.getElementById('vault-metadata-btn');
+          vaultBtn.textContent = 'Unduh .xlsx';
+          vaultBtn.removeAttribute('data-open-lab');
+          vaultBtn.onclick = () => showToast('Template Ringkas MS-Keg & MS-Var.xlsx siap dipakai.');
+        }
+      }
+
+      document.getElementById('celebrate-vault-btn').addEventListener('click', () => {
+        switchNav('utilitas');
+        showToast('Template Ringkas MS-Keg & MS-Var.xlsx terbuka di Reward Vault!');
+      });
+
+      document.getElementById('celebrate-home-btn').addEventListener('click', () => {
+        switchNav('beranda');
+      });
+
+      /* Initial Render */
+      renderOpdLeaderboard();
+      renderRhythm();
+      renderOnboarding();
+
+      /* Expose tiny state hook strictly for deterministic screenshot verification */
+      window.__pintarStatDemo = {
+        switchNav,
+        openLab,
+        completeAuditAndCelebrate() {
+          openLab(3);
+          state.auditFixes = { periode: true, satuan: true, kode: true };
+          state.beat = 4;
+          showCelebration();
+        },
+        setBeat2Halfway() {
+          openLab(1);
+          state.cutoffIdx = 1;
+          state.scopeMode = 'semua';
+          state.defMode = 'ulang';
+          renderBeat2SliderChart();
+        },
+        openBeat4WithPopover() {
+          openLab(3);
+          state.auditFixes = { periode: true, satuan: false, kode: false };
+          state.activeAuditId = 'satuan';
+          renderBeat4Audit();
+        },
+      };
+    })();
+  </script>
+</body>
+</html>

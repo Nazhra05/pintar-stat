@@ -1,31 +1,29 @@
 # HANDOFF: status sesi terakhir
 
 Mulai dari sini saat membuka sesi baru atau tepat setelah `/compact`. Buka Antigravity dari root project `c:\Z_Hamdan\BPS\Pintar-Stat` supaya `AGENTS.md`, subagent, dan skill project ikut termuat.
-Diperbarui: 2026-11-26 (Pasangan Fase 2 `P-02a` & `P-02b` selesai penuh di `main` `70b7617`: Engine Concept Lab DDD+TDD, Panggung UI fokus `S2`, 2 lab uji lapangan **Metadata** & **Dokumentasi** terhubung ke PostgreSQL lokal; siap `/compact` dan lanjut `P-02c` & `P-03`). File ini hanya memuat status saat ini; riwayat ada di Done log `TODO.md` dan `git log`.
+Diperbarui: 2026-11-26 (Perombakan Fondasi v2 **`R-00` s.d. `R-04`** selesai tuntas di `main`: Agent Vault 26 catatan atomik, aturan kerja Super-Set tanpa `swarm` `D-16`, Logo baru `V4-D Lapisan Jernih`, Sistem Warna OKLCH 3 Lapis *Highland Daylight Modernism*, 16 pose bersih Pandu/Jojo/Susi dari `REF-05` + `.mp4`, dan Prototipe Interaktif `S1` Studio Hub + `S2` Concept Lab Visual non-MCQ dengan `DESIGN.md` v2 `Locked`; siap `/compact` lalu langsung eksekusi implementasi Next.js `R-05` -> `R-06` -> `R-07`).
 
-## Status saat ini (dicek dengan perintah, 2026-11-26)
-- **Pondasi aplikasi, database, logo & Design System selesai (`A-02`, `A-03`, `D-02`, `U-02`, `U-03`, `U-04`):**
-  - Next.js 16 App Router (TS, `npm`), Tailwind CSS v4, `Motion`, PWA (`V3-4 Simpul Gelombang Data`), PostgreSQL 18.7 + Drizzle ORM (6 tabel inti + seed Kabupaten Solok Selatan), `DESIGN.md` (`Locked`, `Bricolage Grotesque` + `Plus Jakarta Sans`, 18 vektor custom, 8 maskot Minang `23`-`34 KB`), dan Dashboard Interaktif 4 menu (`Belajar`, `Peringkat OPD`, `Pencapaian`, `Utilitas`).
-- **Concept Lab Engine & Panggung `S2` Uji Lapangan selesai (`P-02a` `a3b2456`, `P-02b` `70b7617`, `Done`):**
-  - Domain Engine murni DDD + TDD (`src/domain/concept-lab/`): 5 ketukan `LearningLoop` (`Trigger -> Explore -> Observe -> Understand -> Transfer`), 3 archetype awal (`Reveal`, `Compare`/`Manipulate`, `Diagnose`) + `formal_concept`, validator 4 lapis, skor non-punitive `60..100`, dan 2 pilot lab tervalidasi (`metadata-statistik` & `dokumentasi-proses-data`).
-  - Panggung fokus `S2` (`src/components/concept-lab/concept-lab-stage.tsx`, `/lab/[slug]`): topbar fokus, 4 mode interaksi vektor + `Motion`, reaksi **Pandu**, **Jojo**, dan **Susi**, layar selebrasi selesai + simpan otomatis ke PostgreSQL via `GET`/`POST /api/concept-labs/progress` (`record-lab-completion.ts` & `concept-lab-repository.ts` transaksi atomik `progress` `GREATEST` + `activity_days`), terhubung dari tombol `"Masuk Concept Lab"` pada dialog node `S1` dan terhidrasi pasca-reload.
-  - Seluruh verifikasi pasca-merge di `main` lulus (2026-11-26): `npm run type-check` exit 0, `npm run lint` exit 0, Vitest 52/52 (7 test files, termasuk 10 DB integration tests) exit 0, Playwright Edge 14/14 (`1440x900` & `390x844`) exit 0, `npm run build` exit 0, dan inspeksi visual 4 screenshot live Concept Lab `S2` bersih.
-- **Kebijakan model & alur kerja (`D-14`):** Seluruh worker Swarm sesi ini sudah di-`kill` bersih dan tidak ada worktree tersisa (`git worktree list` hanya `main`).
-- **Status Git (`main`):** Seluruh kode & dokumen di-commit rapi di `main` (belum ada remote). Hanya workaround lokal `.agents/hooks.json` / `.agents/hooks.json.bak` yang dibiarkan tidak disentuh (Inbox `TODO.md`). `.env` terlindungi `.gitignore`.
+## Status saat ini (dicek dengan perintah & inspeksi visual, 2026-11-26)
+- **Aturan kerja baru (`D-16`):** `swarm` dinonaktifkan penuh; semua delegasi memakai `invoke_subagent` standar (maks 2 paralel) dengan brief berbasis tujuan, prinsip, dan rujukan `C:\Z_Hamdan\Agent Vault\INDEX.md` (bukan dikte mikro).
+- **Agent Vault (`R-00`, `C:\Z_Hamdan\Agent Vault`):** 26 catatan atomik hemat context + `INDEX.md` (*Routing Table* Progressive Disclosure) + `VAULT-PROTOCOL.md` mencakup pedagogi Fun Learning, psikologi gamifikasi White Hat/SDT/BJ Fogg, arsitektur layout non-Duolingo, logo craft, warna OKLCH 3 lapis, autopsi forensik & Character Bible Pandu/Jojo/Susi, rig `<LivingMascot>`, engineering interactive SVG, dan studi browser langsung (`seeing-theory.brown.edu`, `brilliant.org`, `explorabl.es`).
+- **Logo v4 (`R-01`, `c8a42d0`, `Done`):** 4 kandidat baru dieksplorasi dan diaudit di Edge; pemenang **`V4-D · Lapisan Jernih`** (`39.5/40`, lulus Monokrom, Doodle Test, `16px-512px`, Slap-On, `reviewer` CLEAN) sudah aktif di `public/brand/`, `public/icons/`, dan `src/app/icon.svg`.
+- **Sistem Warna & Bahasa Visual v2 (`R-02`, `8798253`, `Done`):** *Highland Daylight Modernism* berbasis `references/inspiration/banner.jpeg` + triad resmi BPS + tinta `#0B2545` + 5 domain pastel setara lightness (`L = 0.965..0.978`), `17/17` pasangan warna lulus WCAG AA/AAA, terverifikasi di Edge (`references/brand/design-system-v2/specimen-{desktop,mobile}.png`, overflow=0).
+- **16 Aset Maskot Bersih & Manifest Rigging (`R-03`, `3cb3ca9`, `Done`):** 100% dari aset resmi `REF-05` + keyframe video `karakter-bps-landscape.mp4` (`420x560`, `19.6-37.1 KB`), 0% face drift, 0% sisa latar krem di celah kaki, logo rompi BPS Solok Selatan di-composite deterministik dalam safe-box kain hitam, eye-line `Y=33.9%` & `faceCenterX` terkunci, lengkap dengan `src/domain/mascot/mascot-manifest.ts` + 5 unit test piksel nyata (57/57 Vitest & `build` exit 0).
+- **Prototipe Pengalaman `S1` & `S2` + Kunci `DESIGN.md` v2 (`R-04`, `Done`):** `references/mockups/v2-experience/index.html` & `experience-blueprint.md` terverifikasi melalui 10 screenshot Edge (`1440x900` & `390x844`, `0` overflow, `0` gambar rusak, anggaran kata lulus, lulus Uji Litmus Anti-MCQ) dan dikunci di `DESIGN.md` (`Status: Locked`).
+- **Status Git (`main`):** Semua worktree bersih (`git worktree list` hanya `main`), tidak ada subagent aktif. Hanya workaround lokal `.agents/hooks.json` / `.agents/hooks.json.bak` yang dibiarkan tidak disentuh.
 
-## Langkah berikutnya
-1. **Uji coba langsung 2 Concept Lab oleh pemilik (`http://localhost:3000`):** Klik Unit 2 -> node `Metadata Statistik Sektoral` atau `Dokumentasi Proses Bisnis GSBPM` -> `"Masuk Concept Lab (4 menit)"` (atau buka langsung `/lab/metadata-statistik` dan `/lab/dokumentasi-proses-data`) untuk mencoba alur 5 ketukan & simpan progres ke PostgreSQL.
-2. **`P-02c (Perluasan archetype Construct & Predict + 5 konsep inti lainnya dari docs/kurikulum/)`** dan **`P-03 (Domain progres kompetensi, hari aktif privat & Leaderboard OPD berbasis PostgreSQL nyata - FR-04)`** kini keduanya tidak terblokir dan siap dijalankan pada sesi berikutnya setelah `/compact`.
+## Langkah berikutnya (setelah `/compact`)
+1. **`R-05 (Implementasi Design System v2 & `<LivingMascot>` 6-layer Motion)`:** migrasi `tokens-v2.css` ke `src/app/globals.css`, `Bricolage Grotesque` + `Plus Jakarta Sans`, komponen elevated/taktil dewasa, `GonjongWhisper` & `SongketHairline`, pustaka ikon/visual v2, serta `<LivingMascot>` (napas torso, auto-blink prosedural dari koordinat `mascot-manifest.ts`, condong `lookAt`, spring swap pose, *talk-pulse*, siap Rive).
+2. **`R-06 (Implementasi Dashboard `S1` Studio Hub & 4 Menu v2)`:** ganti jalur bulatan Duolingo lama dengan `StudioHubView` (`68/32`, Sunlit Hero + 4 kartu domain pastel + 2 blok aside tenang), `Peringkat OPD` ternormalisasi, `Pencapaian` bersongket, dan `Utilitas` (Reward Vault + Onboarding Mutasi) terhubung ke PostgreSQL lokal.
+3. **`R-07 (Implementasi Concept Lab `S2` Generasi Baru 4 Ketukan Visual Non-MCQ)`:** bangun pure `VisualSimulator` (DDD+TDD) + 4 ketukan visual nyata (*Live X-Ray Lens*, *Parameter Slider & Live Chart 7 Kecamatan*, *Inline Concept Annotation*, *Direct Artifact Red-Pen Audit*, *Time-Scrub Mutasi*) + selebrasi Susi `^ ^` terhubung ke PostgreSQL lokal.
 
 ## Cara bekerja
-- Alur ticket: `WORKFLOW.md` (termasuk `D-11` dan `D-14`). Router: jalankan `/router` pada model sesi utama `Gemini 4 Neon (High)` (non-orchestrator).
-- Laporan sesi terbaru: `docs/sessions/Session_2026-11-26_p02a-p02b-concept-lab.md`.
+- Alur kerja: `WORKFLOW.md` (`D-16`, tanpa `swarm`, `invoke_subagent` maks 2 paralel, wajib merujuk `C:\Z_Hamdan\Agent Vault\INDEX.md`, brief berbasis tujuan tanpa dikte mikro).
+- Laporan sesi terbaru: `docs/sessions/Session_2026-11-26_v2-research-brand-mascots-experience.md`.
 
 ## Menunggu pemilik
-- **Umpan balik uji coba 2 Concept Lab (`P-02b`):** Termasuk penyelarasan `PRD.md` (`FR-02`, nama maskot, misi *awareness*) sebelum melangkah penuh ke `P-02c`.
-- **I-01 (paralel, tidak memblokir Fase 0-3):** Hasil verifikasi teknis LMS Warkop BPS (`PRD.md` Bagian 7).
-- **Remote Git:** Tambah remote repository bila sudah siap.
+- **(Opsional / bila ada penyesuaian sebelum masuk kode `R-05`..`R-07`):** Pemilik dapat membuka langsung [index.html](file:///c:/Z_Hamdan/BPS/Pintar-Stat/references/mockups/v2-experience/index.html) atau 10 screenshot `R-04` serta `logo-v4-comparison.png` / `contact-sheet.png` bila ingin memberi catatan; jika sudah sesuai, langsung lanjut `/compact` lalu eksekusi `R-05` sampai `R-07`.
+- **I-01 (paralel, tidak memblokir Fase perombakan & Fase 2-3):** Verifikasi teknis LMS Warkop BPS (`PRD.md` Bagian 7).
 
 ## Belum dicek di browser
-Perubahan UI yang belum dilihat di browser sungguhan. Hapus barisnya setelah dicek.
-- Tidak ada (seluruh dashboard 4 menu dan kedua Concept Lab `S2` pada `1440x900` & `390x844` sudah diverifikasi lewat 14/14 Playwright Edge + inspeksi PNG).
+- Aplikasi Next.js (`src/`) belum diubah ke desain v2 (masih iterasi 1 dengan logo `V4-D` & 16 PNG maskot v2); implementasi penuh ke Next.js dan verifikasi Playwright Edge dijadwalkan pada `R-05`, `R-06`, dan `R-07`. Seluruh prototipe HTML v2 (`R-01`, `R-02`, `R-04`) dan `contact-sheet.png` (`R-03`) sudah diverifikasi langsung di Microsoft Edge (`1440x900` & `390x844`).
