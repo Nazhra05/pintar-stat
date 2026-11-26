@@ -17,9 +17,19 @@ export default function HomePage() {
           priority
           className="h-9 w-auto"
         />
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--color-ink)] sm:text-4xl">
-          PINTAR-STAT
-        </h1>
+        <div className="flex items-center gap-3">
+          <Image
+            src="/brand/logo-pintar-stat.svg"
+            alt="Logo PINTAR-STAT"
+            width={44}
+            height={44}
+            priority
+            className="h-10 w-10 shrink-0 sm:h-11 sm:w-11"
+          />
+          <h1 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight text-[var(--color-ink)] sm:text-4xl">
+            PINTAR-STAT
+          </h1>
+        </div>
         <p className="max-w-[65ch] text-base leading-relaxed text-[var(--color-muted)]">
           Ruang microlearning pembinaan statistik sektoral Kabupaten Solok Selatan.
           Lima domain Evaluasi Penyelenggaraan Statistik Sektoral (EPSS) menjadi
