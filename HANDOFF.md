@@ -1,7 +1,7 @@
 # HANDOFF: status sesi terakhir
 
 Mulai dari sini saat membuka sesi baru atau tepat setelah `/compact`. Buka Antigravity dari root project `c:\Z_Hamdan\BPS\Pintar-Stat` supaya `AGENTS.md`, subagent, dan skill project ikut termuat.
-Diperbarui: 2026-11-26 (Perombakan Fondasi v2 **`R-00` s.d. `R-04`** selesai tuntas di `main`: Agent Vault 26 catatan atomik, aturan kerja Super-Set tanpa `swarm` `D-16`, Logo baru `V4-D Lapisan Jernih`, Sistem Warna OKLCH 3 Lapis *Highland Daylight Modernism*, 16 pose bersih Pandu/Jojo/Susi dari `REF-05` + `.mp4`, dan Prototipe Interaktif `S1` Studio Hub + `S2` Concept Lab Visual non-MCQ dengan `DESIGN.md` v2 `Locked`; siap `/compact` lalu langsung eksekusi implementasi Next.js `R-05` -> `R-06` -> `R-07`).
+Diperbarui: 2026-11-27 (Keputusan **`D-17`** aktif: struktur `1 Modul = 1 Course/Journey` berbasis `docs/kurikulum/` dari `0%`, bahasa Indonesia sehari-hari tanpa istilah karangan, animasi karakter 2D asli + pustaka `icon` ilustrasi berlapis, dan eksekusi fokus bertahap `R-05` -> `R-06` -> `R-07` -> `R-08`; sesi `/router` sedang mengerjakan pasangan ticket pertama `R-05` & `R-06`).
 
 ## Status saat ini (dicek dengan perintah & inspeksi visual, 2026-11-26)
 - **Aturan kerja baru (`D-16`):** `swarm` dinonaktifkan penuh; semua delegasi memakai `invoke_subagent` standar (maks 2 paralel) dengan brief berbasis tujuan, prinsip, dan rujukan `C:\Z_Hamdan\Agent Vault\INDEX.md` (bukan dikte mikro).

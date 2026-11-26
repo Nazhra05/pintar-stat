@@ -1,7 +1,7 @@
 # DESIGN.md: UI dan design system v2 untuk PINTAR-STAT
 
-Terakhir diperbarui: 2026-11-26. Status: **Locked (v2 Highland Daylight Modernism, berbasis 26 catatan `C:\Z_Hamdan\Agent Vault\INDEX.md`, Logo `V4-D` `R-01`, Sistem Warna OKLCH 3 Lapis `R-02`, 16 Aset Maskot Bersih `R-03`, dan Prototipe Terverifikasi Edge `R-04`)**.
-Seluruh ticket implementasi UI (`R-05`, `R-06`, `R-07`, `P-02c`, `P-03`, `P-05`, `P-07`) wajib mematuhi spesifikasi pada dokumen ini dan merujuk catatan atomik terkait di `C:\Z_Hamdan\Agent Vault\INDEX.md`.
+Terakhir diperbarui: 2026-11-27. Status: **Locked (v2.1 Course Journey & True Character Motion, berbasis `D-16` & `D-17`, `C:\Z_Hamdan\Agent Vault\INDEX.md`, Logo `V4-D` `R-01`, Sistem Warna OKLCH 3 Lapis `R-02`, dan Aset Resmi `REF-05` + `.mp4` `R-03`)**.
+Seluruh ticket implementasi UI (`R-05`, `R-06`, `R-07`, `R-08`, `P-02c`, `P-03`, `P-05`, `P-07`) wajib mematuhi spesifikasi pada dokumen ini secara bertahap dan merujuk catatan atomik terkait di `C:\Z_Hamdan\Agent Vault\INDEX.md`.
 
 ## 1. Archetype produk, filosofi & identitas khas PINTAR-STAT v2
 - **Kategori produk:** Aplikasi web mandiri (PWA) *fun learning* pembinaan statistik sektoral Kabupaten Solok Selatan dan Coach Dashboard analitik terintegrasi LMS Warkop BPS.
@@ -42,26 +42,24 @@ Sumber token lengkap: `references/brand/design-system-v2/tokens-v2.css` & `desig
 - **Anggaran kata ketat (`layout-02`):** Judul hero `5-7 kata`, subcopy hero `<= 12 kata`, deskripsi kartu `<= 9 kata`, dialog maskot `<= 18 kata`, `0` jargon PRD/Inggris pedagogi di layar pengguna.
 - **Nol AI slop:** tanpa titik status berwarna (`•`/`●`), tanpa banjir pill badge, tanpa `border-left` side-stripe, tanpa kotak bersarang, tanpa deret 3 KPI donut seragam, dan tanpa hukuman merah/reset streak.
 
-## 4. Trio Maskot Hidup (`R-03` & `<LivingMascot>` di `R-05`)
-- **Sumber aset 100% bersih (`public/mascots/`, `src/domain/mascot/mascot-manifest.ts`):** 16 pose `420x560` (`3:4`, `19.6-37.1 KB`), 100% dari aset resmi `REF-05` + keyframe animasi `karakter-bps-landscape.mp4`, logo rompi BPS Kabupaten Solok Selatan di-composite deterministik dalam safe-box kain hitam, eye-line terkunci `Y = 33.9%`, `faceCenterX` terkunci `0.51..0.56`, dan seluruh aset menempel rapat ke dasar kanvas (`y = 560`).
-  - **Pandu (Biru, 6 pose):** `greeting`, `point`, `curious`, `work`, `alert`, `celebrate` (Beranda, pemicu rasa ingin tahu, peringatan satuan/NIK).
-  - **Jojo (Hijau, 5 pose):** `calm`, `guidance`, `point`, `focus`, `celebrate` (Analis tenang di Explore/Observe, Utilitas, Onboarding Mutasi, Coach).
-  - **Susi (Oranye, 5 pose):** `idle`, `present`, `welcome`, `focus`, `celebrate` dengan mata senyum `^ ^` (Peringkat OPD, Dompet Kredensial, pengenalan istilah resmi & selebrasi *Shine*).
-- **Kontrak `<LivingMascot>` (Motion Hybrid Part-Rigging, siap drop-in Rive `.riv`):**
-  - Memakai koordinat normalized `leftEye`, `rightEye`, `mouth`, `headPivot`, `torsoPivot` dari `mascot-manifest.ts` untuk napas torso organik, **auto-blink mata prosedural (`2.8s-5.4s`)**, condong `lookAt`, spring swap pose interruptible, dan *talk-pulse* sinkron dengan gelembung dialog (seluruhnya GPU-only & patuh `prefers-reduced-motion`).
-  - Karakter selalu **berakar di tepi kartu atau jangkar warna lembut**, tidak pernah mengambang di ruang putih kosong.
+## 4. Sistem Animasi Karakter Asli & Pustaka `Icon` Ilustrasi Hidup (`R-03` & `R-05`, `D-17`)
+- **Larangan keras goyangan gambar tunggal:** Dilarang menjadikan 1 gambar PNG statis utuh yang digoyang `translateY`/`scaleY` sebagai animasi karakter.
+- **Sumber aset resmi (`public/mascots/`, `src/domain/mascot/mascot-manifest.ts`):** 16 pose bersih `420x560` (`3:4`) + video animasi 2D asli `references/brand/canva-karakter/landscape-DAHb5MBh474/karakter-bps-landscape.mp4` (`Susi 00:00-09`, `Jojo 00:10-19`, `Pandu 00:20-29`) dengan logo rompi BPS Kabupaten Solok Selatan yang di-composite deterministik dalam safe-box kain hitam.
+- **Arsitektur Animasi Karakter Nyata (`<LivingMascot>`):**
+  - Mengekstrak dan membersihkan klip gerak 2D asli dari `karakter-bps-landscape.mp4` menjadi aset gerak transparan ringan (`.webm` VP9 alpha / multi-frame sprite WebP terkompresi di `public/mascots/loops/`) untuk status hidup (*idle berkedip*, *berbicara & mengangkat tangan*, *menunjuk*, *mata senyum `^ ^`*) **serta** fallback/layer artikulasi bagian tubuh terpisah (kelopak mata berkedip, ekspresi mulut bicara, kepala menoleh, gestur tangan) berbasis `mascot-manifest.ts` untuk pose khusus dan mode `prefers-reduced-motion`.
+  - Karakter selalu berakar di tepi bawah bidang/kartu berwarna lembut, tidak pernah mengambang di ruang putih kosong.
+- **Pustaka `Icon` Ilustrasi Berlapis (`<CourseIcon>`, `<FunIcon>`):**
+  - Mengganti ikon garis tipis `1.5px` generik ala dashboard admin dengan sistem **ikon ilustrasi vektor berlapis (multi-tone / duotone + highlight + bayangan lembut + micro-motion saat hover/aktif)** yang mencerminkan topik statistik nyata (*Data Mentah vs Statistik*, *Satu Data Indonesia*, *Kualitas Data*, *Proses Bisnis GSBPM*, *Kelembagaan*, *Sistem Statistik Nasional*, *Target Mingguan*, *Piala OPD*, *Lencana Kompetensi*, *Template Kerja*).
 
-## 5. Arsitektur Layar `S1` (Studio Hub) & `S2` (Concept Lab Visual) (`R-04`)
-Cetak biru rinci: `references/mockups/v2-experience/experience-blueprint.md` & `index.html`.
-- **`S1` Studio Hub Non-Duolingo:**
-  - **Desktop (`1440x900`):** Left rail tenang (`236px`, latar `--surface`) berisi wordmark `V4-D`, 4 menu (`Beranda`, `Peringkat OPD`, `Pencapaian`, `Utilitas`), profil ASN ringkas, dan tombol `Atur pengingat lembut` (`FR-08`) + kanvas utama asimetris `68/32` (`max-width: 1120px`).
-  - **Beranda:** Sunlit Hero (gonjong `7%`, Pandu berakar, `1 CTA`, *Endowed Progress*) + grid 2x2 **Studio Konsep Statistik** (4 pastel domain setara) + panel kanan maksimal 2 blok tenang (`Ritme Minggu Ini` non-punitive + `OPD Solok Selatan` & pintasan `Onboarding Mutasi`).
-  - **Menu sekunder:** `Peringkat OPD` (skor ternormalisasi proporsi ASN aktif), `Pencapaian` (Dompet Kredensial bersongket + Peta 5 Domain IPS), `Utilitas` (Reward Vault deterministik + Jalur Onboarding Mutasi).
-  - **Mobile (`390x844`):** Sticky topbar `56px` + konten vertikal `0` overflow + bottom tab bar `66px` (4 tab `>= 48px`).
-- **`S2` Concept Lab Generasi Baru (4 Ketukan Visual Mengalir, Lulus Uji Litmus Anti-MCQ):**
-  - **Focus Mode:** shell navigasi disembunyikan, header `60px` (`<- Beranda`, 4 segmen progres tanpa jargon Inggris, tombol `Petunjuk`).
-  - **Desktop (`1440x900`):** 2 kolom asimetris `36%` panduan + karakter / `64%` panggung visual interaktif putih (`max-width: 1160px`). **Mobile (`390x844`):** urutan `Judul + 1 Kalimat Aksi -> Panggung Visual Above-The-Fold -> Maskot + Dialog -> CTA`.
-  - **Primitif Interaksi Nyata (bukan pilihan ganda):** *Live X-Ray Lens*, *Parameter Slider & Live Chart* (7 kecamatan Solok Selatan real-time `< 150ms`), *Inline Concept Annotation* (`MS-Keg`/`MS-Var`/`MS-Ind` menempel di artefak), *Direct Artifact Red-Pen Audit* (perbaikan sel spreadsheet inline), *Time-Scrub Mutasi*, serta *Predict-Then-Reveal* & *Pipeline Snap* (`P-02c`), ditutup layar selebrasi *Shine* Susi (`^ ^`) yang langsung membuka utilitas di Reward Vault.
+## 5. Arsitektur Kurikulum `Course & Journey` serta Bahasa Jelas (`R-06`..`R-08`, `D-17`)
+- **Bahasa sehari-hari yang wajar dan jernih:**
+  - Dilarang memakai istilah abstrak karangan (*"Studio Konsep Statistik"*, *"Lensa X-Ray"*, *"Saringan Mutu"*, *"Ritme Minggu Ini"*).
+  - Gunakan label sehari-hari yang langsung dimengerti semua ASN: **Belajar**, **Peringkat OPD**, **Pencapaian**, **Template Kerja**, **Pilih Modul**, **Bab 1**, **Mulai Belajar**, **Lanjut Belajar**, **Target Mingguan**.
+- **Struktur `1 Modul = 1 Course` (`Journey` Bertahap dari `0%`, `R-06`):**
+  - Mengacu langsung pada `docs/kurikulum/`: **Course 0: Mengenal Data & Statistik** (pondasi awal dari `0%`), **Course 1: Satu Data Indonesia**, **Course 2: Kualitas Data**, **Course 3: Proses Bisnis Statistik**, **Course 4: Kelembagaan Statistik**, dan **Course 5: Sistem Statistik Nasional**.
+  - Halaman **Belajar** menampilkan: (1) sambutan/titik awal jelas bagi pengguna baru (`0%`, pilihan **Mulai dari Dasar** atau **Jalur Pegawai Baru Mutasi**), (2) pemilih `Course` aktif dengan progres jelas, dan (3) **Peta `Journey` berurutan per Bab & Sesi** (terlihat jelas awalannya di mana, sesi mana sudah selesai, sesi aktif yang sedang dipelajari bersama Pandu/Jojo/Susi, sesi berikutnya yang akan terbuka, serta hadiah template kerja di akhir bab), didampingi panel kanan ringkas (*Target Mingguan* & *Peringkat OPD*).
+- **Alur Sesi Belajar Interaktif 3-5 Menit (`R-07`):**
+  - Fokus menanamkan **1 konsep tunggal per sesi** melalui urutan yang masuk akal dan menyenangkan: (1) **Cerita masalah pembuka di OPD** bersama karakter beranimasi -> (2) **Eksperimen interaktif visual** di mana tindakan pengguna langsung mengubah data/kondisi kasus (termasuk konsekuensi bila keliru) -> (3) **Penjelasan visual singkat yang menamai konsep resminya** -> (4) **Tantangan kasus praktis + `feedback` bernarasi ramah (`FR-03`)** dan perayaan kelulusan sesi.
 
 ## 6. Inventaris referensi dan artefak desain (`references/`)
 
