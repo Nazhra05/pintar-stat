@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -12,6 +13,7 @@ import { ProgressBar } from "@/components/ui/progress-bar";
 import { StatVector } from "@/components/ui/stat-vectors";
 import { SurfaceCard } from "@/components/ui/surface-card";
 import { TactileButton } from "@/components/ui/tactile-button";
+import { getPilotLabBySlug } from "@/domain/concept-lab";
 import {
   OPD_STANDINGS_BY_PERIOD,
   computeUnitProgress,
@@ -79,6 +81,10 @@ export function LearningJourney({
 
   const selectedNode: LearningNode | null =
     activeUnit.nodes.find((n) => n.id === selectedNodeId) ?? null;
+
+  const hasFullLab = selectedNode
+    ? Boolean(getPilotLabBySlug(selectedNode.slug))
+    : false;
 
   const chosenOption: QuickCheckOption | null =
     selectedNode?.quickCheck.options.find((o) => o.id === selectedOptionId) ??
@@ -687,6 +693,20 @@ export function LearningJourney({
             <p className="mt-4 text-[15px] leading-[1.6] text-[var(--ink-secondary)]">
               {selectedNode.oneMinuteHook}
             </p>
+
+            {hasFullLab && (
+              <div className="mt-4 flex flex-col gap-3 rounded-[var(--radius-lg)] border border-[var(--accent-tint-strong)] bg-[var(--accent-tint)] p-4 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-[13px] leading-[1.45] font-semibold text-[var(--accent-ink-on-tint)]">
+                  Tersedia simulasi interaktif 5 tahap untuk konsep ini.
+                </p>
+                <Link
+                  href={`/lab/${selectedNode.slug}`}
+                  className="focus-ring inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-[var(--radius-md)] border-2 border-[var(--accent-deep)] bg-[var(--accent)] px-4 py-2 text-[14px] font-bold text-white shadow-[0_4px_0_var(--accent-deep)] transition-colors hover:bg-[var(--accent-hover)] active:translate-y-[2px] active:shadow-[0_1px_0_var(--accent-deep)] tabular-nums"
+                >
+                  Masuk Concept Lab ({selectedNode.durationMinutes} menit)
+                </Link>
+              </div>
+            )}
 
             <div className="mt-5 border-t border-[var(--border)] pt-4">
               <p className="text-[15px] leading-[1.5] font-bold text-[var(--ink)]">
