@@ -134,7 +134,14 @@ Setiap aturan ditambahkan setelah kegagalan nyata dalam pemakaian. Buktinya ditu
   4. **Pemetaan tool:** Pada `swarm` (`swarm add` / `swarm model`) dan pemilih model sesi utama, gunakan nama model persis (`gemini-4-neon-high`, `gemini-4-hydrogen-high`, `gemini-4-hydrogen-medium`). Pada `invoke_subagent` (yang enum `Model`-nya hanya mendukung `inherit | pro | flash | flash_lite`), gunakan `inherit` (dari sesi utama `Gemini 4 Neon (High)`) atau `pro` untuk tugas vital/check/review/security, `flash` untuk eksekusi sedang (atau gunakan `swarm add` jika perlu mengunci tepat ke `gemini-4-hydrogen-high`/`medium`), dan `flash_lite` untuk pencarian ringan (`Explore`, `scoper`).
 - **Konsekuensi:** `AGENTS.md`, `WORKFLOW.md`, `.agents/skills/router/SKILL.md`.
 
+### D-15 Penetapan Logo Aktif V3-4 (Simpul Gelombang Data) & Penguatan Misi Kesadaran Data (Decided, 2026-11-26; menutup D-02)
+- **Alasan:** Pemilik menilai kandidat huruf `P` (`v1`/`v2`) masih terlalu terikat inisial dan filosofi per warnanya dipaksakan (padahal biru, hijau, dan oranye adalah warna resmi 3 sensus BPS). Selain itu, di lapangan kesadaran agen statistik sektoral OPD terhadap data masih rendah karena beban tugas lain di luar statistik, sehingga PINTAR-STAT perlu mengajak mereka sadar data (*awareness*) sekaligus meningkatkan kompetensi, sementara nuansa Minang/Solok Selatan sudah kuat hadir pada trio maskot (`REF-05`).
+- **Keputusan:**
+  1. Menetapkan **V3-4 (Simpul Gelombang Data)** sebagai logo resmi PINTAR-STAT untuk versi saat ini (simbol non-huruf 3 pita terpahat BPS yang modern, hangat, dan universal lintas daerah), serta mengekspor paket lengkap SVG, wordmark terang/gelap, `src/app/icon.svg`, dan ikon PWA PNG (`32`, `180`, `192`, `512`, `maskable-512`) ke `public/brand/` dan `public/icons/`.
+  2. Memasukkan prinsip *awareness* ("mengajak sadar data dari masalah harian kerja OPD sebelum menekan angka IPS") sebagai acuan konten dan microcopy saat memasuki `U-04` dan `P-02b`.
+- **Konsekuensi:** `DESIGN.md`, `TODO.md` (`D-02` selesai, `U-02` terbuka), `HANDOFF.md`, `public/brand/`, `public/icons/`, `src/app/{icon.svg,layout.tsx,manifest.ts,page.tsx}`.
+
 ## C. Menunggu pemilik
 - **Verifikasi teknis LMS Warkop & notifikasi (`I-01`):** Versi Moodle & LTI 1.1/1.3, kebijakan token/Web Services Pusdiklat, keberadaan IdP enterprise BPS, format impor CSV Gradebook fallback, serta layanan WhatsApp Gateway/email yang diizinkan (`PRD.md` Bagian 7). Tidak memblokir pembangunan kerangka luar (`A-02` s.d. `U-04`) maupun prototipe *Concept Lab* (`P-02a`, `P-02b`).
 - **Remote repository Git:** URL remote repository bila sudah siap ditambahkan ke repo lokal.
-- **Persetujuan akhir logo & wordmark `PINTAR-STAT` (`D-02`) serta penyesuaian `PRD.md`:** Kandidat logo simple bertema "Statistik" / "Data" khas BPS disiapkan di ticket `D-02`, dan `PRD.md` diselaraskan bertahap saat kerangka luar (`U-02`..`U-04`) serta uji coba *Concept Lab* (`P-02b`) berjalan.
+- **Penyesuaian `PRD.md` bertahap:** Selaraskan `FR-02`, misi *awareness*, dan nama maskot resmi (`Pandu`, `Jojo`, `Susi`) bersama pemilik saat fase `P-02b` selesai.
