@@ -1,24 +1,74 @@
 @import "tailwindcss";
 
+:root {
+  /* Surfaces (92%+ neutral calm workspace) */
+  --bg: #ffffff;
+  --bg-subtle: #f7f8fa;
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+
+  /* Borders & Tactile Neutral Lip */
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Ink & Contrast (WCAG AAA for body) */
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --muted: #475569;
+
+  /* Primary Accent: BPS Blue */
+  --accent: #0093dd;
+  --accent-hover: #0082c4;
+  --accent-deep: #0070ad;
+  --accent-ink-on-tint: #005a8d;
+  --accent-tint: #e8f5fd;
+  --accent-tint-strong: #d0ecfa;
+
+  /* Semantic Feedback Only */
+  --correct: #2e9e47;
+  --correct-deep: #227b36;
+  --correct-tint: #eaf7ed;
+  --hint: #d97706;
+  --hint-deep: #b45309;
+  --hint-tint: #fef3c7;
+
+  /* Radius Scale */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-pill: 9999px;
+
+  /* Tactile Depths */
+  --lip-sm: 3px;
+  --lip-md: 4px;
+  --lip-node: 6px;
+}
+
 @theme inline {
-  --font-display: var(--font-nunito), sans-serif;
+  --font-display: var(--font-bricolage), sans-serif;
   --font-body: var(--font-jakarta), sans-serif;
-  --color-canvas: #ffffff;
-  --color-surface: #f3f5f7;
-  --color-border: #e5e7eb;
-  --color-ink: #1e293b;
-  --color-muted: #64748b;
-  --color-accent: #0093dd;
-  --color-accent-deep: #0070ad;
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface-muted);
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
 }
 
 body {
-  background: var(--color-canvas);
-  color: var(--color-ink);
+  background: var(--bg);
+  color: var(--ink);
   font-family: var(--font-body);
   line-height: 1.6;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

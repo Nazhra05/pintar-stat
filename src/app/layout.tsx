@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
-const nunito = Nunito({
+const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["700", "800"],
-  variable: "--font-nunito",
+  weight: ["600", "700", "800"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
@@ -40,7 +40,10 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${nunito.variable} ${plusJakartaSans.variable}`}>
+    <html
+      lang="id"
+      className={`${bricolageGrotesque.variable} ${plusJakartaSans.variable}`}
+    >
       <body className="antialiased">{children}</body>
     </html>
   );
