@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducer, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
 import { AppShell, type DashboardTab } from "@/components/dashboard/app-shell";
 import { CredentialsView } from "@/components/dashboard/credentials-view";
 import { LearningJourney } from "@/components/dashboard/learning-journey";
@@ -21,11 +21,29 @@ interface LearningProgressState {
   totalPoints: number;
 }
 
-type LearningProgressAction = {
-  type: "COMPLETE_NODE";
-  unitId: string;
-  nodeId: string;
-};
+interface ConceptLabProgressSnapshot {
+  progressBySlug: Record<
+    string,
+    {
+      status: "not_started" | "in_progress" | "completed";
+      bestScore: number;
+      attemptCount: number;
+      completedAt: string | null;
+    }
+  >;
+  activeDaysCount: number;
+}
+
+type LearningProgressAction =
+  | {
+      type: "COMPLETE_NODE";
+      unitId: string;
+      nodeId: string;
+    }
+  | {
+      type: "SYNC_FROM_DB";
+      payload: ConceptLabProgressSnapshot;
+    };
 
 function createInitialProgressState(): LearningProgressState {
   return {
@@ -42,6 +60,88 @@ function learningProgressReducer(
   state: LearningProgressState,
   action: LearningProgressAction,
 ): LearningProgressState {
+  if (action.type === "SYNC_FROM_DB") {
+    let newlyCompletedCount = 0;
+
+    const nextUnits = state.units.map((unit) => {
+      let unitHadNewCompletion = false;
+      const updatedBeforePromotion = unit.nodes.map((node) => {
+        const dbProgress = action.payload.progressBySlug[node.slug];
+        if (!dbProgress) {
+          return node;
+        }
+
+        const isCompletedInDb = dbProgress.status === "completed";
+        const nextBestScore =
+          dbProgress.bestScore > 0
+            ? Math.max(node.bestScore ?? 0, dbProgress.bestScore)
+            : node.bestScore;
+
+        if (isCompletedInDb && node.status !== "completed") {
+          newlyCompletedCount += 1;
+          unitHadNewCompletion = true;
+          return {
+            ...node,
+            status: "completed" as const,
+            bestScore: nextBestScore ?? 100,
+          };
+        }
+
+        if (nextBestScore !== node.bestScore) {
+          return {
+            ...node,
+            bestScore: nextBestScore,
+          };
+        }
+
+        return node;
+      });
+
+      if (!unitHadNewCompletion) {
+        return {
+          ...unit,
+          nodes: updatedBeforePromotion,
+        };
+      }
+
+      const hasCurrent = updatedBeforePromotion.some(
+        (node) => node.status === "current",
+      );
+      if (hasCurrent) {
+        return {
+          ...unit,
+          nodes: updatedBeforePromotion,
+        };
+      }
+
+      let promoted = false;
+      const promotedNodes: LearningNode[] = updatedBeforePromotion.map((node) => {
+        if (!promoted && node.status === "upcoming") {
+          promoted = true;
+          return {
+            ...node,
+            status: "current",
+          };
+        }
+        return node;
+      });
+
+      return {
+        ...unit,
+        nodes: promotedNodes,
+      };
+    });
+
+    return {
+      units: nextUnits,
+      totalPoints: state.totalPoints + newlyCompletedCount * 25,
+      activeDaysThisWeek: Math.min(
+        7,
+        Math.max(state.activeDaysThisWeek, action.payload.activeDaysCount),
+      ),
+    };
+  }
+
   if (action.type !== "COMPLETE_NODE") {
     return state;
   }
@@ -115,6 +215,48 @@ export function PintarStatDashboard() {
   const [checklistItems, setChecklistItems] = useState<ChecklistItemState[]>(
     createInitialChecklist,
   );
+
+  useEffect(() => {
+    const controller = new AbortController();
+    let cancelled = false;
+
+    async function syncLabProgress() {
+      try {
+        const response = await fetch("/api/concept-labs/progress", {
+          signal: controller.signal,
+        });
+        if (!response.ok || cancelled) {
+          return;
+        }
+        const data = (await response.json()) as Partial<ConceptLabProgressSnapshot>;
+        if (
+          cancelled ||
+          !data ||
+          typeof data.progressBySlug !== "object" ||
+          data.progressBySlug === null ||
+          typeof data.activeDaysCount !== "number"
+        ) {
+          return;
+        }
+        dispatchProgress({
+          type: "SYNC_FROM_DB",
+          payload: {
+            progressBySlug: data.progressBySlug,
+            activeDaysCount: data.activeDaysCount,
+          },
+        });
+      } catch {
+        // Pertahankan state lokal bawaan saat API belum tersedia atau dibatalkan.
+      }
+    }
+
+    void syncLabProgress();
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, []);
 
   const unit1 = progressState.units.find((unit) => unit.unitNumber === 1);
   const completedUnit1Count = unit1
