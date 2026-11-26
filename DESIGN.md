@@ -1,7 +1,7 @@
 # DESIGN.md: UI dan design system untuk PINTAR-STAT
 
-Terakhir diperbarui: 2026-11-26. Status: **Locked (`U-02-research` selesai; spesifikasi penuh dikunci berbasis acuan `prefix-A`, riset live browser & GitHub `REF-06`, logo resmi `V3-4` `D-15`, dan standar anti-slop `.agents/skills/ui-design/SKILL.md`)**.
-Seluruh ticket UI (`U-02`, `U-03`, `U-04`, `P-02b`, dan seterusnya) wajib mematuhi token, tipografi, katalog vektor, kontrak `<Mascot />`, dan anatomi layar pada dokumen ini.
+Terakhir diperbarui: 2026-11-26. Status: **Redesigning v2 (`D-16`, Riset Agent Vault selesai 26 catatan atomik; merombak total dari awal: `R-01` Logo -> `R-02` Sistem Warna OKLCH cerah-lapang berbasis `banner.jpeg` -> `R-03` Aset & Rig Hidup Pandu/Jojo/Susi dari `REF-05` -> `R-04` Arsitektur Pengalaman Non-Duolingo `S1`/`S2`)**.
+Catatan: spesifikasi v1 di bawah ini adalah arsip sementara yang sedang digantikan secara bertahap oleh `R-01` sampai `R-04`; sumber kebenaran riset v2 berada di `C:\Z_Hamdan\Agent Vault\INDEX.md`.
 
 ## 1. Archetype produk dan identitas khas PINTAR-STAT
 - **Kategori produk:** Aplikasi web mandiri (PWA) *fun learning* pembinaan statistik sektoral Kabupaten Solok Selatan dan Coach Dashboard analitik.
@@ -63,7 +63,8 @@ Seluruh ticket UI (`U-02`, `U-03`, `U-04`, `P-02b`, dan seterusnya) wajib mematu
 | REF-03 | `references/brand/generated/{pandu-a-*,tani-*,susi-c-*}.png` | brand | 8 pose karakter BPS transparan bersih (tanpa badge lama SP2020 pada Pandu) |
 | REF-04 | `references/inspiration/{ref.jfif..ref5.jfif, Splash CRM Gamification.jfif, web-study-1..4.png}` | inspiration | 6 referensi lokal + 4 studi web awal (`Duolingo Design`, `Brilliant`, `Our World in Data`) |
 | REF-05 | `references/brand/canva-karakter/{portrait-DAHb5IQU0sI/*, landscape-DAHb5MBh474/*}` | brand (Canva MCP) | Ekspor lokal dari folder Canva `Karakter BPS`: 10 PNG transparan `1080x1350` Pandu/Susi/Jojo berpakaian adat Minangkabau (*deta*/*tikuluak tanduak*) & rompi BPS Solok Selatan, 10 slide `1920x1080`, plus 2 video MP4 |
-| REF-06 | `references/inspiration/{dashboard-research.md, dashboard-study-1..4.png}` | research (`U-02-research`) | Riset live Microsoft Edge (`roadmap.sh`, `brilliant.org`, `ourworldindata.org`, `observablehq.com`) + pola GitHub, penguncian tipografi `Bricolage Grotesque` + `Plus Jakarta Sans`, WCAG tokens, katalog 18 vektor custom, dan cetak biru dashboard 4 menu |
+| REF-06 | `references/inspiration/{dashboard-research.md, dashboard-study-1..4.png}` | research (`U-02-research`) | Riset live Microsoft Edge (`roadmap.sh`, `brilliant.org`, `ourworldindata.org`, `observablehq.com`) + pola GitHub |
+| REF-07 | `references/inspiration/banner.jpeg` | inspiration (v2 anchor) | Referensi warna cerah, modern, ceria, dan lapang pilihan pemilik (sky wash `#E9F3FC`..`#A1D6F6`, navy `#07294C`, siluet gonjong tipis, Pandu berakar) |
 | LOGO-01 | `references/brand/logo-candidates/{logo-1..3*.svg, index.html, logo-candidates-{desktop,mobile}.png}` | logo candidates (`D-02` Stage 1) | 3 kandidat awal logo vektor simple bertema Statistik/Data khas BPS terverifikasi Edge |
 | LOGO-02 | `references/brand/logo-candidates/{logo-1a..1c*.svg, v2.html, logo-v2-{desktop,mobile}.png}` | logo candidates (`D-02-v2`) | 3 variasi berbasis huruf P (`1A`, `1B`, `1C`) + wordmark `PINTAR / STAT` terverifikasi Edge |
 | LOGO-03 | `references/brand/logo-candidates/{logo-v3-1..5*.svg, v3.html, logo-v3-{desktop,mobile}.png}` | logo candidates (`D-02-v3`, **V3-4 Terpilih**) | 5 kandidat logo non-huruf (**V3-4 Simpul Gelombang Data** terpilih aktif dan diekspor ke `public/brand/` & `public/icons/` pada `abce21e`) |

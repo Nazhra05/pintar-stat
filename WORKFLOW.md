@@ -7,15 +7,16 @@ Skill router adalah `.agents/skills/router/SKILL.md`. Alurnya sama di setiap sur
 - Panggil skill `router` (`/router` atau minta agent untuk "mulai sesi router dan kerjakan `TODO.md`"). Untuk peran vital (plans, check, review, security), wajib memakai **`Gemini 4 Neon (High)`** (`gemini-4-neon-high`, bukan orchestrator); untuk eksekusi/`worker` sedang memakai **`Gemini 4 Hydrogen (High)`** (`gemini-4-hydrogen-high`); dan untuk tugas ringan memakai **`Gemini 4 Hydrogen (Medium)`** (`gemini-4-hydrogen-medium`), sesuai `D-14`. Sesi biasa tanpa memanggil `router` tetap bekerja seperti biasa untuk diskusi atau pekerjaan singkat.
 
 ## Peran
-| Peran | Kebijakan model (`D-14` & pemetaan tool) | Tugas | Batas |
+| Peran | Kebijakan model (`D-14` & `D-16`, tanpa `swarm`) | Tugas | Batas |
 |---|---|---|---|
-| router (sesi utama) | `Gemini 4 Neon (High)` (`gemini-4-neon-high`, bukan orchestrator) | merencanakan, menulis brief, dispatch, check, verify, merge, menulis `TODO.md` | satu-satunya penulis `TODO.md`, `HANDOFF.md`, `DECISIONS.md`, `tickets/`; di `PRD.md` hanya Status dan Bukti sebuah persyaratan; tidak membaca file kode mentah |
-| scoper | `Gemini 4 Hydrogen (Medium)` via `swarm` atau `flash_lite` via `invoke_subagent` | mencari `path:line` dan mengembalikan draf ticket siap pakai | read-only, laporan maksimal 35 baris |
-| designer | `Gemini 4 Hydrogen (High)` via `swarm` atau `flash` via `invoke_subagent` (review/check akhir oleh router Neon High) | memeriksa `references/` + `agent-browser`, membuat mockup HTML/komponen UI, mengunci `DESIGN.md` | hanya mengubah `DESIGN.md` dan `references/` (atau Allow ticket UI); standar numerik 99.99% |
-| worker | `Gemini 4 Hydrogen (High)` untuk tugas sedang / `Medium` untuk ringan via `swarm` (atau `flash` via `invoke_subagent`) | mengerjakan satu ticket di worktree | hanya file di Allow, tanpa commit |
-| tester | `Gemini 4 Hydrogen (High)` via `swarm` (`flash` via `invoke_subagent`); `Gemini 4 Neon (High)` (`inherit`/`pro`) untuk test security/otorisasi | test red-green, mutation check | hanya file test |
-| reviewer | `Gemini 4 Neon (High)` (`inherit`/`pro`, bukan orchestrator) untuk review vital, check & security; `Gemini 4 Hydrogen (Medium)` hanya untuk cek dokumen/tugas sangat ringan | review read-only atas ticket dan diff | tidak menulis, tidak menjalankan test |
-| Explore | `Gemini 4 Hydrogen (Medium)` via `swarm` atau `flash_lite` via `invoke_subagent` | mencari lokasi (`path:line`) | bukan untuk menilai logika atau keamanan |
+| router (sesi utama) | `Gemini 4 Neon (High)` (bukan orchestrator) | merencanakan, menyusun brief berbasis tujuan (tanpa dikte mikro), dispatch `invoke_subagent`, check, verify, merge, menulis `TODO.md` | satu-satunya penulis `TODO.md`, `HANDOFF.md`, `DECISIONS.md`, `tickets/`; di `PRD.md` hanya Status dan Bukti; wajib merujuk `C:\Z_Hamdan\Agent Vault\INDEX.md` sebelum men-dispatch |
+| vault-researcher | `inherit` via `invoke_subagent` | riset mendalam sumber konkret (web, GitHub, referensi lokal) & menulis catatan atomik ke `C:\Z_Hamdan\Agent Vault` | hanya menulis di `C:\Z_Hamdan\Agent Vault`, tidak mengubah repo aplikasi |
+| scoper | `flash_lite` via `invoke_subagent` | mencari `path:line` dan mengembalikan draf ticket siap pakai | read-only, laporan maksimal 35 baris |
+| designer | `inherit` via `invoke_subagent` | membaca catatan relevan di `Agent Vault`, memeriksa `references/` + browser nyata, merancang logo/warna/mockup UI dengan otonomi kreatif penuh, mengunci `DESIGN.md` | hanya mengubah `DESIGN.md`, `references/`, atau Allow ticket desain/UI |
+| worker | `inherit` (vital/kompleks) atau `flash` (rutin) via `invoke_subagent` | mengerjakan satu ticket di worktree dengan otonomi teknis (brief tidak mendikte kode per baris) | hanya file di Allow, tanpa commit |
+| tester | `inherit` (security/otorisasi/domain kritis) atau `flash` via `invoke_subagent` | test red-green, mutation check | hanya file test |
+| reviewer | `inherit` / `pro` (bukan orchestrator) via `invoke_subagent` | review read-only independen atas ticket, diff, kualitas pengalaman, dan kepatuhan `Agent Vault` | tidak menulis, tidak menjalankan test |
+| Explore | `flash_lite` via `invoke_subagent` | mencari lokasi (`path:line`) | bukan untuk menilai logika atau keamanan |
 
 ## Siklus ticket
 `Ready` → `In progress` (worktree dibuat) → `Review` (worker/tester selesai) → `Verified` (guard, verify, reviewer bersih) → `Merged` → `Done`. Dua kali gagal: router mengambil alih, memecah ticket, atau mendiagnosis lalu menulis brief perbaikan baru (menaikkan model worker ke `pro` kalau perlu); tidak ada percobaan ketiga yang sama tanpa diagnosis, dan router tidak berhenti untuk menunggu pemilik (W-06).
@@ -26,22 +27,16 @@ Skill router adalah `.agents/skills/router/SKILL.md`. Alurnya sama di setiap sur
 - Push otomatis setelah satu ticket kalau repo punya remote. Ticket kecil boleh berbagi push dengan ticket berikutnya; tidak boleh ada commit working branch yang belum di-push di akhir sesi. Dokumen di-commit di akhir setiap ticket.
 - Laporan ke pemilik: satu ringkasan singkat (maksimal 8 sampai 10 baris) per pasang ticket dan satu ketika antrian kosong, selalu menulis `<ID> (<judul singkat>)` (bukan ID saja), dengan 3 butir: (1) **Done**, (2) **Next** (ditambah pengingat `/compact` setiap selesai sepasang ticket), dan (3) **Needs your decision**.
 
-### Gate desain UI (3 mockup sebelum ticket UI, W-10, D-11)
-- Ketika status `DESIGN.md` adalah `Proposed (awaiting 3-mockup gate)`, router belum men-dispatch `worker` untuk ticket fitur UI.
-- Untuk eksplorasi UI production-ready yang melibatkan banyak aset visual, browsing mendalam, dan 3 tampilan aplikasi penuh, router dapat menggunakan pola **Hybrid Swarm Efektif (D-11)**: (1) `design-researcher` menginspeksi seluruh aset `references/` dan melakukan browsing inspirasi nyata, (2) 3 designer utama (`designer-a`, `designer-b`, `designer-c`) di-`fork` dari hasil riset agar bekerja paralel selayaknya senior designer dengan otonomi arah visual, (3) 1 `mascot-artist` bersama di papan Swarm melayani permintaan pose/adegan karakter BPS dari ketiga designer, dan tiap designer boleh merekrut maksimal 1 sampai 2 helper komponen kompleks lewat `swarm add`.
-- Setiap opsi diverifikasi di browser nyata pada `1440x900` (full-viewport desktop app) dan `390x844` (mobile). Setelah pemilik memilih satu opsi (atau gabungan), router men-dispatch `designer` untuk mengunci `DESIGN.md` (`Status: Locked`) dan menjalankan ticket pondasi UI pertama (tokens + base components) sebelum ticket fitur UI lainnya.
+### Gate desain UI & pola kerja Super-Set tanpa Swarm (W-10, D-16)
+- **Swarm dinonaktifkan sepenuhnya (`D-16`).** Seluruh delegasi menggunakan `invoke_subagent` standar (maksimal 2 subagent paralel untuk pekerjaan yang benar-benar independen) dengan skill disiplin di `.agents/skills/` dan rujukan pengetahuan di `C:\Z_Hamdan\Agent Vault\INDEX.md`.
+- **Brief berbasis tujuan, bukan dikte mikro:** setiap brief menjelaskan masalah nyata, tujuan, kriteria kualitas/uji, batasan Allow/Forbidden, dan daftar 1-3 catatan atomik di `Agent Vault` yang relevan, lalu memberi ruang penuh kepada `designer`/`worker` untuk merancang solusi terbaik.
+- **Urutan kebutuhan desain sebelum kode UI:** ketika status `DESIGN.md` adalah `Redesigning` atau `Proposed`, router menyelesaikan fondasi desain berurutan (Logo -> Warna & Tipografi -> Karakter & Animasi -> Mockup S1/S2 terverifikasi browser `1440x900` & `390x844`), mengunci `DESIGN.md` (`Status: Locked`), baru men-dispatch implementasi UI.
 
-### Pola Hybrid Swarm Efektif (D-11)
-- Router tetap menjadi koordinator tunggal untuk pembagian ticket, brief, pembatasan jumlah worker, verifikasi, merge, dan penutupan (`kill`) worker setelah selesai.
-- Gunakan `swarm` hanya untuk pekerjaan paralel besar yang nyata manfaatnya (misalnya 3 opsi desain studio atau modul independen besar); pekerjaan kecil dan ticket rutin tetap memakai `invoke_subagent` + `tools/wt.sh`.
-- Untuk menghemat token, gunakan pola **riset 1 tahap lalu `fork`** dan **layanan spesialis bersama** (1 worker spesialis dipakai ramai-ramai lewat `@mention`).
-- Perubahan kode yang dihasilkan lewat `swarm` (`workspace: "share"` atau worktree) tetap wajib melewati `tools/guard.sh`, `tools/verify.sh`, dan reviewer sebelum di-merge ke `main`.
-
-### Tingkat risiko reviewer (W-05, disesuaikan oleh D-14)
-| Jenis ticket | Reviewer (`D-14`) |
+### Tingkat risiko reviewer (W-05, disesuaikan oleh D-14 & D-16)
+| Jenis ticket | Reviewer (`D-14` & `D-16`) |
 |---|---|
-| Plans, check, review logika, auth, session, otorisasi, keamanan | `Gemini 4 Neon (High)` (`gemini-4-neon-high` di `swarm` / `inherit` atau `pro` di `invoke_subagent`, bukan orchestrator) |
-| Test / E2E / logika standar | `Gemini 4 Neon (High)` untuk review utama (`inherit`/`pro`), atau `Gemini 4 Hydrogen (High)` untuk cek pendukung |
+| Plans, check, review logika/UI, auth, session, otorisasi, keamanan | `inherit` / `pro` (`Gemini 4 Neon`, bukan orchestrator) via `invoke_subagent` |
+| Test / E2E / logika standar | `inherit` / `pro` untuk review utama, atau `flash` untuk cek pendukung ringan |
 | Hanya teks atau dokumen | tidak ada |
 
 Satu putaran perbaikan atas temuan reviewer boleh diverifikasi router tanpa review kedua, asalkan setiap temuan punya bukti (output perintah atau baris kode). Pengecualian: ticket auth, session, otorisasi, dan keamanan selalu di-review ulang.
