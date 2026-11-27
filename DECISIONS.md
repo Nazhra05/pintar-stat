@@ -125,6 +125,11 @@ Each rule was added after a concrete failure in real use. The evidence is kept s
 - **Decision:** the home page shows a short greeting and, directly below it, the first journey map "Kenalan dengan GSBPM" (F-02) with the entry to session 1. No date chip (no learning purpose). Official mascots appear only inside sessions as a speaking colleague (for example the feedback band in F-03), not as a static decoration on the home page.
 - **Consequence:** `DESIGN.md` 4.1 and 4.2, `TODO.md` (F-02), F-01 fix round.
 
+### D-17 App architecture: five menus, a course chain on GSBPM, Course 0 first (Decided, 2026-11-27; amends D-13 and D-16)
+- **Reason:** the owner separated two things D-13 had merged: introducing GSBPM (awareness of why) and using GSBPM as the backbone. He wants course selection before a journey, the modules retrieved only when the journey needs them, no BPS coach role, and progress at a pace that does not rush.
+- **Decision:** (1) Users are only the sectoral statistics agents; no BPS coach role. (2) Menus: Beranda, Belajar, Pustaka, Peringkat (OPD and individual, dummy data for now; the formula comes later from BPS), Saya. (3) Courses form a chain: Course 0 "Kenapa Data Perlu Diurus" (awareness, built in depth first), then Courses 1 to 4 on the 4 SDI stages (groups of GSBPM phases). Course 1 is shown as icon and title only, not clickable; Courses 2 to 4 are not shown yet. (4) Paths have two node types: cerita (story case) and bekal (short knowledge session from the modules, opened when the story needs it, then kept in Pustaka). (5) Beranda: mascot with a job (state-aware greeting and a "Lanjutkan" card), the short course chain, a ranking snippet; this reverses the "no mascot on home" part of D-16. (6) The current `PRD.md` is not a reference for this and will be rewritten from the drafts (P-01). Details: `docs/research/app-architecture-draft.md`.
+- **Consequence:** `TODO.md` (F-02 and F-03 replaced by P-04 and U-02), `HANDOFF.md`, `DESIGN.md` 4.1 hero row (at the next design ticket).
+
 ## C. Waiting for the owner
 - **Sign-in method** without an LMS (`PRD.md` section 7, question 1).
 - **Certificates or study hours (JP)** issued by the app, or badges only (`PRD.md` section 7, question 2).

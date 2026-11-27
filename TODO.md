@@ -14,8 +14,8 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | F-02 GSBPM journey map as the home content (static) | Claude | FR-02, FR-05; D-16: the map is the home page; no sign-in needed for static content |
-| 2 | F-03 Story session 1 "Satu angka, dua versi" | Claude | FR-03; builds the first interaction components |
+| 1 | P-04 Course 0 in depth (discussion with the owner) | Owner + Claude | D-17: content decides every screen; no rush |
+| 2 | U-02 Low-fidelity wireframes: Beranda, Belajar, Pustaka, Peringkat | Claude | D-17 architecture agreed; structure before visuals |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -24,8 +24,10 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | P-02 | Study: EPSS indicators, what an OPD data manager actually does, and a general statistical foundation (`docs/research/epss-foundation.md`); input for P-01 | Claude | In progress | - | Owner agrees or rejects each hypothesis in the study; gaps in its section 6 are closed or recorded |
 | U-01 | Close the design gate (D-14): `designer` locks `DESIGN.md` from `references/mockups/option-1.html` as a living direction and draws custom SVG icons (8 GSBPM phases, states) into `references/assets/icons/` | Claude | Done | - | `DESIGN.md` shows `Status: Locked`; icon files exist and are viewed in a browser |
 | F-01 | Rebuild the UI foundation in `src/` from the locked `DESIGN.md`: tokens, fonts, background, layout shell; remove the old UI it replaces (D-05, W-02) | Claude | Done | - | `npm run type-check`, `npm run lint`, `npm run build` exit 0; shell checked at `1440x900` and `390x844` |
-| F-02 | First journey "Kenalan dengan GSBPM" on the home page `/` below the greeting: the 8-phase map with the custom icons and the 7 sessions, static content (FR-02, FR-05, D-16) | Claude | Ready | - | E2E opens the page at both viewports; browser check |
-| F-03 | Story session 1 "Satu angka, dua versi" with "Susun langkah" and per-choice feedback (FR-03) | Claude | Planned | F-02 | Unit tests for answer checking (red-green); E2E completes the session; browser check |
+| F-02 | (Replaced by D-17) GSBPM journey map as home content | Claude | Dropped | - | - |
+| F-03 | (Replaced by D-17) Story session 1 on the old first journey | Claude | Dropped | - | - |
+| P-04 | Course 0 "Kenapa Data Perlu Diurus" in depth: session list, roles of the official mascots, size (`docs/research/app-architecture-draft.md` sections 6 and 7) | Owner | Waiting decision | - | Owner agrees section 6 and answers section 7 |
+| U-02 | `designer` builds low-fidelity wireframes (grey boxes, no visual style) of Beranda, Belajar (course chain, Course 0 path with cerita and bekal nodes, Course 1 locked icon), Pustaka, Peringkat (OPD and Individu tabs, dummy data) at 1440x900 and 390x844 into `references/wireframes/` | Claude | In progress | - | HTML files and screenshots exist and are viewed in a browser; owner reviews |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Waiting decision | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
@@ -40,6 +42,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-11-27 · P-04 (part) · app architecture agreed: menus, course chain, Course 0 first (D-17); F-02 and F-03 dropped · this commit
 - 2026-11-27 · F-01 · UI foundation rebuilt from the locked design (tokens, Baloo 2 + Nunito, sky backdrop, top bar, greeting); old dashboard and Concept Lab UI removed; date chip and hero mascot dropped after owner review (D-16) · `93b3b9b`
 - 2026-11-27 · U-01 · `DESIGN.md` locked from option 1 (living direction, D-14); 12 custom SVG icons in `references/assets/icons/`, preview checked in Edge at both viewports · this commit
 - 2026-11-27 · D-15 · Agent Vault filled with distilled project knowledge, lessons, and playbooks; protocol in its `README.md` · this commit

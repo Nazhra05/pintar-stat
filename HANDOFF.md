@@ -15,7 +15,7 @@ Updated: 2026-11-27 (U-01 and F-01 done; F-02 next).
 - Agent Vault (`C:\Z_Hamdan\Agent Vault`) filled and its protocol set (D-15). The router updates it at the end of each ticket pair or session.
 
 ## Next step (start here)
-Run the "Execution order" in `TODO.md` as router: F-02 (GSBPM journey map on the home page, D-16), then F-03 (session 1 with the mascot as a speaking colleague). Use scoper, ticket, worktree, worker, check, reviewer, land per `WORKFLOW.md`. Every worker brief must say: stop any dev server you start before reporting.
+D-17 replaced the plan: no F-02 or F-03. (1) P-04: discuss Course 0 in depth with the owner (`docs/research/app-architecture-draft.md` sections 6 and 7: session list, mascot roles). (2) U-02: low-fidelity wireframes of Beranda, Belajar, Pustaka, Peringkat. Then icons and course illustrations through Canva (the owner bought Canva; check that the Canva MCP tools are loaded), a mascot animation approach, and UI tickets. Progress step by step; the owner does not want rushing. Every worker brief must say: stop any dev server you start before reporting.
 
 Still open for the owner: sign-in method; certificates or JP (blocks FR-01 and saved progress, not F-01 to F-03).
 
