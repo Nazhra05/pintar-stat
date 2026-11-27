@@ -11,15 +11,15 @@ Marking: **[Doc]** from the curriculum, **[Story]** fiction written for the case
 - [Story] All numbers and the kecamatan are fictional. [Proposal] Name the place only as "Kecamatan Sejahtera" (a clearly fictional name) so no real office is blamed for a made-up gap.
 
 ## 1. Entry from Beranda
-The learner already answered on Beranda (412, 389, or Belum tahu). Screen 1 picks it up:
+Beranda shows Pandu's question as the hook and one action "Mulai cerita" (D-20). Screen 1 asks the question again and the learner answers with one tap: "412", "389", or "Belum tahu".
 
-| Answer on Beranda | Pandu says |
+| Answer on screen 1 | Pandu says |
 |---|---|
 | 412 | "Kamu pilih 412. Simpan dulu pilihanmu. Sebelum rapat, kita cek dulu kenapa angkanya bisa beda." |
 | 389 | "Kamu pilih 389. Simpan dulu pilihanmu. Sebelum rapat, kita cek dulu kenapa angkanya bisa beda." |
 | Belum tahu | "Jujur itu bagus. Kita cari tahu bareng, ya." |
 
-[Proposal] The answer is not scored and not stored; it only sets this first line. Screen 8 brings it back.
+[Proposal] The answer is not scored and not stored beyond the session; it only sets this line. Screen 8 brings it back.
 
 ## 2. Situasi (screens 2 and 3)
 **Screen 2: the request** (artefact: a chat message from Susi)
@@ -69,7 +69,7 @@ Visual: the two cards from screen 3, now with three labelled rows under each (Ap
 | "Kirim keduanya, masing-masing dengan apa, kapan, dan di mana yang dihitung" (right) | "Tepat. Rapatnya soal layanan ibu dan anak, jadi 412 (kelahiran yang dilayani puskesmas) mungkin lebih relevan, tapi keputusannya ada di Pak Kadis setelah tahu bedanya." |
 
 ## 5. Bawa ke kerja (screen 8)
-Pandu brings back the Beranda answer: "Tadi kamu pilih 412" (or 389, or "Tadi kamu belum tahu"). "Sekarang kamu tahu: pertanyaannya bukan angka mana yang benar, tapi angka itu menghitung apa."
+Pandu brings back the answer from screen 1: "Tadi kamu pilih 412" (or 389, or "Tadi kamu belum tahu"). "Sekarang kamu tahu: pertanyaannya bukan angka mana yang benar, tapi angka itu menghitung apa."
 Task for the learner's own desk: "Ambil satu angka yang terakhir kamu kirim dari OPD-mu. Bisakah kamu menjawab: apa yang dihitung, kapan, di mana?"
 Closing: bekal "Data dan Statistik" opens and goes to Pustaka; the path node 1 is done; node 2 becomes current.
 
@@ -88,5 +88,5 @@ One idea, one small interaction, one line to remember.
 ## 7. Open points for the owner
 1. [Proposal] Fictional place name "Kecamatan Sejahtera", or a real kecamatan of Solok Selatan with fictional numbers?
 2. [Story] Are the recording rules on screen 4 plausible enough for OPD staff, or would a real data officer object?
-3. [Proposal] Answer on Beranda not scored and not stored, only echoed on screens 1 and 8.
+3. [Proposal] The screen 1 answer is not scored and not stored, only echoed on screens 1 and 8.
 4. [Proposal] Screen 7: is "kirim keduanya dengan penjelasan" the lesson you want, or should the learner pick one number for the meeting?
