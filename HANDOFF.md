@@ -1,7 +1,7 @@
 # HANDOFF: state of the last session
 
 Start here when opening a new session. Open Claude Code from the project root `C:\Z_Hamdan\BPS\Pintar-Stat` so `CLAUDE.md`, the agents, and the project skills load.
-Updated: 2026-11-27 (end of session: U-01, F-01, P-04, U-02 done; A-01 next in a new session).
+Updated: 2026-11-27 (B-01 done: database with one dev account; B-02 next).
 
 ## Current state (checked by command, 2026-11-27)
 - Setup committed (`db4c251`); P-01 discussion docs committed (`2bbc81b`). No remote. `.codex/` is untracked and not ours.
@@ -11,10 +11,11 @@ Updated: 2026-11-27 (end of session: U-01, F-01, P-04, U-02 done; A-01 next in a
 - `DESIGN.md` is `Locked` (living direction, D-14); custom GSBPM icons in `references/assets/icons/`. F-01 rebuilt the UI foundation (`93b3b9b`): old dashboard and Concept Lab UI removed, home shows the shell and greeting only (D-16).
 - Canva is connected at account level (`claude mcp list`), but its tools load only in a new session.
 - `PRD.md` now has FR-01 to FR-04 (FR-02 to FR-04 agreed by the owner 2026-11-27). Asset sourcing rule: D-10.
-- Remaining old code (D-05): Concept Lab API, domain, and schema without a UI caller (Inbox).
+- B-01 (`a3bf9f1`): the schema has only `opds` and `users` (no role, no login); `npm run db:migrate` then `npm run db:seed` gives 1 OPD (`diskominfo-solsel`) and the dev account Pandu (`pandu@pintar-stat.local`) with zero progress. Concept Lab back end removed. New tables come with the feature that needs them. The local dev DB was reset on 2026-11-27.
 - Agent Vault (`C:\Z_Hamdan\Agent Vault`) filled and its protocol set (D-15). The router updates it at the end of each ticket pair or session.
 
 ## Next step (start here)
+Owner direction 2026-11-27: build features directly in the app and see them on localhost; course content grows step by step. Next is B-02 (Beranda greeting reads Pandu from the database), then A-01.
 Architecture and Course 0 are agreed (D-17, `docs/research/app-architecture-draft.md`); wireframes of six screens are in `references/wireframes/` (owner: good enough). Work one piece at a time; the owner judges each result before the next.
 1. A-01: check that the Canva MCP tools are loaded; fetch the three character videos (Pandu, Susi, Tani) and review the two character designs in the owner's Canva projects; save under `references/brand/canva-karakter/`, record sources.
 2. Then, one at a time: course illustrations (Course 0, Course 1) made in Canva on one visual concept; the Beranda mascot approach (state-aware greeting; never a static PNG shaken with CSS, never new generated poses); build Beranda in Next.js from `references/wireframes/beranda.html` on the locked `DESIGN.md`.
