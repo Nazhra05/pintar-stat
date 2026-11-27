@@ -14,7 +14,7 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | A-01 Fetch the Canva character videos and designs | Claude | Needed for Beranda mascot and course art. Cause found 2026-11-27: the router profile's `tools:` list in `.claude/agents/router.md` has no MCP tools, so Canva never loads in a router session even though `claude mcp list` shows it connected; fixed the same day (D-18): read and export Canva tools added to the router profile, load from the next session |
+| - | (empty) Next pieces wait for the owner: one visual concept for course illustrations and the Beranda mascot route (see `HANDOFF.md`) | - | Owner judges each piece before the next (HANDOFF, 2026-11-27) |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -27,12 +27,13 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | F-03 | (Replaced by D-17) Story session 1 on the old first journey | Claude | Dropped | - | - |
 | P-04 | Course 0 "Kenapa Data Perlu Diurus" in depth: session list, roles of the official mascots, size (`docs/research/app-architecture-draft.md` sections 6 and 7) | Owner | Done | - | Owner agrees section 6 and answers section 7 |
 | U-02 | `designer` builds low-fidelity wireframes (grey boxes, no visual style) of Beranda, Belajar (course chain, Course 0 path with cerita and bekal nodes, Course 1 locked icon), Pustaka, Peringkat (OPD and Individu tabs, dummy data) at 1440x900 and 390x844 into `references/wireframes/` | Claude | Done | - | HTML files and screenshots exist and are viewed in a browser; owner reviews |
-| A-01 | In the owner's Canva projects, fetch the three character videos (Pandu, Susi, Tani) and review the two character designs; save under `references/brand/canva-karakter/` and record sources in `references/assets/SOURCES.md` | Claude | Ready | - | Files exist and are viewed; sources recorded |
+| A-01 | In the owner's Canva projects, fetch the three character videos (Pandu, Susi, Tani) and review the two character designs; save under `references/brand/canva-karakter/` and record sources in `references/assets/SOURCES.md` | Claude | Done | - | Files exist and are viewed; sources recorded |
 | B-01 | Replace the old schema with a minimal `opds` + `users` schema (no role, no password, no login; D-17), remove the Concept Lab tables and code that depend on them (owner approved 2026-11-27), fresh migration, idempotent seed of 1 OPD "Dinas Kominfo Solok Selatan" and 1 dev user "Pandu" with zero progress | Claude | Done | - | `npm test`, `npm run type-check`, `npm run lint`, `npm run build` exit 0; `db:migrate` and `db:seed` run twice on the local DB leave exactly 1 OPD and 1 user |
 | B-02 | Beranda reads the dev account from the database (no session, no login; local development only) and the greeting shows its name | Claude | Done | - | Verify suite exit 0; greeting checked in a browser at `1440x900` and `390x844` |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Waiting decision | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
+- **Mascot clips are not transparent:** `references/brand/canva-karakter/videos/*.mp4` (A-01) have an opaque beige backdrop and an audio track; only the portrait PNGs are RGBA. Placing an animated mascot over the sky needs a transparent route (for example a Canva export with transparent background, if the plan allows it) or a matching card backdrop. Owner decides with the Beranda mascot approach.
 - **Favicon colour:** `src/app/icon.svg` still fills with the old `#0093DD`; outside F-01 Allow. Small hygiene ticket.
 - **Unused Tailwind colour mappings:** `src/app/globals.css` `@theme inline` maps 24 `--color-*` tokens and `--font-display`/`--font-body` that nothing uses yet (F-01 reviewer). Drop or start using them in F-02 (W-02).
 - **Wordmark 20px white on the sky (mobile):** `DESIGN.md` 4.1 locks it, but 3.6 item 3 says text under 24px never sits on the sky. Design tension to settle in a later visual tweak.
@@ -47,6 +48,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-11-27 · A-01 · one 10 s clip per character (Susi, Tani, Pandu) exported from Canva; both character designs reviewed in `references/brand/canva-karakter/README.md`; sources recorded · this commit
 - 2026-11-27 · B-02 · `/` renders at request time and greets the dev account from the database ("Halo, Pandu!" with the OPD name); checked in Edge at both viewports · `fa64151`
 - 2026-11-27 · B-01 · schema now only `opds` + `users`; seed gives 1 OPD (Diskominfo Solok Selatan) and dev account Pandu with zero progress; Concept Lab back end removed · `a3bf9f1`
 - 2026-11-27 · U-02 · wireframes of six screens; owner: good enough · `8571b4c`
