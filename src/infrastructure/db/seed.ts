@@ -1,11 +1,22 @@
 import "dotenv/config";
 import { closeDb, db } from "@/infrastructure/db/client";
-import { seedCoreData } from "@/infrastructure/db/seed-data";
+import {
+  DEV_STATES,
+  seedCoreData,
+  seedDevProgress,
+  type DevState,
+} from "@/infrastructure/db/seed-data";
 
 async function main() {
+  const state = process.argv[2] ?? "new";
+  if (!(DEV_STATES as readonly string[]).includes(state)) {
+    console.error(`Unknown dev state "${state}". Use one of: ${DEV_STATES.join(", ")}`);
+    process.exit(1);
+  }
   try {
     const summary = await seedCoreData(db);
-    console.log("Seed completed (1 OPD, 1 dev user):", JSON.stringify(summary));
+    const progress = await seedDevProgress(db, state as DevState);
+    console.log("Seed completed:", JSON.stringify({ ...summary, ...progress }));
   } finally {
     await closeDb();
   }
