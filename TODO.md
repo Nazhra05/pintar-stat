@@ -14,7 +14,9 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | A-01 Fetch the Canva character videos and designs (new session) | Claude | Owner opens a new session so the Canva MCP tools load; needed for Beranda mascot and course art |
+| 1 | B-01 Account data foundation | Claude | Owner 2026-11-27: database and one dev account first, so features are built in the app and seen on localhost |
+| 2 | B-02 Beranda reads the dev account | Claude | First visible use of the account data; greeting shows the name from the database |
+| 3 | A-01 Fetch the Canva character videos and designs (new session) | Claude | Owner opens a new session so the Canva MCP tools load; needed for Beranda mascot and course art |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -28,6 +30,8 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | P-04 | Course 0 "Kenapa Data Perlu Diurus" in depth: session list, roles of the official mascots, size (`docs/research/app-architecture-draft.md` sections 6 and 7) | Owner | Done | - | Owner agrees section 6 and answers section 7 |
 | U-02 | `designer` builds low-fidelity wireframes (grey boxes, no visual style) of Beranda, Belajar (course chain, Course 0 path with cerita and bekal nodes, Course 1 locked icon), Pustaka, Peringkat (OPD and Individu tabs, dummy data) at 1440x900 and 390x844 into `references/wireframes/` | Claude | Done | - | HTML files and screenshots exist and are viewed in a browser; owner reviews |
 | A-01 | In the owner's Canva projects, fetch the three character videos (Pandu, Susi, Tani) and review the two character designs; save under `references/brand/canva-karakter/` and record sources in `references/assets/SOURCES.md` | Claude | Ready | - | Files exist and are viewed; sources recorded |
+| B-01 | Replace the old schema with a minimal `opds` + `users` schema (no role, no password, no login; D-17), remove the Concept Lab tables and code that depend on them (owner approved 2026-11-27), fresh migration, idempotent seed of 1 OPD "Dinas Kominfo Solok Selatan" and 1 dev user "Pandu" with zero progress | Claude | In progress | - | `npm test`, `npm run type-check`, `npm run lint`, `npm run build` exit 0; `db:migrate` and `db:seed` run twice on the local DB leave exactly 1 OPD and 1 user |
+| B-02 | Beranda reads the dev account from the database (no session, no login; local development only) and the greeting shows its name | Claude | Ready | B-01 | Verify suite exit 0; greeting checked in a browser at `1440x900` and `390x844` |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Waiting decision | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
