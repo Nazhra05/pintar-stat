@@ -1,6 +1,6 @@
 # Draft: app architecture (menus, courses, home) and Course 0 in depth
 
-Task: P-04. Written 2026-11-27. Status: sections 1 to 5 **agreed by the owner on 2026-11-27** ("Setuju", focus on Course 0 first; Course 1 visible as an icon only, not clickable; progress step by step, no rush). Section 6 (Course 0 in depth) is a **proposal** under discussion. Replaces the first-journey table of `app-skeleton-draft.md` section 3 (D-17).
+Task: P-04. Written 2026-11-27. Status: sections 1 to 5 **agreed by the owner on 2026-11-27** ("Setuju", focus on Course 0 first; Course 1 visible as an icon only, not clickable; progress step by step, no rush). Section 6 (Course 0 in depth) and the mascot roles in section 7 **agreed by the owner on 2026-11-27** ("Cocok"); the owner judges each piece as it is built, one at a time. Replaces the first-journey table of `app-skeleton-draft.md` section 3 (D-17).
 
 Marking: **[Doc]** stated in `docs/kurikulum/` (file and page), **[Owner]** stated or agreed by the owner (date), **[Proposal]** to be agreed or rejected.
 
@@ -46,7 +46,7 @@ Session screens are full screen without navigation.
 
 Features left out on purpose: lives, timers, arcade points, sound effects.
 
-## 6. Course 0 "Kenapa Data Perlu Diurus" in depth [Proposal, under discussion]
+## 6. Course 0 "Kenapa Data Perlu Diurus" in depth [Owner, 2026-11-27: agreed, judged piece by piece]
 Goal: awareness of *why*: why a number needs a definition, why the OPD is a statistics producer, why a shared process exists. No skill drills. The name GSBPM appears only in session 5, after the learner has felt the problem.
 
 Every cerita keeps the beats Situasi, Coba, Kenapa, Bawa ke kerja (`app-skeleton-draft.md` section 4). Bekal sessions are 1 to 2 minutes: one idea, one small interaction, one line to remember.
@@ -63,6 +63,12 @@ Every cerita keeps the beats Situasi, Coba, Kenapa, Bawa ke kerja (`app-skeleton
 
 Changes from D-13: sessions 3 to 6 of the old first journey (one data set through the phases, two phases per session) move to Courses 1 to 4, where they get depth. Course 0 spends that time on the "why" (sessions 2 to 4 and 6), as the owner asked.
 
-## 7. Open questions
+## 7. Mascots in the story [Owner, 2026-11-27]
+- **Pandu** (blue): the learner's colleague in the OPD and the guide on Beranda.
+- **Susi** (orange): the head of division who asks for the data.
+- **Tani** (green): the health centre officer who holds the register.
+- Sources: official files in `references/brand/Karakter BPS (Maskot)/`, plus the two Canva designs already exported to `references/brand/canva-karakter/` (portrait and landscape, 10 pages and one MP4 each). The owner's Canva projects also hold one video per character, not exported yet. Pandu has many official poses; Susi and Tani have fewer references, so generated variants of them drifted in the Gemini era: never generate new poses.
+
+## 8. Earlier open questions (answered)
 1. The official mascots in `references/brand/Karakter BPS (Maskot)/` are Pandu (blue, 6 poses), Susi (orange, sheet), and Tani (green, sheet). Which roles do they play in the story (for example the learner's colleague, the head of office, the health centre officer)? "Jojo" in the old `public/mascots/` is not among the official files and is not used.
 2. Is the Course 0 session list in section 6 right, and is 7 cerita plus 6 bekal the right size?
