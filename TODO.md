@@ -14,7 +14,7 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | A-01 Fetch the Canva character videos and designs (new session) | Claude | Owner opens a new session so the Canva MCP tools load; needed for Beranda mascot and course art |
+| 1 | A-01 Fetch the Canva character videos and designs | Claude | Needed for Beranda mascot and course art. Cause found 2026-11-27: the router profile's `tools:` list in `.claude/agents/router.md` has no MCP tools, so Canva never loads in a router session even though `claude mcp list` shows it connected; needs an ordinary session or a router tools change (owner) |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.

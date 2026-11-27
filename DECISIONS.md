@@ -130,6 +130,11 @@ Each rule was added after a concrete failure in real use. The evidence is kept s
 - **Decision:** (1) Users are only the sectoral statistics agents; no BPS coach role. (2) Menus: Beranda, Belajar, Pustaka, Peringkat (OPD and individual, dummy data for now; the formula comes later from BPS), Saya. (3) Courses form a chain: Course 0 "Kenapa Data Perlu Diurus" (awareness, built in depth first), then Courses 1 to 4 on the 4 SDI stages (groups of GSBPM phases). Course 1 is shown as icon and title only, not clickable; Courses 2 to 4 are not shown yet. (4) Paths have two node types: cerita (story case) and bekal (short knowledge session from the modules, opened when the story needs it, then kept in Pustaka). (5) Beranda: mascot with a job (state-aware greeting and a "Lanjutkan" card), the short course chain, a ranking snippet; this reverses the "no mascot on home" part of D-16. (6) The current `PRD.md` is not a reference for this and will be rewritten from the drafts (P-01). Details: `docs/research/app-architecture-draft.md`.
 - **Consequence:** `TODO.md` (F-02 and F-03 replaced by P-04 and U-02), `HANDOFF.md`, `DESIGN.md` 4.1 hero row (at the next design ticket).
 
+### D-18 Compact by context size, not per ticket pair (Decided, 2026-11-27; amends W-06 for this project)
+- **Reason:** the owner saw a `/compact` request after B-01 and B-02 at 9% context and judged it needless.
+- **Decision:** the router asks for `/compact` only at 50% context or more (or a usage limit), not after every ticket pair. Ticket boundaries stay compact-ready (docs committed, files current).
+- **Consequence:** the "per ticket pair" compact line in `.claude/agents/router.md` steps 9 and 10 and `WORKFLOW.md` "Context and tokens" is superseded by this entry until those files are aligned.
+
 ## C. Waiting for the owner
 - **Sign-in method** without an LMS (`PRD.md` section 7, question 1).
 - **Certificates or study hours (JP)** issued by the app, or badges only (`PRD.md` section 7, question 2).
