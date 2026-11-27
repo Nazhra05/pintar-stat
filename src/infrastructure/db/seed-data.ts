@@ -6,7 +6,7 @@ const DEV_OPD = {
   name: "Dinas Komunikasi dan Informatika Kabupaten Solok Selatan",
 } as const;
 
-const DEV_USER = {
+export const DEV_USER = {
   fullName: "Pandu",
   email: "pandu@pintar-stat.local",
 } as const;
