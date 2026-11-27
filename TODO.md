@@ -14,9 +14,8 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | F-01 Rebuild foundation: tokens, fonts, layout shell | Claude | First UI ticket after lock; replaces old UI per D-05 |
-| 2 | F-02 First journey map page (static content) | Claude | FR-02, FR-05; no sign-in needed for static content |
-| 3 | F-03 Story session 1 "Satu angka, dua versi" | Claude | FR-03; builds the first interaction components |
+| 1 | F-02 GSBPM journey map as the home content (static) | Claude | FR-02, FR-05; D-16: the map is the home page; no sign-in needed for static content |
+| 2 | F-03 Story session 1 "Satu angka, dua versi" | Claude | FR-03; builds the first interaction components |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -24,12 +23,15 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 |---|---|---|---|---|---|
 | P-02 | Study: EPSS indicators, what an OPD data manager actually does, and a general statistical foundation (`docs/research/epss-foundation.md`); input for P-01 | Claude | In progress | - | Owner agrees or rejects each hypothesis in the study; gaps in its section 6 are closed or recorded |
 | U-01 | Close the design gate (D-14): `designer` locks `DESIGN.md` from `references/mockups/option-1.html` as a living direction and draws custom SVG icons (8 GSBPM phases, states) into `references/assets/icons/` | Claude | Done | - | `DESIGN.md` shows `Status: Locked`; icon files exist and are viewed in a browser |
-| F-01 | Rebuild the UI foundation in `src/` from the locked `DESIGN.md`: tokens, fonts, background, layout shell; remove the old UI it replaces (D-05, W-02) | Claude | In progress | - | `npm run type-check`, `npm run lint`, `npm run build` exit 0; shell checked at `1440x900` and `390x844` |
-| F-02 | First journey map page "Kenalan dengan GSBPM" with the 8-phase map and 7 sessions, static content (FR-02, FR-05) | Claude | Planned | F-01 | E2E opens the page at both viewports; browser check |
+| F-01 | Rebuild the UI foundation in `src/` from the locked `DESIGN.md`: tokens, fonts, background, layout shell; remove the old UI it replaces (D-05, W-02) | Claude | Done | - | `npm run type-check`, `npm run lint`, `npm run build` exit 0; shell checked at `1440x900` and `390x844` |
+| F-02 | First journey "Kenalan dengan GSBPM" on the home page `/` below the greeting: the 8-phase map with the custom icons and the 7 sessions, static content (FR-02, FR-05, D-16) | Claude | Ready | - | E2E opens the page at both viewports; browser check |
 | F-03 | Story session 1 "Satu angka, dua versi" with "Susun langkah" and per-choice feedback (FR-03) | Claude | Planned | F-02 | Unit tests for answer checking (red-green); E2E completes the session; browser check |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Waiting decision | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
+- **Favicon colour:** `src/app/icon.svg` still fills with the old `#0093DD`; outside F-01 Allow. Small hygiene ticket.
+- **Unused Tailwind colour mappings:** `src/app/globals.css` `@theme inline` maps 24 `--color-*` tokens and `--font-display`/`--font-body` that nothing uses yet (F-01 reviewer). Drop or start using them in F-02 (W-02).
+- **Wordmark 20px white on the sky (mobile):** `DESIGN.md` 4.1 locks it, but 3.6 item 3 says text under 24px never sits on the sky. Design tension to settle in a later visual tweak.
 - **Concept Lab back end without UI after F-01:** F-01 removes the old `/lab` route and dashboard (owner approved 2026-11-27); `src/app/api/concept-labs/progress/route.ts`, `src/domain/` concept-lab and mascot manifest code, the schema, and `src/infrastructure/db/concept-lab-repository.integration.test.ts` stay without a UI caller. Decide with W-02 when saved progress (FR-05, sign-in) is designed.
 - **Rebuild the application code** (D-05): `src/`, `public/`, and `e2e/` come from the rejected sessions; replace them through tickets after P-01 and the 3-mockup gate. Each removal is checked with the three YAGNI questions (W-02).
 - **E2E timeout:** 2026-11-27 `npm run test:e2e` gave 13 passed, 1 failed: `[desktop-edge] e2e/foundation.spec.ts:182` timed out after 30000 ms on the first `page.goto("/")`. Not rerun; may be a cold dev-server compile. Impact: the E2E suite is not a reliable gate yet.
@@ -38,6 +40,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-11-27 · F-01 · UI foundation rebuilt from the locked design (tokens, Baloo 2 + Nunito, sky backdrop, top bar, greeting); old dashboard and Concept Lab UI removed; date chip and hero mascot dropped after owner review (D-16) · `93b3b9b`
 - 2026-11-27 · U-01 · `DESIGN.md` locked from option 1 (living direction, D-14); 12 custom SVG icons in `references/assets/icons/`, preview checked in Edge at both viewports · this commit
 - 2026-11-27 · D-15 · Agent Vault filled with distilled project knowledge, lessons, and playbooks; protocol in its `README.md` · this commit
 - 2026-11-27 · P-03 · app skeleton agreed: GSBPM backbone, first journey "Kenalan dengan GSBPM" (D-13, FR-05) · this commit

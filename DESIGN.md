@@ -118,7 +118,7 @@ Components in today's `src/components/` are marked for rebuild (D-05) and are no
 |---|---|---|
 | Container `.wrap` | `width: min(1216px, calc(100% - 64px))`, centred: 1216px, edges 112px | `calc(100% - 32px)`: 358px, edges 16px |
 | Top bar | flex, gap 24px, padding-block 24px: logo chip (white, 44px tall, logo 28px) + wordmark (Baloo 2 800 24px white) + nav pill (right) + user chip (avatar 40px `--yellow`, name 14px, OPD 12px) | gap 12px, padding-block 16px; nav hidden; user chip shows avatar only; logo chip 40px (logo 22px); wordmark 20px |
-| Hero | grid `minmax(0,1fr) 300px`, column-gap 32px: date chip, greeting, resume card left; mascot right, bottom-aligned (computed 884px / 300px) | grid `minmax(0,1fr) 128px`, column-gap 8px (222px / 128px); mascot overlaps the resume card by 24px; resume button full width |
+| Hero | one column: greeting (h1) and one lead line on a white chip; no date chip, no mascot (D-16); the GSBPM journey map follows directly below (F-02) | same, h1 40px |
 | Home main grid | `minmax(0,1fr) 384px`, gap 24px (808px / 384px); side rail is a stack with gap 24px | one column, gap 16px |
 | Session screen | session bar grid `auto minmax(0,1fr) 280px` (back button, title, 4-segment progress); content grid `5fr 7fr`, gap 24px; feedback band full width below | bar: back + segments on row 1, title on row 2; content one column, gap 16px |
 | Card padding | 24px | 16px |
@@ -136,7 +136,7 @@ Navigation for the first version: `Belajar`, `Capaian OPD`, `Bantuan` (from the 
 - **OPD bars:** 10px track `--card-soft`, fill `--sky-1`, own OPD `--orange` with `--blue-deep` label; caption "Dihitung per OPD, bukan per orang." (FR-04).
 - **Feedback step card (FR-03):** grid `40px minmax(0,1fr) 32px`, padding `12px 16px`, `--r-md`; correct: 4px left inset `--ok` with `--ok-soft` to white gradient; swapped: 4px left inset `--orange` with `--swap-soft` to white gradient; selected: `0 0 0 3px var(--blue)`.
 - **Coach feedback band:** grid `168px minmax(0,1fr) auto` (mobile `112px minmax(0,1fr)`, actions on their own row), white to `--card-sun` gradient, `--shadow-lift`, mascot bust cropped at the bottom edge.
-- **Mascots:** only the official characters in `references/brand/` (D-03), drop shadow `0 16px 24px rgba(22,64,154,.25)`; at most one mascot per screen region.
+- **Mascots:** only the official characters in `references/brand/` (D-03), and only inside sessions as a speaking colleague (D-16), never as a static decoration on the home page; drop shadow `0 16px 24px rgba(22,64,154,.25)`; at most one mascot per screen region.
 
 ### 4.3 Icons (custom SVG set, `references/assets/icons/`)
 The Microsoft Fluent PNGs in `references/assets/fluent/` were mockup placeholders and are **not** part of the locked system. The app uses this set:

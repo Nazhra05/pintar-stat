@@ -120,6 +120,11 @@ Each rule was added after a concrete failure in real use. The evidence is kept s
 - **Decision:** `C:\Z_Hamdan\Agent Vault` holds distilled, reusable knowledge with a pointer to its source: domain facts, decisions with reasons, lessons from failures, proven tool pitfalls, playbooks, design principles. It holds no secrets, no personal names, no internal links, no status numbers, no transcripts. Only the router writes to it, at the end of a ticket pair or a session, or when the owner asks. The protocol and index are in its `README.md`. When a vault note and a project document disagree, the project document wins.
 - **Consequence:** `CLAUDE.md` document map, `TODO.md` Inbox, `HANDOFF.md`.
 
+### D-16 The home page is the GSBPM map; no date chip; mascots only inside sessions (Decided, 2026-11-27)
+- **Reason:** reviewing F-01, the owner asked what the date was for, found the static cropped mascot PNG in the hero unfit, and asked whether the home would hold only a title.
+- **Decision:** the home page shows a short greeting and, directly below it, the first journey map "Kenalan dengan GSBPM" (F-02) with the entry to session 1. No date chip (no learning purpose). Official mascots appear only inside sessions as a speaking colleague (for example the feedback band in F-03), not as a static decoration on the home page.
+- **Consequence:** `DESIGN.md` 4.1 and 4.2, `TODO.md` (F-02), F-01 fix round.
+
 ## C. Waiting for the owner
 - **Sign-in method** without an LMS (`PRD.md` section 7, question 1).
 - **Certificates or study hours (JP)** issued by the app, or badges only (`PRD.md` section 7, question 2).
