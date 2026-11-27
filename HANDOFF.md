@@ -1,7 +1,7 @@
 # HANDOFF: state of the last session
 
 Start here when opening a new session. Open Claude Code from the project root `C:\Z_Hamdan\BPS\Pintar-Stat` so `CLAUDE.md`, the agents, and the project skills load.
-Updated: 2026-11-27 (framework D-21 and Beranda D-22 agreed with the owner; `PRD.md` v5.1 is the single reference; next: build order).
+Updated: 2026-11-27, end of session (D-21 framework, D-22 Beranda, D-23 build Beranda first with own design and provisional data; U-05 designer dispatched).
 
 ## Current state (checked by command, 2026-11-27)
 - **Single reference: `PRD.md` v5.1** (D-21, D-22). Earlier drafts carry an "Archived" banner and are history only: `docs/PRD-v3.0-draft.md`, `docs/research/app-skeleton-draft.md`, `docs/research/app-architecture-draft.md`. Open points are in `PRD.md` section 7 and `DECISIONS.md` section C.
@@ -16,10 +16,12 @@ Updated: 2026-11-27 (framework D-21 and Beranda D-22 agreed with the owner; `PRD
 - No remote. `.codex/` is untracked and not ours. Agent Vault (`C:\Z_Hamdan\Agent Vault`, D-15) has `design/laws-of-ux.md` and the project card with D-19 to D-21.
 
 ## Next step (start here)
-1. Agree the build order of the `PRD.md` v5.1 features with the owner (P-07), one question at a time. Candidates: sidebar shell and Beranda on dev data, landing page and public OPD ranking, Google sign-in and registration with OPD code and approval (needs an OAuth client the owner sets up), admin, Belajar and the Kelas page, the introduction Kelas content (needed before agents register, because its first Langkah starts at registration).
-2. U-05 (`DESIGN.md` folds in D-22) is ready and should run right before the first UI ticket.
-3. Test, certificate, and prizes wait for the owner's team; Kelas content is discussed per Kelas.
+Owner direction (D-23): build Beranda first; every icon, element, and component on it is the app's own design (not cheap, no third-party packs, no screen mockups). Execution order in `TODO.md`: U-05, B-04, U-06.
+1. **U-05 (designer, `tickets/U-05.md`) was dispatched at the end of the last session.** First run `git status`. If `DESIGN.md` or `references/assets/icons/` have uncommitted changes, they are the designer's U-05 output: view `references/assets/icons/preview.html` screenshots, check that the D-22 pending note at the top of `DESIGN.md` was folded into 4.1 and 4.2 and removed, then commit (docs and assets only, no reviewer) and fill the ticket's Router result. If nothing changed, the designer did not finish: dispatch it again with the same ticket.
+2. **B-04 (development data, `tickets/B-04.md`):** provisional data is agreed (D-23). Dispatch `scoper` with the ticket's four questions, fill Allow, Verify, and Test depth, then the worker. Uses the local DB (shared resource).
+3. **U-06 (build Beranda):** after U-05 and B-04. Write the ticket from `PRD.md` FR-09, FR-10, FR-11 and the updated `DESIGN.md`; base the layout on D-22, never invent structure in the brief (D-20). It replaces the U-03 Beranda and removes what becomes dead (W-02). Check in a browser at both viewports; the owner judges on localhost.
 - E2E on `main` cannot start while the owner's `next dev` runs in the main checkout (one dev server per folder in Next 16); run E2E in worktrees. Every worker brief must say: stop any dev server you start before reporting. Compact only at 50% context (D-18).
+- Discussion style the owner asked for: one question at a time, recommendation included; screen words Kelas and Langkah; no time estimates.
 
 ## How to work
 - Ticket flow: `WORKFLOW.md`. Router: `claude --agent router --model opus --effort high` from the root in a terminal, or router mode in `.claude/settings.local.json` for the desktop app (`WORKFLOW.md`, "Starting a router session"). Discussion or doc sessions may run without the router.

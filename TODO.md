@@ -14,7 +14,9 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| - | (empty) Next is a discussion with the owner: the build order of the `PRD.md` v5.1 features; U-05 is ready but waits for that order (it serves the first UI ticket) | - | D-22 |
+| 1 | U-05 Beranda design system (own icons, components, `DESIGN.md`) | Claude | Owner: build Beranda first, with its own icons and components (2026-11-27) |
+| 2 | B-04 Development data for Beranda | Claude | Beranda's path and OPD card need data; provisional data agreed (D-23); dispatch `scoper` first |
+| 3 | U-06 Build Beranda (sidebar shell, greeting, Langkah path, OPD card) | Claude | After U-05 and B-04 |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -34,7 +36,9 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | U-03 | Beranda for a new learner, option C (D-19): Pandu speaks the hook of cerita 1 with answer buttons, short Course 0 map (7 cerita, 6 bekal, first node "Mulai di sini"), Course 1 locked icon; no ranking yet, no mascot image (art route open) | Claude | Done | - | Verify suite exit 0; checked in a browser at `1440x900` and `390x844`; owner judges |
 | P-05 | Script of Course 0 cerita 1 "Satu angka, dua versi" (Situasi, Coba, Kenapa, Bawa ke kerja) and its bekal "Data dan Statistik" as a document in `docs/content/` for owner review; draft in `docs/content/course-0/cerita-1.md`; parked until the course discussion (D-21) | Claude | Waiting decision | - | Owner agrees the script |
 | U-04 | Beranda on the agreed wireframe and the Laws of UX (D-20): (a) `designer` adds the UX checklist to `DESIGN.md` and builds a Beranda mockup for a new learner at both viewports; (b) owner sees it; (c) worker replaces the U-03 Beranda to match it; step (a) done, (b) and (c) dropped by D-21 | Claude | Dropped | - | Mockup screenshots viewed by the owner; then verify suite exit 0 and `/` matches the mockup at `1440x900` and `390x844` |
-| U-05 | `designer` folds the D-22 pending note into `DESIGN.md` (sidebar shell replacing the top bar in 4.1, no mascot on Beranda, components: title badge, horizontal Langkah path, OPD card, Kelas-finished moment, mobile bottom navigation); text only, no mockups (D-21) | Claude | Ready | - | `DESIGN.md` sections 4.1 and 4.2 match D-22 and the pending note is removed |
+| U-05 | `designer` folds the D-22 pending note into `DESIGN.md` (sidebar shell replacing the top bar in 4.1, no mascot on Beranda, components: title badge, horizontal Langkah path, OPD card, Kelas-finished moment, mobile bottom navigation); text only, no mockups (D-21); widened 2026-11-27 to own SVG icons (navigation, Langkah nodes, OPD emblem, title badge frame and 9 emblems) | Claude | In progress | - | `DESIGN.md` sections 4.1 and 4.2 match D-22 and the pending note is removed |
+| B-04 | Development data for Beranda: provisional introduction Kelas with its Langkah and dummy OPDs with a monthly rank, seeded for local development only (D-23) | Claude | Ready | - | `db:seed` twice gives the same data; verify suite exit 0 |
+| U-06 | Build Beranda per `PRD.md` FR-09, FR-10 and `DESIGN.md` (after U-05): sidebar shell, greeting, Langkah path, OPD card; replaces the U-03 Beranda and removes what becomes dead (W-02) | Claude | Blocked | U-05, B-04 | Verify suite exit 0; checked in a browser at `1440x900` and `390x844`; owner judges on localhost |
 | P-07 | Agree the build order of the `PRD.md` v5.1 features with the owner | Owner | Waiting decision | - | Execution order in this file lists the first build tickets |
 | P-06 | Discuss Beranda content with the owner, one question at a time, derived from `PRD.md` v5 | Owner | Done | - | Beranda requirement agreed and written into `PRD.md` |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Done | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
