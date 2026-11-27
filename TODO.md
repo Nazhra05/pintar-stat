@@ -14,7 +14,7 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| - | (empty) Next is a discussion with the owner: Beranda content from `PRD.md` v5, then the build order of the v5 features | - | D-21 |
+| - | (empty) Next is a discussion with the owner: the build order of the `PRD.md` v5.1 features; U-05 is ready but waits for that order (it serves the first UI ticket) | - | D-22 |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -34,7 +34,9 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | U-03 | Beranda for a new learner, option C (D-19): Pandu speaks the hook of cerita 1 with answer buttons, short Course 0 map (7 cerita, 6 bekal, first node "Mulai di sini"), Course 1 locked icon; no ranking yet, no mascot image (art route open) | Claude | Done | - | Verify suite exit 0; checked in a browser at `1440x900` and `390x844`; owner judges |
 | P-05 | Script of Course 0 cerita 1 "Satu angka, dua versi" (Situasi, Coba, Kenapa, Bawa ke kerja) and its bekal "Data dan Statistik" as a document in `docs/content/` for owner review; draft in `docs/content/course-0/cerita-1.md`; parked until the course discussion (D-21) | Claude | Waiting decision | - | Owner agrees the script |
 | U-04 | Beranda on the agreed wireframe and the Laws of UX (D-20): (a) `designer` adds the UX checklist to `DESIGN.md` and builds a Beranda mockup for a new learner at both viewports; (b) owner sees it; (c) worker replaces the U-03 Beranda to match it; step (a) done, (b) and (c) dropped by D-21 | Claude | Dropped | - | Mockup screenshots viewed by the owner; then verify suite exit 0 and `/` matches the mockup at `1440x900` and `390x844` |
-| P-06 | Discuss Beranda content with the owner, one question at a time, derived from `PRD.md` v5 | Owner | Waiting decision | - | Beranda requirement agreed and written into `PRD.md` |
+| U-05 | `designer` folds the D-22 pending note into `DESIGN.md` (sidebar shell replacing the top bar in 4.1, no mascot on Beranda, components: title badge, horizontal Langkah path, OPD card, Kelas-finished moment, mobile bottom navigation); text only, no mockups (D-21) | Claude | Ready | - | `DESIGN.md` sections 4.1 and 4.2 match D-22 and the pending note is removed |
+| P-07 | Agree the build order of the `PRD.md` v5.1 features with the owner | Owner | Waiting decision | - | Execution order in this file lists the first build tickets |
+| P-06 | Discuss Beranda content with the owner, one question at a time, derived from `PRD.md` v5 | Owner | Done | - | Beranda requirement agreed and written into `PRD.md` |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Done | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
@@ -57,6 +59,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-11-27 · P-06 · Beranda agreed one question at a time (D-22); 9 Kelas with 9 titles; screen terms Kelas and Langkah; `PRD.md` v5.1 · this commit
 - 2026-11-27 · P-01 · framework rebuilt with the owner one question at a time; `PRD.md` v5 is the single reference (D-21); old drafts archived · this commit
 - 2026-11-27 · U-04 (part) · Laws of UX studied (Agent Vault `design/laws-of-ux.md`), UX checklist in `DESIGN.md` section 6 · `96c504e`
 - 2026-11-27 · U-03 · Beranda for a new learner (option C): Pandu speaks the hook of cerita 1 with answer links, Course 0 map of 7 cerita, Course 1 locked; checked in Edge at both viewports · `c97c866`

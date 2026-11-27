@@ -1,10 +1,11 @@
 # HANDOFF: state of the last session
 
 Start here when opening a new session. Open Claude Code from the project root `C:\Z_Hamdan\BPS\Pintar-Stat` so `CLAUDE.md`, the agents, and the project skills load.
-Updated: 2026-11-27 (framework rebuilt with the owner one question at a time; `PRD.md` v5 is the single reference, D-21; next: discuss Beranda).
+Updated: 2026-11-27 (framework D-21 and Beranda D-22 agreed with the owner; `PRD.md` v5.1 is the single reference; next: build order).
 
 ## Current state (checked by command, 2026-11-27)
-- **Single reference: `PRD.md` v5** (D-21). Earlier drafts carry an "Archived" banner and are history only: `docs/PRD-v3.0-draft.md`, `docs/research/app-skeleton-draft.md`, `docs/research/app-architecture-draft.md`. Open points are in `PRD.md` section 7 and `DECISIONS.md` section C.
+- **Single reference: `PRD.md` v5.1** (D-21, D-22). Earlier drafts carry an "Archived" banner and are history only: `docs/PRD-v3.0-draft.md`, `docs/research/app-skeleton-draft.md`, `docs/research/app-architecture-draft.md`. Open points are in `PRD.md` section 7 and `DECISIONS.md` section C.
+- Beranda and structure in one line (D-22): desktop sidebar plus main column plus right column; state-aware text greeting with title badge; curved horizontal path of the current Kelas's Langkah as the main element linking to the Kelas page; OPD card (rank this month, days left, link); first Langkah starts right after registration (postponable); 9 Kelas (introduction plus 8 GSBPM phases) with titles Melek Data to Nakhoda Data; screen terms Kelas and Langkah.
 - Framework in one line: diklat change project of the Kepala BPS, online by end of 2026; Google sign-in, OPD code plus admin approval (owner is the single admin); courses in fixed GSBPM order, session type per course (story-game only for Course 0); learning free to repeat, not graded; OPD ranking by average per agent, opt-in individual activity ranking, monthly with archive; public landing page and public OPD ranking for leaders; menus Beranda, Belajar, Pustaka, Peringkat, Saya; no automatic reminders. Test, certificate, and prizes parked for the owner's team.
 - Owner rules from this session: no more mockups (build in the app); no time estimates for scoping; ask one question at a time in framework discussions; course content comes after the framework.
 - Code on `main`: the schema has only `opds` and `users` (no role, no login). `npm run db:migrate` then `npm run db:seed` gives 1 OPD (`diskominfo-solsel`) and the dev account Rahmi (`rahmi@pintar-stat.local`, B-03). `/` renders the U-03 Beranda (greeting, Pandu hook with answer links, Course 0 path, Course 1 locked); the owner rejected it, it will be replaced once Beranda is agreed. It throws if the DB is not migrated and seeded.
@@ -15,9 +16,9 @@ Updated: 2026-11-27 (framework rebuilt with the owner one question at a time; `P
 - No remote. `.codex/` is untracked and not ours. Agent Vault (`C:\Z_Hamdan\Agent Vault`, D-15) has `design/laws-of-ux.md` and the project card with D-19 to D-21.
 
 ## Next step (start here)
-1. Discuss Beranda with the owner, one question at a time, derived from `PRD.md` v5 (what an agent needs on Beranda; not a copy of a reference app).
-2. Then agree a build order for the v5 features with the owner (for example landing page and public OPD ranking, Google sign-in and registration with approval, admin, menus, Beranda). Google sign-in needs an OAuth client the owner sets up.
-3. Course content (Course 0 first) after the framework is built enough; test, certificate, and prizes after the owner's team discussion.
+1. Agree the build order of the `PRD.md` v5.1 features with the owner (P-07), one question at a time. Candidates: sidebar shell and Beranda on dev data, landing page and public OPD ranking, Google sign-in and registration with OPD code and approval (needs an OAuth client the owner sets up), admin, Belajar and the Kelas page, the introduction Kelas content (needed before agents register, because its first Langkah starts at registration).
+2. U-05 (`DESIGN.md` folds in D-22) is ready and should run right before the first UI ticket.
+3. Test, certificate, and prizes wait for the owner's team; Kelas content is discussed per Kelas.
 - E2E on `main` cannot start while the owner's `next dev` runs in the main checkout (one dev server per folder in Next 16); run E2E in worktrees. Every worker brief must say: stop any dev server you start before reporting. Compact only at 50% context (D-18).
 
 ## How to work
@@ -25,7 +26,7 @@ Updated: 2026-11-27 (framework rebuilt with the owner one question at a time; `P
 - Session reports for the owner: `docs/sessions`.
 
 ## Waiting for the owner
-- Beranda content; test, certificate, and prizes; course content (`DECISIONS.md` section C).
+- Build order; test, certificate, and prizes; Kelas content (`DECISIONS.md` section C).
 
 ## Not checked in a browser
 UI changes not yet seen in a real browser. Remove a line once it has been checked.

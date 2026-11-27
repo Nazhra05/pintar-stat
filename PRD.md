@@ -1,6 +1,6 @@
 # PRD: PINTAR-STAT
 
-Last updated: 2026-11-27 (v5). This document answers **what and why** only. How it is built: the code and `CLAUDE.md`. Why a decision went one way: `DECISIONS.md`. Next work: `TODO.md`. No status numbers here (W-09); the Evidence column points to a file or a command that can be rerun.
+Last updated: 2026-11-27 (v5.1). This document answers **what and why** only. How it is built: the code and `CLAUDE.md`. Why a decision went one way: `DECISIONS.md`. Next work: `TODO.md`. No status numbers here (W-09); the Evidence column points to a file or a command that can be rerun.
 
 Requirements change only with the owner's agreement, and each change gets a line in History. A removed requirement keeps its ID; IDs are never reused. Code that serves no requirement here and has no caller is a YAGNI candidate (W-02).
 
@@ -26,7 +26,7 @@ v5 is the single reference for the app's framework. It was rebuilt with the owne
 There is no BPS coach role in the app (D-17). Personas from the v3 draft (millennial, senior, rotated staff) remain working assumptions; user testing before launch is not available, so the app is finished before it is used.
 
 ## 3. Scope
-- **In scope (first version):** FR-01 to FR-04 and FR-06 to FR-09.
+- **In scope (first version):** FR-01 to FR-04 and FR-06 to FR-11.
 - **Out of scope (for now):** integration with external systems (D-04); a native mobile app; automatic reminders by email, WhatsApp, or push (the monthly ranking link is shared by hand); chat or AI bots; social feeds; point marketplaces; arcade sound effects and spin-wheels; new cartoon mascots (official BPS mascots may be used, D-03).
 - **Prizes:** the Kepala BPS intends prizes from BPS for agents with good results, drawn among the top so it is fair. Prizes are provided outside the app; how the app selects who enters the draw waits for the test feature (section 7, question 1).
 
@@ -36,21 +36,22 @@ Status: `Planned` (not built yet) · `Met` (enforced in code, shown by the evide
 | ID | Requirement | Status | Evidence |
 |---|---|---|---|
 | FR-01 | Admin: the admin manages OPDs and their registration codes, approves or rejects registrations and OPD moves, and deactivates agents. | Planned | - |
-| FR-02 | Learning path: courses form a chain that follows GSBPM. The order is fixed: a course opens after the previous one is complete, and its sessions open in order. Progress starts at zero and the agent continues where they stopped. Skipping a course through a short test is a later extension. | Planned | - |
-| FR-03 | Sessions: each course defines its session type. Course 0 uses story-game work cases (a realistic OPD situation, choices, consequences, and a debrief); other courses get their type when their content is discussed. Learning is free to repeat and is not graded. | Planned | - |
-| FR-04 | Progress and rankings: an agent sees their own progress. The OPD ranking uses the average per registered agent. The individual ranking measures activity, is opt-in, and shows the top 10 plus the agent's own position. Both rankings reset monthly and every month is archived. The score formula comes later from BPS. | Planned | - |
+| FR-02 | Learning path: 9 classes (Kelas) in a fixed order: an introduction to GSBPM, then one Kelas per GSBPM phase (1 Identifikasi Kebutuhan, 2 Perancangan, 3 Pembangunan, 4 Pengumpulan, 5 Proses, 6 Analisis, 7 Diseminasi, 8 Evaluasi). GSBPM sets the order; the five curriculum modules supply the content each Kelas needs; EPSS is the reason behind content choices, not a structure in the app. A Kelas opens after the previous one is complete, and its steps (Langkah) open in order. Progress starts at zero and the agent continues where they stopped. Skipping a Kelas through a short test is a later extension. | Planned | - |
+| FR-03 | Sessions: each Kelas defines the type of its Langkah. The introduction Kelas (Course 0) uses story-game work cases (a realistic OPD situation, choices, consequences, and a debrief); other Kelas get their type when their content is discussed. Learning is free to repeat and is not graded. | Planned | - |
+| FR-04 | Progress and rankings: an agent sees their own progress. The OPD ranking weighs activity and progress in completing Kelas, averaged per registered agent. The individual ranking measures activity, is opt-in, and shows the top 10 plus the agent's own position, only on the Peringkat page. Both rankings reset monthly and every month is archived. Test scores are not part of the rankings (they decide prizes, section 7). The weights come later from BPS. | Planned | - |
 | FR-05 | First journey "Kenalan dengan GSBPM" (replaced by Course 0 under D-17). | Removed | - |
-| FR-06 | Sign-in and registration: agents sign in with Google. A new or rotated agent registers by entering their name, choosing an OPD, and entering that OPD's code; the admin approves. Moving to another OPD works the same way and keeps the learning history. Stored personal data: name, Google email, OPD. The initial list of agents comes from the PSS team; how it enters the app is decided when FR-06 is built. | Planned | - |
+| FR-06 | Sign-in and registration: agents sign in with Google. A new or rotated agent registers by entering their name, choosing an OPD, and entering that OPD's code; the admin approves. Moving to another OPD works the same way and keeps the learning history. Stored personal data: name, Google email, OPD. Right after registering, the first Langkah of the introduction Kelas starts while the agent waits for approval; it can be postponed ("Nanti saja"); its progress is kept and counts once approved. The initial list of agents comes from the PSS team; how it enters the app is decided when FR-06 is built. | Planned | - |
 | FR-07 | Public pages: a landing page with "Masuk dengan Google" and a call to action to the OPD ranking; a public OPD ranking page (current month and archive, OPD-level figures only, no personal data) that leaders open without signing in. | Planned | - |
 | FR-08 | Pustaka: the materials an agent has opened, kept as a reference to reopen at work. | Planned | - |
-| FR-09 | Agent menus: Beranda, Belajar, Pustaka, Peringkat (OPD and the opt-in individual ranking), Saya (own progress, finished courses, ranking opt-in, OPD). What Beranda shows is decided next (section 7, question 2). | Planned | - |
-
+| FR-09 | Agent menus: Beranda, Belajar (all Kelas and each Kelas page), Pustaka, Peringkat (OPD and the opt-in individual ranking), Saya (own progress, titles, ranking opt-in, OPD). Desktop uses a left sidebar (menu, and a profile with name and title at the bottom); mobile uses a bottom navigation bar. | Planned | - |
+| FR-10 | Beranda: main job is the agent's next step, supported by the OPD position. Top: a text greeting that changes with the agent's state (new, in progress, back after a while, Kelas finished; more variants later) with a small badge of the current title; no mascot, no hero button. Main: a gently curved horizontal path of the Langkah of the current Kelas (done, current, not yet), where only the current Langkah shows its title and "Lanjutkan"; clicking the path opens the Kelas page at that Langkah. Side (desktop) or below (mobile): the OPD card with the OPD's rank this month, the days left in the period, and a link to Peringkat; an agent waiting for approval sees "Akunmu sedang diperiksa admin" instead. When a Kelas is finished, a celebration moment (not a card) announces the new title, then the next Kelas's path appears; after the last available Kelas, Beranda says the next Kelas is being prepared. | Planned | - |
+| FR-11 | Titles: finishing a Kelas awards a title shown as a badge with a one-line description of the skill: Melek Data, Penerjemah Kebutuhan, Arsitek Data, Perakit Instrumen, Penjelajah Data, Penjernih Data, Detektif Data, Pencerita Data, Nakhoda Data (Kelas 0 to 8). Titles are invented and avoid real civil-service position names. | Planned | - |
 ## 5. Non-functional requirements
 | Aspect | Requirement | Status | Evidence |
 |---|---|---|---|
 | Performance | Page load under 3 seconds on a 4G network. | Planned | - |
 | Platform | Responsive PWA on mobile (`390x844`) and office desktop (`1440x900`). | Planned | - |
-| Accessibility and language | Sufficient contrast, font size at least 16px and zoomable, Indonesian semi-formal microcopy (friendly, no slang, no arcade tone). | Planned | - |
+| Accessibility and language | Sufficient contrast, font size at least 16px and zoomable, Indonesian semi-formal microcopy (friendly, no slang, no arcade tone). Screens say Kelas and Langkah and use titles instead of numbers; working terms (course, fase, sesi, Course 0) never appear on screen, and "fase" stays reserved for the 8 GSBPM phases. | Planned | - |
 | Security and privacy | HTTPS; sign-in through Google; only the personal data in FR-06 plus learning records are stored; the public ranking shows OPD-level figures only; individual names appear only to signed-in agents and only for agents who opted in (UU PDP). | Planned | - |
 | Availability | Available during working hours with daily backups. | Planned | - |
 
@@ -62,11 +63,11 @@ Status: `Planned` (not built yet) · `Met` (enforced in code, shown by the evide
 
 ## 7. Open questions
 1. **Test, certificate, and prizes** (parked; to be matured with the team and built as one feature). The test is needed because prizes go to agents with good results. A certificate is expected as an output, as in the earlier KAM practice. Starting material, not decisions: learning stays ungraded; a post-test per course uses short cases different from the sessions, is drawn at random from a larger bank, does not reveal the correct answers, and can be retried after a pause; a pass mark like the KAM (10 questions, at least 70).
-2. **Beranda:** what it shows, derived from this framework (next discussion).
-3. **Courses:** content and session type of each course; Course 0 is a story-game, the rest is discussed later.
-4. **Ranking score formula** (BPS).
+2. **Kelas content:** content and session type of each Kelas; the introduction Kelas is a story-game, the rest is discussed later.
+3. **Ranking weights** (BPS).
 
 ## 8. History
+- `2026-11-27`: v5.1. Beranda agreed with the owner one question at a time (D-22): FR-10 (Beranda) and FR-11 (titles) added; FR-02 fixed at 9 Kelas (introduction plus the 8 GSBPM phases); FR-04 names what the OPD ranking weighs; FR-06 starts the first Langkah right after registration; FR-09 moves desktop navigation to a sidebar; screen terms Kelas and Langkah.
 - `2026-11-27`: v5. Framework rebuilt with the owner one question at a time (D-21): context (diklat of the Kepala BPS, online by end of 2026), measurable goals (used, understood, useful), roles (agent, single admin, leaders through a public link), Google sign-in with OPD codes and approval, fixed course order on GSBPM, session type per course, free repetition without grading, OPD ranking by average per agent, opt-in individual activity ranking, monthly periods with archive, landing page and public OPD ranking, five agent menus, no automatic reminders. Test, certificate, and prizes parked. FR-01 to FR-04 rewritten, FR-05 removed, FR-06 to FR-09 added. Earlier drafts archived.
 - `2026-11-27`: P-03: FR-03 extended (skip consequence, sorting onto GSBPM phases) and FR-05 (first journey "Kenalan dengan GSBPM") added with the owner's agreement, following D-13.
 - `2026-11-27`: P-01: FR-02 (learning path), FR-03 (work-case session), FR-04 (progress and OPD-level recognition) added with the owner's agreement, following D-09.

@@ -5,6 +5,8 @@ Locked from `references/mockups/option-1.html` "Langit Pagi" (D-12) after the ow
 
 Values in sections 3 and 4 were read from the `option-1.html` source and confirmed with computed styles in Microsoft Edge (`agent-browser`, 2026-11-27) at both viewports. Section 3.6 lists the deliberate changes from the mockup.
 
+> **Pending changes from D-22 (2026-11-27), not yet folded into the sections below (ticket U-05):** desktop navigation moves from the top bar (4.1) to a left sidebar with the menu (Beranda, Belajar, Pustaka, Peringkat) and a profile at the bottom (avatar, name, title badge); mobile keeps a bottom navigation bar. Beranda has no mascot and no hero: a text greeting with a small title badge, a gently curved horizontal path of Langkah as the main element, and an OPD card in a right column. New components: title badge, horizontal Langkah path, OPD card, Kelas-finished celebration moment. Screen terms are Kelas and Langkah (`PRD.md` FR-10, FR-11, non-functional "Accessibility and language").
+
 ## 1. Product archetype and workspace mode
 - Category: professional microlearning PWA for government data managers, with a Coach-facing monitoring area.
 - Density: comfortable. Card padding `24px` desktop, `16px` mobile; list rows `48px` to `56px` tall; one primary action per card.
