@@ -14,7 +14,7 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | U-04 Beranda rebuilt on the wireframe and the Laws of UX | Claude | D-20: owner rejected U-03; designer mockup first, then worker |
+| 1 | U-04 Beranda rebuilt on the wireframe and the Laws of UX | Claude | D-20: step (a) done, mockup `references/mockups/beranda-new-learner.html`; step (c) waits for the owner's OK on the mockup |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.

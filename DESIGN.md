@@ -168,7 +168,7 @@ Rules (every new icon follows them):
 - Reference implementation: `references/assets/icons/preview.html`.
 
 ## 5. Reference and mockup inventory (`references/`)
-Files live in `references/brand/` (logos, brand assets), `references/inspiration/` (owner references), `references/assets/` (icons and asset sources), and `references/mockups/` (the 3 gate mockups and their browser screenshots).
+Files live in `references/brand/` (logos, brand assets), `references/inspiration/` (owner references), `references/assets/` (icons and asset sources), and `references/mockups/` (the 3 gate mockups, screen mockups, and their browser screenshots), and `references/wireframes/` (the agreed screen structures).
 
 | ID | Path or URL | Kind | What to take / status |
 |---|---|---|---|
@@ -186,3 +186,15 @@ Files live in `references/brand/` (logos, brand assets), `references/inspiration
 | REF-12 | `references/mockups/option-3.html`, `option-3-desktop.png`, `option-3-mobile.png` | mockup | "Tiga Warna Maskot". Status: dropped (D-12) |
 | REF-13 | `references/assets/icons/*.svg` (12 files) | asset | Custom icon set: 8 GSBPM phases, overarching processes, 3 states (section 4.3). Drawn for PINTAR-STAT, no third-party source. Status: Locked |
 | REF-14 | `references/assets/icons/preview.html`, `preview-desktop.png`, `preview-mobile.png` | asset | Icon preview and journey map reference (section 4.4), verified in Edge at `1440x900` and `390x844`, 0 horizontal overflow |
+| REF-15 | `references/mockups/beranda-new-learner.html`, `beranda-new-learner-desktop.png`, `beranda-new-learner-mobile.png` | mockup | Beranda for a new learner (U-04, D-20): structure of `references/wireframes/beranda.html`, visuals of sections 3 and 4; the Pandu image is a placement and size placeholder only (art route open). Verified in Edge at `1440x900` and `390x844`, 0 horizontal overflow. Status: waiting for the owner |
+
+## 6. UX laws checklist (D-20)
+Every UI brief and review runs these 8 checks; the reasoning and sources are in `C:\Z_Hamdan\Agent Vault\design\laws-of-ux.md` (do not copy it here).
+1. **One job, one primary action** (Von Restorff, Hick): name both; `--blue` fill is used by that action only on the screen.
+2. **Every element earns its place now** (Occam, progressive disclosure): course details (cerita, bekal) live on the course page, not on Beranda.
+3. **Count choices:** more than one primary action is a defect; secondary paths are ghost, text, or card links.
+4. **At most about 4 groups** with clear regions (Miller, Gestalt); matches the ceiling in section 2.
+5. **Squint test:** blur the screenshot; the primary action must still stand out.
+6. **Familiar patterns** (Jakob): top nav pill on desktop, bottom tab bar on mobile, whole-card links with a chevron.
+7. **Designed empty state:** a new learner sees one path to start; no zero counters, empty bars, empty columns, or lists of things not started; state-dependent blocks (ranking, progress) appear only when they have content.
+8. **Wireframe first:** the layout follows `references/wireframes/`; a new screen gets a `designer` mockup the owner sees before a worker builds it.
