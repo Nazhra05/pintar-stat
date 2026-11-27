@@ -1,6 +1,6 @@
 # DESIGN.md: UI and design system for PINTAR-STAT
 
-Last updated: 2026-11-27 (U-05, D-22 folded in; U-07, D-24: no title frame, no badge beside the greeting). Status: **Locked** (living direction, D-14).
+Last updated: 2026-11-27 (U-05, D-22 folded in; U-07, D-24: no title frame, no badge beside the greeting; U-06: `.screen` uses `overflow:clip` so the sticky sidebar works, narrow title pill and OPD name rules). Status: **Locked** (living direction, D-14).
 Locked from `references/mockups/option-1.html` "Langit Pagi" (D-12) after the owner closed the 3-mockup gate without a second round (D-14). Workers use the tokens, type, background, shell, and icons below and never invent new hex colours, font families, or card styles per ticket. "Living direction" means a later ticket may adjust a value, but only by editing this file in the same ticket and checking the result in a browser at `1440x900` and `390x844`.
 
 Values in sections 3 and 4 were read from the `option-1.html` source and confirmed with computed styles in Microsoft Edge (`agent-browser`, 2026-11-27) at both viewports. Section 3.6 lists the deliberate changes from the mockup. The shell (4.1) and the Beranda components (4.5) follow D-22 and were drawn and checked in `references/assets/icons/preview.html` (U-05); there is no Beranda screen mockup (D-21).
@@ -83,7 +83,7 @@ Display text shadow (white text on sky only): `0 3px 0 #3B86D8, 0 6px 0 rgba(22,
 ### 3.4 Backdrop: sky gradient and grain
 Every top-level screen uses this frame (`.screen` in the mockup); `body` falls back to `--sky-3`:
 ```css
-.screen{position:relative; min-height:100vh; padding-bottom:var(--s-8); overflow:hidden; isolation:isolate;
+.screen{position:relative; min-height:100vh; padding-bottom:var(--s-8); overflow:clip; isolation:isolate;
   background:
     radial-gradient(60% 40% at 8% 100%, rgba(255,255,255,.75), transparent 70%),
     radial-gradient(50% 35% at 96% 92%, rgba(255,255,255,.65), transparent 70%),
@@ -198,7 +198,7 @@ Beranda has one job, the next Langkah; its one primary action is "Lanjutkan" ins
 
 **Greeting.** Text only, no badge, seal, or emblem beside it (D-24): a plain block starting at the main region's left edge, `h1` in the greeting role (3.3), white with the greeting shadow; below it, 12px gap, the title pill on sky (the pill is the only place the title shows on Beranda). Measured in Edge (U-07): at 1440 every draft sentence below fits one line (the longest, 34 characters, is 773px of 1104px), height `50.4px` + 12px + 32px pill = `94.4px`; at 390 about 22 characters fit the 358px line, so longer sentences wrap to 2 lines (`67.2px` + 12px + 32px = `111.2px`; one line `77.6px`). An agent without a title has the `h1` only. The row keeps padding-top 8px and margin-bottom 24px (4.1). The sentence changes with the agent's state (FR-10); wording is content for the owner, these lines only fix length and tone: new "Selamat datang, Rahmi.", in progress "Selamat pagi, Rahmi.", back after a while "Senang kamu kembali, Rahmi.", Kelas finished "Kelas baru menunggumu, Rahmi.", no Kelas left "Kelas berikutnya sedang disiapkan.". The threshold for "back after a while" is an open content decision.
 
-**Title pill.** Inline-flex, 32px tall, padding `0 12px 0 4px`, gap 8px, `--r-pill`, emblem 24px (no frame), Nunito 800 13px. On a card or the sidebar: `--card-sun` fill, `--ink` text. On the sky: white at 90%, `--blue-deep` text. An agent without a title yet shows no pill (the sidebar shows the OPD name in 13px 600 `--ink-3` instead).
+**Title pill.** Inline-flex, 32px tall, padding `0 12px 0 4px`, gap 8px, `--r-pill`, emblem 24px (no frame), Nunito 800 13px. On a card or the sidebar: `--card-sun` fill, `--ink` text. On the sky: white at 90%, `--blue-deep` text. An agent without a title yet shows no pill (the sidebar shows the OPD name in 13px 600 `--ink-3` instead, clamped to 2 lines with the full name as a tooltip). In a narrow column (the 120px sidebar profile) the pill shrinks to the column and its text ends in an ellipsis; the emblem never shrinks.
 
 **Title emblem (no frame, D-24).** The emblem SVG alone (rules in 4.3), sizes per use: title pill 24px (greeting, sidebar profile, wherever the title sits in a line of text); Saya 64px at both viewports, as the first column of a grid `64px minmax(0,1fr)`, gap 16px, beside the title name and its description; Kelas-finished celebration 96px on desktop, 64px on mobile. No large title badge on Beranda. Each title has a one-line skill description (FR-11), Nunito 600 13px to 16px, at most about 70 characters.
 
