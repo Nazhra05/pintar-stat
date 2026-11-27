@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="PINTAR-STAT Kandidat V4-C Tangga Sinar BPS">
-  <!-- Step 1: Lower-Left Foundation Ribbon (BPS Green, 11.3 deg kinetic slant) -->
-  <path d="M15.4 31.0 L18.0 31.0 Q22.0 31.0 21.2 35.0 L18.0 51.0 Q17.2 55.0 13.2 55.0 L10.6 55.0 Q6.6 55.0 7.4 51.0 L10.6 35.0 Q11.4 31.0 15.4 31.0 Z" fill="#68B92E"/>
-  <!-- Step 2: Dominant Central Ascending Pillar (BPS Blue) -->
-  <path d="M33.7 17.0 L36.3 17.0 Q40.3 17.0 39.5 21.0 L34.5 46.0 Q33.7 50.0 29.7 50.0 L27.1 50.0 Q23.1 50.0 23.9 46.0 L28.9 21.0 Q29.7 17.0 33.7 17.0 Z" fill="#0093DD"/>
-  <!-- Step 3: Elevated Summit Beacon Ribbon (BPS Orange) -->
-  <path d="M50.8 9.0 L53.4 9.0 Q57.4 9.0 56.6 13.0 L52.8 32.0 Q52.0 36.0 48.0 36.0 L45.4 36.0 Q41.4 36.0 42.2 32.0 L46.0 13.0 Q46.8 9.0 50.8 9.0 Z" fill="#EB891B"/>
-</svg>

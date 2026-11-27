@@ -1,5 +1,7 @@
 _wt/
 .workflow-setup/
+.claude/settings.local.json
+.claude/usage.json
 .env*
 !.env.example
 node_modules/

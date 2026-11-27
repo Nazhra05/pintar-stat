@@ -1,85 +1,97 @@
-# WORKFLOW.md: alur ticket untuk PINTAR-STAT
+# WORKFLOW.md: ticket flow for PINTAR-STAT
 
-Berlaku sejak setup (2026-11-24, W-04). Aturan project di `AGENTS.md` tetap berlaku penuh; file ini hanya menambahkan cara membagi kerja. Papan kerjanya `TODO.md`, satu file per ticket di `tickets/`.
+In force since setup (2026-11-27, W-04). Project rules in `CLAUDE.md` still apply in full; this file only adds how work is split. The board is `TODO.md`, one file per ticket in `tickets/`.
 
 ## Starting a router session
-Skill router adalah `.agents/skills/router/SKILL.md`. Alurnya sama di setiap surface Antigravity (Antigravity 2.0 desktop app, Antigravity IDE, dan Antigravity CLI `agy`):
-- Panggil skill `router` (`/router` atau minta agent untuk "mulai sesi router dan kerjakan `TODO.md`"). Untuk peran vital (plans, check, review, security), wajib memakai **`Gemini 4 Neon (High)`** (`gemini-4-neon-high`, bukan orchestrator); untuk eksekusi/`worker` sedang memakai **`Gemini 4 Hydrogen (High)`** (`gemini-4-hydrogen-high`); dan untuk tugas ringan memakai **`Gemini 4 Hydrogen (Medium)`** (`gemini-4-hydrogen-medium`), sesuai `D-14`. Sesi biasa tanpa memanggil `router` tetap bekerja seperti biasa untuk diskusi atau pekerjaan singkat.
+The router profile is `.claude/agents/router.md`. The flow is the same on every surface; only the way to start the router differs.
+- **Terminal (macOS, Linux, Windows):** from the project root, `claude --agent router --model opus --effort high`. An ordinary `claude` session keeps working as before.
+- **Desktop app** (or any surface that cannot pass `--agent`): Turn router mode on by putting these keys in `.claude/settings.local.json` (personal, not committed), then open a new session in the project folder:
+  ```json
+  {
+    "agent": "router",
+    "model": "opus",
+    "effortLevel": "high",
+    "env": { "WORKFLOW_SURFACE": "desktop" }
+  }
+  ```
+  While the keys are there, every new session in this project on this machine starts as the router. Remove the four keys to go back to ordinary sessions. Ask Claude in an ordinary session to switch it on or off; it is a one-file change.
 
-## Peran
-| Peran | Kebijakan model (`D-14` & `D-16`, tanpa `swarm`) | Tugas | Batas |
+## Roles
+| Role | Model / effort | Task | Limits |
 |---|---|---|---|
-| router (sesi utama) | `Gemini 4 Neon (High)` (bukan orchestrator) | merencanakan, menyusun brief berbasis tujuan (tanpa dikte mikro), dispatch `invoke_subagent`, check, verify, merge, menulis `TODO.md` | satu-satunya penulis `TODO.md`, `HANDOFF.md`, `DECISIONS.md`, `tickets/`; di `PRD.md` hanya Status dan Bukti; wajib merujuk `C:\Z_Hamdan\Agent Vault\INDEX.md` sebelum men-dispatch |
-| vault-researcher | `inherit` via `invoke_subagent` | riset mendalam sumber konkret (web, GitHub, referensi lokal) & menulis catatan atomik ke `C:\Z_Hamdan\Agent Vault` | hanya menulis di `C:\Z_Hamdan\Agent Vault`, tidak mengubah repo aplikasi |
-| scoper | `flash_lite` via `invoke_subagent` | mencari `path:line` dan mengembalikan draf ticket siap pakai | read-only, laporan maksimal 35 baris |
-| designer | `inherit` via `invoke_subagent` | membaca catatan relevan di `Agent Vault`, memeriksa `references/` + browser nyata, merancang logo/warna/mockup UI dengan otonomi kreatif penuh, mengunci `DESIGN.md` | hanya mengubah `DESIGN.md`, `references/`, atau Allow ticket desain/UI |
-| worker | `inherit` (vital/kompleks) atau `flash` (rutin) via `invoke_subagent` | mengerjakan satu ticket di worktree dengan otonomi teknis (brief tidak mendikte kode per baris) | hanya file di Allow, tanpa commit |
-| tester | `inherit` (security/otorisasi/domain kritis) atau `flash` via `invoke_subagent` | test red-green, mutation check | hanya file test |
-| reviewer | `inherit` / `pro` (bukan orchestrator) via `invoke_subagent` | review read-only independen atas ticket, diff, kualitas pengalaman, dan kepatuhan `Agent Vault` | tidak menulis, tidak menjalankan test |
-| Explore | `flash_lite` via `invoke_subagent` | mencari lokasi (`path:line`) | bukan untuk menilai logika atau keamanan |
+| router (main session) | opus / high | plan, brief, dispatch, verify, merge, write `TODO.md` | only writer of `TODO.md`, `HANDOFF.md`, `DECISIONS.md`, `tickets/`; in `PRD.md` only the Status and Evidence of a requirement; does not read raw source files |
+| scoper | haiku / low | locate `path:line` and return a ready ticket draft | read-only, max 35-line report |
+| designer | opus / high (D-06) | inspect `references/` + `agent-browser`, build 3 live HTML mockups in `references/mockups/`, lock `DESIGN.md` | edits only `DESIGN.md` and `references/`; 99.99% numerical fidelity |
+| worker | sonnet / low | implement one ticket in a worktree | only files in Allow, no commit |
+| tester | sonnet / medium | red-green tests, mutation checks | only test files |
+| reviewer | opus or sonnet / high, by risk tier (below) | read-only review of ticket + diff | no writes, no test runs |
+| Explore | haiku / low | locate (`path:line`) | not for judging logic or security |
 
-## Siklus ticket
-`Ready` → `In progress` (worktree dibuat) → `Review` (worker/tester selesai) → `Verified` (guard, verify, reviewer bersih) → `Merged` → `Done`. Dua kali gagal: router mengambil alih, memecah ticket, atau mendiagnosis lalu menulis brief perbaikan baru (menaikkan model worker ke `pro` kalau perlu); tidak ada percobaan ketiga yang sama tanpa diagnosis, dan router tidak berhenti untuk menunggu pemilik (W-06).
+## Ticket lifecycle
+`Ready` → `In progress` (worktree created) → `Review` (worker/tester done) → `Verified` (guard, verify, reviewer clean) → `Merged` → `Done`. Two failures: the router takes over, splits the ticket, or diagnoses and writes a new fix brief (raising the model if needed); no third identical attempt without a diagnosis, and the router does not stop to wait for the owner (W-06).
 
-### Antrian, merge, dan push (W-06)
-- Router menjalankan "Execution order" di `TODO.md` sampai kosong, tanpa `Ready` per ticket. Item Inbox atau `Proposed` boleh dinaikkan menjadi ticket berikutnya kalau tidak butuh keputusan pemilik dan bisa dibatalkan; alasannya ditulis satu baris di antrian.
-- Merge `--no-ff` ke working branch tanpa persetujuan setelah guard, verify, dan reviewer bersih. Merge dianggap berhasil kalau suite setelah merge hijau, worktree sudah dihapus, dan data test sudah dibersihkan; baru setelah itu ticket lain di repo yang sama boleh di-merge atau dimulai.
-- Push otomatis setelah satu ticket kalau repo punya remote. Ticket kecil boleh berbagi push dengan ticket berikutnya; tidak boleh ada commit working branch yang belum di-push di akhir sesi. Dokumen di-commit di akhir setiap ticket.
-- Laporan ke pemilik: satu ringkasan singkat (maksimal 8 sampai 10 baris) per pasang ticket dan satu ketika antrian kosong, selalu menulis `<ID> (<judul singkat>)` (bukan ID saja), dengan 3 butir: (1) **Done**, (2) **Next** (ditambah pengingat `/compact` setiap selesai sepasang ticket), dan (3) **Needs your decision**.
+### Queue, merge, and push (W-06)
+- The router runs the "Execution order" in `TODO.md` until it is empty, without `Ready` per ticket. Inbox or `Proposed` items may be promoted to the next ticket when they need no owner decision and are not irreversible; the reason goes in one line in the queue.
+- Merge `--no-ff` into the working branch without approval after guard, verify, and reviewer are clean. A merge counts as successful when the suite after the merge is green, the worktree is removed, and test data is cleaned; only then is another ticket in the same repo merged or started.
+- Push automatically after a ticket when the repo has a remote. Small tickets may share a push with the next one; no unpushed working-branch commits at session end. Docs are committed at the end of each ticket.
+- Report to the owner: one concise summary (max 8 to 10 lines) per ticket pair and one when the queue is empty, always writing `<ID> (<short title>)` instead of a bare ID, with 3 bullets: (1) **Done**, (2) **Next** (plus `/compact` reminder after each ticket pair), and (3) **Needs your decision**.
 
-### Gate desain UI & pola kerja Super-Set tanpa Swarm (W-10, D-16)
-- **Swarm dinonaktifkan sepenuhnya (`D-16`).** Seluruh delegasi menggunakan `invoke_subagent` standar (maksimal 2 subagent paralel untuk pekerjaan yang benar-benar independen) dengan skill disiplin di `.agents/skills/` dan rujukan pengetahuan di `C:\Z_Hamdan\Agent Vault\INDEX.md`.
-- **Brief berbasis tujuan, bukan dikte mikro:** setiap brief menjelaskan masalah nyata, tujuan, kriteria kualitas/uji, batasan Allow/Forbidden, dan daftar 1-3 catatan atomik di `Agent Vault` yang relevan, lalu memberi ruang penuh kepada `designer`/`worker` untuk merancang solusi terbaik.
-- **Urutan kebutuhan desain sebelum kode UI:** ketika status `DESIGN.md` adalah `Redesigning` atau `Proposed`, router menyelesaikan fondasi desain berurutan (Logo -> Warna & Tipografi -> Karakter & Animasi -> Mockup S1/S2 terverifikasi browser `1440x900` & `390x844`), mengunci `DESIGN.md` (`Status: Locked`), baru men-dispatch implementasi UI.
+### UI design gate (3 mockups before UI tickets, W-10)
+- When `DESIGN.md` status is `Proposed (awaiting 3-mockup gate)`, the router does not dispatch `worker` on UI feature tickets yet. Instead, the router dispatches `designer` with a **compact brief (max 6 to 8 lines)**: the primary screen and requirement IDs from `PRD.md`, any files or URLs in `references/brand/` and `references/inspiration/`, and viewport/mode constraints. Never write long prose essays describing spacing or visual mood in the brief; `designer` inspects visual references directly and applies the hard numerical rules in `.claude/skills/ui-design/SKILL.md`.
+- `designer` discovers inspiration via `agent-browser` when `references/inspiration/` is empty, builds `references/mockups/option-1.html`, `option-2.html`, and `option-3.html`, and verifies them in `agent-browser` at `1440x900` and `390x844`.
+- The router presents the 3 mockup options and screenshots to the owner. Once the owner picks an option (or a hybrid of layout + palette/typography), the router dispatches `designer` to lock `DESIGN.md` (`Status: Locked`) and runs the first UI foundation ticket (tokens + base components) before feature UI tickets.
 
-### Tingkat risiko reviewer (W-05, disesuaikan oleh D-14 & D-16)
-| Jenis ticket | Reviewer (`D-14` & `D-16`) |
+### Reviewer risk tier (W-05)
+| Ticket type | Reviewer |
 |---|---|
-| Plans, check, review logika/UI, auth, session, otorisasi, keamanan | `inherit` / `pro` (`Gemini 4 Neon`, bukan orchestrator) via `invoke_subagent` |
-| Test / E2E / logika standar | `inherit` / `pro` untuk review utama, atau `flash` untuk cek pendukung ringan |
-| Hanya teks atau dokumen | tidak ada |
+| Auth, session, authorization, security | opus |
+| E2E, tests, ordinary logic | sonnet |
+| Text or docs only | none |
 
-Satu putaran perbaikan atas temuan reviewer boleh diverifikasi router tanpa review kedua, asalkan setiap temuan punya bukti (output perintah atau baris kode). Pengecualian: ticket auth, session, otorisasi, dan keamanan selalu di-review ulang.
+One round of fixes for reviewer findings may be verified by the router without a second review, as long as each finding gets evidence (command output or code line). Exception: auth, session, authorization, and security tickets are always reviewed again.
 
-### Bukti test
-- Router menimbang kedalaman test per ticket (W-06): teks, dokumen, atau config tanpa logika tidak perlu test baru, cukup suite yang relevan; test baru hanya di tempat perilakunya bisa salah. Alasannya ditulis satu baris di ticket.
-- Logika auth/keamanan: red-green dan mutation check (aturan 5 di `AGENTS.md`).
-- E2E: setiap assertion baru dibuktikan merah dengan merusak alurnya sebentar; test harus gagal. Hijau saja bukan bukti (assertion kosong tetap lulus).
+### Test evidence
+- The router weighs test depth per ticket (W-06): text, docs, or config with no logic need no new test, only the relevant suite; new tests only where behaviour can be wrong. The reason goes in one line in the ticket.
+- Auth/security logic: red-green and a mutation check (rule 5 in `CLAUDE.md`).
+- E2E: every new assertion is proven red by briefly breaking the flow; the test must fail. Green alone is not evidence (vacuous assertions pass).
 
 ## Tools (`tools/`)
-Di Windows, `run_command` berjalan di PowerShell; selalu jalankan skrip shell lewat Git Bash (`& "C:\Program Files\Git\bin\bash.exe" tools/<script>.sh ...`, atau `bash tools/<script>.sh ...` bila `C:\Program Files\Git\bin` sudah masuk `PATH`).
-- `workflow.conf`: repo (alias, path, working branch), file yang disalin ke worktree, perintah install, pola guard.
-- `wt.sh add|rm|check|land <repo-alias> <ID> [argumen...]`:
-  - `add`: membuat worktree di `_wt/<ID>-<alias>`, branch `t/<ID>` dari working branch, menyalin `COPY_FILES` tanpa membacanya, menjalankan `INSTALL_CMD`.
-  - `check`: menjalankan `guard.sh`, `verify.sh`, dan `git diff --stat` dalam satu perintah sebelum commit apa pun.
-  - `land "<pesan-commit>"`: mengecek `guard.sh`, commit di branch `t/<ID>`, merge `--no-ff` ke working branch, menghapus worktree dan branch ticket, serta menjalankan ulang `verify.sh` di working branch dalam satu perintah.
-  - `rm`: menolak worktree dengan perubahan yang belum di-commit (`WT_DISCARD=1` untuk sengaja membuangnya), lalu menghapusnya dan menjalankan `branch -d` (menolak kalau belum di-merge).
-- `guard.sh <wt> <base> <ticket>`: gagal kalau ada file di luar Allow, test yang dihapus, penanda skip/only/todo yang ditambahkan, baris assertion yang berkurang, atau commit apa pun di branch ticket di atas base (subagent tidak boleh commit). Karena itu router menjalankan guard **sebelum** commit.
-- `verify.sh <wt> <ticket>`: menjalankan blok `verify` ticket, mencetak 25 baris terakhir dan exit code setiap baris.
-- `env-guard.js`: skrip hook `PreToolUse` di `.agents/hooks.json` yang memblokir pembacaan, pengeditan, penulisan, atau pencetakan file `.env`.
+- `workflow.conf`: repos (alias, path, working branch), files copied into worktrees, install command, guard patterns.
+- `wt.sh add|rm|check|land <repo-alias> <ID> [args...]`:
+  - `add`: creates worktree in `_wt/<ID>-<alias>`, branch `t/<ID>` from the working branch, copies `COPY_FILES` without reading them, runs `INSTALL_CMD`.
+  - `check`: runs `guard.sh`, `verify.sh`, and `git diff --stat` in one command before any commit.
+  - `land "<commit-msg>"`: checks `guard.sh`, commits on `t/<ID>`, merges `--no-ff` into the working branch, removes the worktree and branch, and reruns `verify.sh` on the working branch in one command.
+  - `rm`: refuses a worktree with uncommitted changes (`WT_DISCARD=1` to discard on purpose), then removes it and runs `branch -d` (refuses if unmerged).
+- `guard.sh <wt> <base> <ticket>`: fails on a file outside Allow, a deleted test, an added skip/only/todo marker, fewer assertion lines, or any commit on the ticket branch above base (subagents must not commit). So the router runs guard **before** it commits.
+- `verify.sh <wt> <ticket>`: runs the ticket's `verify` block, prints the last 25 lines and the exit code of each line.
+- `statusline.js`: status line that saves Claude Code's status JSON to `.claude/usage.json` for the usage checks below. Runs in the terminal only.
 
-## Batas paralel dan sumber daya bersama
-- Maksimal 2 subagent sekaligus, hanya untuk ticket yang benar-benar independen. Ticket kecil (teks, satu baris) dikerjakan router langsung (`Executor: router`).
-- Sumber daya bersama (masing-masing hanya boleh dipakai satu ticket pada satu waktu): Belum ada saat ini (saat implementasi nanti: database lokal, port dev server, dan koneksi sandbox LMS Warkop / WhatsApp Gateway).
-- Verifikasi akhir (seluruh suite sebelum merge) hanya berjalan ketika tidak ada ticket lain yang berjalan.
-- Kegagalan yang hilang saat dijalankan ulang masuk Inbox di `TODO.md`; tidak diabaikan.
+## Parallel limits and shared resources
+- Max 2 subagents at once, only for truly independent tickets. Small tickets (text, one line) are done by the router directly (`Executor: router`).
+- Shared resources (only one ticket at a time may use each): the local PostgreSQL database (used by `*.integration.test.ts` and E2E), and dev server port 3100 (started by Playwright `webServer`).
+- The final verification (full suite before merge) runs only when no other ticket is running.
+- A failure that disappears on rerun goes to the Inbox in `TODO.md`; it is not ignored.
 
-## Pengecekan sebelum mulai
-Tambahkan satu baris di sini untuk setiap prasyarat yang dibuktikan oleh run yang gagal; hapus setelah penyebabnya diperbaiki.
-- Di mesin Windows ini, `bash` tidak tersedia di `PATH` PowerShell (diverifikasi 2026-11-24). Gunakan `& "C:\Program Files\Git\bin\bash.exe" tools/<script>.sh ...` kecuali `C:\Program Files\Git\bin` sudah ditambahkan ke `PATH`. Jangan `cd` ke worktree dan bertahan di sana; pakai `git -C <wt>` atau jalankan dalam subshell. Proses yang masih berada di folder itu membuat `wt.sh rm` gagal (folder terkunci di Windows).
-- Commit ticket dan `wt.sh rm` dijalankan sebagai perintah terpisah; cek `git -C <wt> log` dulu.
+## Checks before starting
+Add a line here for every pre-condition proven by a failed run; delete it once the cause is fixed.
+- Do not `cd` into a worktree in the main shell; use a subshell `( cd ... && ... )` or `git -C`. A shell still inside the folder makes `wt.sh rm` fail (folder locked on Windows).
+- Commit the ticket and run `wt.sh rm` as separate commands; check `git log` in the worktree first.
 
 ## Context and tokens
-- Router membaca `TODO.md`, ticket aktif, dan laporan subagent (maksimal 40 baris). Router tidak membaca transkrip atau diff lengkap.
-- Status terkini ada di file ticket, jadi `/compact` di batas ticket tidak menghilangkan apa pun.
-- Subagent tidak melihat percakapan; semua konteks ada di ticket.
-- Budget per ticket ada di ticket (`maxTurns`, retry maksimal 2). Ukuran ticket mengikuti W-07: muat dalam sekitar 60% batas giliran agent (tester maksimal 6 sampai 8 mutasi, worker sekitar 8 file, reviewer 5 butir cek eksplisit); brief menyebut batas tool call untuk laporan.
-- **Batas ticket siap-berhenti (W-06):** jaga setiap batas ticket siap compact (`TODO.md`, ticket, dan `HANDOFF.md` terkini; dokumen sudah di-commit; tidak ada subagent berjalan). Ketika percakapan mulai panjang, minta pemilik menjalankan `/compact`. Ketika platform menampilkan pemberitahuan batas kuota atau pemakaian, selesaikan bagian yang sedang dipegang saja, perbarui ticket, `TODO.md`, dan `HANDOFF.md`, commit dokumen, lalu berhenti dengan laporan sisa pekerjaan.
-- **Laporan sesi:** di akhir sesi router menulis `docs/sessions/Session_<date>_<topic>.md`: ticket yang selesai, keputusan, temuan Inbox, dan jumlah spawn/retry per ticket (W-07).
+- The router reads `TODO.md`, the active ticket, and subagent reports (max 40 lines). It does not read transcripts or full diffs.
+- Live state is in the ticket files, so compact or `/clear` at a ticket boundary loses nothing.
+- Subagents do not see the conversation; all context is in the ticket.
+- Budget per ticket is in the ticket (`maxTurns`, retry max 2). Ticket size follows W-07: fits in about 60% of the agent's turn limit (tester max 6 to 8 mutations, worker about 8 files, reviewer 5 explicit check items); the brief names the tool-call limit for the report.
+- **Usage and context (W-06):** in the terminal, read `.claude/usage.json` (written by `tools/statusline.js`) before starting a ticket and before dispatch, for example `node -e "const u=require('./.claude/usage.json');console.log(u.savedAt,u.context_window?.used_percentage,u.rate_limits)"`.
+  - 5-hour or 7-day usage above 90%: only work that will surely finish cleanly, no new dispatches and no long runs. If none: stop, prepare the handoff, report the reset time. File missing or older than 10 minutes = unknown, treat it as above 90%.
+  - Context at 60% or more: prepare compact at the ticket boundary (ticket, `TODO.md`, `HANDOFF.md` current; docs committed; no subagent running), then ask the owner to `/compact`.
+  - **The desktop app does not run the status line** (checked 2026-11-11: a desktop session left `usage.json` untouched), so the file is not updated there (`WORKFLOW_SURFACE=desktop`). The router then does not treat the stale file as "above 90%". Instead: it keeps every ticket boundary compact-ready (the files above current, docs committed), and when the app shows a usage-limit notice it finishes only the piece in hand, updates the ticket, `TODO.md`, and `HANDOFF.md`, commits docs, and stops with a report of what is left.
+- **Session report:** at session end the router writes `docs/sessions/Session_<date>_<topic>.md`: tickets finished, decisions, Inbox findings, and cost details (tokens per agent from completion notices, USD cost from `.claude/usage.json` or `/cost`), including tokens of cut-off runs and the number of spawns per ticket (W-07).
 
 ## Still needs owner approval
-Deploy ke server produksi, tulis atau sinkronisasi data ke LMS Warkop produksi, pengiriman notifikasi massal via WhatsApp Gateway atau email, dan penghapusan data, `reset --hard`, force-push, penghapusan massal di luar data test sendiri, menghapus atau melemahkan test, instalasi global, biaya, dan setiap item berstatus `Waiting decision`. Merge ke working branch dan push dilakukan router. Subagent tidak pernah commit, push, atau merge.
+Production deploy to the VPS at Hostinger, any change to production data, `reset --hard`, force-push, bulk deletes beyond your own test data, deleting or weakening tests, global installs, costs, and any item with status `Waiting decision`. Merging into the working branch and pushing are done by the router. Subagents never commit, push, or merge.
 
-## Batasan yang diketahui
-- `.agents/hooks.json` memblokir panggilan `read_file`, `edit_file`, `write_file`, dan `run_command` yang menyentuh file `.env` lewat `tools/env-guard.js`. Commit oleh subagent ditangkap `guard.sh`, bukan oleh deny global, karena deny global juga akan memblokir commit yang diperintahkan pemilik di sesi utama.
-- Tool `edit_file`/`write_file` milik router tidak bisa dibatasi per path oleh platform; disiplinnya ada di prompt.
+## Known limits
+- `.claude/settings.json` denies the Read tool on `.env`, `.env.local`, `.env.production`. This does not cover `cat` through Bash; that still prompts. Commits by subagents are caught by `guard.sh`, not by a global deny, because a global deny would also block commits the owner orders in the main session.
+- The router's Edit/Write tools cannot be limited per path; the discipline lives in the prompt.
+- `effort` in agent frontmatter is not documented to apply to the main session, so `--effort high` is part of the launch command.

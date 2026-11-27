@@ -1,113 +1,34 @@
-# TODO.md: satu-satunya papan kerja untuk PINTAR-STAT
+# TODO.md: the single work board for PINTAR-STAT
 
-Satu-satunya daftar kerja yang hidup. Keputusan ada di `DECISIONS.md`, status sesi di `HANDOFF.md`.
+The only live work list. Decisions are in `DECISIONS.md`, session state in `HANDOFF.md`.
 
-## Aturan pakai
-1. **Temuan baru masuk Inbox dulu, tidak langsung dikerjakan.** Detailnya cukup: apa, bukti, dampak. Router boleh memilah item yang tidak butuh keputusan pemilik dan bisa dibatalkan (W-06); sisanya didiskusikan dengan pemilik.
-2. **Router menjalankan "Execution order" sampai kosong** tanpa `Ready` per ticket (W-06), lalu menambahkan item Inbox atau `Proposed` yang cocok ke antrian dengan alasan satu baris. `In progress` maksimal dua, sesuai batas paralel di `WORKFLOW.md`. Item dengan `Blocked by` atau `Waiting decision` yang masih terbuka dilewati.
-3. **Status:** `Inbox` · `Proposed` (disarankan; router boleh menaikkannya kalau tidak butuh keputusan pemilik) · `Ready` · `In progress` · `Done` · `Waiting decision` (butuh jawaban pemilik) · `Blocked` (menunggu task lain).
-4. **Batas lingkup.** Temuan di tengah task berhenti di batas task, masuk Inbox, dan kerja berlanjut. Tidak ada perluasan lingkup diam-diam, tidak ada instalasi dependensi atau perubahan config yang tidak tertulis di task.
-5. **Setiap task punya done criteria berupa perintah verifikasi.** Klaim selesai hanya dengan output perintah (aturan 5 di `AGENTS.md`). Perubahan yang tidak bisa dibatalkan selalu minta persetujuan terpisah (`WORKFLOW.md`).
-6. **Owner:** `Owner` (aksi di server, akun, layanan eksternal) atau `Agent`.
-7. **Eksekusi ticket** mengikuti `WORKFLOW.md`. Task yang dikerjakan worker/tester mendapat `tickets/<ID>.md` dari `tickets/_TEMPLATE.md`; papan ini tetap satu-satunya daftar.
+## Rules of use
+1. **New findings go to the Inbox first, they are not executed directly.** Enough detail: what, evidence, impact. The router may triage items that need no owner decision and are not irreversible (W-06); the rest is discussed with the owner.
+2. **The router runs the "Execution order" until it is empty** without `Ready` per ticket (W-06), then adds suitable Inbox or `Proposed` items to the order with a one-line reason. `In progress` max two, per the parallel limits in `WORKFLOW.md`. Items with an open `Blocked by` or `Waiting decision` are skipped.
+3. **Status:** `Inbox` · `Proposed` (recommended; the router may promote it when no owner decision is needed) · `Ready` · `In progress` · `Done` · `Waiting decision` (needs the owner's answer) · `Blocked` (waits for another task).
+4. **Scope limit.** A finding in the middle of a task stops at the task boundary, goes to the Inbox, and work continues. No silent scope growth, no dependency installs or config changes not written in the task.
+5. **Every task has Done criteria as a verification command.** Claim done only with command output (rule 5 in `CLAUDE.md`). Irreversible changes always ask for separate approval (`WORKFLOW.md`).
+6. **Owner:** `Owner` (actions on servers, accounts, external services) or `Claude`.
+7. **Ticket execution** follows `WORKFLOW.md`. Tasks run by worker/tester get `tickets/<ID>.md` from `tickets/_TEMPLATE.md`; this board stays the only list.
 
----
-
-## Execution order (Perombakan Total Iterasi 2 Berbasis Agent Vault -> Lanjut Gamifikasi & Integrasi, D-16)
-
-| # | Fase | Task | Owner | Alasan urutan |
-|---|---|---|---|---|
-| 1 | Perombakan Fondasi: Riset | R-00 (Riset mendalam & pembangunan basis pengetahuan hemat context di `C:\Z_Hamdan\Agent Vault`) | Agent | Fondasi ilmu konkret (pedagogi, gamifikasi, logo, warna OKLCH, karakter, engineering) sebelum merombak apa pun |
-| 2 | Perombakan Fondasi: Brand | R-01 (Rombak total Logo PINTAR-STAT dari nol + uji 4 gate keras + ekspor paket SVG/PWA) | Agent | Identitas merek harus berdiri kokoh, lulus Doodle Test 5 detik, Monokrom, dan 16px-512px sebelum warna & UI dikunci |
-| 3 | Perombakan Fondasi: Warna & Bahasa Visual | R-02 (Sistem Warna OKLCH 3 Lapis cerah-lapang berbasis `banner.jpeg` + 3 warna BPS, tipografi & Highland Daylight Modernism) | Agent | Membebaskan aplikasi dari dogma monokrom dingin 1-aksen dan menetapkan harmoni multi-hue lulus WCAG |
-| 4 | Perombakan Fondasi: Karakter Hidup | R-03 (Rombak total aset Pandu/Jojo/Susi 100% dari `REF-05` & keyframe `.mp4` + logo BPS deterministik + `<LivingMascot>` 6-layer Motion) | Agent | Karakter yang detail, konsisten, dan ekspresif (berkedip, bernapas, bereaksi) adalah kunci rasa "fun" PINTAR-STAT |
-| 5 | Perombakan Desain: Pengalaman | R-04 (Eksplorasi & Lock Arsitektur Pengalaman Non-Duolingo: `S1` Studio Hub/Concept Map & `S2` Concept Lab Visual di Edge `1440x900` & `390x844`) | Agent | Menguji dan mengunci komposisi ruang, minim teks, dan interaksi visual nyata di browser sebelum menulis kode aplikasi |
-| 6 | Perombakan Bertahap 1: Karakter & Ikon | R-05 (Sistem Animasi Karakter Asli dari `.mp4` & part-rigging + Pustaka `Icon` Ilustrasi Berlapis Fun + Token v2 di Next.js, `D-17`) | Agent | Menyelesaikan akar rasa *fun* terlebih dahulu: karakter benar-benar bergerak hidup (bukan PNG digoyang) dan ikon ilustrasi menarik, diverifikasi khusus di browser |
-| 7 | Perombakan Bertahap 2: Halaman Journey | R-06 (Arsitektur Kurikulum `1 Modul = 1 Course/Journey` dari `0%` berbasis `docs/kurikulum/` + Halaman `Belajar` Utama dengan bahasa sehari-hari jernih, `D-17`) | Agent | Menata alur belajar yang jelas awalannya (`0%`), berurutan per Bab & Sesi, dan fokus mematangkan 1 halaman utama dulu |
-| 8 | Perombakan Bertahap 3: Sesi Pertama | R-07 (Sesi Belajar Pembuka Pertama dari Nol: cerita kasus OPD jelas, eksperimen interaktif bermakna, penamaan konsep visual & tantangan ber-`feedback` bernarasi + PostgreSQL, `D-17`) | Agent | Memastikan 1 sesi pembuka benar-benar mengajar 1 konsep dengan seru dan jernih sebelum memperluas sesi lainnya |
-| 9 | Perombakan Bertahap 4: Menu Pendamping | R-08 (Perombakan Halaman `Peringkat OPD`, `Pencapaian` & `Template Kerja` dengan bahasa sehari-hari, `icon`/`badge` ilustrasi hidup, dan karakter beranimasi asli, `D-17`) | Agent | Menyelaraskan ketiga halaman pendamping setelah halaman `Belajar` dan sesi pertama terbukti matang |
-| 10 | Fase 2 Lanjutan: Konten Course | P-02c (Pengisian sesi interaktif lanjutan untuk Course 0 & Modul 1-5 dari `docs/kurikulum/` mengikuti cetakan sesi `R-07`) | Agent | Memperluas konten sesi per bab secara konsisten setelah pola sesi `R-07` matang |
-| 11 | Fase 3: Gamifikasi & Utilitas | P-03 (Domain progres kompetensi per Course/Bab, Target Mingguan non-punitive & Leaderboard OPD ternormalisasi berbasis PostgreSQL - FR-04) | Agent | Melengkapi loop motivasi profesional berbasis data nyata di PostgreSQL |
-| 12 | Fase 3: Gamifikasi & Utilitas | P-07 (Dompet Kredensial & Template Kerja / Reward Vault zero-budget: ceklis dokumentasi, template Excel unduh nyata & tiket klinik - FR-09, FR-10) | Agent | Memberi nilai guna praktis langsung bagi pekerjaan harian & review triwulanan/tahunan OPD |
-| 13 | Fase 4: Integrasi & Coaching | P-05 (Coach Dashboard BPS: partisipasi OPD, heatmap konsep tersulit, ASN pasif > 7 hari - FR-07, FR-12) | Agent | Memungkinkan pembina BPS memantau dan menindaklanjuti titik lemah OPD secara proaktif |
-| 14 | Fase 4: Integrasi & Coaching | I-01 (Verifikasi teknis LMS Warkop Bab 12 PRD: Moodle, LTI 1.1/1.3, WS, CSV) | Owner | Menutup prasyarat integrasi resmi Warkop (berjalan paralel, tidak memblokir perombakan & Fase 2-3) |
-| 15 | Fase 4: Integrasi & Coaching | P-01 (Auth Bridge Warkop + consent UU PDP - FR-01) | Agent | Menghubungkan autentikasi resmi Warkop & persetujuan UU PDP dengan mutation check keamanan |
-| 16 | Fase 4: Integrasi & Coaching | P-04 (Sinkronisasi nilai Warkop + fallback signed CSV & nightly sync cohort - FR-05, FR-06) | Agent | Memastikan kelulusan/nilai tercatat resmi di Gradebook Warkop dan mutasi pegawai tersinkron |
-| 17 | Fase 4: Integrasi & Coaching | P-06 (Pengingat lembut WA Gateway/email maks 2x/minggu - FR-08) | Agent | Menjaga ritme belajar mingguan tanpa mengganggu pegawai OPD |
-| 18 | Fase 4: Integrasi & Coaching | A-04 (Persiapan konfigurasi deploy VPS Hostinger: Docker, env template, healthcheck) | Agent | Menyiapkan paket deploy rapi ke VPS Hostinger (eksekusi deploy produksi tetap menunggu izin pemilik) |
-
----
+## Execution order
+| # | Task | Owner | Why this order |
+|---|---|---|---|
+| - | None yet. | - | Waits for the PRD rediscussion (`DECISIONS.md` section C). |
 
 ## Tasks
-Kelompokkan per jalur (`A` Arsitektur/Setup, `D` Desain/Aset, `U` UI Kerangka & Identitas, `P` Produk/Domain DDD, `I` Integrasi).
-
+Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
 | ID | Task | Owner | Status | Blocked by | Done criteria |
 |---|---|---|---|---|---|
-| A-01 | Putuskan tech stack (PWA Next.js TS, Tailwind, Motion, SVG/Rive, PostgreSQL lokal + Drizzle, Vitest, VPS Hostinger, DDD + TDD) | Owner | Done | - | Tercatat di `DECISIONS.md` D-12 dan stack terisi di `AGENTS.md` |
-| D-01 | Verifikasi kode hex resmi warna BPS dan simpan aset logo/maskot di `references/brand/` | Owner | Done | - | Hex `#0093DD`, `#EB891B`, `#68B92E` terverifikasi di `DECISIONS.md` D-10 & `DESIGN.md` |
-| U-01a | Swarm Stage 1: riset visual 6 referensi lokal + 4 web study + Character Bible BPS | Agent | Done | - | `references/mockups/research-brief.md` dan `web-study-1..4.png` terverifikasi |
-| U-01b | Swarm Stage 2 + rebuild v2 anti-slop: 8 pose transparan + 3 mockup interaktif (`option-1..3.html`) | Agent | Done | - | 9 screenshot `1440x900` & `390x844` lolos `agent-browser` (overflow=0, anti-slop) |
-| U-01c | Penetapan baseline desain (`prefix-A` acuan awal -> bertahap jadi khas PINTAR-STAT) & nama resmi `Jojo` | Owner | Done | - | Tercatat di `DECISIONS.md` D-13 & `DESIGN.md` (`Status: Baseline Active`) |
-| A-02 | Inisialisasi proyek Next.js (App Router, TS) via `npm`, Tailwind CSS, Motion, PWA manifest, Vitest (TDD), Playwright (E2E pakai Edge lokal), lint, type-check & struktur DDD (`src/domain`, `src/application`, `src/infrastructure`, `src/app`), plus perbarui perintah di `AGENTS.md` & `tools/workflow.conf` | Agent | Done | - | `npm run type-check`, `npm run lint`, `npm test`, `npm run test:e2e`, dan `npm run build` semuanya exit 0 dan tercatat di `AGENTS.md` |
-| A-03 | Setup koneksi PostgreSQL lokal + Drizzle ORM, schema inti domain (`users`, `opds`, `concepts`, `progress`, `activity_days`, `credentials`), migration, seed Solok Selatan & test integrasi DB | Agent | Done | A-02 | Migration berjalan bersih di Postgres lokal, seed idempoten, dan test integrasi DB lulus (exit 0) |
-| D-02 | Pembuatan Logo PINTAR-STAT (simple, terinspirasi kesederhanaan Brilliant/Duolingo, bertema "Statistik" / "Data" khas BPS; boleh dibuat via Canva MCP, SVG, atau tools lain) + ekspor paket aset (`SVG`, wordmark, favicon, ikon PWA `192`/`512`) | Agent | Done | - | 2-3 kandidat logo simple disajikan ke pemilik; logo terpilih diekspor rapi ke `public/brand/` & `public/icons/`, terverifikasi render browser, dan tercatat di `DESIGN.md` |
-| U-02 | Bangun Design System khas PINTAR-STAT (`tokens.css`, font, tombol taktil, pustaka aset vektor bertema "Statistik" / "Data" khas BPS dari SVG buatan sendiri + sumber eksternal, serta `<Mascot character="pandu\|jojo\|susi" mood="..." />` memakai aset Canva `REF-05` + `Motion` siap Rive) dan perbarui `DESIGN.md` | Agent | Done | A-02, D-02 | Komponen pondasi lulus test/build, verifikasi visual `agent-browser` anti-slop di `1440x900` & `390x844`, serta disetujui pemilik |
-| U-03 | Bangun App Shell & navigasi responsif (left rail desktop + mobile bottom bar `Belajar`, `Peringkat OPD`, `Pencapaian`, `Utilitas` + transisi `Motion` + placeholder view rapi) | Agent | Done | U-02 | Navigasi 4 menu bekerja lancar di `1440x900` & `390x844`, tap target `>= 44px`, overflow=0 |
-| U-04 | Bangun Beranda Jalur Belajar `S1` khas PINTAR-STAT (jalur interaktif bertahap berbasis `prefix-A`, Pandu bergerak lembut, ringkasan target mingguan & pratinjau OPD Solok Selatan) | Agent | Done | U-03, A-03 | Data beranda terhubung ke domain/DB lokal, verifikasi `agent-browser` di `1440x900` & `390x844` bersih |
-| P-02a | Bangun Domain Model & Engine `Concept Lab` (DDD + TDD): 5 ketukan `LearningLoop` (`Trigger->Explore->Observe->Understand->Transfer`) + 3 archetype awal (`Reveal`, `Compare`/`Manipulate`, `Diagnose`) + schema 4 lapis | Agent | Done | A-02 | Red-green unit test logika state machine & validasi payload lulus (exit 0) tanpa bergantung UI |
-| P-02b | Bangun Panggung UI `Concept Lab` (`S2`) + 2 lab uji lapangan: **Metadata** & **Dokumentasi** (iterasi 1 - digantikan oleh perombakan `R-07`) | Agent | Done | U-04, P-02a | Kedua lab bisa dimainkan penuh end-to-end di browser (dievaluasi ulang pada `D-16`) |
-| R-00 | Riset mendalam lintas disiplin & pembangunan basis pengetahuan hemat context (`INDEX.md` + 26 catatan atomik) di `C:\Z_Hamdan\Agent Vault` | Agent | Done | - | 26 catatan atomik + `INDEX.md` + `VAULT-PROTOCOL.md` terverifikasi lengkap di `C:\Z_Hamdan\Agent Vault` |
-| R-01 | Rombak total Logo PINTAR-STAT dari nol (4 arah orisinal berbasis `brand-01`, lulus Uji Monokrom, Doodle Test 5 detik, skala `16px-512px`, Slap-On) + ekspor paket SVG/wordmark/PWA ke `public/brand/` & `public/icons/` | Agent | Done | R-00 | 4 kandidat diverifikasi di Edge (`16px-512px` + monokrom), pemenang terkuat (`V4-D Lapisan Jernih`) diekspor bersih, `build` & `test` exit 0 |
-| R-02 | Rancang & verifikasi Sistem Warna OKLCH 3 Lapis cerah-lapang (berbasis `banner.jpeg` + 3 warna BPS + `#0B2545`), tipografi & bahasa visual Highland Daylight Modernism (`references/brand/design-system-v2/`) | Agent | Done | R-01 | Seluruh 17 pasangan warna lulus WCAG AA/AAA & visual specimen terverifikasi Edge (`1440x900` & `390x844`, overflow=0) |
-| R-03 | Rombak total aset maskot Pandu/Jojo/Susi (100% dari `REF-05` + keyframe `.mp4`, composite logo BPS Solok Selatan deterministik, framing seragam `3:4`, 0% AI gibberish) & rancang rig `<LivingMascot>` 6-layer Motion | Agent | Done | R-00 | 16 pose PNG `420x560` (`19.6-37.1 KB`), 0% face drift, 0% sisa krem, 0% logo rusak, manifest rig + 57/57 Vitest & `build` exit 0 |
-| R-04 | Eksplorasi prototipe awal non-Duolingo (`v2-experience/index.html`) di Edge (`1440x900` & `390x844`, dievaluasi ulang & disempurnakan lewat `D-17`) | Agent | Done | R-01, R-02, R-03 | Prototipe dievaluasi pemilik -> disempurnakan ke arsitektur `Course & Journey` + animasi asli (`D-17`) |
-| R-05 | Bangun Sistem Animasi Karakter Asli (ekstraksi gerak 2D transparan dari `karakter-bps-landscape.mp4` + artikulasi hidup mata/mulut/lengan/kepala di `<LivingMascot>`, bukan goyang gambar statis), Pustaka `Icon` Ilustrasi Berlapis yang Fun, & migrasi Token Warna v2 di Next.js (`D-17`) | Agent | Ready | R-02, R-03 | Sekuens animasi nyata & ikon ilustrasi terverifikasi hidup di Microsoft Edge (`1440x900` & `390x844`), `type-check`, `lint`, `test`, `build` exit 0 |
-| R-06 | Bangun Arsitektur Kurikulum `1 Modul = 1 Course/Journey` dari `0%` berbasis `docs/kurikulum/` (Course 0 Dasar Data & Statistik + Modul 1-5 per Bab & Sesi) & Halaman `Belajar` Utama berbahasa sehari-hari jernih (`D-17`) | Agent | Ready | R-05 | Red-green TDD domain kurikulum + halaman `Belajar` terverifikasi Playwright & Edge (`1440x900` & `390x844`, overflow=0) + `build` exit 0 |
-| R-07 | Bangun Sesi Belajar Pembuka Pertama dari Nol (*Course 0 Bab 1 Sesi 1: Apa Bedanya Data dan Statistik?* + player sesi interaktif): cerita pembuka jelas, eksperimen interaktif bermakna, penamaan konsep visual, tantangan ber-`feedback` bernarasi (`FR-03`) & simpan progres PostgreSQL (`D-17`) | Agent | Ready | R-06 | Red-green TDD + Playwright Edge memainkan penuh sesi pembuka end-to-end + inspeksi PNG + `build` exit 0 |
-| R-08 | Rombak Halaman `Peringkat OPD`, `Pencapaian`, & `Template Kerja` dengan bahasa sehari-hari yang jelas, `icon`/`badge` ilustrasi berlapis, dan karakter beranimasi asli (`D-17`) | Agent | Proposed | R-06 | Playwright Edge (`1440x900` & `390x844`) + inspeksi visual PNG bersih + `type-check`, `lint`, `test`, `build` exit 0 |
-| P-02c | Isi sesi interaktif lanjutan untuk Course 0 & Modul 1-5 dari `docs/kurikulum/` mengikuti cetakan sesi `R-07` | Agent | Proposed | R-07 | Test domain & E2E sesi lanjutan lulus (exit 0) dan terverifikasi di browser |
-| P-03 | Bangun domain Progres Kompetensi, Hari Aktif kumulatif non-punitive & Leaderboard Agregat OPD ternormalisasi + halaman `Peringkat OPD` berbasis PostgreSQL nyata (FR-04) | Agent | Proposed | A-03, R-06, R-07 | Red-green test kalkulasi progres, streak privat & agregasi OPD lulus (exit 0) + cek browser |
-| P-07 | Bangun Dompet Kredensial (`Pencapaian`) & Reward Vault zero-budget (`Utilitas`: ceklis dokumentasi triwulanan/tahunan, template Excel, tiket klinik konsultasi) (FR-09, FR-10) | Agent | Proposed | P-03 | Test rule deterministik pembukaan badge/tiket lulus (exit 0) + cek browser & unduh utilitas berfungsi |
-| P-05 | Bangun Coach Dashboard BPS: partisipasi OPD, heatmap konsep tersulit, daftar ASN pasif > 7 hari & ekspor paket apresiasi (FR-07, FR-12) | Agent | Proposed | P-03, U-03 | Test analitik + mutation check otorisasi role Coach lulus (exit 0) + cek browser `1440x900` & `390x844` |
-| I-01 | Verifikasi teknis Warkop: versi Moodle & LTI 1.1/1.3, kebijakan Web Services/token, IdP enterprise BPS, format CSV Gradebook (FR-01, FR-05, FR-06) | Owner | Waiting decision | - | Hasil verifikasi tercatat di `PRD.md` Bagian 7 & `DECISIONS.md` |
-| P-01 | Bangun Auth Bridge Warkop (Mode A LTI & Mode B akses langsung) + persetujuan UU PDP (FR-01) | Agent | Proposed | A-03, I-01 | Red-green test + mutation check otorisasi/session/verifikasi signature lulus (exit 0) dan `guard.sh` OK |
-| P-04 | Bangun sinkronisasi nilai balik ke Gradebook Warkop + fallback signed CSV & nightly sync user/cohort (FR-05, FR-06) | Agent | Proposed | P-01, P-03, I-01 | Test sinkronisasi, verifikasi signed CSV & mutasi cohort lulus (exit 0) dan `guard.sh` OK |
-| P-06 | Bangun pengingat lembut WhatsApp Gateway/email dengan frequency cap maks 2x/minggu (FR-08) | Agent | Proposed | P-01 | Test rate-limit/frequency cap lulus (exit 0) tanpa pengiriman nyata ke produksi |
-| A-04 | Siapkan paket deploy VPS Hostinger (`Dockerfile`, `docker-compose.yml`, `.env.example`, `/api/health`, panduan deploy) | Agent | Proposed | P-02b, P-03 | Build produksi & healthcheck lulus lokal (exit 0); deploy produksi hanya setelah persetujuan pemilik |
+| P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Waiting decision | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
----
-
-## Inbox (belum dipilah; jangan dikerjakan)
-- [2026-11-26] Flaky lazy-load image race E2E (`mobile-edge`): saat `next start` merender sangat cepat, `assertCleanLayoutAndImages` di `e2e/foundation.spec.ts` sempat mengecek `img.complete` sebelum `<Image loading="lazy">` (`/mascots/pandu-greeting.png` di `mascot.tsx`) selesai decode (lulus penuh pada run ulang 14/14). Pertimbangkan prop `priority` pada maskot hero S1 atau tunggu `img.decode()` di E2E.
-- [2026-11-26] Next.js 16 `.next/dev/lock` vs `playwright.config.ts`: ketika pemilik sedang menjalankan `npm run dev` di `localhost:3000`, `npm run test:e2e` yang memicu `npm run dev -- --port 3100` gagal mengambil lock dev; pertimbangkan memakai `next start` atau port/reuse fleksibel untuk E2E.
-- [2026-11-26] Flaky cold-compile E2E timeout: test `desktop-edge` pertama di `e2e/foundation.spec.ts` sempat terkena timeout default `30s` saat Next.js `npm run dev` melakukan cold compile pertama di Windows NTFS (`playwright.config.ts`), lalu lulus penuh pada run kedua (16.4s). Pertimbangkan menaikkan timeout webServer/test atau menjalankan E2E terhadap `next start` / warmup.
-- [2026-11-26] Framing *awareness* ("mengajak sadar data") di awal jalur belajar (`U-04` / `P-02b`): pastikan konsep pembuka & microcopy memihak pengalaman harian agen OPD yang merangkap banyak tugas (bukan langsung menekan angka IPS), lalu mengalir ke peningkatan kompetensi.
-- [2026-11-24] Perbaiki kompatibilitas Windows pada `.agents/hooks.json` (`env-guard` sempat mengembalikan exit status 1 setelah restart Antigravity 2.0 dan dinonaktifkan sementara sebagai `.agents/hooks.json.bak`) lalu catat hasilnya di `AGENTS.md`.
-- [2026-11-25] Sinkronisasi `PRD.md` (dengan persetujuan pemilik) saat fase `P-02b` selesai: selaraskan `FR-02` dengan arsitektur *Concept Lab*, nama maskot resmi (`Pandu`, `Jojo`, `Susi`), dan prioritas dokumentasi review triwulanan/tahunan.
-- [2026-11-25] Upgrade aset maskot bertahap: tambah paket pose inti (4 ekspresi untuk Pandu, Jojo, Susi) dan siapkan 1 file vektor `.riv` (Rive State Machine) pertama untuk menggantikan PNG statis di dalam `<Mascot />`.
-- [2026-11-24] Validasi persona P1-P3 melalui survei singkat OPD (PRD Pertanyaan Terbuka #5) dan uji coba 2 lab pertama (`P-02b`) ke petugas PSS / agen OPD.
-- [2026-11-24] Tentukan layanan WhatsApp Gateway atau email yang diizinkan instansi untuk FR-08 (PRD Pertanyaan Terbuka #6).
-- [2026-11-24] Fitur Could Have (`FR-13`: leaderboard individu opt-in, easter egg utilitas, ekspor PDF progres pribadi) & `FR-11` Onboarding Path mutasi dipecah setelah Fase 3 stabil.
-
----
+## Inbox (not triaged; do not execute)
+- **3-mockup gate for the first screens** (W-10): `DESIGN.md` is `Proposed`; needs the screens and requirement IDs from P-01. Inputs: REF-01 to REF-07 in `DESIGN.md`.
+- **Rebuild the application code** (D-05): `src/`, `public/`, and `e2e/` come from the rejected sessions; replace them through tickets after P-01 and the 3-mockup gate. Each removal is checked with the three YAGNI questions (W-02).
+- **E2E timeout:** 2026-11-27 `npm run test:e2e` gave 13 passed, 1 failed: `[desktop-edge] e2e/foundation.spec.ts:182` timed out after 30000 ms on the first `page.goto("/")`. Not rerun; may be a cold dev-server compile. Impact: the E2E suite is not a reliable gate yet.
+- **Existing tests not proven genuine** (W-01): 57 Vitest tests and 14 E2E tests exist; none were audited by mutation at setup. Mostly superseded by the rebuild.
+- **Leftover folders in `_wt/`:** four empty folders from old worktrees (`P-02b-app`, `R-01-app`, `R-03-app`, `R-05-app`) remain, holding only `.next/node_modules/pg-*` link entries and no files; removal was blocked at setup. Harmless for `tools/wt.sh` (different IDs), but clutter.
+- **Agent Vault use:** `C:\Z_Hamdan\Agent Vault` was emptied on 2026-11-27 at the owner's request; the owner wants to use a vault again. How it is used (protocol, who writes to it) is not decided and is not in any document yet.
 
 ## Done log
-Terbaru di atas: tanggal, ID, satu baris, commit.
-- 2026-11-26 | R-04 | Rancang & verifikasi prototipe interaktif non-Duolingo `S1` Studio Hub (4 menu) & `S2` Concept Lab Visual 4 ketukan (nol MCQ, 10 screenshot Edge `1440x900`/`390x844` overflow=0) + kunci `DESIGN.md` v2 (`Status: Locked`) | pending
-- 2026-11-26 | R-03 | Rombak total 16 pose maskot Pandu/Jojo/Susi 100% dari `REF-05` + `.mp4` (`420x560`, `19.6-37.1 KB`, 0% face drift, 0% sisa krem, logo BPS deterministik dalam safe-box rompi) + manifest rig + 57/57 Vitest & `build` | 3cb3ca9
-- 2026-11-26 | R-02 | Rancang & verifikasi Sistem Warna OKLCH 3 Lapis cerah-lapang (*Highland Daylight Modernism*, berbasis `banner.jpeg` + triad BPS + `#0B2545` + 5 domain pastel WCAG AAA `>= 7.13:1` + `specimen.html` Edge `1440x900`/`390x844` overflow=0) | 8798253
-- 2026-11-26 | R-01 | Rombak total Logo PINTAR-STAT dari nol (4 kandidat baru `V4-A..D` terverifikasi Edge, pemenang `V4-D Lapisan Jernih` 39.5/40 diekspor ke `public/brand/`, `public/icons/`, `src/app/icon.svg`, lulus `guard`, `reviewer` CLEAN, 52/52 Vitest & `build`) | c8a42d0
-- 2026-11-26 | R-00 | Riset mendalam lintas disiplin (pedagogi Fun Learning, gamifikasi White Hat/SDT, logo craft, sistem warna OKLCH, autopsi forensik maskot `REF-05`/`.mp4`, engineering visual interaktif, studi live browser) -> 26 catatan atomik + `INDEX.md` di `C:\Z_Hamdan\Agent Vault` & pembaruan `D-16` tanpa swarm | b171919
-- 2026-11-26 | P-02b | Bangun Panggung UI `Concept Lab` `S2` (`/lab/[slug]`), 2 lab uji lapangan (**Metadata** & **Dokumentasi**) dengan reaksi Pandu/Jojo/Susi, API `GET`/`POST /api/concept-labs/progress` ke PostgreSQL, hidrasi dashboard, 52/52 Vitest, 14/14 Playwright Edge & `build` lulus | 70b7617
-- 2026-11-26 | P-02a | Bangun Domain Model & Engine `Concept Lab` murni DDD + TDD (5 ketukan `LearningLoop`, 3 archetype awal `Reveal`/`Compare`+`Manipulate`/`Diagnose`, validator 4 lapis, & 2 pilot lab Metadata + Dokumentasi) 46/46 Vitest lulus | a3b2456
-- 2026-11-26 | U-03-04 | Bangun Dashboard Interaktif penuh: App Shell responsif (`1440x900` & `390x844`), Jalur Belajar `S1` *Awareness-first* 3 Unit + Cuplikan 1 Menit interaktif + 3 menu (`Peringkat OPD`, `Pencapaian`, `Utilitas`), lulus `guard`, `reviewer`, 24/24 Vitest, 10/10 Playwright Edge & `build` | 891d0ef
-- 2026-11-26 | U-02 | Riset live web/GitHub (`08abde7`), kunci `DESIGN.md` (`Bricolage Grotesque` + `Plus Jakarta Sans`, WCAG tokens), 18 vektor custom Statistik/Data, 8 PNG maskot Minang teroptimasi (`23`-`34 KB`), `<Mascot />`, `TactileButton`, & domain view model dashboard 24/24 Vitest lulus | cb4c4a3
-- 2026-11-26 | D-02 | Eksplorasi 5 logo non-huruf v3 (`c41f93a`) dan ekspor logo terpilih **V3-4 Simpul Gelombang Data** (SVG, wordmark terang/gelap, favicon, ikon PWA `192`/`512`/maskable) ke `public/brand/` & `public/icons/` lulus `guard`, `reviewer`, Vitest 10/10, Playwright Edge 4/4 & `build` | abce21e
-- 2026-11-25 | A-03 | Setup PostgreSQL 18 lokal, Drizzle ORM, 6 tabel inti domain, migration, seed Solok Selatan idempoten & 4 test integrasi DB lulus | d17d0ef
-- 2026-11-25 | A-02 | Inisialisasi Next.js App Router TS, Tailwind CSS, Motion, PWA manifest, Vitest TDD, Playwright E2E Edge & struktur DDD selesai dan seluruh verifikasi lulus | 6203165
-- 2026-11-25 | A-01 | Tech stack diputuskan: Next.js (App Router, TS), Tailwind CSS, Motion, SVG/Rive, PWA, PostgreSQL lokal + Drizzle ORM, Vitest, target VPS Hostinger, DDD + TDD (`DECISIONS.md` D-12) | c82d6e8
-- 2026-11-25 | U-01c | Arah desain ditetapkan bertahap berbasis acuan `prefix-A` menuju identitas khas PINTAR-STAT, nama resmi `Jojo`, & catatan `docs/concept-lab-architecture.md` (`DECISIONS.md` D-13) | c82d6e8
-- 2026-11-25 | CUR-01 | Konversi 7 PDF resmi (KAM, Ringkasan 41 hal, & Modul 1-5 EPSS 400 hal) ke Markdown terindeks di `docs/kurikulum/` | c82d6e8
-- 2026-11-24 | U-01b | 8 pose karakter BPS transparan + 3 mockup v2 anti-slop (`option-1..3.html`) & 9 screenshot lolos `agent-browser` | c82d6e8
-- 2026-11-24 | U-01a | Riset visual 6 referensi lokal + 4 web study + Character Bible BPS di `references/mockups/research-brief.md` | c82d6e8
-- 2026-11-24 | D-01 | Verifikasi hex resmi logo BPS (#0093DD, #68B92E, #EB891B) dan inventaris aset di `references/brand/` | c82d6e8
+Newest first: date, ID, one line, commit.
