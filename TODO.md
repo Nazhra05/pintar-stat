@@ -14,7 +14,7 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| - | (empty) Waiting for the owner: review of Beranda (U-03) and of the cerita 1 script (P-05) | - | D-19: owner judges each piece before the next |
+| 1 | U-04 Beranda rebuilt on the wireframe and the Laws of UX | Claude | D-20: owner rejected U-03; designer mockup first, then worker |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -33,10 +33,11 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | B-03 | Rename the dev account from "Pandu" to "Rahmi" (name and email) in the seed and its tests; the local DB keeps exactly 1 user (D-19) | Claude | Done | - | Verify suite exit 0; `db:seed` twice leaves 1 user named Rahmi |
 | U-03 | Beranda for a new learner, option C (D-19): Pandu speaks the hook of cerita 1 with answer buttons, short Course 0 map (7 cerita, 6 bekal, first node "Mulai di sini"), Course 1 locked icon; no ranking yet, no mascot image (art route open) | Claude | Done | - | Verify suite exit 0; checked in a browser at `1440x900` and `390x844`; owner judges |
 | P-05 | Script of Course 0 cerita 1 "Satu angka, dua versi" (Situasi, Coba, Kenapa, Bawa ke kerja) and its bekal "Data dan Statistik" as a document in `docs/content/` for owner review; draft in `docs/content/course-0/cerita-1.md` (4 open points in its section 7) | Claude | Waiting decision | - | Owner agrees the script |
+| U-04 | Beranda on the agreed wireframe and the Laws of UX (D-20): (a) `designer` adds the UX checklist to `DESIGN.md` and builds a Beranda mockup for a new learner at both viewports; (b) owner sees it; (c) worker replaces the U-03 Beranda to match it | Claude | In progress | - | Mockup screenshots viewed by the owner; then verify suite exit 0 and `/` matches the mockup at `1440x900` and `390x844` |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Waiting decision | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
-- **Beranda review notes (U-03):** the white 24px "Perjalananmu" heading is weak on the light sky on mobile (allowed by `DESIGN.md` 3.6 item 3, but low contrast); the lock icon renders at 40px, not one of the 24/32/48/64 sizes of `DESIGN.md` 4.3; the left column on desktop is empty below the Pandu card; the answer links lead to a 404 until the cerita 1 route exists. Owner judges.
+- **Beranda review notes (U-03, superseded by U-04):** the white 24px "Perjalananmu" heading is weak on the light sky on mobile (allowed by `DESIGN.md` 3.6 item 3, but low contrast); the lock icon renders at 40px, not one of the 24/32/48/64 sizes of `DESIGN.md` 4.3; the left column on desktop is empty below the Pandu card; the answer links lead to a 404 until the cerita 1 route exists. Owner judges.
 - **E2E cannot run on the main checkout while `next dev` runs there:** 2026-11-27 Playwright `webServer` failed with "Another next dev server is already running" (PID 8000, port 3000). Next 16 allows one dev server per project folder. Worktree E2E is unaffected. Impact: post-merge E2E on `main` needs the owner's dev server stopped.
 - **`DESIGN.md` behind D-17 and D-19:** 4.1 and 4.2 still say no mascot on home, and the nav list (Belajar, Capaian OPD, Bantuan) predates the five menus of D-17. Update at the next design ticket.
 - **Mascot art route (D-19):** the Canva exports are references only. Decide how app art for mascots and courses is produced before any session needs images. Owner decision.
