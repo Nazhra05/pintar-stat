@@ -31,6 +31,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Waiting decision | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
+- **Concept Lab back end without UI after F-01:** F-01 removes the old `/lab` route and dashboard (owner approved 2026-11-27); `src/app/api/concept-labs/progress/route.ts`, `src/domain/` concept-lab and mascot manifest code, the schema, and `src/infrastructure/db/concept-lab-repository.integration.test.ts` stay without a UI caller. Decide with W-02 when saved progress (FR-05, sign-in) is designed.
 - **Rebuild the application code** (D-05): `src/`, `public/`, and `e2e/` come from the rejected sessions; replace them through tickets after P-01 and the 3-mockup gate. Each removal is checked with the three YAGNI questions (W-02).
 - **E2E timeout:** 2026-11-27 `npm run test:e2e` gave 13 passed, 1 failed: `[desktop-edge] e2e/foundation.spec.ts:182` timed out after 30000 ms on the first `page.goto("/")`. Not rerun; may be a cold dev-server compile. Impact: the E2E suite is not a reliable gate yet.
 - **Existing tests not proven genuine** (W-01): 57 Vitest tests and 14 E2E tests exist; none were audited by mutation at setup. Mostly superseded by the rebuild.
