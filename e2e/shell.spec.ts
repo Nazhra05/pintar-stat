@@ -6,7 +6,7 @@ test("home shows the layout shell", async ({ page }) => {
 
   const heading = page.getByRole("heading", {
     level: 1,
-    name: "Halo, Pandu!",
+    name: "Halo, Rahmi!",
   });
   await expect(heading).toBeVisible();
   await expect(

@@ -7,8 +7,8 @@ const DEV_OPD = {
 } as const;
 
 export const DEV_USER = {
-  fullName: "Pandu",
-  email: "pandu@pintar-stat.local",
+  fullName: "Rahmi",
+  email: "rahmi@pintar-stat.local",
 } as const;
 
 export async function seedCoreData(db: Database) {
