@@ -14,14 +14,15 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | U-01 3-mockup gate | Claude | Owner wants near-production mockups now; FR-02 and FR-03 are agreed; sign-in and certificates do not affect these screens |
+| 1 | P-03 App skeleton draft | Claude | Owner order 2026-11-27; icons and components of U-01 depend on it (D-12) |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
 | ID | Task | Owner | Status | Blocked by | Done criteria |
 |---|---|---|---|---|---|
 | P-02 | Study: EPSS indicators, what an OPD data manager actually does, and a general statistical foundation (`docs/research/epss-foundation.md`); input for P-01 | Claude | In progress | - | Owner agrees or rejects each hypothesis in the study; gaps in its section 6 are closed or recorded |
-| U-01 | 3-mockup gate (W-10): Canva and open-source assets per D-10, then `designer` builds `references/mockups/option-{1,2,3}.html` for the learning path (FR-02) and the work-case session (FR-03), verified at `1440x900` and `390x844`; owner picks; `designer` locks `DESIGN.md` | Claude | In progress | - | Three option files and screenshots exist; owner choice recorded; `DESIGN.md` shows `Status: Locked` |
+| P-03 | Draft the app skeleton (journey, courses, session anatomy, fun learning concept, interaction catalogue) in `docs/research/app-skeleton-draft.md`; owner agrees or rejects each part; agreed parts go to `PRD.md` via P-01 | Claude | Waiting decision | - | Every question in the draft's section 8 has an owner answer recorded |
+| U-01 | 3-mockup gate (W-10): Canva and open-source assets per D-10, then `designer` builds `references/mockups/option-{1,2,3}.html` for the learning path (FR-02) and the work-case session (FR-03), verified at `1440x900` and `390x844`; owner picks; `designer` locks `DESIGN.md` | Claude | Blocked | P-03 | Three option files and screenshots exist; owner choice recorded; `DESIGN.md` shows `Status: Locked` |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Waiting decision | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
@@ -33,3 +34,4 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-11-27 · U-01 (part) · three mockups built; owner chose the colour and background direction of option 1 (D-12) · `721a26b`

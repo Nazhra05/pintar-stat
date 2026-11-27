@@ -100,6 +100,11 @@ Each rule was added after a concrete failure in real use. The evidence is kept s
 - **Decision:** at the 3-mockup gate, the colour-ratio anchor in W-10 and `DESIGN.md` section 2 does not override the owner's colour references (`banner.jpeg`, `Referensi Warna dan Gaya.png`); one option follows the latter. The other numerical anchors (spacing, type, contrast, overflow) still apply. The ratio for the app is set when `DESIGN.md` is locked.
 - **Consequence:** `DESIGN.md` section 2 (at lock), U-01 designer brief.
 
+### D-12 Colour direction from mockup option 1; icons and components wait for the skeleton (Decided, 2026-11-27)
+- **Reason:** the owner found the colour and background of option 1 "Langit Pagi" comfortable and fun, but its icons and components too shallow; they cannot be designed well before the app skeleton (journey, courses, fun learning concept) exists.
+- **Decision:** the colour and background direction of `references/mockups/option-1.html` is chosen, with small tweaks still allowed. Options 2 and 3 are dropped. Icons and components are not locked; they follow the skeleton draft (P-03, `docs/research/app-skeleton-draft.md`) and become a custom vector set instead of generic emoji. `DESIGN.md` is locked only after that.
+- **Consequence:** `TODO.md` (U-01, P-03), `DESIGN.md` (at lock).
+
 ## C. Waiting for the owner
 - **Sign-in method** without an LMS (`PRD.md` section 7, question 1).
 - **Certificates or study hours (JP)** issued by the app, or badges only (`PRD.md` section 7, question 2).
