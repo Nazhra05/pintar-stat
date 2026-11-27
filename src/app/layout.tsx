@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import { Baloo_2, Nunito } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
-const bricolageGrotesque = Bricolage_Grotesque({
+const baloo2 = Baloo_2({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
-  variable: "--font-bricolage",
+  variable: "--font-baloo",
   display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const nunito = Nunito({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-nunito",
   display: "swap",
 });
 
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0093DD",
+  themeColor: "#4A9DE6",
 };
 
 export default function RootLayout({
@@ -42,7 +42,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${bricolageGrotesque.variable} ${plusJakartaSans.variable}`}
+      className={`${baloo2.variable} ${nunito.variable}`}
     >
       <body className="antialiased">{children}</body>
     </html>
