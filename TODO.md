@@ -14,7 +14,6 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | U-08 Beranda content: greeting, Langkah path card, OPD card (Beranda part 2) | Claude | After U-06 (same files: `page.tsx`, `globals.css`) |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -38,12 +37,14 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | B-04 | Development data for Beranda: provisional introduction Kelas with its Langkah and dummy OPDs with a monthly rank, seeded for local development only (D-23) | Claude | Done | - | `db:seed` twice gives the same data; verify suite exit 0 |
 | U-07 | `designer` applies D-24: remove the large title badge beside the greeting and the seal frame everywhere (`DESIGN.md` 4.5 greeting, title badge, celebration moment; `references/assets/icons/preview.html` and its two screenshots); delete `title-frame.svg` (W-02); emblems shown without a frame; no mockups | Claude | Done | - | `DESIGN.md` and the preview show no seal frame and no large badge beside the greeting; viewed in Edge at both viewports |
 | U-06 | Sidebar shell and mobile bottom bar per `DESIGN.md` 4.1 and 4.5 (FR-09): replaces the top bar; profile with name and title pill (`tickets/U-06.md`) | Claude | Done | - | Verify suite exit 0; checked in a browser at `1440x900` and `390x844` |
-| U-08 | Beranda content per `PRD.md` FR-10, FR-11 and `DESIGN.md` 4.5: greeting, Langkah path card, OPD card; replaces the U-03 Beranda and removes what becomes dead (W-02) (`tickets/U-08.md`) | Claude | In progress | - | Verify suite exit 0; checked in a browser at `1440x900` and `390x844` for each dev state; owner judges on localhost |
+| U-08 | Beranda content per `PRD.md` FR-10, FR-11 and `DESIGN.md` 4.5: greeting, Langkah path card, OPD card; replaces the U-03 Beranda and removes what becomes dead (W-02) (`tickets/U-08.md`) | Claude | Done | - | Verify suite exit 0; checked in a browser at `1440x900` and `390x844` for each dev state; owner judges on localhost |
 | P-07 | Agree the build order of the `PRD.md` v5.1 features with the owner | Owner | Waiting decision | - | Execution order in this file lists the first build tickets |
 | P-06 | Discuss Beranda content with the owner, one question at a time, derived from `PRD.md` v5 | Owner | Done | - | Beranda requirement agreed and written into `PRD.md` |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Done | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
+- **FR-09 pages not built (PRD Partial):** Belajar, Pustaka, Peringkat, Saya give the Next 404 from the sidebar and bottom bar. Build order waits for P-07.
+- **E2E covers Beranda only at seed state `new`** (U-08 review): the counter branch with progress, the after-last-Kelas card, and the 1119px break are checked by screenshots and measurement only. Add state seeding to E2E if these regress.
 - **U-08 content for the owner:** at state `course-done` the greeting and the path card head both say "Kelas berikutnya sedang disiapkan." (same sentence twice, from `DESIGN.md` 4.5); the card's second line "Kami kabari kamu begitu Kelas baru dibuka." and the node alt texts were written by the worker. Owner picks the wording.
 - **Title emblem by name (U-06):** `title-pill.tsx` maps the 9 FR-11 title names to their emblem files and throws on an unknown title, because `buildLearnerPath` returns the title text, not the finished Kelas position. Switch to the position when the learner path next changes.
 - **Sticky sidebar ends with the frame (U-06):** on a page only slightly taller than the viewport the sidebar scrolls up by the `.screen` bottom padding at the very end (measured -40px at the maximum scroll on the U-03 content). Recheck after U-08.
@@ -73,6 +74,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-11-27 · U-08 · Beranda content: state-aware greeting with title pill, curved Langkah path card (one link, "Lanjutkan"), OPD card (rank this month, days left); U-03 Beranda and its CSS removed; checked in Edge for 4 dev states at both viewports; post-merge E2E on `main` blocked by the owner's dev server (passed in the worktree), localhost:3000 serves the new Beranda · `9ae3746`
 - 2026-11-27 · U-06 · sidebar shell (brand, 4 menu items, profile with name and title pill or OPD name) and mobile header chip plus bottom bar with 5 tabs replace the top bar; sticky sidebar via `overflow:clip`; checked in Edge at both viewports; post-merge E2E on `main` blocked by the owner's dev server (passed in the worktree) · `12a97ec`
 - 2026-11-27 · B-04 · tables `courses`, `course_steps`, `step_completions`; seed of Kelas 0 with 7 Langkah, 10 OPDs, 12 dummy agents; dev states `new`, `step-3`, `returning`, `course-done` via `npm run db:seed -- <state>`; queries for the learner path and the OPD rank this month (placeholder formula); mutation-audited · `f120574`
 - 2026-11-27 · U-07 · seal frame removed everywhere and no large badge beside the greeting (D-24); `title-frame.svg` deleted; preview checked by the router in both screenshots · this commit
