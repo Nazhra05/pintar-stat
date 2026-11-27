@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#15316B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<title>Terkunci (locked)</title>
+<circle cx="24" cy="24" r="18" fill="#DCEBFC"/>
+<path d="M18.5 22V18.5A5.5 5.5 0 0 1 29.5 18.5V22"/>
+<rect x="15" y="22" width="18" height="13" rx="3" fill="#FFFFFF"/>
+<circle cx="24" cy="28.5" r="1.75" fill="#15316B" stroke="none"/>
+</svg>

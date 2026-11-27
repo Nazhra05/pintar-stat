@@ -33,3 +33,6 @@ Baloo 2, Nunito (option 1); Plus Jakarta Sans (option 2); Lexend, Noto Sans (opt
 
 ## Brand files (not in this folder)
 Mascots and logos come from `references/brand/` (official BPS files, D-03) and are referenced in place, never copied or edited.
+
+## Custom PINTAR-STAT icons (`icons/`)
+`icons/*.svg` (8 GSBPM phases, overarching processes, 3 states), `icons/preview.html`, and its screenshots were drawn for PINTAR-STAT on 2026-11-27 (U-01); no third-party source. Rules: `DESIGN.md` section 4.3.
