@@ -13,7 +13,7 @@ Router session, terminal. Canva MCP tools loaded for the first time in a router 
 - P-01 (framework): after checking Brilliant (App Store screenshots) and the v3 PRD, the owner said direction was lost because planning was not mature. The framework was rebuilt one question at a time (18 questions); `PRD.md` v5 is the single reference; old drafts archived. EPSS cycle verified in Peraturan BPS 3/2022 (JDIH BPS).
 
 - P-06 (Beranda): agreed one question at a time from the owner's dashboard references (structure only): sidebar shell, text greeting with title badge, curved Langkah path as the main element, OPD card; 9 Kelas (introduction plus 8 GSBPM phases) with 9 titles; screen terms Kelas and Langkah. `PRD.md` v5.1 (`bb8a04a`).
-- U-05 dispatched to `designer` at session end (own icons, title badges, `DESIGN.md` spec); its result is checked in the next session.
+- U-05 (`designer`): 22 own SVG icons, title seal and 9 emblems, `DESIGN.md` 4.1 sidebar shell and 4.5 Beranda components; router checked the previews in Edge and committed.
 
 ## Decisions
 - D-20: Laws of UX checklist as a design gate (its mockup step later dropped by D-21).
@@ -31,6 +31,6 @@ Router session, terminal. Canva MCP tools loaded for the first time in a router 
 
 ## Cost
 - Spawns: scoper 2 (B-03 about 26k tokens, U-03 about 35k), worker 3 (B-03 about 24k; U-03 about 51k; U-03 fix round about 32k), reviewer 1 (U-03 sonnet, about 37k). No cut-off runs.
-- Spawns after U-03: designer 1 (U-04 mockup, about 106k tokens); designer 1 (U-05, still running at session end).
+- Spawns after U-03: designer 1 (U-04 mockup, about 106k tokens); designer 1 (U-05, about 226k tokens).
 - Router at the last read of `.claude/usage.json` (13:18 UTC): about USD 18.18; context 41%; 5-hour usage 43%, 7-day 25%.
 - Router cost at the last read of `.claude/usage.json`: see the line printed at session end (about USD 6.41 at 11:32 UTC before the framework discussion).

@@ -14,9 +14,8 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | U-05 Beranda design system (own icons, components, `DESIGN.md`) | Claude | Owner: build Beranda first, with its own icons and components (2026-11-27) |
-| 2 | B-04 Development data for Beranda | Claude | Beranda's path and OPD card need data; provisional data agreed (D-23); dispatch `scoper` first |
-| 3 | U-06 Build Beranda (sidebar shell, greeting, Langkah path, OPD card) | Claude | After U-05 and B-04 |
+| 1 | B-04 Development data for Beranda | Claude | Beranda's path and OPD card need data; provisional data agreed (D-23); dispatch `scoper` first |
+| 2 | U-06 Build Beranda (sidebar shell, greeting, Langkah path, OPD card) | Claude | After U-05 and B-04 |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -36,14 +35,16 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | U-03 | Beranda for a new learner, option C (D-19): Pandu speaks the hook of cerita 1 with answer buttons, short Course 0 map (7 cerita, 6 bekal, first node "Mulai di sini"), Course 1 locked icon; no ranking yet, no mascot image (art route open) | Claude | Done | - | Verify suite exit 0; checked in a browser at `1440x900` and `390x844`; owner judges |
 | P-05 | Script of Course 0 cerita 1 "Satu angka, dua versi" (Situasi, Coba, Kenapa, Bawa ke kerja) and its bekal "Data dan Statistik" as a document in `docs/content/` for owner review; draft in `docs/content/course-0/cerita-1.md`; parked until the course discussion (D-21) | Claude | Waiting decision | - | Owner agrees the script |
 | U-04 | Beranda on the agreed wireframe and the Laws of UX (D-20): (a) `designer` adds the UX checklist to `DESIGN.md` and builds a Beranda mockup for a new learner at both viewports; (b) owner sees it; (c) worker replaces the U-03 Beranda to match it; step (a) done, (b) and (c) dropped by D-21 | Claude | Dropped | - | Mockup screenshots viewed by the owner; then verify suite exit 0 and `/` matches the mockup at `1440x900` and `390x844` |
-| U-05 | `designer` folds the D-22 pending note into `DESIGN.md` (sidebar shell replacing the top bar in 4.1, no mascot on Beranda, components: title badge, horizontal Langkah path, OPD card, Kelas-finished moment, mobile bottom navigation); text only, no mockups (D-21); widened 2026-11-27 to own SVG icons (navigation, Langkah nodes, OPD emblem, title badge frame and 9 emblems) | Claude | In progress | - | `DESIGN.md` sections 4.1 and 4.2 match D-22 and the pending note is removed |
+| U-05 | `designer` folds the D-22 pending note into `DESIGN.md` (sidebar shell replacing the top bar in 4.1, no mascot on Beranda, components: title badge, horizontal Langkah path, OPD card, Kelas-finished moment, mobile bottom navigation); text only, no mockups (D-21); widened 2026-11-27 to own SVG icons (navigation, Langkah nodes, OPD emblem, title badge frame and 9 emblems) | Claude | Done | - | `DESIGN.md` sections 4.1 and 4.2 match D-22 and the pending note is removed |
 | B-04 | Development data for Beranda: provisional introduction Kelas with its Langkah and dummy OPDs with a monthly rank, seeded for local development only (D-23) | Claude | Ready | - | `db:seed` twice gives the same data; verify suite exit 0 |
-| U-06 | Build Beranda per `PRD.md` FR-09, FR-10 and `DESIGN.md` (after U-05): sidebar shell, greeting, Langkah path, OPD card; replaces the U-03 Beranda and removes what becomes dead (W-02) | Claude | Blocked | U-05, B-04 | Verify suite exit 0; checked in a browser at `1440x900` and `390x844`; owner judges on localhost |
+| U-06 | Build Beranda per `PRD.md` FR-09, FR-10, FR-11 and `DESIGN.md` 4.1 and 4.5 (U-05 done): sidebar shell, greeting, Langkah path, OPD card; replaces the U-03 Beranda and removes what becomes dead (W-02) | Claude | Blocked | B-04 | Verify suite exit 0; checked in a browser at `1440x900` and `390x844`; owner judges on localhost |
 | P-07 | Agree the build order of the `PRD.md` v5.1 features with the owner | Owner | Waiting decision | - | Execution order in this file lists the first build tickets |
 | P-06 | Discuss Beranda content with the owner, one question at a time, derived from `PRD.md` v5 | Owner | Done | - | Beranda requirement agreed and written into `PRD.md` |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Done | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
+- **U-05 open points for the owner:** title descriptions and greeting sentences are drafts (content); second breakpoint at 1119px where the right column drops below the path; REF-15 marked replaced by D-22; optional grey seal of the next title at the end of the Langkah path (not built). Ask when U-06 is reviewed.
+- **`.agents/` folder:** appeared untracked on 2026-11-27 21:19 with copies of the project skills; not created by the ticket flow (like `.codex/`). Left alone; owner to say whether it is his.
 - **Code behind PRD v5 (D-21):** `/` still renders the rejected U-03 Beranda (Course 0 path, answer links to a missing route); the top bar has only "Belajar". Replace when Beranda and the build order are agreed (W-02: remove what becomes dead, for example `src/content/course-0.ts` if the course path leaves Beranda).
 - **Beranda review notes (U-03, superseded by U-04):** the white 24px "Perjalananmu" heading is weak on the light sky on mobile (allowed by `DESIGN.md` 3.6 item 3, but low contrast); the lock icon renders at 40px, not one of the 24/32/48/64 sizes of `DESIGN.md` 4.3; the left column on desktop is empty below the Pandu card; the answer links lead to a 404 until the cerita 1 route exists. Owner judges.
 - **E2E cannot run on the main checkout while `next dev` runs there:** 2026-11-27 Playwright `webServer` failed with "Another next dev server is already running" (PID 8000, port 3000). Next 16 allows one dev server per project folder. Worktree E2E is unaffected. Impact: post-merge E2E on `main` needs the owner's dev server stopped.
@@ -63,6 +64,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-11-27 · U-05 · Beranda design system: 22 own SVG icons (navigation, Langkah, OPD emblem, title seal and 9 emblems), `DESIGN.md` 4.1 sidebar shell and 4.5 components; checked in Edge at both viewports · this commit
 - 2026-11-27 · P-06 · Beranda agreed one question at a time (D-22); 9 Kelas with 9 titles; screen terms Kelas and Langkah; `PRD.md` v5.1 · this commit
 - 2026-11-27 · P-01 · framework rebuilt with the owner one question at a time; `PRD.md` v5 is the single reference (D-21); old drafts archived · this commit
 - 2026-11-27 · U-04 (part) · Laws of UX studied (Agent Vault `design/laws-of-ux.md`), UX checklist in `DESIGN.md` section 6 · `96c504e`
