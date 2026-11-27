@@ -35,9 +35,9 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 - **E2E timeout:** 2026-11-27 `npm run test:e2e` gave 13 passed, 1 failed: `[desktop-edge] e2e/foundation.spec.ts:182` timed out after 30000 ms on the first `page.goto("/")`. Not rerun; may be a cold dev-server compile. Impact: the E2E suite is not a reliable gate yet.
 - **Existing tests not proven genuine** (W-01): 57 Vitest tests and 14 E2E tests exist; none were audited by mutation at setup. Mostly superseded by the rebuild.
 - **Leftover folders in `_wt/`:** four empty folders from old worktrees (`P-02b-app`, `R-01-app`, `R-03-app`, `R-05-app`) remain, holding only `.next/node_modules/pg-*` link entries and no files; removal was blocked at setup. Harmless for `tools/wt.sh` (different IDs), but clutter.
-- **Agent Vault use:** `C:\Z_Hamdan\Agent Vault` was emptied on 2026-11-27 at the owner's request; the owner wants to use a vault again. How it is used (protocol, who writes to it) is not decided and is not in any document yet.
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-11-27 · D-15 · Agent Vault filled with distilled project knowledge, lessons, and playbooks; protocol in its `README.md` · this commit
 - 2026-11-27 · P-03 · app skeleton agreed: GSBPM backbone, first journey "Kenalan dengan GSBPM" (D-13, FR-05) · this commit
 - 2026-11-27 · U-01 (part) · three mockups built; owner chose the colour and background direction of option 1 (D-12) · `721a26b`

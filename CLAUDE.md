@@ -50,6 +50,7 @@ Applies to replies, reports, and documents written in a language other than Engl
 Add an entry only after it has been proven by command output, with the date.
 - **2026-11-27 (Windows, `agent-browser`):** Google Chrome is not installed (`C:\Program Files\Google\Chrome\Application\chrome.exe` does not exist). Run `agent-browser` with `--executable-path "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"` or set `AGENT_BROWSER_EXECUTABLE_PATH`.
 - **2026-11-27 (npm):** the user-level `~/.npmrc` sets `legacy-peer-deps=true`, so peer dependencies (for example `vite` for Vitest) are not installed automatically and must be listed explicitly in `package.json`.
+- **2026-11-27 (`env-guard` hook):** any Bash command whose text contains the env file name is blocked, even a heredoc writing harmless docs. Write such text with the Write tool instead.
 
 ## Skills
 - In `.claude/skills/`: `verification-before-completion`, `systematic-debugging`, `test-driven-development`, `receiving-code-review`, `writing-plans`, `ui-design`. Reasons: `DECISIONS.md` W-08, W-10; license: `.claude/skills/NOTICE`.
@@ -60,4 +61,4 @@ Add an entry only after it has been proven by command output, with the date.
 - **Ticket flow (W-04):** splitting work into worktrees and subagents happens only through `WORKFLOW.md`, in a router session (terminal or desktop, see there). Outside that flow, subagents are created only when I ask. Rules 1 to 8 apply to every agent.
 
 ## Document map (read what the task needs, not everything)
-`PRD.md` (what and why) · `DESIGN.md` (UI design system, 3-mockup gate, `references/`) · `WORKFLOW.md` (ticket flow) · `TODO.md` (the only work board) · `HANDOFF.md` (last session state, start here) · `DECISIONS.md` (decisions and what is waiting) · `AGENTS.md` (code and test rules for any agent) · `docs/kurikulum/README.md` (index of the official PSS/EPSS curriculum converted to Markdown) · `docs/PRD-v3.0-draft.md` (archived v3.0 draft, history only; its LMS integration parts no longer apply, D-04)
+`PRD.md` (what and why) · `DESIGN.md` (UI design system, 3-mockup gate, `references/`) · `WORKFLOW.md` (ticket flow) · `TODO.md` (the only work board) · `HANDOFF.md` (last session state, start here) · `DECISIONS.md` (decisions and what is waiting) · `AGENTS.md` (code and test rules for any agent) · `docs/kurikulum/README.md` (index of the official PSS/EPSS curriculum converted to Markdown) · `docs/PRD-v3.0-draft.md` (archived v3.0 draft, history only; its LMS integration parts no longer apply, D-04) · `C:\Z_Hamdan\Agent Vault\README.md` (cross-project memory outside the repo; only the router writes to it, D-15)

@@ -12,6 +12,7 @@ Updated: 2026-11-27 (D-14: build in Next.js from option 1; U-01 lock next). This
 - Canva is connected at account level (`claude mcp list`), but its tools load only in a new session.
 - `PRD.md` now has FR-01 to FR-04 (FR-02 to FR-04 agreed by the owner 2026-11-27). Asset sourcing rule: D-10.
 - Application code in `src/`, `public/`, `e2e/` is still marked for rebuild (D-05).
+- Agent Vault (`C:\Z_Hamdan\Agent Vault`) filled and its protocol set (D-15). The router updates it at the end of each ticket pair or session.
 
 ## Next step (start here, after the owner's /compact)
 No second mockup round (D-14). Run the "Execution order" in `TODO.md` as router:

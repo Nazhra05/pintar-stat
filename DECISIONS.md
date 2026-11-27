@@ -115,6 +115,11 @@ Each rule was added after a concrete failure in real use. The evidence is kept s
 - **Decision:** the 3-mockup gate is closed without another round. `designer` locks `DESIGN.md` once from `references/mockups/option-1.html` (tokens, type, background, shell) as a living direction that later tickets may adjust, and draws the custom SVG icons (8 GSBPM phases, states) into `references/assets/icons/`. Then the app is rebuilt in Next.js (D-02, D-05) through tickets: foundation (tokens and shell), the first journey map (FR-02, FR-05), the story session (FR-03). Visual tweaks after that go through normal tickets, each checked in a browser.
 - **Consequence:** `DESIGN.md`, `TODO.md`, `HANDOFF.md`.
 
+### D-15 Agent Vault as cross-project memory (Decided, 2026-11-27; closes the Inbox item "Agent Vault use")
+- **Reason:** the owner wants every piece of reusable material stored where agents can retrieve it later, for this project and for other projects.
+- **Decision:** `C:\Z_Hamdan\Agent Vault` holds distilled, reusable knowledge with a pointer to its source: domain facts, decisions with reasons, lessons from failures, proven tool pitfalls, playbooks, design principles. It holds no secrets, no personal names, no internal links, no status numbers, no transcripts. Only the router writes to it, at the end of a ticket pair or a session, or when the owner asks. The protocol and index are in its `README.md`. When a vault note and a project document disagree, the project document wins.
+- **Consequence:** `CLAUDE.md` document map, `TODO.md` Inbox, `HANDOFF.md`.
+
 ## C. Waiting for the owner
 - **Sign-in method** without an LMS (`PRD.md` section 7, question 1).
 - **Certificates or study hours (JP)** issued by the app, or badges only (`PRD.md` section 7, question 2).
