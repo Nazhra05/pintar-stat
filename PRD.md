@@ -23,7 +23,7 @@ Personas P1 to P3 are working assumptions to be validated by a short survey (sec
 - **BPS Coach:** monitors participation and coaches OPDs; manages the list of OPDs and user accounts in the app (FR-01).
 
 ## 3. Scope
-- **In scope (first version):** FR-01 to FR-04. The app shape is work-case sessions inside a learning path (D-09); the rest of the first version is decided in the rediscussion (section 7, question 3).
+- **In scope (first version):** FR-01 to FR-05. The app shape is work-case sessions inside a learning path (D-09); the rest of the first version is decided in the rediscussion (section 7, question 3).
 - **Out of scope (for now):**
   - Integration with external systems (LMS or other): no target for now and may be added later; the app is developed and runs on its own (D-04).
   - A native mobile app.
@@ -38,7 +38,8 @@ Status: `Planned` (not built yet) · `Met` (enforced in code, shown by the evide
 |---|---|---|---|
 | FR-01 | A BPS Coach or admin manages OPDs and user accounts in the app: adds users, moves a user to another OPD when they rotate, and deactivates users. | Planned | - |
 | FR-02 | Learning path: a data manager sees the courses, their chapters, and the sessions in order, with personal progress starting at 0%, and can continue where they stopped. | Planned | - |
-| FR-03 | Work-case session: each session presents one realistic OPD work case (for example two offices reporting different numbers for the same thing); the data manager solves it by choosing and ordering steps, then gets feedback that explains why each step is right or wrong. | Planned | - |
+| FR-03 | Work-case session: each session presents one realistic OPD work case (for example two offices reporting different numbers for the same thing); the data manager solves it by choosing and ordering steps, choosing what happens when a step is skipped, or sorting tasks onto the GSBPM phases, then gets feedback that explains why each choice is right or wrong. | Planned | - |
+| FR-05 | First journey "Kenalan dengan GSBPM": 7 sessions that build awareness of GSBPM without lecturing: a messy case, the 8-phase map, one data set (births in one kecamatan) followed through the phases, and the user sorting their own tasks onto the map. Phase names are plain words with the official term beside them (D-13). | Planned | - |
 | FR-04 | Progress and recognition: a data manager sees their own progress; recognition is shown at OPD level, not as a ranking of individuals. | Planned | - |
 
 ## 5. Non-functional requirements
@@ -66,6 +67,7 @@ Questions that change what is built. Decisions waiting for the owner are in `DEC
 5. Results of the short survey that validates the personas and digital literacy of OPD data managers.
 
 ## 8. History
+- `2026-11-27`: P-03: FR-03 extended (skip consequence, sorting onto GSBPM phases) and FR-05 (first journey "Kenalan dengan GSBPM") added with the owner's agreement, following D-13.
 - `2026-11-27`: P-01: FR-02 (learning path), FR-03 (work-case session), FR-04 (progress and OPD-level recognition) added with the owner's agreement, following D-09.
 - `2026-11-27`: P-01/P-02: IPS numeric target (2.49 to above 2.60) removed because the latest final IPS is already 2.93; IPS kept as long-term context.
 - `2026-11-27`: P-01 discussion: the 3 to 5 minute duration concept removed; goal reframed to awareness and basic competence, with IPS as the long-term end goal; integration out of scope for now, may come later.

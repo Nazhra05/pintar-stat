@@ -1,6 +1,6 @@
 # Draft: the skeleton of PINTAR-STAT (backbone, first journey, sessions, fun learning)
 
-Task: P-03. Written 2026-11-27, revision 2 (same day) after the owner's feedback. Status: **draft for the owner to agree or reject part by part**, not a requirement. Agreed parts move into `PRD.md` (through P-01) and `DESIGN.md` (icons and components).
+Task: P-03. Written 2026-11-27, revision 2 (same day) after the owner's feedback. Status: **section 7 answered "Ya" by the owner on 2026-11-27**; recorded as D-13, FR-03 (extended), and FR-05. Agreed parts move into `PRD.md` (through P-01) and `DESIGN.md` (icons and components).
 
 Marking: **[Doc]** stated in `docs/kurikulum/` (file and section given), **[Outside]** general knowledge to be checked, **[Owner]** stated or agreed by the owner (date given), **[Proposal]** my recommendation, to be agreed or rejected.
 

@@ -105,6 +105,11 @@ Each rule was added after a concrete failure in real use. The evidence is kept s
 - **Decision:** the colour and background direction of `references/mockups/option-1.html` is chosen, with small tweaks still allowed. Options 2 and 3 are dropped. Icons and components are not locked; they follow the skeleton draft (P-03, `docs/research/app-skeleton-draft.md`) and become a custom vector set instead of generic emoji. `DESIGN.md` is locked only after that.
 - **Consequence:** `TODO.md` (U-01, P-03), `DESIGN.md` (at lock).
 
+### D-13 GSBPM is the backbone; the first journey introduces GSBPM (Decided, 2026-11-27)
+- **Reason:** the owner observed that the work is framed by GSBPM and the five modules are a knowledge base to draw from; today's OPD staff, and rotated staff even more, do not know GSBPM. IPS is a far target, so the first journey builds awareness, not skills, and must not feel like a lecture.
+- **Decision:** (1) GSBPM (8 phases) is the backbone of the learning path; module content is pulled in when a phase needs it. (2) The first journey "Kenalan dengan GSBPM" has 7 sessions: a messy case first, then the map and the name GSBPM, then one data set followed through the 8 phases in 4 sessions, then the user sorts their own tasks onto the map. (3) The story data is the number of births in one kecamatan, shared by all users; personalisation comes in session 7. (4) Phase names appear in plain words with the official term beside them. (5) Session 7 uses "Pilah ke peta", which extends FR-03. Source: `docs/research/app-skeleton-draft.md` revision 2; the owner answered "Ya" to its section 7.
+- **Consequence:** `PRD.md` (FR-03, FR-05), `TODO.md`, U-01 (signature element: the 8-phase map and phase icons).
+
 ## C. Waiting for the owner
 - **Sign-in method** without an LMS (`PRD.md` section 7, question 1).
 - **Certificates or study hours (JP)** issued by the app, or badges only (`PRD.md` section 7, question 2).

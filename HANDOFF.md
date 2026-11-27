@@ -1,7 +1,7 @@
 # HANDOFF: state of the last session
 
 Start here when opening a new session. Open Claude Code from the project root `C:\Z_Hamdan\BPS\Pintar-Stat` so `CLAUDE.md`, the agents, and the project skills load.
-Updated: 2026-11-27 (option 1 colour direction chosen; skeleton draft P-03 waiting for the owner). This file holds only the current state; history is in the Done log of `TODO.md` and `git log`.
+Updated: 2026-11-27 (skeleton agreed, D-13; U-01 next). This file holds only the current state; history is in the Done log of `TODO.md` and `git log`.
 
 ## Current state (checked by command, 2026-11-27)
 - Setup committed (`db4c251`); P-01 discussion docs committed (`2bbc81b`). No remote. `.codex/` is untracked and not ours.
@@ -13,11 +13,10 @@ Updated: 2026-11-27 (option 1 colour direction chosen; skeleton draft P-03 waiti
 - `PRD.md` now has FR-01 to FR-04 (FR-02 to FR-04 agreed by the owner 2026-11-27). Asset sourcing rule: D-10.
 - Application code in `src/`, `public/`, `e2e/` is still marked for rebuild (D-05).
 
-## Next step (start here)
-P-03 (app skeleton draft) waits for the owner's answers. The draft is `docs/research/app-skeleton-draft.md`; revision 2 (GSBPM as backbone, first journey "Kenalan dengan GSBPM"); its section 7 holds 4 questions.
-- U-01 (3-mockup gate) is `Blocked` by P-03: the owner chose the colour and background of option 1 "Langit Pagi" (D-12); icons and components wait for the skeleton and become a custom vector set.
-- Once P-03 is answered: agreed parts go to `PRD.md` through P-01 (FR-03 changes if interaction types 2 to 6 are accepted), then dispatch `designer` for icons and components in the option 1 style, then lock `DESIGN.md`.
-
+## Next step (start here, after the owner's /compact)
+Run U-01 (3-mockup gate) again as router, now with the agreed skeleton:
+1. Dispatch `designer` (compact brief, 6 to 8 lines): base = `references/mockups/option-1.html` colour and background (D-12); screens = the first journey map with 8 GSBPM phases lighting up (FR-02, FR-05) and one story session (FR-03), plus custom vector icons for the 8 phases, overarching processes, and states, replacing generic emoji; inputs = `docs/research/app-skeleton-draft.md` sections 3 to 6, `references/brand/`, `references/inspiration/`; viewports `1440x900` and `390x844`.
+2. Show the owner, then dispatch `designer` to lock `DESIGN.md`.
 Still open for the owner: sign-in method; certificates or JP.
 
 ## How to work
