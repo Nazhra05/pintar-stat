@@ -14,7 +14,7 @@ Updated: 2026-11-27 (option 1 colour direction chosen; skeleton draft P-03 waiti
 - Application code in `src/`, `public/`, `e2e/` is still marked for rebuild (D-05).
 
 ## Next step (start here)
-P-03 (app skeleton draft) waits for the owner's answers. The draft is `docs/research/app-skeleton-draft.md`; its section 8 holds 5 questions (course cut A or B, journey and first-version scope, four-beat session, interaction types, OPD recognition).
+P-03 (app skeleton draft) waits for the owner's answers. The draft is `docs/research/app-skeleton-draft.md`; revision 2 (GSBPM as backbone, first journey "Kenalan dengan GSBPM"); its section 7 holds 4 questions.
 - U-01 (3-mockup gate) is `Blocked` by P-03: the owner chose the colour and background of option 1 "Langit Pagi" (D-12); icons and components wait for the skeleton and become a custom vector set.
 - Once P-03 is answered: agreed parts go to `PRD.md` through P-01 (FR-03 changes if interaction types 2 to 6 are accepted), then dispatch `designer` for icons and components in the option 1 style, then lock `DESIGN.md`.
 
