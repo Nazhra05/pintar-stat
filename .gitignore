@@ -13,3 +13,6 @@ next-env.d.ts
 playwright-report/
 test-results/
 *.tsbuildinfo
+
+# EPSS pages and evidence: contain personal names and internal links (owner decision, 2026-11-27)
+references/EPSS/

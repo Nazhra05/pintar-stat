@@ -4,7 +4,7 @@ Short on purpose. Details live in the documents it points to; do not copy them h
 Last verified: 2026-11-27. **New session or after compact: read `HANDOFF.md` first.** Status numbers (test counts, versions) are not written here; take them from command output.
 
 ## What this is
-PINTAR-STAT is a standalone Progressive Web App that supports sectoral statistics coaching in Solok Selatan Regency through 3 to 5 minute microlearning based on Fun Theory ("Professional Gamification"). It is for OPD data managers and BPS Coaches. It counters loss of knowledge when staff rotate between posts and helps raise the Statistical Development Index (IPS) of the regency from 2.49 ("Cukup") to above 2.60 ("Baik"). It is developed and deployed on its own, with no LMS integration (D-04).
+PINTAR-STAT is a standalone Progressive Web App that supports sectoral statistics coaching in Solok Selatan Regency through learning based on Fun Theory ("Professional Gamification"). It is for OPD data managers and BPS Coaches. Its direct goal is the data and statistics awareness and basic competence of OPD staff, which also counters loss of knowledge when staff rotate; the regency's Statistical Development Index (IPS) is long-term context, with no numeric target (`PRD.md` section 1). It is developed and deployed on its own, with no integration target for now (D-04).
 
 | Repo alias | Path | Stack | Working branch |
 |---|---|---|---|

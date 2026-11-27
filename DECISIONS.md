@@ -62,7 +62,7 @@ Each rule was added after a concrete failure in real use. The evidence is kept s
 
 ### D-04 No LMS integration; standalone development and deploy (Decided, 2026-11-27)
 - **Reason:** the owner stated that the BPS LMS (Warkop) is no longer relevant and the app is developed on its own.
-- **Decision:** PINTAR-STAT has its own sign-in, users, and records; production runs on a VPS at Hostinger. The former LMS requirements (sign-in bridge, grade sync, nightly user sync, CSV fallback) are dropped.
+- **Decision:** PINTAR-STAT has its own sign-in, users, and records; production runs on a VPS at Hostinger. The former LMS requirements (sign-in bridge, grade sync, nightly user sync, CSV fallback) are dropped. 2026-11-27 (P-01): no integration is targeted for now; one may be added later as its own decision.
 - **Consequence:** `PRD.md` (v4), `WORKFLOW.md` ("Still needs owner approval"), `CLAUDE.md` terms.
 
 ### D-05 Existing application code marked for rebuild (Decided, 2026-11-27)
@@ -79,6 +79,21 @@ Each rule was added after a concrete failure in real use. The evidence is kept s
 - **Reason:** the Read deny in `.claude/settings.json` does not cover shell commands that print secret files; the existing PreToolUse hook `tools/env-guard.js` blocks those (it blocked one during this setup).
 - **Decision:** both stay. The hook is the only hook in the project; it forces no ritual before replies. Its Antigravity branch was removed.
 - **Consequence:** `.claude/settings.json`, `tools/env-guard.js`, `CLAUDE.md` Skills.
+
+### D-08 The KAM is not a target or final reference (Decided, 2026-11-27)
+- **Reason:** the owner judged the content of `docs/kurikulum/kam-pembinaan-statistik-sektoral.md` too basic to serve as a goal or benchmark for the project.
+- **Decision:** the KAM is background only. The study of what to teach (P-02) works from the five EPSS modules and the EPSS indicators, and every claim in it is marked as document fact, outside knowledge, or hypothesis; agreement between owner and Claude plus sources decides, not either side's word alone.
+- **Consequence:** `docs/research/epss-foundation.md`, `TODO.md`.
+
+### D-09 App shape: case sessions as the core, inside a learning path (Decided, 2026-11-27)
+- **Reason:** the latest EPSS result shows almost every indicator held at level 3: rules and documents exist, practice and understanding do not (`docs/research/epss-foundation.md`, sections 7 and 8). Users are busy OPD data managers who cannot be forced. Of three candidate shapes (learning path, work cases, "my own data cycle"), work cases build awareness with the least burden.
+- **Decision:** the core of the app is short sessions built around one realistic OPD work case each (for example "two offices report different numbers, why?"), solved by choosing and ordering steps. Sessions sit in an ordered learning path with visible progress. Working on the user's own real data is deferred to a later version. Gamification follows this: personal progress and OPD-level recognition, no arcade points.
+- **Consequence:** `PRD.md` (requirements to be written in P-01), `DESIGN.md` (3-mockup gate screens).
+
+### D-10 Visual asset sourcing for mockups and the app (Decided, 2026-11-27)
+- **Reason:** the owner wants near-production mockups with real visual elements and has Canva with premium elements; Canva premium elements are likely not licensed as standalone assets outside Canva.
+- **Decision:** (1) Canva first: the router opens a new Canva design through the Canva MCP, places the needed elements there, and exports them (or uses another legitimate Canva route) into `references/assets/canva/`. (2) If an element cannot be obtained that way, use reputable open-source assets with a clear license (well-known icon and illustration libraries), never low-quality or forced ones. (3) Every asset gets its source and license recorded in `references/assets/SOURCES.md`. The designer cannot call MCP tools, so the router prepares the assets before dispatching it.
+- **Consequence:** `HANDOFF.md`, `TODO.md`, `references/assets/`.
 
 ## C. Waiting for the owner
 - **Sign-in method** without an LMS (`PRD.md` section 7, question 1).
