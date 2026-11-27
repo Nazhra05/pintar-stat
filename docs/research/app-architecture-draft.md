@@ -1,3 +1,5 @@
+> **Archived (2026-11-27, D-21):** history only. The current reference is `PRD.md` v5. The Course 0 session list in section 6 is input for the later course discussion, not a decision.
+
 # Draft: app architecture (menus, courses, home) and Course 0 in depth
 
 Task: P-04. Written 2026-11-27. Status: sections 1 to 5 **agreed by the owner on 2026-11-27** ("Setuju", focus on Course 0 first; Course 1 visible as an icon only, not clickable; progress step by step, no rush). Section 6 (Course 0 in depth) and the mascot roles in section 7 **agreed by the owner on 2026-11-27** ("Cocok"); the owner judges each piece as it is built, one at a time. Replaces the first-journey table of `app-skeleton-draft.md` section 3 (D-17).

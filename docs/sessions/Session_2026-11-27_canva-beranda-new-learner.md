@@ -1,4 +1,4 @@
-# Session 2026-11-27: Canva characters, Beranda for a new learner (A-01, B-03, U-03, P-05)
+# Session 2026-11-27: Canva characters, Beranda attempts, framework rebuilt (A-01, B-03, U-03, P-05, U-04, P-01)
 
 Router session, terminal. Canva MCP tools loaded for the first time in a router session (fix from D-18 confirmed).
 
@@ -9,10 +9,16 @@ Router session, terminal. Canva MCP tools loaded for the first time in a router 
 - U-03 (Beranda for a new learner, option C), worker, sonnet reviewer clean, one fix round (next/image, node-count assertion, dead CSS). Checked in Edge at both viewports. Merge `c97c866`.
 - P-05 (Script of cerita 1), router, draft `docs/content/course-0/cerita-1.md` waiting for owner review (`542b4c4`).
 
+- U-04 (Beranda on the wireframe and the Laws of UX): the owner rejected the U-03 Beranda (course path on the home page, no direction). The router studied the Laws of UX (UX Design Institute, lawsofux.com, six NN/g articles) into Agent Vault `design/laws-of-ux.md`; `designer` added the UX checklist to `DESIGN.md` and a Beranda mockup (`96c504e`). The owner then stopped mockups.
+- P-01 (framework): after checking Brilliant (App Store screenshots) and the v3 PRD, the owner said direction was lost because planning was not mature. The framework was rebuilt one question at a time (18 questions); `PRD.md` v5 is the single reference; old drafts archived. EPSS cycle verified in Peraturan BPS 3/2022 (JDIH BPS).
+
 ## Decisions
+- D-20: Laws of UX checklist as a design gate (its mockup step later dropped by D-21).
+- D-21: framework rebuilt; PRD v5 (see `DECISIONS.md`).
 - D-19: Beranda option C for a new learner, dev account Rahmi, order Beranda, script, session, saved progress; Canva exports are references only (owner correction).
 
 ## Inbox findings
+- `/` still shows the rejected U-03 Beranda; replace after the Beranda discussion.
 - Post-merge E2E on `main` cannot start while the owner's `next dev` runs in the main checkout.
 - First-test `page.goto` timeout reproduced twice under load; rerun green.
 - Beranda review notes: weak "Perjalananmu" heading contrast on mobile, 40px lock icon, empty desktop left column, answer links 404 until the session route exists.
@@ -20,4 +26,5 @@ Router session, terminal. Canva MCP tools loaded for the first time in a router 
 
 ## Cost
 - Spawns: scoper 2 (B-03 about 26k tokens, U-03 about 35k), worker 3 (B-03 about 24k; U-03 about 51k; U-03 fix round about 32k), reviewer 1 (U-03 sonnet, about 37k). No cut-off runs.
-- Router cost at the last read of `.claude/usage.json` (11:32 UTC): about USD 6.41; context 17%; 7-day usage 20%.
+- Spawns after U-03: designer 1 (U-04 mockup, about 106k tokens).
+- Router cost at the last read of `.claude/usage.json`: see the line printed at session end (about USD 6.41 at 11:32 UTC before the framework discussion).

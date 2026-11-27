@@ -1,3 +1,5 @@
+> **Archived (2026-11-27, D-21):** history only. The current reference is `PRD.md` v5.
+
 # PRODUCT REQUIREMENTS DOCUMENT (PRD)
 ## PINTAR-STAT — Digitalisasi Pembinaan Statistik Sektoral Berbasis Fun Theory
 

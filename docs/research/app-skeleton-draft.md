@@ -1,3 +1,5 @@
+> **Archived (2026-11-27, D-21):** history only. The current reference is `PRD.md` v5; course content is discussed per course later.
+
 # Draft: the skeleton of PINTAR-STAT (backbone, first journey, sessions, fun learning)
 
 Task: P-03. Written 2026-11-27, revision 2 (same day) after the owner's feedback. Status: **section 7 answered "Ya" by the owner on 2026-11-27**; recorded as D-13, FR-03 (extended), and FR-05. Agreed parts move into `PRD.md` (through P-01) and `DESIGN.md` (icons and components).

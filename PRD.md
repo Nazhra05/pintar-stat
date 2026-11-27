@@ -1,72 +1,73 @@
 # PRD: PINTAR-STAT
 
-Last updated: 2026-11-27. This document answers **what and why** only. How it is built: the code and `CLAUDE.md`. Why a decision went one way: `DECISIONS.md`. Next work: `TODO.md`. No status numbers here (W-09); the Evidence column points to a file or a command that can be rerun.
+Last updated: 2026-11-27 (v5). This document answers **what and why** only. How it is built: the code and `CLAUDE.md`. Why a decision went one way: `DECISIONS.md`. Next work: `TODO.md`. No status numbers here (W-09); the Evidence column points to a file or a command that can be rerun.
 
 Requirements change only with the owner's agreement, and each change gets a line in History. A removed requirement keeps its ID; IDs are never reused. Code that serves no requirement here and has no caller is a YAGNI candidate (W-02).
 
-This version is a deliberate minimum: most of the feature list is waiting to be discussed again with the owner (section 7, question 3).
+v5 is the single reference for the app's framework. It was rebuilt with the owner one question at a time on 2026-11-27 (D-21). Earlier drafts are archived and are history only: `docs/PRD-v3.0-draft.md`, `docs/research/app-skeleton-draft.md`, `docs/research/app-architecture-draft.md`. Course content is not part of this framework; it is discussed per course later.
 
-## 1. Problem and goals
-- **Problem:** the base problem is that OPD data managers in Solok Selatan Regency have low awareness of data and statistics and weak basic competence in them. On top of that, staff rotate between posts and their knowledge leaves with them. Traditional e-learning is dry and does not change how people work, while arcade-style gamification is rejected by senior staff.
-- **Goal:** PINTAR-STAT is a standalone Progressive Web App that supports sectoral statistics coaching through learning based on Fun Theory ("Professional Gamification"). Its direct goal is to build the data and statistics awareness and basic competence of OPD staff.
-- **End goal (long term, context only, no numeric target):** the regency's Statistical Development Index (IPS). The latest final IPS is 2.93, with almost every indicator held at maturity level 3 (Terdefinisi): rules and documents exist, the routine practice that level 4 asks for does not (`docs/research/epss-foundation.md`, sections 7 and 8). IPS depends on many factors; the app contributes through the awareness and competence of the people who do the work, so that the current level does not depend on documents alone.
-- **Signs of success** (from the v3.0 draft, still to be confirmed in the rediscussion):
-  - Short term: at least 70% of target OPD data managers activated; at least 60% module completion; pre-post test gain of at least 20 percentage points; Coach Dashboard used weekly.
-  - Medium term (6 to 12 months): fewer revisions or returns of sectoral data documents; an "OPD Teraktif" award cycle held with the regency government.
-  - Long term (1 to 2 years): contribution to a higher IPS maturity level (practice, not documents only) and replication of the coaching method in other regencies.
+## 1. Context and goals
+- **Context:** PINTAR-STAT is the change project of the head of BPS (Kepala BPS) in the current training programme (diklat), which runs until the end of 2026. The diklat's aim is a higher Statistical Development Index (IPS) for Solok Selatan Regency.
+- **Problem:** sectoral statistics agents in the OPDs mostly work only when told and rarely ask why; statistics is one task among many for them. Their awareness of data and statistics and their basic competence are low, and knowledge leaves when staff rotate.
+- **What an app can do:** an app alone does not change work behaviour. It can build understanding (capability) and some motivation; the opportunity to apply it (time, demands from leaders, real tasks) sits in the coaching programme around the app. PINTAR-STAT is a support tool of that programme.
+- **Goals the app can measure:** (1) **used:** agents sign in and complete sessions; (2) **understood:** agents grasp the reasons behind their data tasks (measured once the test feature exists, section 7); (3) **useful:** agents return to the app as a reference at work (Pustaka).
+- **Long term (context only, no numeric target):** IPS. EPSS is held every 2 years or at any time when needed (Peraturan BPS Nomor 3 Tahun 2022, Pasal 7). The 2026 result for Solok Selatan is 2.93; the next EPSS date is not set. IPS cannot move within the diklat; the app contributes through the people who do the work.
+- **Milestone:** by the end of 2026 the app is online and shown as the result of the diklat. Use by OPDs after that is not yet set. Development continues; each step also counts as diklat progress.
+- **Trigger to use:** the monthly OPD ranking, seen by leaders, moves OPDs to take part. The app must also be worth using on its own, not only because of that pressure.
 
-## 2. Users
-Personas P1 to P3 are working assumptions to be validated by a short survey (section 7, question 5).
-- **P1, millennial OPD data manager (28 to 40):** mobile-first, used to chat apps, motivated by work efficiency and career recognition.
-- **P2, senior staff (40 to 55):** works on an office desktop, WhatsApp-centred, sceptical of game visuals; needs a formal "competence progress" framing.
-- **P3, new or rotated data manager:** needs to become competent quickly.
-- **BPS Coach:** monitors participation and coaches OPDs; manages the list of OPDs and user accounts in the app (FR-01).
+## 2. Users and roles
+| Role | Who | In the app |
+|---|---|---|
+| Agent | Sectoral statistics agent of an OPD (likely 2 per OPD, not confirmed by the PSS team) | Main user: learns, sees own progress and rankings |
+| Admin | The owner (single admin) | Approves registrations, manages OPDs and their codes, moves agents between OPDs |
+| Leaders | Sekda, heads of OPDs, Kepala BPS | No account; open the public OPD ranking through a link. In a regency, the EPSS self-assessment is coordinated by the secretariat-level official (Peraturan BPS 3/2022, Pasal 9) |
+| PSS team (BPS) | Staff who list the agents of each OPD | No role in the app; supplies the initial list of agents |
+
+There is no BPS coach role in the app (D-17). Personas from the v3 draft (millennial, senior, rotated staff) remain working assumptions; user testing before launch is not available, so the app is finished before it is used.
 
 ## 3. Scope
-- **In scope (first version):** FR-01 to FR-05. The app shape is work-case sessions inside a learning path (D-09); the rest of the first version is decided in the rediscussion (section 7, question 3).
-- **Out of scope (for now):**
-  - Integration with external systems (LMS or other): no target for now and may be added later; the app is developed and runs on its own (D-04).
-  - A native mobile app.
-  - Chat or AI bots, social feeds, point marketplaces, arcade sound effects, spin-wheels.
-  - New cartoon mascots; the official BPS mascots may be used (D-03).
-  - Physical rewards or prize draws with a procurement budget.
+- **In scope (first version):** FR-01 to FR-04 and FR-06 to FR-09.
+- **Out of scope (for now):** integration with external systems (D-04); a native mobile app; automatic reminders by email, WhatsApp, or push (the monthly ranking link is shared by hand); chat or AI bots; social feeds; point marketplaces; arcade sound effects and spin-wheels; new cartoon mascots (official BPS mascots may be used, D-03).
+- **Prizes:** the Kepala BPS intends prizes from BPS for agents with good results, drawn among the top so it is fair. Prizes are provided outside the app; how the app selects who enters the draw waits for the test feature (section 7, question 1).
 
 ## 4. Functional requirements
-Status: `Planned` (not built yet) · `Met` (enforced in code, shown by the evidence) · `Partial` (gap recorded in `TODO.md`) · `Not checked` (claimed, not yet verified in code).
+Status: `Planned` (not built yet) · `Met` (enforced in code, shown by the evidence) · `Partial` (gap recorded in `TODO.md`) · `Not checked` (claimed, not yet verified in code) · `Removed` (kept for its ID).
 
 | ID | Requirement | Status | Evidence |
 |---|---|---|---|
-| FR-01 | A BPS Coach or admin manages OPDs and user accounts in the app: adds users, moves a user to another OPD when they rotate, and deactivates users. | Planned | - |
-| FR-02 | Learning path: a data manager sees the courses, their chapters, and the sessions in order, with personal progress starting at 0%, and can continue where they stopped. | In progress | U-03 `c97c866`: Beranda shows the Course 0 path at zero progress (no saved progress yet) |
-| FR-03 | Work-case session: each session presents one realistic OPD work case (for example two offices reporting different numbers for the same thing); the data manager solves it by choosing and ordering steps, choosing what happens when a step is skipped, or sorting tasks onto the GSBPM phases, then gets feedback that explains why each choice is right or wrong. | Planned | - |
-| FR-05 | First journey "Kenalan dengan GSBPM": 7 sessions that build awareness of GSBPM without lecturing: a messy case, the 8-phase map, one data set (births in one kecamatan) followed through the phases, and the user sorting their own tasks onto the map. Phase names are plain words with the official term beside them (D-13). | Planned | - |
-| FR-04 | Progress and recognition: a data manager sees their own progress; recognition is shown at OPD level, not as a ranking of individuals. | Planned | - |
+| FR-01 | Admin: the admin manages OPDs and their registration codes, approves or rejects registrations and OPD moves, and deactivates agents. | Planned | - |
+| FR-02 | Learning path: courses form a chain that follows GSBPM. The order is fixed: a course opens after the previous one is complete, and its sessions open in order. Progress starts at zero and the agent continues where they stopped. Skipping a course through a short test is a later extension. | Planned | - |
+| FR-03 | Sessions: each course defines its session type. Course 0 uses story-game work cases (a realistic OPD situation, choices, consequences, and a debrief); other courses get their type when their content is discussed. Learning is free to repeat and is not graded. | Planned | - |
+| FR-04 | Progress and rankings: an agent sees their own progress. The OPD ranking uses the average per registered agent. The individual ranking measures activity, is opt-in, and shows the top 10 plus the agent's own position. Both rankings reset monthly and every month is archived. The score formula comes later from BPS. | Planned | - |
+| FR-05 | First journey "Kenalan dengan GSBPM" (replaced by Course 0 under D-17). | Removed | - |
+| FR-06 | Sign-in and registration: agents sign in with Google. A new or rotated agent registers by entering their name, choosing an OPD, and entering that OPD's code; the admin approves. Moving to another OPD works the same way and keeps the learning history. Stored personal data: name, Google email, OPD. The initial list of agents comes from the PSS team; how it enters the app is decided when FR-06 is built. | Planned | - |
+| FR-07 | Public pages: a landing page with "Masuk dengan Google" and a call to action to the OPD ranking; a public OPD ranking page (current month and archive, OPD-level figures only, no personal data) that leaders open without signing in. | Planned | - |
+| FR-08 | Pustaka: the materials an agent has opened, kept as a reference to reopen at work. | Planned | - |
+| FR-09 | Agent menus: Beranda, Belajar, Pustaka, Peringkat (OPD and the opt-in individual ranking), Saya (own progress, finished courses, ranking opt-in, OPD). What Beranda shows is decided next (section 7, question 2). | Planned | - |
 
 ## 5. Non-functional requirements
-Carried from the v3.0 draft; to be confirmed in the rediscussion.
-
 | Aspect | Requirement | Status | Evidence |
 |---|---|---|---|
 | Performance | Page load under 3 seconds on a 4G network. | Planned | - |
 | Platform | Responsive PWA on mobile (`390x844`) and office desktop (`1440x900`). | Planned | - |
 | Accessibility and language | Sufficient contrast, font size at least 16px and zoomable, Indonesian semi-formal microcopy (friendly, no slang, no arcade tone). | Planned | - |
-| Security and privacy | HTTPS, encrypted token storage, audit log of access, consent for processing personal data (name, NIP, OPD) under UU PDP; only minimal learning-derived data is stored. | Planned | - |
+| Security and privacy | HTTPS; sign-in through Google; only the personal data in FR-06 plus learning records are stored; the public ranking shows OPD-level figures only; individual names appear only to signed-in agents and only for agents who opted in (UU PDP). | Planned | - |
 | Availability | Available during working hours with daily backups. | Planned | - |
 
 ## 6. Dependencies and assumptions
 - **Hosting:** production on a VPS at Hostinger (Node with PostgreSQL); local PostgreSQL for development (D-02, D-04).
-- **Notifications:** no notification service chosen yet (section 7, question 4).
-- **Users:** personas P1 to P3 are assumptions until the survey.
+- **Google sign-in:** an OAuth client in Google Cloud, set up by the owner.
+- **Agents:** the initial list comes from the PSS team; about 2 agents per OPD is an assumption.
+- **Ranking formula:** details come from BPS; the principles in FR-04 hold.
 
 ## 7. Open questions
-Questions that change what is built. Decisions waiting for the owner are in `DECISIONS.md` section C.
-1. How do users sign in without an LMS (for example accounts created by an admin, self-registration, magic link)? Affects FR-01 and every user-facing feature.
-2. Does the app issue certificates or study hours (JP) itself, or are badges enough as proof of competence?
-3. Which features from the v3.0 draft stay in the first version, and in what form: learning player, narrated instant feedback, progress bar and personal competence map with private "active days" and an OPD-level leaderboard, Coach Dashboard (participation per OPD, hardest topics, users inactive over 7 days), gentle reminders by WhatsApp or email (max 2 per week), credential wallet with badges, Reward Vault (utility templates and deterministic fast-track clinic tickets), onboarding path for rotated staff (1 to 2 weeks), "OPD Teraktif" appreciation export, and the "Could" items (opt-in individual leaderboard, utility easter eggs, personal progress PDF)?
-4. Which WhatsApp gateway or email service is available and allowed, if reminders stay in scope?
-5. Results of the short survey that validates the personas and digital literacy of OPD data managers.
+1. **Test, certificate, and prizes** (parked; to be matured with the team and built as one feature). The test is needed because prizes go to agents with good results. A certificate is expected as an output, as in the earlier KAM practice. Starting material, not decisions: learning stays ungraded; a post-test per course uses short cases different from the sessions, is drawn at random from a larger bank, does not reveal the correct answers, and can be retried after a pause; a pass mark like the KAM (10 questions, at least 70).
+2. **Beranda:** what it shows, derived from this framework (next discussion).
+3. **Courses:** content and session type of each course; Course 0 is a story-game, the rest is discussed later.
+4. **Ranking score formula** (BPS).
 
 ## 8. History
+- `2026-11-27`: v5. Framework rebuilt with the owner one question at a time (D-21): context (diklat of the Kepala BPS, online by end of 2026), measurable goals (used, understood, useful), roles (agent, single admin, leaders through a public link), Google sign-in with OPD codes and approval, fixed course order on GSBPM, session type per course, free repetition without grading, OPD ranking by average per agent, opt-in individual activity ranking, monthly periods with archive, landing page and public OPD ranking, five agent menus, no automatic reminders. Test, certificate, and prizes parked. FR-01 to FR-04 rewritten, FR-05 removed, FR-06 to FR-09 added. Earlier drafts archived.
 - `2026-11-27`: P-03: FR-03 extended (skip consequence, sorting onto GSBPM phases) and FR-05 (first journey "Kenalan dengan GSBPM") added with the owner's agreement, following D-13.
 - `2026-11-27`: P-01: FR-02 (learning path), FR-03 (work-case session), FR-04 (progress and OPD-level recognition) added with the owner's agreement, following D-09.
 - `2026-11-27`: P-01/P-02: IPS numeric target (2.49 to above 2.60) removed because the latest final IPS is already 2.93; IPS kept as long-term context.

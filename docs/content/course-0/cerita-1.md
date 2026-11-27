@@ -1,6 +1,6 @@
 # Course 0, cerita 1 "Satu angka, dua versi": script
 
-Task: P-05. Written 2026-11-27 by the router. Status: **draft for owner review**. Structure in English, learner-facing copy in Indonesian (the copy that will appear in the app is in quotes or tables).
+Task: P-05. Written 2026-11-27 by the router. Status: **parked** until the course discussion (D-21); draft only. Structure in English, learner-facing copy in Indonesian (the copy that will appear in the app is in quotes or tables).
 Sources: `docs/research/app-architecture-draft.md` section 6 row 1 and section 7 (roles); beats from `docs/research/app-skeleton-draft.md` section 4; bekal content from `docs/kurikulum/ringkasan-pembelajaran-pss.md` Hal. 3 (definitions of data and statistik) and `docs/kurikulum/modul-01-satu-data-indonesia.md` line 353 (definisi).
 Marking: **[Doc]** from the curriculum, **[Story]** fiction written for the case, **[Proposal]** needs the owner's yes or no.
 
