@@ -15,7 +15,8 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 | # | Task | Owner | Why this order |
 |---|---|---|---|
 | 1 | B-04 Development data for Beranda | Claude | Beranda's path and OPD card need data; provisional data agreed (D-23); dispatch `scoper` first |
-| 2 | U-06 Build Beranda (sidebar shell, greeting, Langkah path, OPD card) | Claude | After U-05 and B-04 |
+| 2 | U-07 Title badge without frame, no large badge beside the greeting (D-24) | Claude | Owner note on U-05; `DESIGN.md` must be right before U-06; can run beside B-04 (designer does not touch the DB) |
+| 3 | U-06 Build Beranda (sidebar shell, greeting, Langkah path, OPD card) | Claude | After U-05 and B-04 |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -37,7 +38,8 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | U-04 | Beranda on the agreed wireframe and the Laws of UX (D-20): (a) `designer` adds the UX checklist to `DESIGN.md` and builds a Beranda mockup for a new learner at both viewports; (b) owner sees it; (c) worker replaces the U-03 Beranda to match it; step (a) done, (b) and (c) dropped by D-21 | Claude | Dropped | - | Mockup screenshots viewed by the owner; then verify suite exit 0 and `/` matches the mockup at `1440x900` and `390x844` |
 | U-05 | `designer` folds the D-22 pending note into `DESIGN.md` (sidebar shell replacing the top bar in 4.1, no mascot on Beranda, components: title badge, horizontal Langkah path, OPD card, Kelas-finished moment, mobile bottom navigation); text only, no mockups (D-21); widened 2026-11-27 to own SVG icons (navigation, Langkah nodes, OPD emblem, title badge frame and 9 emblems) | Claude | Done | - | `DESIGN.md` sections 4.1 and 4.2 match D-22 and the pending note is removed |
 | B-04 | Development data for Beranda: provisional introduction Kelas with its Langkah and dummy OPDs with a monthly rank, seeded for local development only (D-23) | Claude | Ready | - | `db:seed` twice gives the same data; verify suite exit 0 |
-| U-06 | Build Beranda per `PRD.md` FR-09, FR-10, FR-11 and `DESIGN.md` 4.1 and 4.5 (U-05 done): sidebar shell, greeting, Langkah path, OPD card; replaces the U-03 Beranda and removes what becomes dead (W-02) | Claude | Blocked | B-04 | Verify suite exit 0; checked in a browser at `1440x900` and `390x844`; owner judges on localhost |
+| U-07 | `designer` applies D-24: remove the large title badge beside the greeting and the seal frame everywhere (`DESIGN.md` 4.5 greeting, title badge, celebration moment; `references/assets/icons/preview.html` and its two screenshots); delete `title-frame.svg` (W-02); emblems shown without a frame; no mockups | Claude | Ready | - | `DESIGN.md` and the preview show no seal frame and no large badge beside the greeting; viewed in Edge at both viewports |
+| U-06 | Build Beranda per `PRD.md` FR-09, FR-10, FR-11 and `DESIGN.md` 4.1 and 4.5 (U-05 done): sidebar shell, greeting, Langkah path, OPD card; replaces the U-03 Beranda and removes what becomes dead (W-02) | Claude | Blocked | B-04, U-07 | Verify suite exit 0; checked in a browser at `1440x900` and `390x844`; owner judges on localhost |
 | P-07 | Agree the build order of the `PRD.md` v5.1 features with the owner | Owner | Waiting decision | - | Execution order in this file lists the first build tickets |
 | P-06 | Discuss Beranda content with the owner, one question at a time, derived from `PRD.md` v5 | Owner | Done | - | Beranda requirement agreed and written into `PRD.md` |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Done | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |

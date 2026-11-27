@@ -160,6 +160,11 @@ Each rule was added after a concrete failure in real use. The evidence is kept s
 - **Decision:** (1) Order: U-05 (designer: own SVG icons, title badge frame and 9 emblems, component spec in `DESIGN.md`, no screen mockups), then B-04 (development data), then U-06 (build Beranda). (2) Provisional data for local development only, replaced later: the introduction Kelas "Kenapa Data Perlu Diurus" with the 7 Langkah titles of the archived draft (first: "Satu angka, dua versi"); about 10 dummy OPDs with a rank this month (for example Diskominfo 7 of 10); the dev account Rahmi keeps zero progress, plus a quick way to view other states (in progress at Langkah 3, Kelas finished) to judge the greeting and the path. These titles and counts are fillers, not decisions on Kelas content.
 - **Consequence:** `TODO.md` (U-05, B-04, U-06), `tickets/U-05.md`, `tickets/B-04.md`, `HANDOFF.md`.
 
+### D-24 Title badge without a frame; no large badge beside the greeting (Decided, 2026-11-27; amends U-05)
+- **Reason:** reviewing the U-05 preview, the owner found the large title badge to the left of the greeting redundant (the small title pill already shows it) and the 16-lobe seal frame around the emblems absurd.
+- **Decision:** (1) The Beranda greeting has no large badge or seal beside it; only the small title pill stays. (2) The seal frame (`title-frame.svg`) is removed everywhere for now; title emblems are shown without a frame, including in the Kelas-finished celebration and on Saya.
+- **Consequence:** `TODO.md` (U-07: `designer` updates `DESIGN.md` 4.5, `preview.html`, and its screenshots, and deletes `title-frame.svg`; runs before U-06), `HANDOFF.md`.
+
 ## C. Waiting for the owner
 - **Build order** of the `PRD.md` v5.1 features (next discussion).
 - **Test, certificate, and prizes** (`PRD.md` section 7, question 1): parked until the owner has discussed them with the team.
