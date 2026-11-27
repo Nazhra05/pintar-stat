@@ -1,6 +1,6 @@
 # DESIGN.md: UI and design system for PINTAR-STAT
 
-Last updated: 2026-11-27 (U-05, D-22 folded in). Status: **Locked** (living direction, D-14).
+Last updated: 2026-11-27 (U-05, D-22 folded in; U-07, D-24: no title frame, no badge beside the greeting). Status: **Locked** (living direction, D-14).
 Locked from `references/mockups/option-1.html` "Langit Pagi" (D-12) after the owner closed the 3-mockup gate without a second round (D-14). Workers use the tokens, type, background, shell, and icons below and never invent new hex colours, font families, or card styles per ticket. "Living direction" means a later ticket may adjust a value, but only by editing this file in the same ticket and checking the result in a browser at `1440x900` and `390x844`.
 
 Values in sections 3 and 4 were read from the `option-1.html` source and confirmed with computed styles in Microsoft Edge (`agent-browser`, 2026-11-27) at both viewports. Section 3.6 lists the deliberate changes from the mockup. The shell (4.1) and the Beranda components (4.5) follow D-22 and were drawn and checked in `references/assets/icons/preview.html` (U-05); there is no Beranda screen mockup (D-21).
@@ -165,7 +165,6 @@ The Microsoft Fluent PNGs in `references/assets/fluent/` were mockup placeholder
 | `nav-peringkat.svg`, `nav-peringkat-active.svg` | Peringkat: three ranked horizontal bars on an axis (no podium) |
 | `opd-emblem.svg` | OPD card: office building with pediment and columns |
 | `chevron-right.svg` | Whole-card and row links |
-| `title-frame.svg` | Title seal: 16-lobe rosette with a dotted stamp ring (96 grid) |
 | `title-0-melek-data.svg` | Melek Data (Kelas 0): open eye whose iris holds a bar chart |
 | `title-1-penerjemah-kebutuhan.svg` | Penerjemah Kebutuhan (Kelas 1): a talking bubble turned into a spec bubble |
 | `title-2-arsitek-data.svg` | Arsitek Data (Kelas 2): table schema with a key column |
@@ -180,9 +179,9 @@ Rules (every new icon follows them):
 - Grid: `viewBox="0 0 48 48"`, live area 40px (4px margin), key points on whole or half pixels.
 - Stroke: one weight, `3px`, colour `--ink` `#15316B`, `stroke-linecap: round`, `stroke-linejoin: round`.
 - Fill: `#FFFFFF` and `#DCEBFC` for bodies, exactly one spot area in `#FFC83D`; `#DCF4E8` only in `state-done`; `#15316B` fill only for dots up to 1.75px radius. No gradients, no shadows inside the SVG.
-- Render sizes: 64, 48, 32, or 24px. Phase names in the UI follow D-13: plain words first with the official term beside them; the plain wording is content, not part of the icon.
+- Render sizes: 64, 48, 32, or 24px (one exception: a title emblem at 96px in the Kelas-finished celebration, an exact 2x of the grid). Phase names in the UI follow D-13: plain words first with the official term beside them; the plain wording is content, not part of the icon.
 - Navigation pairs: the inactive file has only `#FFFFFF` bodies and no yellow; the active file has its main body in `#DCEBFC` and the one yellow spot. Rendered at 24px.
-- Title frame (one exception): `viewBox="0 0 96 96"` with the same 3px stroke, always rendered at exactly twice the emblem size (frame 96 with emblem 48, frame 128 with emblem 64) so both strokes match; emblem centred (`inset` 24px or 32px). Its rosette points are computed (16 lobes, base radius 35, lobe radius 7.5, inner white disc radius 28, dotted ring radius 31.5 with 32 dots) and are the only points off the half-pixel grid. At 24px and 32px an emblem appears alone, without the frame.
+- Title emblems (D-24): always shown on their own, never inside a frame, seal, rosette, disc, or tile; the emblem's white body is its own edge on any surface (sky, card, `--card-sun`). Sizes per use are in 4.5 "Title emblem".
 
 ### 4.4 GSBPM map node (Belajar)
 - Node: 72px circle (56px mobile), phase icon 48px (40px mobile), state badge 28px (24px mobile) on a white 2px ring at the bottom right, offset `-8px` (`-6px` mobile).
@@ -197,11 +196,11 @@ Beranda has one job, the next Langkah; its one primary action is "Lanjutkan" ins
 
 **Bottom bar (mobile).** `position:fixed; inset:auto 0 0 0`, height `calc(64px + env(safe-area-inset-bottom))`, padding-bottom the safe area, `rgba(255,255,255,.96)` fill, `border-top:1px solid var(--line)`, `box-shadow:0 -8px 24px rgba(30,94,207,.10)`. Five equal tabs (Beranda, Belajar, Pustaka, Peringkat, Saya): column with gap 4px, indicator pill 56x32px around the 24px icon, label Nunito 800 12px / 16px `--ink-2`. Active: indicator `--blue-soft`, label `--blue-deep`, active icon. Saya shows the avatar at 24px (initials Baloo 2 800 12px).
 
-**Greeting.** `h1` in the greeting role (3.3), white with the greeting shadow, one line, at most about 32 characters; below it, 12px gap, the title pill on sky. The sentence changes with the agent's state (FR-10); wording is content for the owner, these lines only fix length and tone: new "Selamat datang, Rahmi.", in progress "Selamat pagi, Rahmi.", back after a while "Senang kamu kembali, Rahmi.", Kelas finished "Kelas baru menunggumu, Rahmi.", no Kelas left "Kelas berikutnya sedang disiapkan.". The threshold for "back after a while" is an open content decision.
+**Greeting.** Text only, no badge, seal, or emblem beside it (D-24): a plain block starting at the main region's left edge, `h1` in the greeting role (3.3), white with the greeting shadow; below it, 12px gap, the title pill on sky (the pill is the only place the title shows on Beranda). Measured in Edge (U-07): at 1440 every draft sentence below fits one line (the longest, 34 characters, is 773px of 1104px), height `50.4px` + 12px + 32px pill = `94.4px`; at 390 about 22 characters fit the 358px line, so longer sentences wrap to 2 lines (`67.2px` + 12px + 32px = `111.2px`; one line `77.6px`). An agent without a title has the `h1` only. The row keeps padding-top 8px and margin-bottom 24px (4.1). The sentence changes with the agent's state (FR-10); wording is content for the owner, these lines only fix length and tone: new "Selamat datang, Rahmi.", in progress "Selamat pagi, Rahmi.", back after a while "Senang kamu kembali, Rahmi.", Kelas finished "Kelas baru menunggumu, Rahmi.", no Kelas left "Kelas berikutnya sedang disiapkan.". The threshold for "back after a while" is an open content decision.
 
-**Title pill.** Inline-flex, 32px tall, padding `0 12px 0 4px`, gap 8px, `--r-pill`, emblem 24px, Nunito 800 13px. On a card or the sidebar: `--card-sun` fill, `--ink` text. On the sky: white at 90%, `--blue-deep` text. An agent without a title yet shows no pill (the sidebar shows the OPD name in 13px 600 `--ink-3` instead).
+**Title pill.** Inline-flex, 32px tall, padding `0 12px 0 4px`, gap 8px, `--r-pill`, emblem 24px (no frame), Nunito 800 13px. On a card or the sidebar: `--card-sun` fill, `--ink` text. On the sky: white at 90%, `--blue-deep` text. An agent without a title yet shows no pill (the sidebar shows the OPD name in 13px 600 `--ink-3` instead).
 
-**Title seal.** `title-frame.svg` plus the emblem (rules in 4.3): 128px in the celebration on desktop, 96px on mobile and on Saya. Each title has a one-line skill description (FR-11), Nunito 600 13px to 16px, at most about 70 characters.
+**Title emblem (no frame, D-24).** The emblem SVG alone (rules in 4.3), sizes per use: title pill 24px (greeting, sidebar profile, wherever the title sits in a line of text); Saya 64px at both viewports, as the first column of a grid `64px minmax(0,1fr)`, gap 16px, beside the title name and its description; Kelas-finished celebration 96px on desktop, 64px on mobile. No large title badge on Beranda. Each title has a one-line skill description (FR-11), Nunito 600 13px to 16px, at most about 70 characters.
 
 **Langkah path card (primary).** Whole card is one link to the Kelas page at the current Langkah; `--card`, `--r-lg`, `--shadow-lift`, padding 24px / 16px; hover adds `0 0 0 2px var(--blue)`.
 - Head: flex, space-between, gap 16px. Left: overline "Kelas yang sedang berjalan" and the Kelas name (`h3` role, 4px gap). Right: "2 dari 7 Langkah selesai" 14px 600 `--ink-3` and the chevron 24px; mobile shows the chevron only. A new agent sees "7 Langkah" (no zero counter).
@@ -219,8 +218,8 @@ Beranda has one job, the next Langkah; its one primary action is "Lanjutkan" ins
 
 **Kelas-finished celebration (spec only, not a card).** Shown once per new title when Beranda opens after the last Langkah of a Kelas.
 - Layer: fixed full screen, the `.screen` backdrop (3.4), above the shell including the bottom bar; content centred in a column `max-width: 480px`, text centred, gap 16px.
-- Content: seal 128px (96px mobile) with the new emblem; chip on sky "Kelas selesai"; the title name in the greeting role; its description on a white chip (`--r-md`, padding `12px 16px`, Nunito 700 16px `--ink`, max 40ch); one primary button "Lihat Kelas berikutnya" (after the last Kelas: "Kembali ke Beranda").
-- Motion (office stamp, no confetti, no sound): the seal lands like a rubber stamp, `scale 1.25 to 1` and `rotate -8deg to 0` in 360ms `cubic-bezier(.2,.8,.2,1)`; one ring of `2px solid var(--yellow-deep)` grows `scale 1 to 1.35` while fading `opacity .6 to 0` in 400ms; then the texts rise 8px and fade in, 240ms, 200ms delay. With `prefers-reduced-motion` only a 200ms fade.
+- Content: the new emblem on its own, 96px (64px mobile), no frame and no disc behind it; chip on sky "Kelas selesai"; the title name in the greeting role (may wrap to 2 lines on mobile); its description on a white chip (`--r-md`, padding `12px 16px`, Nunito 700 16px `--ink`, max 40ch); one primary button "Lihat Kelas berikutnya" (after the last Kelas: "Kembali ke Beranda").
+- Motion (office stamp, no confetti, no sound): the emblem lands like a rubber stamp, `scale 1.25 to 1` and `rotate -8deg to 0` in 360ms `cubic-bezier(.2,.8,.2,1)`; one circle of `2px solid var(--yellow-deep)` around the emblem's box grows `scale 1 to 1.35` while fading `opacity .6 to 0` in 400ms and is gone after it (a pulse, not a frame); then the texts rise 8px and fade in, 240ms, 200ms delay. With `prefers-reduced-motion` only a 200ms fade.
 - Behaviour: focus moves to the title; the button or `Escape` closes it; Beranda then shows the next Kelas's path.
 
 ## 5. Reference and mockup inventory (`references/`)
@@ -240,8 +239,8 @@ Files live in `references/brand/` (logos, brand assets), `references/inspiration
 | REF-10 | `references/mockups/option-1.html`, `option-1-desktop.png`, `option-1-mobile.png` | mockup | "Langit Pagi"; Baloo 2 + Nunito. Status: **Locked** source of section 3 and the base components (D-12, D-14); its top bar is replaced by the sidebar (D-22) |
 | REF-11 | `references/mockups/option-2.html`, `option-2-desktop.png`, `option-2-mobile.png` | mockup | "Meja Kerja Siang". Status: dropped (D-12) |
 | REF-12 | `references/mockups/option-3.html`, `option-3-desktop.png`, `option-3-mobile.png` | mockup | "Tiga Warna Maskot". Status: dropped (D-12) |
-| REF-13 | `references/assets/icons/*.svg` (34 files) | asset | Custom icon set (section 4.3): 8 GSBPM phases, overarching processes, 5 states, 8 navigation icons, OPD emblem, chevron, title frame, 9 title emblems. Drawn for PINTAR-STAT, no third-party source. Status: Locked |
-| REF-14 | `references/assets/icons/preview.html`, `preview-desktop.png`, `preview-mobile.png` | asset | Reference rendering of the icons, navigation, Langkah path, OPD card, titles (4.5), and the GSBPM map (4.4). Verified in Edge at `1440x900` and `390x844` (2026-11-27, U-05): 0 horizontal overflow, 0 broken images |
+| REF-13 | `references/assets/icons/*.svg` (33 files) | asset | Custom icon set (section 4.3): 8 GSBPM phases, overarching processes, 5 states, 8 navigation icons, OPD emblem, chevron, 9 title emblems (no frame; `title-frame.svg` deleted, D-24). Drawn for PINTAR-STAT, no third-party source. Status: Locked |
+| REF-14 | `references/assets/icons/preview.html`, `preview-desktop.png`, `preview-mobile.png` | asset | Reference rendering of the icons, navigation, Langkah path, OPD card, titles (4.5), and the GSBPM map (4.4). Verified in Edge at `1440x900` and `390x844` (2026-11-27, U-07): 0 horizontal overflow, 0 broken images |
 | REF-15 | `references/mockups/beranda-new-learner.html`, `beranda-new-learner-desktop.png`, `beranda-new-learner-mobile.png` | mockup | Beranda for a new learner (U-04, D-20). Its structure (top bar, mascot, course wording) predates D-22; superseded by sections 4.1 and 4.5, kept as history |
 
 ## 6. UX laws checklist (D-20)

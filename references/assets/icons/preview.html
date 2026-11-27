@@ -143,18 +143,19 @@ code{font-family:var(--font-body); font-size:12px; font-weight:600; color:var(--
 .tpill{display:inline-flex; align-items:center; gap:var(--s-2); height:32px; padding:0 var(--s-3) 0 var(--s-1); border-radius:var(--r-pill); background:var(--card-sun); font-size:13px; font-weight:800; line-height:1; color:var(--ink); white-space:nowrap}
 .tpill img{width:24px; height:24px}
 .tpill.on-sky{background:rgba(255,255,255,.9); color:var(--blue-deep)}
-.seal{position:relative; width:96px; height:96px; flex:none}
-.seal > img{position:absolute}
-.seal .frame{inset:0; width:100%; height:100%}
-.seal .emb{left:24px; top:24px; width:48px; height:48px}
-.seal.xl{width:128px; height:128px}
-.seal.xl .emb{left:32px; top:32px; width:64px; height:64px}
-.greet{display:grid; grid-template-columns:128px minmax(0,1fr); gap:var(--s-5); align-items:center}
-.greet h1{font-family:var(--font-display); font-weight:800; font-size:48px; line-height:1.05; color:#fff;
+.display{font-family:var(--font-display); font-weight:800; font-size:48px; line-height:1.05; color:#fff;
   text-shadow:0 3px 0 #3B86D8, 0 6px 0 rgba(22,64,154,.25), 0 16px 32px rgba(22,64,154,.25)}
+/* Greeting: text only, no badge beside it (D-24) */
 .greet .tpill{margin-top:var(--s-3)}
+/* Kelas-finished celebration: emblem on its own, no frame (D-24) */
+.cele{display:grid; justify-items:center; gap:var(--s-4); text-align:center; padding-block:var(--s-6)}
+.cele > img{width:96px; height:96px}
+.cele .eyebrow{font-weight:700}
+.cele .desc{max-width:40ch; padding:var(--s-3) var(--s-4); border-radius:var(--r-md); background:var(--card); box-shadow:var(--shadow); font-size:16px; font-weight:700; line-height:1.45}
+.cele .btn{margin-top:0}
 .titles{list-style:none; padding:0; margin-top:var(--s-5); display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--s-3)}
-.titles li{display:grid; grid-template-columns:96px minmax(0,1fr); gap:var(--s-4); align-items:center; padding:var(--s-3) var(--s-4); border:1px solid var(--line); border-radius:var(--r-md)}
+.titles li{display:grid; grid-template-columns:64px minmax(0,1fr); gap:var(--s-4); align-items:center; padding:var(--s-3) var(--s-4); border:1px solid var(--line); border-radius:var(--r-md)}
+.titles li > img{width:64px; height:64px}
 .titles b{display:block; font-size:16px; font-weight:800; line-height:1.3}
 .titles p{font-size:13px; font-weight:600; line-height:1.4; color:var(--ink-2); margin-top:var(--s-1)}
 
@@ -218,10 +219,9 @@ code{font-family:var(--font-body); font-size:12px; font-weight:600; color:var(--
   .lp .node.now img{width:32px; height:32px}
   .lp-label{width:auto; margin-left:0; text-align:left; justify-items:stretch}
   .lp-label h4{font-size:20px}
-  .greet{grid-template-columns:96px minmax(0,1fr); gap:var(--s-4)}
-  .greet .seal.xl{width:96px; height:96px}
-  .greet .seal.xl .emb{left:24px; top:24px; width:48px; height:48px}
-  .greet h1{font-size:32px}
+  .display{font-size:32px}
+  .cele{padding-block:var(--s-5)}
+  .cele > img{width:64px; height:64px}
   .titles{grid-template-columns:minmax(0,1fr)}
   .map{--node:56px; grid-template-columns:minmax(0,1fr); gap:var(--s-4); margin-top:var(--s-5)}
   .map::before, .map::after{top:calc(var(--node) / 2); left:calc(var(--node) / 2 - 2px); width:0; height:auto; border-top:0}
@@ -243,7 +243,7 @@ code{font-family:var(--font-body); font-size:12px; font-weight:600; color:var(--
 <body>
 <section class="screen" aria-label="Pratinjau ikon dan komponen">
   <header class="head wrap">
-    <p class="eyebrow">DESIGN.md · Ikon dan komponen Beranda (D-22) · 27 November 2026</p>
+    <p class="eyebrow">DESIGN.md · Ikon dan komponen Beranda (D-22, D-24) · 27 November 2026</p>
     <h1>Ikon dan komponen</h1>
   </header>
 
@@ -351,24 +351,28 @@ code{font-family:var(--font-body); font-size:12px; font-weight:600; color:var(--
 
     <!-- D. Titles -->
     <section class="card" aria-label="Gelar">
-      <div class="card-head"><h2>Gelar</h2><p>Bingkai <span class="num">96</span> / <span class="num">128</span> px · emblem <span class="num">48</span> / <span class="num">64</span> px · pil <span class="num">32</span> px</p></div>
-      <div class="stage greet">
-        <span class="seal xl"><img class="frame" src="title-frame.svg" alt=""><img class="emb" src="title-0-melek-data.svg" alt=""></span>
-        <div>
-          <h1>Selamat pagi, Rahmi.</h1>
-          <span class="tpill on-sky"><img src="title-0-melek-data.svg" alt="">Melek Data</span>
-        </div>
+      <div class="card-head"><h2>Gelar</h2><p>Tanpa bingkai · emblem <span class="num">24</span> (pil), <span class="num">64</span> (Saya), <span class="num">96</span> px (perayaan, ponsel <span class="num">64</span>)</p></div>
+      <div class="stage greet" aria-label="Sapaan Beranda">
+        <h1 class="display">Selamat pagi, Rahmi.</h1>
+        <span class="tpill on-sky"><img src="title-0-melek-data.svg" alt="">Melek Data</span>
+      </div>
+      <div class="stage cele" aria-label="Perayaan Kelas selesai">
+        <img src="title-1-penerjemah-kebutuhan.svg" alt="">
+        <span class="eyebrow">Kelas selesai</span>
+        <h3 class="display">Penerjemah Kebutuhan</h3>
+        <p class="desc">Mengubah pertanyaan pimpinan menjadi kebutuhan data yang jelas.</p>
+        <span class="btn">Lihat Kelas berikutnya</span>
       </div>
       <ul class="titles">
-        <li><span class="seal"><img class="frame" src="title-frame.svg" alt=""><img class="emb" src="title-0-melek-data.svg" alt=""></span><div><b>Melek Data</b><p>Melihat data sebagai bahan keputusan, bukan sekadar laporan.</p><div class="sizes"><img class="s48" src="title-0-melek-data.svg" alt=""><img class="s32" src="title-0-melek-data.svg" alt=""><img class="s24" src="title-0-melek-data.svg" alt=""></div></div></li>
-        <li><span class="seal"><img class="frame" src="title-frame.svg" alt=""><img class="emb" src="title-1-penerjemah-kebutuhan.svg" alt=""></span><div><b>Penerjemah Kebutuhan</b><p>Mengubah pertanyaan pimpinan menjadi kebutuhan data yang jelas.</p><div class="sizes"><img class="s48" src="title-1-penerjemah-kebutuhan.svg" alt=""><img class="s32" src="title-1-penerjemah-kebutuhan.svg" alt=""><img class="s24" src="title-1-penerjemah-kebutuhan.svg" alt=""></div></div></li>
-        <li><span class="seal"><img class="frame" src="title-frame.svg" alt=""><img class="emb" src="title-2-arsitek-data.svg" alt=""></span><div><b>Arsitek Data</b><p>Merancang tabel, variabel, dan definisi sebelum data dikumpulkan.</p><div class="sizes"><img class="s48" src="title-2-arsitek-data.svg" alt=""><img class="s32" src="title-2-arsitek-data.svg" alt=""><img class="s24" src="title-2-arsitek-data.svg" alt=""></div></div></li>
-        <li><span class="seal"><img class="frame" src="title-frame.svg" alt=""><img class="emb" src="title-3-perakit-instrumen.svg" alt=""></span><div><b>Perakit Instrumen</b><p>Menyusun kuesioner dan formulir yang siap dipakai.</p><div class="sizes"><img class="s48" src="title-3-perakit-instrumen.svg" alt=""><img class="s32" src="title-3-perakit-instrumen.svg" alt=""><img class="s24" src="title-3-perakit-instrumen.svg" alt=""></div></div></li>
-        <li><span class="seal"><img class="frame" src="title-frame.svg" alt=""><img class="emb" src="title-4-penjelajah-data.svg" alt=""></span><div><b>Penjelajah Data</b><p>Mengumpulkan data dari lapangan dan catatan administrasi dengan tertib.</p><div class="sizes"><img class="s48" src="title-4-penjelajah-data.svg" alt=""><img class="s32" src="title-4-penjelajah-data.svg" alt=""><img class="s24" src="title-4-penjelajah-data.svg" alt=""></div></div></li>
-        <li><span class="seal"><img class="frame" src="title-frame.svg" alt=""><img class="emb" src="title-5-penjernih-data.svg" alt=""></span><div><b>Penjernih Data</b><p>Memeriksa, membersihkan, dan merapikan data mentah.</p><div class="sizes"><img class="s48" src="title-5-penjernih-data.svg" alt=""><img class="s32" src="title-5-penjernih-data.svg" alt=""><img class="s24" src="title-5-penjernih-data.svg" alt=""></div></div></li>
-        <li><span class="seal"><img class="frame" src="title-frame.svg" alt=""><img class="emb" src="title-6-detektif-data.svg" alt=""></span><div><b>Detektif Data</b><p>Menemukan pola dan kejanggalan di balik angka.</p><div class="sizes"><img class="s48" src="title-6-detektif-data.svg" alt=""><img class="s32" src="title-6-detektif-data.svg" alt=""><img class="s24" src="title-6-detektif-data.svg" alt=""></div></div></li>
-        <li><span class="seal"><img class="frame" src="title-frame.svg" alt=""><img class="emb" src="title-7-pencerita-data.svg" alt=""></span><div><b>Pencerita Data</b><p>Menyajikan angka menjadi cerita yang mudah dipahami.</p><div class="sizes"><img class="s48" src="title-7-pencerita-data.svg" alt=""><img class="s32" src="title-7-pencerita-data.svg" alt=""><img class="s24" src="title-7-pencerita-data.svg" alt=""></div></div></li>
-        <li><span class="seal"><img class="frame" src="title-frame.svg" alt=""><img class="emb" src="title-8-nakhoda-data.svg" alt=""></span><div><b>Nakhoda Data</b><p>Menilai seluruh proses dan mengarahkan perbaikan berikutnya.</p><div class="sizes"><img class="s48" src="title-8-nakhoda-data.svg" alt=""><img class="s32" src="title-8-nakhoda-data.svg" alt=""><img class="s24" src="title-8-nakhoda-data.svg" alt=""></div></div></li>
+        <li><img src="title-0-melek-data.svg" alt=""><div><b>Melek Data</b><p>Melihat data sebagai bahan keputusan, bukan sekadar laporan.</p><div class="sizes"><img class="s48" src="title-0-melek-data.svg" alt=""><img class="s32" src="title-0-melek-data.svg" alt=""><img class="s24" src="title-0-melek-data.svg" alt=""></div></div></li>
+        <li><img src="title-1-penerjemah-kebutuhan.svg" alt=""><div><b>Penerjemah Kebutuhan</b><p>Mengubah pertanyaan pimpinan menjadi kebutuhan data yang jelas.</p><div class="sizes"><img class="s48" src="title-1-penerjemah-kebutuhan.svg" alt=""><img class="s32" src="title-1-penerjemah-kebutuhan.svg" alt=""><img class="s24" src="title-1-penerjemah-kebutuhan.svg" alt=""></div></div></li>
+        <li><img src="title-2-arsitek-data.svg" alt=""><div><b>Arsitek Data</b><p>Merancang tabel, variabel, dan definisi sebelum data dikumpulkan.</p><div class="sizes"><img class="s48" src="title-2-arsitek-data.svg" alt=""><img class="s32" src="title-2-arsitek-data.svg" alt=""><img class="s24" src="title-2-arsitek-data.svg" alt=""></div></div></li>
+        <li><img src="title-3-perakit-instrumen.svg" alt=""><div><b>Perakit Instrumen</b><p>Menyusun kuesioner dan formulir yang siap dipakai.</p><div class="sizes"><img class="s48" src="title-3-perakit-instrumen.svg" alt=""><img class="s32" src="title-3-perakit-instrumen.svg" alt=""><img class="s24" src="title-3-perakit-instrumen.svg" alt=""></div></div></li>
+        <li><img src="title-4-penjelajah-data.svg" alt=""><div><b>Penjelajah Data</b><p>Mengumpulkan data dari lapangan dan catatan administrasi dengan tertib.</p><div class="sizes"><img class="s48" src="title-4-penjelajah-data.svg" alt=""><img class="s32" src="title-4-penjelajah-data.svg" alt=""><img class="s24" src="title-4-penjelajah-data.svg" alt=""></div></div></li>
+        <li><img src="title-5-penjernih-data.svg" alt=""><div><b>Penjernih Data</b><p>Memeriksa, membersihkan, dan merapikan data mentah.</p><div class="sizes"><img class="s48" src="title-5-penjernih-data.svg" alt=""><img class="s32" src="title-5-penjernih-data.svg" alt=""><img class="s24" src="title-5-penjernih-data.svg" alt=""></div></div></li>
+        <li><img src="title-6-detektif-data.svg" alt=""><div><b>Detektif Data</b><p>Menemukan pola dan kejanggalan di balik angka.</p><div class="sizes"><img class="s48" src="title-6-detektif-data.svg" alt=""><img class="s32" src="title-6-detektif-data.svg" alt=""><img class="s24" src="title-6-detektif-data.svg" alt=""></div></div></li>
+        <li><img src="title-7-pencerita-data.svg" alt=""><div><b>Pencerita Data</b><p>Menyajikan angka menjadi cerita yang mudah dipahami.</p><div class="sizes"><img class="s48" src="title-7-pencerita-data.svg" alt=""><img class="s32" src="title-7-pencerita-data.svg" alt=""><img class="s24" src="title-7-pencerita-data.svg" alt=""></div></div></li>
+        <li><img src="title-8-nakhoda-data.svg" alt=""><div><b>Nakhoda Data</b><p>Menilai seluruh proses dan mengarahkan perbaikan berikutnya.</p><div class="sizes"><img class="s48" src="title-8-nakhoda-data.svg" alt=""><img class="s32" src="title-8-nakhoda-data.svg" alt=""><img class="s24" src="title-8-nakhoda-data.svg" alt=""></div></div></li>
       </ul>
       <p class="cap"><b>Deskripsi gelar adalah draf</b> untuk mengukur panjang satu baris; isinya diputuskan pemilik (FR-11).</p>
     </section>
@@ -432,7 +436,7 @@ code{font-family:var(--font-body); font-size:12px; font-weight:600; color:var(--
           <li><b>Garis</b> <span class="num">3</span> px #15316B, ujung dan sudut bulat</li>
           <li><b>Isi</b> #FFFFFF, #DCEBFC, satu bidang #FFC83D; #DCF4E8 hanya untuk status selesai</li>
           <li><b>Titik tinta</b> isi #15316B, jari-jari <span class="num">1,75</span> px</li>
-          <li><b>Bingkai gelar</b> grid <span class="num">96</span>, garis <span class="num">3</span> px, selalu dirender <span class="num">2×</span> ukuran emblem</li>
+          <li><b>Emblem gelar</b> selalu tanpa bingkai; <span class="num">96</span> px hanya di perayaan (<span class="num">2×</span> grid)</li>
         </ul>
       </section>
     </div>

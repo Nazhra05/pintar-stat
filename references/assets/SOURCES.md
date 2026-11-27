@@ -46,4 +46,4 @@ Official BPS characters (D-03), exported unaltered from the owner's Canva accoun
 | `videos/pandu.mp4` | `DAHb5MBh474`, page 3, mp4 `horizontal_1080p` | 2026-11-27 (A-01), Canva MCP `export-design` |
 
 ## Custom PINTAR-STAT icons (`icons/`)
-`icons/*.svg` (8 GSBPM phases, overarching processes, 3 states), `icons/preview.html`, and its screenshots were drawn for PINTAR-STAT on 2026-11-27 (U-01); the navigation icons (`nav-*`), `langkah-upcoming`, `state-pending`, `opd-emblem`, `chevron-right`, `title-frame`, and the 9 title emblems (`title-0` to `title-8`) were added the same day (U-05). No third-party source. Rules: `DESIGN.md` section 4.3.
+`icons/*.svg` (8 GSBPM phases, overarching processes, 3 states), `icons/preview.html`, and its screenshots were drawn for PINTAR-STAT on 2026-11-27 (U-01); the navigation icons (`nav-*`), `langkah-upcoming`, `state-pending`, `opd-emblem`, `chevron-right`, and the 9 title emblems (`title-0` to `title-8`) were added the same day (U-05); `title-frame` was removed by U-07 (D-24). No third-party source. Rules: `DESIGN.md` section 4.3.
