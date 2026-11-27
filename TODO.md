@@ -14,6 +14,8 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
+| 1 | U-09 | Claude | Owner judged Beranda not designed and not fun (D-25); frame and OPD card first, U-10 builds on its `cn` and Magic UI folder |
+| 2 | U-10 | Claude | The journey is the heart of Beranda (D-25); shares files with U-09, so it runs after it |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -38,6 +40,8 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | U-07 | `designer` applies D-24: remove the large title badge beside the greeting and the seal frame everywhere (`DESIGN.md` 4.5 greeting, title badge, celebration moment; `references/assets/icons/preview.html` and its two screenshots); delete `title-frame.svg` (W-02); emblems shown without a frame; no mockups | Claude | Done | - | `DESIGN.md` and the preview show no seal frame and no large badge beside the greeting; viewed in Edge at both viewports |
 | U-06 | Sidebar shell and mobile bottom bar per `DESIGN.md` 4.1 and 4.5 (FR-09): replaces the top bar; profile with name and title pill (`tickets/U-06.md`) | Claude | Done | - | Verify suite exit 0; checked in a browser at `1440x900` and `390x844` |
 | U-08 | Beranda content per `PRD.md` FR-10, FR-11 and `DESIGN.md` 4.5: greeting, Langkah path card, OPD card; replaces the U-03 Beranda and removes what becomes dead (W-02) (`tickets/U-08.md`) | Claude | Done | - | Verify suite exit 0; checked in a browser at `1440x900` and `390x844` for each dev state; owner judges on localhost |
+| U-09 | Full-height sidebar and an OPD card that reads like a standing: no kicker, rank number and phrase, strip of all OPDs, days-left ring, Magic UI source (D-25, `tickets/U-09.md`) | Claude | Ready | - | Verify suite exit 0; checked in Edge at `1440x900` and `390x844`; router judges against D-25 |
+| U-10 | Langkah path as the agent's growth curve with tally tokens, tactile "Lanjutkan", and the title emblem as the goal (D-25, `tickets/U-10.md`) | Claude | Blocked | U-09 | Verify suite exit 0; checked in Edge at `1440x900` and `390x844` for `new`, `step-3`, `course-done`; router judges against D-25 |
 | P-07 | Agree the build order of the `PRD.md` v5.1 features with the owner | Owner | Waiting decision | - | Execution order in this file lists the first build tickets |
 | P-06 | Discuss Beranda content with the owner, one question at a time, derived from `PRD.md` v5 | Owner | Done | - | Beranda requirement agreed and written into `PRD.md` |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Done | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
