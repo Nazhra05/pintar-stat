@@ -12,6 +12,8 @@ describe("getDevAccount", () => {
   it("returns the seeded dev user with the OPD name", async () => {
     await seedCoreData(db);
     expect(await getDevAccount()).toEqual({
+      id: expect.any(String),
+      opdId: expect.any(String),
       fullName: "Rahmi",
       opdName: "Dinas Komunikasi dan Informatika Kabupaten Solok Selatan",
     });

@@ -5,7 +5,7 @@ import { DEV_USER } from "@/infrastructure/db/seed-data";
 
 export async function getDevAccount() {
   const [row] = await db
-    .select({ fullName: users.fullName, opdName: opds.name })
+    .select({ id: users.id, opdId: users.opdId, fullName: users.fullName, opdName: opds.name })
     .from(users)
     .innerJoin(opds, eq(users.opdId, opds.id))
     .where(eq(users.email, DEV_USER.email))

@@ -1,36 +1,54 @@
 import "dotenv/config";
-import { eq, sql } from "drizzle-orm";
+import { eq, inArray, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 import { closeDb, db } from "@/infrastructure/db/client";
-import { seedCoreData } from "@/infrastructure/db/seed-data";
-import { opds, users } from "@/infrastructure/db/schema";
+import { getLearnerProgress } from "@/infrastructure/db/learner-progress";
+import { getOpdRankThisMonth } from "@/infrastructure/db/opd-rank";
+import { DEV_USER, seedCoreData, seedDevProgress } from "@/infrastructure/db/seed-data";
+import {
+  courseSteps,
+  opds,
+  stepCompletions,
+  users,
+} from "@/infrastructure/db/schema";
 
-describe("account data foundation", () => {
+async function rahmiId() {
+  const [row] = await db.select({ id: users.id }).from(users).where(eq(users.email, DEV_USER.email));
+  return row.id;
+}
+
+describe("account and learning data foundation", () => {
   afterAll(async () => {
+    await seedCoreData(db);
+    await seedDevProgress(db, "new");
     await closeDb();
   });
 
-  it("has exactly the tables opds and users in the public schema", async () => {
+  it("has exactly the expected tables in the public schema", async () => {
     const result = await db.execute(
       sql`select table_name from information_schema.tables where table_schema = 'public' order by table_name`,
     );
-    expect(result.rows.map((row) => row.table_name)).toEqual(["opds", "users"]);
+    expect(result.rows.map((row) => row.table_name)).toEqual([
+      "course_steps",
+      "courses",
+      "opds",
+      "step_completions",
+      "users",
+    ]);
   });
 
-  it("seeds idempotently: one OPD, one user Rahmi linked to it", async () => {
-    await seedCoreData(db);
-    await seedCoreData(db);
-
-    const opdRows = await db.select().from(opds);
-    const userRows = await db.select().from(users);
-    expect(opdRows).toHaveLength(1);
-    expect(userRows).toHaveLength(1);
-    expect(userRows[0].fullName).toBe("Rahmi");
-    expect(userRows[0].opdId).toBe(opdRows[0].id);
-    expect(opdRows[0].slug).toBe("diskominfo-solsel");
+  it("seeds idempotently: same counts after two runs", async () => {
+    const first = await seedCoreData(db);
+    const second = await seedCoreData(db);
+    expect(second).toEqual(first);
+    expect(first).toMatchObject({ opds: 10, courses: 1, steps: 7 });
+    const [opd] = await db.select().from(opds).where(eq(opds.slug, "diskominfo-solsel"));
+    const [rahmi] = await db.select().from(users).where(eq(users.email, DEV_USER.email));
+    expect(rahmi.fullName).toBe("Rahmi");
+    expect(rahmi.opdId).toBe(opd.id);
   });
 
-  it("rejects a user whose opd_id does not exist", async () => {
+  it("rejects a user whose opd_id does not exist with FK code 23503", async () => {
     const email = "orphan@pintar-stat.local";
     try {
       await expect(
@@ -39,9 +57,158 @@ describe("account data foundation", () => {
           fullName: "Orphan",
           email,
         }),
-      ).rejects.toThrow();
+      ).rejects.toMatchObject({ cause: { code: "23503" } });
     } finally {
       await db.delete(users).where(eq(users.email, email));
+    }
+  });
+
+  it("dev states give the expected completions and learner path", async () => {
+    await seedCoreData(db);
+    const id = await rahmiId();
+    const statuses = async () =>
+      (await getLearnerProgress(db, id)).course?.steps.map((s) => s.status);
+
+    await seedDevProgress(db, "new");
+    expect(await statuses()).toEqual(["current", ...Array(6).fill("upcoming")]);
+
+    await seedDevProgress(db, "step-3");
+    const step3 = await getLearnerProgress(db, id);
+    expect(step3.course?.steps.map((s) => s.status)).toEqual([
+      "done", "done", "current", ...Array(4).fill("upcoming"),
+    ]);
+
+    await seedDevProgress(db, "returning");
+    const returning = await getLearnerProgress(db, id);
+    const days = (Date.now() - returning.lastCompletedAt!.getTime()) / 86_400_000;
+    expect(days).toBeGreaterThan(13.9);
+    expect(days).toBeLessThan(14.1);
+
+    await seedDevProgress(db, "course-done");
+    const done = await getLearnerProgress(db, id);
+    expect(done.title).toBe("Melek Data");
+    expect(done.course).toBeNull();
+  });
+
+  it("ranks Diskominfo 7 of 10 at state new, ignores last month, breaks ties by name", async () => {
+    await seedCoreData(db);
+    await seedDevProgress(db, "new");
+    const [dev] = await db.select().from(opds).where(eq(opds.slug, "diskominfo-solsel"));
+    expect(await getOpdRankThisMonth(db, dev.id, new Date())).toEqual({ rank: 7, total: 10 });
+
+    const slugs = ["aaa-tie-1", "aaa-tie-2"];
+    try {
+      const [tie1, tie2] = await db
+        .insert(opds)
+        .values([
+          { slug: "aaa-tie-1", name: "Aaa Tie 1" },
+          { slug: "aaa-tie-2", name: "Aaa Tie 2" },
+        ])
+        .returning({ id: opds.id });
+      const [user] = await db
+        .insert(users)
+        .values({ opdId: tie2.id, fullName: "Tie", email: "tie@pintar-stat.local" })
+        .returning({ id: users.id });
+      const [step] = await db.select({ id: courseSteps.id }).from(courseSteps).limit(1);
+      await db
+        .insert(stepCompletions)
+        .values({ userId: user.id, stepId: step.id, completedAt: new Date(Date.now() - 40 * 86_400_000) });
+
+      expect(await getOpdRankThisMonth(db, tie1.id, new Date())).toEqual({ rank: 11, total: 12 });
+      expect(await getOpdRankThisMonth(db, tie2.id, new Date())).toEqual({ rank: 12, total: 12 });
+    } finally {
+      await db.delete(users).where(eq(users.email, "tie@pintar-stat.local"));
+      await db.delete(opds).where(inArray(opds.slug, slugs));
+    }
+  });
+
+  it("re-seeding refreshes stale dummy completions into the current month", async () => {
+    await seedCoreData(db);
+    const [romeo] = await db.select({ id: users.id }).from(users).where(eq(users.fullName, "Agen Romeo"));
+    await db
+      .update(stepCompletions)
+      .set({ completedAt: new Date(Date.now() - 40 * 86_400_000) })
+      .where(eq(stepCompletions.userId, romeo.id));
+
+    await seedCoreData(db);
+    const rows = await db
+      .select({ at: stepCompletions.completedAt })
+      .from(stepCompletions)
+      .where(eq(stepCompletions.userId, romeo.id));
+    expect(rows.length).toBe(4);
+    for (const r of rows) expect(Date.now() - r.at.getTime()).toBeLessThan(60_000);
+  });
+
+  it("counts completions by the Asia/Jakarta month boundary", async () => {
+    await seedCoreData(db);
+    await seedDevProgress(db, "new");
+    const now = new Date("2026-11-01T01:00:00+07:00");
+    const slugs = ["bnd-in", "bnd-out"];
+    const emails = ["bnd-in@pintar-stat.local", "bnd-out@pintar-stat.local"];
+    try {
+      const [inOpd, outOpd] = await db
+        .insert(opds)
+        .values([
+          { slug: slugs[0], name: "Bnd In" },
+          { slug: slugs[1], name: "Aaa Bnd Out" },
+        ])
+        .returning({ id: opds.id });
+      const inserted = await db
+        .insert(users)
+        .values([
+          { opdId: inOpd.id, fullName: "Bnd In", email: emails[0] },
+          { opdId: outOpd.id, fullName: "Bnd Out", email: emails[1] },
+        ])
+        .returning({ id: users.id, email: users.email });
+      const idOf = (email: string) => inserted.find((u) => u.email === email)!.id;
+      const [step] = await db.select({ id: courseSteps.id }).from(courseSteps).limit(1);
+      await db.insert(stepCompletions).values([
+        { userId: idOf(emails[0]), stepId: step.id, completedAt: new Date("2026-10-31T18:00:00Z") },
+        { userId: idOf(emails[1]), stepId: step.id, completedAt: new Date("2026-10-31T16:59:00Z") },
+      ]);
+
+      const rankIn = await getOpdRankThisMonth(db, inOpd.id, now);
+      const rankOut = await getOpdRankThisMonth(db, outOpd.id, now);
+      expect(rankIn.rank).toBeLessThan(rankOut.rank);
+    } finally {
+      await db.delete(users).where(inArray(users.email, emails));
+      await db.delete(opds).where(inArray(opds.slug, slugs));
+    }
+  });
+
+  it("scores an OPD by completions per user, not by raw completions", async () => {
+    await seedCoreData(db);
+    await seedDevProgress(db, "new");
+    const slugs = ["aaa-many-users", "aab-one-user"];
+    const emails = ["many1@pintar-stat.local", "many2@pintar-stat.local", "many3@pintar-stat.local", "many4@pintar-stat.local", "one1@pintar-stat.local"];
+    try {
+      const [many, one] = await db
+        .insert(opds)
+        .values([
+          { slug: slugs[0], name: "Aaa Many Users" },
+          { slug: slugs[1], name: "Aab One User" },
+        ])
+        .returning({ id: opds.id });
+      const inserted = await db
+        .insert(users)
+        .values([
+          ...emails.slice(0, 4).map((email, i) => ({ opdId: many.id, fullName: `Many ${i}`, email })),
+          { opdId: one.id, fullName: "One", email: emails[4] },
+        ])
+        .returning({ id: users.id, email: users.email });
+      const [step] = await db.select({ id: courseSteps.id }).from(courseSteps).limit(1);
+      const idOf = (email: string) => inserted.find((u) => u.email === email)!.id;
+      // many: 2 completions / 4 users = 0.5; one: 1 completion / 1 user = 1.
+      await db.insert(stepCompletions).values(
+        [emails[0], emails[1], emails[4]].map((email) => ({ userId: idOf(email), stepId: step.id, completedAt: new Date() })),
+      );
+
+      const rankMany = await getOpdRankThisMonth(db, many.id, new Date());
+      const rankOne = await getOpdRankThisMonth(db, one.id, new Date());
+      expect(rankOne.rank).toBeLessThan(rankMany.rank);
+    } finally {
+      await db.delete(users).where(inArray(users.email, emails));
+      await db.delete(opds).where(inArray(opds.slug, slugs));
     }
   });
 });

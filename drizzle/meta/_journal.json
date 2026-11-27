@@ -8,6 +8,13 @@
       "when": 1795763910395,
       "tag": "0000_flawless_serpent_society",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795791141879,
+      "tag": "0001_cuddly_paibok",
+      "breakpoints": true
     }
   ]
 }
