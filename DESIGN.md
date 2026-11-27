@@ -106,7 +106,7 @@ Same at both viewports. The gradient stretches with the screen height, so the da
 Measured problems in `option-1.html`, fixed here so the app meets section 2:
 1. **Body weight:** the mockup leaves `body` at 400, which is not loaded (computed `400`, rendered with a substitute). Locked: `font-weight: 500`.
 2. **Inactive nav links:** white on `--sky-1` is 2.9:1. Locked: navigation sits on white (sidebar, bottom bar, 4.1); inactive items use `--ink-2`, the active item `--blue-deep` on `--blue-soft`.
-3. **Small white text on the sky** (session bar overline, 13px): fails 4.5:1. Locked: text under 24px never sits directly on the sky; put it on a white chip (as `.eyebrow`, the title pill, the mobile header chip) or on a card.
+3. **Small white text on the sky** (session bar overline, 13px): fails 4.5:1. Locked: text under 24px never sits directly on the sky; put it on a white chip (as the title pill or the mobile header chip) or on a card.
 4. **Orange as text:** `--orange` on white is 2.5:1 (resume overline). Locked: `--orange` is a fill only; orange-family text uses `--swap` (5.0:1).
 5. **Green and brown text on soft fills:** `--ok` on `--ok-soft` and `--swap` on `--swap-soft` are 4.3:1 at 13px. Locked: pill and tag text on soft fills is `--ink`; the colour is carried by the fill and the state icon.
 6. **Focus:** not defined in the mockup. Locked: `:focus-visible{outline:3px solid var(--blue); outline-offset:2px}` on every interactive element.
