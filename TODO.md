@@ -14,9 +14,8 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | B-03 Rename the dev account to Rahmi | Claude | D-19: the learner must not share the mascot's name before Beranda greets her |
-| 2 | U-03 Beranda for a new learner (option C) | Claude | D-19 order, step 1 |
-| 3 | P-05 Script of Course 0 cerita 1 | Claude | D-19 order, step 2; owner reviews the script before any session UI |
+| 1 | U-03 Beranda for a new learner (option C) | Claude | D-19 order, step 1 |
+| 2 | P-05 Script of Course 0 cerita 1 | Claude | D-19 order, step 2; owner reviews the script before any session UI |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -32,12 +31,14 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | A-01 | In the owner's Canva projects, fetch the three character videos (Pandu, Susi, Tani) and review the two character designs; save under `references/brand/canva-karakter/` and record sources in `references/assets/SOURCES.md` | Claude | Done | - | Files exist and are viewed; sources recorded |
 | B-01 | Replace the old schema with a minimal `opds` + `users` schema (no role, no password, no login; D-17), remove the Concept Lab tables and code that depend on them (owner approved 2026-11-27), fresh migration, idempotent seed of 1 OPD "Dinas Kominfo Solok Selatan" and 1 dev user "Pandu" with zero progress | Claude | Done | - | `npm test`, `npm run type-check`, `npm run lint`, `npm run build` exit 0; `db:migrate` and `db:seed` run twice on the local DB leave exactly 1 OPD and 1 user |
 | B-02 | Beranda reads the dev account from the database (no session, no login; local development only) and the greeting shows its name | Claude | Done | - | Verify suite exit 0; greeting checked in a browser at `1440x900` and `390x844` |
-| B-03 | Rename the dev account from "Pandu" to "Rahmi" (name and email) in the seed and its tests; the local DB keeps exactly 1 user (D-19) | Claude | Ready | - | Verify suite exit 0; `db:seed` twice leaves 1 user named Rahmi |
-| U-03 | Beranda for a new learner, option C (D-19): Pandu speaks the hook of cerita 1 with answer buttons, short Course 0 map (7 cerita, 6 bekal, first node "Mulai di sini"), Course 1 locked icon; no ranking yet, no mascot image (art route open) | Claude | Ready | B-03 | Verify suite exit 0; checked in a browser at `1440x900` and `390x844`; owner judges |
+| B-03 | Rename the dev account from "Pandu" to "Rahmi" (name and email) in the seed and its tests; the local DB keeps exactly 1 user (D-19) | Claude | Done | - | Verify suite exit 0; `db:seed` twice leaves 1 user named Rahmi |
+| U-03 | Beranda for a new learner, option C (D-19): Pandu speaks the hook of cerita 1 with answer buttons, short Course 0 map (7 cerita, 6 bekal, first node "Mulai di sini"), Course 1 locked icon; no ranking yet, no mascot image (art route open) | Claude | In progress | - | Verify suite exit 0; checked in a browser at `1440x900` and `390x844`; owner judges |
 | P-05 | Script of Course 0 cerita 1 "Satu angka, dua versi" (Situasi, Coba, Kenapa, Bawa ke kerja) and its bekal "Data dan Statistik" as a document in `docs/content/` for owner review | Claude | Ready | - | Owner agrees the script |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Waiting decision | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
+- **E2E cannot run on the main checkout while `next dev` runs there:** 2026-11-27 Playwright `webServer` failed with "Another next dev server is already running" (PID 8000, port 3000). Next 16 allows one dev server per project folder. Worktree E2E is unaffected. Impact: post-merge E2E on `main` needs the owner's dev server stopped.
+- **`DESIGN.md` behind D-17 and D-19:** 4.1 and 4.2 still say no mascot on home, and the nav list (Belajar, Capaian OPD, Bantuan) predates the five menus of D-17. Update at the next design ticket.
 - **Mascot art route (D-19):** the Canva exports are references only. Decide how app art for mascots and courses is produced before any session needs images. Owner decision.
 - **Favicon colour:** `src/app/icon.svg` still fills with the old `#0093DD`; outside F-01 Allow. Small hygiene ticket.
 - **Unused Tailwind colour mappings:** `src/app/globals.css` `@theme inline` maps 24 `--color-*` tokens and `--font-display`/`--font-body` that nothing uses yet (F-01 reviewer). Drop or start using them in F-02 (W-02).
@@ -53,6 +54,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-11-27 · B-03 · dev account renamed from Pandu to Rahmi (Pandu is the mascot); local DB holds 1 user · `e5e246c`
 - 2026-11-27 · A-01 · one 10 s clip per character (Susi, Tani, Pandu) exported from Canva; both character designs reviewed in `references/brand/canva-karakter/README.md`; sources recorded · this commit
 - 2026-11-27 · B-02 · `/` renders at request time and greets the dev account from the database ("Halo, Pandu!" with the OPD name); checked in Edge at both viewports · `fa64151`
 - 2026-11-27 · B-01 · schema now only `opds` + `users`; seed gives 1 OPD (Diskominfo Solok Selatan) and dev account Pandu with zero progress; Concept Lab back end removed · `a3bf9f1`
