@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|Write|MultiEdit|NotebookEdit|Grep|Glob|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:/Z_Hamdan/BPS/Pintar-Stat/tools/env-guard.js\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
