@@ -95,6 +95,11 @@ Each rule was added after a concrete failure in real use. The evidence is kept s
 - **Decision:** (1) Canva first: the router opens a new Canva design through the Canva MCP, places the needed elements there, and exports them (or uses another legitimate Canva route) into `references/assets/canva/`. (2) If an element cannot be obtained that way, use reputable open-source assets with a clear license (well-known icon and illustration libraries), never low-quality or forced ones. (3) Every asset gets its source and license recorded in `references/assets/SOURCES.md`. The designer cannot call MCP tools, so the router prepares the assets before dispatching it.
 - **Consequence:** `HANDOFF.md`, `TODO.md`, `references/assets/`.
 
+### D-11 Owner colour references override the neutral-ratio anchor (Decided, 2026-11-27)
+- **Reason:** the rigid 92% to 95% neutral rule produced cold, monotone screens the owner rejected (old D-16 at `282d36c`); the owner ordered that one mockup follow `references/inspiration/Referensi Warna dan Gaya.png`.
+- **Decision:** at the 3-mockup gate, the colour-ratio anchor in W-10 and `DESIGN.md` section 2 does not override the owner's colour references (`banner.jpeg`, `Referensi Warna dan Gaya.png`); one option follows the latter. The other numerical anchors (spacing, type, contrast, overflow) still apply. The ratio for the app is set when `DESIGN.md` is locked.
+- **Consequence:** `DESIGN.md` section 2 (at lock), U-01 designer brief.
+
 ## C. Waiting for the owner
 - **Sign-in method** without an LMS (`PRD.md` section 7, question 1).
 - **Certificates or study hours (JP)** issued by the app, or badges only (`PRD.md` section 7, question 2).

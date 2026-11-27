@@ -21,7 +21,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | ID | Task | Owner | Status | Blocked by | Done criteria |
 |---|---|---|---|---|---|
 | P-02 | Study: EPSS indicators, what an OPD data manager actually does, and a general statistical foundation (`docs/research/epss-foundation.md`); input for P-01 | Claude | In progress | - | Owner agrees or rejects each hypothesis in the study; gaps in its section 6 are closed or recorded |
-| U-01 | 3-mockup gate (W-10): Canva and open-source assets per D-10, then `designer` builds `references/mockups/option-{1,2,3}.html` for the learning path (FR-02) and the work-case session (FR-03), verified at `1440x900` and `390x844`; owner picks; `designer` locks `DESIGN.md` | Claude | Ready | - | Three option files and screenshots exist; owner choice recorded; `DESIGN.md` shows `Status: Locked` |
+| U-01 | 3-mockup gate (W-10): Canva and open-source assets per D-10, then `designer` builds `references/mockups/option-{1,2,3}.html` for the learning path (FR-02) and the work-case session (FR-03), verified at `1440x900` and `390x844`; owner picks; `designer` locks `DESIGN.md` | Claude | In progress | - | Three option files and screenshots exist; owner choice recorded; `DESIGN.md` shows `Status: Locked` |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Waiting decision | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)

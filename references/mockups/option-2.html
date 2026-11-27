@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PINTAR-STAT · Opsi 2 · Meja Kerja Siang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Option 2: "Meja Kerja Siang". Warm daylight workspace: cream paper, sunny yellow sidebar,
+   teal primary, coral attention. Sidebar shell + chapter board laid out as the data cycle. */
+:root{
+  --bg:#FFF7E9; --surface:#FFFFFF; --surface-2:#FFFBF3; --paper:#FFFDF8;
+  --ink:#1A2233; --ink-2:#384257; --ink-3:#566074;
+  --line:rgba(26,34,51,.12); --line-2:rgba(26,34,51,.18);
+  --sun:#FFCD4A; --sun-deep:#F2B200; --sun-soft:#FFF0C2;
+  --teal:#0A7C68; --teal-deep:#075E4F; --teal-soft:#D6F1E9;
+  --coral:#E85D3F; --coral-ink:#B03A20; --coral-soft:#FDE3DA;
+  --sky-soft:#DCEBFF; --sky:#2F74D0;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px;
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px; --r-pill:999px;
+  --shadow:0 1px 2px rgba(26,34,51,.05), 0 6px 20px rgba(120,84,10,.08);
+  --font:"Plus Jakarta Sans", system-ui, sans-serif;
+  --side:248px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font); font-size:15px; line-height:1.5; color:var(--ink); background:var(--bg); font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased}
+img{display:block; max-width:100%}
+a{color:inherit; text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* Shell */
+.app{display:grid; grid-template-columns:var(--side) minmax(0,1fr); min-height:100vh}
+.app + .app{border-top:6px solid var(--ink)}
+.side{position:relative; background:var(--sun); padding:var(--s-5) var(--s-4); display:flex; flex-direction:column; gap:var(--s-5); overflow:hidden}
+.side::after{content:""; position:absolute; right:-80px; bottom:-80px; width:240px; height:240px; border-radius:50%; background:rgba(255,255,255,.28)}
+.logo{display:flex; align-items:center; gap:var(--s-3); padding:var(--s-2) var(--s-3); background:#fff; border-radius:var(--r-md)}
+.logo img{height:26px; width:auto}
+.app-name{font-weight:800; font-size:20px; letter-spacing:-.2px; padding-inline:var(--s-2)}
+.app-name small{display:block; font-size:12px; font-weight:600; color:var(--ink-2); letter-spacing:0}
+.menu{display:grid; gap:var(--s-1)}
+.menu a{display:flex; align-items:center; gap:var(--s-3); height:44px; padding:0 var(--s-3); border-radius:var(--r-md); font-weight:700; font-size:15px}
+.menu a img{width:24px; height:24px}
+.menu a.is-active{background:var(--ink); color:#fff}
+.side-user{position:relative; z-index:1; margin-top:auto; display:flex; align-items:center; gap:var(--s-3); padding:var(--s-3); background:rgba(255,255,255,.7); border-radius:var(--r-md)}
+.avatar{width:40px; height:40px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--teal); color:#fff; font-weight:800; font-size:14px}
+.side-user b{display:block; font-size:14px; line-height:1.25}
+.side-user small{display:block; font-size:12px; font-weight:600; color:var(--ink-2)}
+
+.main{padding:var(--s-6); display:grid; gap:var(--s-5); align-content:start; min-width:0}
+.top{display:flex; align-items:flex-end; justify-content:space-between; gap:var(--s-4)}
+.top small{display:block; font-size:13px; font-weight:600; color:var(--ink-3)}
+.top h1{font-size:32px; font-weight:800; letter-spacing:-.6px; line-height:1.2}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:var(--s-2); height:44px; padding:0 var(--s-5); border-radius:var(--r-md); font-family:var(--font); font-weight:800; font-size:15px; border:0; white-space:nowrap}
+.btn.primary{background:var(--teal); color:#fff; box-shadow:0 3px 0 var(--teal-deep)}
+.btn.line{background:#fff; color:var(--ink); box-shadow:inset 0 0 0 1px var(--line-2)}
+.btn.dark{background:var(--ink); color:#fff}
+.btn svg{width:18px; height:18px}
+
+/* Row 1: continue + OPD */
+.row1{display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:var(--s-5)}
+.card{background:var(--surface); border-radius:var(--r-xl); box-shadow:var(--shadow), inset 0 0 0 1px var(--line)}
+.resume{position:relative; display:grid; grid-template-columns:minmax(0,1fr) 208px; overflow:hidden; background:linear-gradient(110deg, #fff 52%, var(--teal-soft))}
+.resume-body{padding:var(--s-5) var(--s-5) var(--s-5) var(--s-6); display:grid; gap:var(--s-3); align-content:center}
+.kicker{display:inline-flex; align-items:center; gap:var(--s-2); justify-self:start; height:28px; padding:0 var(--s-3); border-radius:var(--r-pill); background:var(--sun-soft); font-size:13px; font-weight:800; color:#7A5600}
+.resume h2{font-size:28px; font-weight:800; letter-spacing:-.5px; line-height:1.15}
+.resume p{font-size:15px; color:var(--ink-2)}
+.prog{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--s-2) var(--s-3); align-items:center; max-width:440px}
+.prog .track{height:10px; border-radius:var(--r-pill); background:var(--sun-soft); overflow:hidden}
+.prog .fill{height:100%; width:31%; background:var(--sun-deep); border-radius:inherit}
+.prog b{font-size:14px; font-weight:800}
+.prog small{grid-column:1 / -1; font-size:13px; font-weight:600; color:var(--ink-3)}
+.resume .acts{display:flex; gap:var(--s-3); flex-wrap:wrap; margin-top:var(--s-1)}
+.bust{position:relative; overflow:hidden; align-self:stretch; min-height:240px}
+.bust img{position:absolute; width:167%; max-width:none; left:-37%; top:16px}
+
+.opd{padding:var(--s-5)}
+.opd-head{display:flex; align-items:center; gap:var(--s-3)}
+.opd-head img{width:40px; height:40px}
+.opd-head h3{font-size:18px; font-weight:800; line-height:1.2}
+.opd-head small{display:block; font-size:12px; font-weight:600; color:var(--ink-3)}
+.badge-row{display:flex; align-items:center; gap:var(--s-3); margin-top:var(--s-4); padding:var(--s-3); border-radius:var(--r-lg); background:var(--sun-soft)}
+.badge-row img{width:44px; height:44px}
+.badge-row b{display:block; font-size:14px; font-weight:800; line-height:1.3}
+.badge-row span{display:block; font-size:12px; font-weight:600; color:var(--ink-2)}
+.badge-row span span{display:inline}
+.opd-list{list-style:none; margin:var(--s-3) 0 0; padding:0}
+.opd-list li{display:grid; grid-template-columns:minmax(0,1fr) 88px 40px; align-items:center; gap:var(--s-3); height:40px; border-bottom:1px solid var(--line); font-size:14px; font-weight:600}
+.opd-list li:last-child{border-bottom:0}
+.opd-list .t{height:8px; border-radius:var(--r-pill); background:#F3EEE3; overflow:hidden}
+.opd-list .t i{display:block; height:100%; background:var(--ink-3); border-radius:inherit}
+.opd-list .v{text-align:right; font-weight:800}
+.opd-list li.is-mine{font-weight:800; color:var(--teal-deep)}
+.opd-list li.is-mine .t i{background:var(--teal)}
+
+/* Board: chapters as the data cycle */
+.board-head{display:flex; align-items:center; justify-content:space-between; gap:var(--s-4)}
+.board-head h2{font-size:20px; font-weight:800; letter-spacing:-.3px}
+.board-head p{font-size:13px; font-weight:600; color:var(--ink-3)}
+.course-switch{display:flex; gap:var(--s-2)}
+.course-switch a{height:40px; display:flex; align-items:center; padding:0 var(--s-4); border-radius:var(--r-pill); font-size:14px; font-weight:700; background:#fff; box-shadow:inset 0 0 0 1px var(--line)}
+.course-switch a.is-active{background:var(--ink); color:#fff; box-shadow:none}
+.board{display:grid; align-items:start; grid-template-columns:repeat(4, minmax(0,1fr)); gap:var(--s-4); margin-top:var(--s-4); counter-reset:ch}
+.col{display:grid; gap:var(--s-3); align-content:start; padding:var(--s-4); border-radius:var(--r-xl); background:var(--surface-2); box-shadow:inset 0 0 0 1px var(--line)}
+.col-head{display:grid; grid-template-columns:40px minmax(0,1fr); gap:var(--s-3); align-items:center}
+.col-head img{width:40px; height:40px}
+.col-head small{display:block; font-size:12px; font-weight:800; letter-spacing:.3px; text-transform:uppercase; color:var(--ink-3)}
+.col-head b{display:block; font-size:15px; font-weight:800; line-height:1.3}
+.col.is-now{background:#fff; box-shadow:inset 0 0 0 2px var(--sun-deep), 0 8px 24px rgba(242,178,0,.18)}
+.col.is-lock{background:transparent; box-shadow:inset 0 0 0 1px var(--line-2)}
+.col.is-lock .col-head img{opacity:.6}
+.tile{display:grid; grid-template-columns:24px minmax(0,1fr); gap:var(--s-2) var(--s-3); align-items:start; padding:var(--s-3); border-radius:var(--r-md); background:#fff; box-shadow:inset 0 0 0 1px var(--line); font-size:14px; font-weight:700; line-height:1.4}
+.tile img{width:24px; height:24px}
+.tile .n{width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:800; background:#F3EEE3; color:var(--ink-2)}
+.tile small{grid-column:2; font-size:12px; font-weight:600; color:var(--ink-3); margin-top:calc(-1 * var(--s-2))}
+.tile.done{background:var(--teal-soft); box-shadow:none}
+.tile.now{background:var(--sun); box-shadow:0 3px 0 var(--sun-deep)}
+.tile.now .n{background:var(--ink); color:#fff}
+.tile.now small{color:var(--ink-2)}
+.tile.now .btn{grid-column:1 / -1; height:40px; width:100%; margin-top:var(--s-1)}
+.tile.locked{background:transparent; box-shadow:inset 0 0 0 1px dashed; box-shadow:none; border:1px dashed var(--line-2); color:var(--ink-3)}
+
+/* ---------- Session ---------- */
+.s-top{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--s-4); align-items:center}
+.crumb{font-size:13px; font-weight:700; color:var(--ink-3)}
+.crumb b{color:var(--ink)}
+.s-top h1{font-size:30px; font-weight:800; letter-spacing:-.6px; line-height:1.2; margin-top:var(--s-1)}
+.dots{display:flex; align-items:center; gap:var(--s-2); font-size:13px; font-weight:700; color:var(--ink-3)}
+.dots i{width:32px; height:8px; border-radius:var(--r-pill); background:#EDE5D3}
+.dots i.done{background:var(--teal)}
+.dots i.now{background:var(--sun-deep)}
+.work{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:var(--s-5); align-items:start}
+.sheet{padding:var(--s-6); background:var(--paper); background-image:linear-gradient(transparent 31px, rgba(47,116,208,.08) 32px); background-size:100% 32px}
+.sheet-tag{display:flex; align-items:center; gap:var(--s-2); font-size:13px; font-weight:800; color:var(--coral-ink)}
+.sheet-tag img{width:28px; height:28px}
+.sheet h2{font-size:22px; font-weight:800; letter-spacing:-.3px; line-height:1.3; margin-top:var(--s-3)}
+.sheet > p{font-size:15px; color:var(--ink-2); margin-top:var(--s-2)}
+.cmp{width:100%; margin-top:var(--s-5); border-collapse:separate; border-spacing:0; background:#fff; border-radius:var(--r-lg); box-shadow:inset 0 0 0 1px var(--line); overflow:hidden; font-size:14px}
+.cmp th,.cmp td{padding:var(--s-3) var(--s-4); text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+.cmp thead th{font-size:13px; font-weight:800; background:#FBF6EA}
+.cmp tbody th{font-size:13px; font-weight:700; color:var(--ink-3); width:28%}
+.cmp td{font-weight:600}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp .big{font-size:32px; font-weight:800; letter-spacing:-.5px; line-height:1.1}
+.cmp td.hl{background:var(--coral-soft)}
+.gap{display:flex; justify-content:space-between; align-items:center; margin-top:var(--s-3); padding:var(--s-3) var(--s-4); border-radius:var(--r-md); background:var(--ink); color:#fff; font-weight:700}
+.gap b{font-size:22px; font-weight:800}
+
+.panel{padding:var(--s-5)}
+.panel-head{display:flex; justify-content:space-between; align-items:center; gap:var(--s-3); flex-wrap:wrap}
+.panel-head h3{font-size:18px; font-weight:800}
+.chip{display:inline-flex; align-items:center; gap:var(--s-2); height:32px; padding:0 var(--s-3); border-radius:var(--r-pill); font-size:13px; font-weight:800}
+.chip.sun{background:var(--sun-soft); color:#7A5600}
+.slist{list-style:none; margin:var(--s-4) 0 0; padding:0; display:grid; gap:var(--s-2)}
+.srow{display:grid; grid-template-columns:20px 32px minmax(0,1fr) auto; gap:var(--s-3); align-items:center; padding:var(--s-3); border-radius:var(--r-md); background:#fff; box-shadow:inset 0 0 0 1px var(--line)}
+.grip{width:20px; height:20px; color:var(--ink-3)}
+.srow .n{width:32px; height:32px; border-radius:var(--r-sm); display:grid; place-items:center; font-weight:800; font-size:15px; background:#F3EEE3}
+.srow b{font-size:15px; font-weight:700; line-height:1.35}
+.srow .res{display:inline-flex; align-items:center; gap:var(--s-1); height:28px; padding:0 var(--s-2); border-radius:var(--r-pill); font-size:12px; font-weight:800; white-space:nowrap}
+.srow .res img{width:16px; height:16px}
+.srow.ok .n{background:var(--teal); color:#fff}
+.srow.ok .res{background:var(--teal-soft); color:var(--teal-deep)}
+.srow.swap .n{background:var(--coral); color:#fff}
+.srow.swap .res{background:var(--coral-soft); color:var(--coral-ink)}
+.srow .why{grid-column:3 / -1; font-size:13px; font-weight:500; color:var(--ink-2); line-height:1.45; margin-top:calc(-1 * var(--s-1))}
+.srow.is-selected{box-shadow:inset 0 0 0 2px var(--coral), 0 8px 20px rgba(232,93,63,.16)}
+.srow.out{background:transparent; box-shadow:inset 0 0 0 1px var(--line); grid-template-columns:20px 32px minmax(0,1fr) auto}
+.srow.out b{color:var(--ink-3); text-decoration:line-through}
+.srow.out .n{background:transparent; box-shadow:inset 0 0 0 1px var(--line-2); color:var(--ink-3)}
+.srow.out .res{background:var(--teal-soft); color:var(--teal-deep)}
+.sub-h{margin-top:var(--s-4); font-size:12px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; color:var(--ink-3)}
+.fb{display:grid; grid-template-columns:120px minmax(0,1fr); gap:var(--s-4); align-items:end; margin-top:var(--s-5); border-radius:var(--r-xl); background:var(--sky-soft); overflow:hidden}
+.fb .bust{min-height:136px}
+.fb .bust img{top:8px}
+.fb-body{padding:var(--s-4) var(--s-4) var(--s-4) 0}
+.fb h4{font-size:17px; font-weight:800; line-height:1.3}
+.fb p{font-size:14px; color:var(--ink-2); margin-top:var(--s-1)}
+.fb .acts{display:flex; gap:var(--s-2); flex-wrap:wrap; margin-top:var(--s-3)}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{flex-direction:row; align-items:center; gap:var(--s-3); padding:var(--s-3) var(--s-4)}
+  .side::after{display:none}
+  .logo{padding:var(--s-2)}
+  .logo img{height:20px}
+  .app-name{font-size:17px; padding:0}
+  .app-name small{display:none}
+  .menu{display:none}
+  .side-user{margin:0 0 0 auto; padding:0; background:transparent}
+  .side-user div{display:none}
+  .main{padding:var(--s-4); gap:var(--s-4)}
+  .top h1{font-size:26px}
+  .top .btn{display:none}
+  .row1{grid-template-columns:minmax(0,1fr); gap:var(--s-4)}
+  .resume{grid-template-columns:minmax(0,1fr) 112px}
+  .resume-body{padding:var(--s-4); grid-column:1 / -1; grid-row:1}
+  .resume .bust{grid-column:2; grid-row:1; min-height:0; height:136px; align-self:start; margin-top:var(--s-4); display:none}
+  .resume h2{font-size:22px}
+  .resume .acts .btn{flex:1 1 auto}
+  .opd{padding:var(--s-4)}
+  .opd-list li{grid-template-columns:minmax(0,1fr) 72px 40px}
+  .board-head{flex-direction:column; align-items:flex-start; gap:var(--s-3)}
+  .course-switch{width:100%; overflow-x:auto; scrollbar-width:none}
+  .course-switch a{flex:none}
+  .board{grid-template-columns:minmax(0,1fr); gap:var(--s-3)}
+  .col{padding:var(--s-3)}
+  .col.is-done .tile, .col.is-lock .tile{display:none}
+  .col.is-done, .col.is-lock{grid-template-columns:minmax(0,1fr) auto; align-items:center}
+  .col .mini{display:inline-flex !important}
+  .s-top{grid-template-columns:minmax(0,1fr)}
+  .s-top h1{font-size:24px}
+  .work{grid-template-columns:minmax(0,1fr); gap:var(--s-4)}
+  .sheet{padding:var(--s-4)}
+  .cmp th,.cmp td{padding:var(--s-2) var(--s-3)}
+  .cmp .big{font-size:26px}
+  .panel{padding:var(--s-4)}
+  .srow{grid-template-columns:28px minmax(0,1fr) auto; gap:var(--s-2) var(--s-3)}
+  .srow .grip{display:none}
+  .srow .n{width:28px; height:28px; font-size:14px}
+  .srow .why{grid-column:2 / -1}
+  .srow b{font-size:14px}
+  .srow.out{grid-template-columns:28px minmax(0,1fr) auto}
+  .srow.out > span:first-child{display:none}
+  .fb{grid-template-columns:96px minmax(0,1fr)}
+  .fb .acts{grid-column:1 / -1; padding:0 var(--s-4) var(--s-4)}
+  .fb .acts .btn{flex:1 1 120px}
+  .fb-body{padding-bottom:var(--s-2)}
+}
+.mini{display:none; height:28px; align-items:center; gap:var(--s-1); padding:0 var(--s-3); border-radius:var(--r-pill); font-size:13px; font-weight:800; background:var(--teal-soft); color:var(--teal-deep)}
+.mini img{width:16px; height:16px}
+.col.is-lock .mini{background:#F3EEE3; color:var(--ink-3)}
+</style>
+</head>
+<body>
+
+<!-- =============== SCREEN 1: LEARNING PATH =============== -->
+<div class="app" aria-label="Layar 1: Jalur belajar">
+  <aside class="side">
+    <a class="logo" href="#"><img src="../brand/Logo%20BPS%20Horizontal-no%20bg.png" alt="Badan Pusat Statistik"></a>
+    <div class="app-name">PINTAR-STAT<small>Pembinaan Statistik Sektoral</small></div>
+    <nav class="menu" aria-label="Menu utama">
+      <a class="is-active" href="#"><img src="../assets/fluent/open_book_3d.png" alt="">Belajar</a>
+      <a href="#"><img src="../assets/fluent/classical_building_3d.png" alt="">Capaian OPD</a>
+      <a href="#"><img src="../assets/fluent/bookmark_tabs_3d.png" alt="">Catatan saya</a>
+    </nav>
+    <div class="side-user">
+      <span class="avatar">RM</span>
+      <div><b>Rina Marlina</b><small>Dinas Kesehatan</small></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div><small>Jumat, 27 November 2026</small><h1>Selamat pagi, Rina</h1></div>
+      <a class="btn line" href="#">Lihat semua kursus</a>
+    </div>
+
+    <div class="row1">
+      <section class="card resume" aria-label="Lanjutkan belajar">
+        <div class="resume-body">
+          <span class="kicker">Bab 2 · Sesi 2 dari 4</span>
+          <h2>Dua kantor, dua angka</h2>
+          <p>Anda berhenti di langkah 3. Lanjutkan dari sana.</p>
+          <div class="prog">
+            <span class="track"><span class="fill"></span></span><b class="num">31%</b>
+            <small>Dasar Data Sektoral · <span class="num">5</span> dari <span class="num">16</span> sesi selesai</small>
+          </div>
+          <div class="acts">
+            <a class="btn primary" href="#sesi">Lanjutkan
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="bust"><img src="../brand/canva-karakter/portrait-DAHb5IQU0sI/page-04.png" alt="Pandu, maskot BPS Solok Selatan, bekerja di laptop"></div>
+      </section>
+
+      <section class="card opd" aria-label="Capaian OPD">
+        <div class="opd-head">
+          <img src="../assets/fluent/classical_building_3d.png" alt="">
+          <div><h3>Capaian OPD</h3><small>November 2026 · rata-rata sesi selesai</small></div>
+        </div>
+        <div class="badge-row">
+          <img src="../assets/fluent/trophy_3d.png" alt="">
+          <div><b>Dinas Kesehatan tuntas Bab 1</b><span><span class="num">7</span> dari <span class="num">9</span> pengelola data aktif</span></div>
+        </div>
+        <ol class="opd-list">
+          <li><span>Disdukcapil</span><span class="t"><i style="width:58%"></i></span><span class="v num">58%</span></li>
+          <li class="is-mine"><span>Dinas Kesehatan</span><span class="t"><i style="width:42%"></i></span><span class="v num">42%</span></li>
+          <li><span>DP2KBP3A</span><span class="t"><i style="width:37%"></i></span><span class="v num">37%</span></li>
+          <li><span>Dinas Pertanian</span><span class="t"><i style="width:25%"></i></span><span class="v num">25%</span></li>
+        </ol>
+      </section>
+    </div>
+
+    <section aria-label="Jalur belajar">
+      <div class="board-head">
+        <div><h2>Dasar Data Sektoral</h2><p>Satu siklus data: rencanakan, kumpulkan, periksa, sajikan</p></div>
+        <div class="course-switch">
+          <a class="is-active" href="#">Kursus 1 · <span class="num">31%</span></a>
+          <a href="#">Kursus 2 · <span class="num">0%</span></a>
+          <a href="#">Kursus 3 · <span class="num">0%</span></a>
+        </div>
+      </div>
+      <div class="board">
+        <div class="col is-done">
+          <div class="col-head"><img src="../assets/fluent/memo_3d.png" alt=""><div><small>Bab 1</small><b>Merencanakan data</b></div></div>
+          <span class="mini"><img src="../assets/fluent/check_mark_button_3d.png" alt=""><span class="num">4/4</span></span>
+          <div class="tile done"><img src="../assets/fluent/check_mark_button_3d.png" alt="Selesai"><span>Siapa yang butuh data ini?</span></div>
+          <div class="tile done"><img src="../assets/fluent/check_mark_button_3d.png" alt="Selesai"><span>Satu definisi untuk semua</span></div>
+          <div class="tile done"><img src="../assets/fluent/check_mark_button_3d.png" alt="Selesai"><span>+ <span class="num">2</span> sesi lain selesai</span></div>
+        </div>
+        <div class="col is-now">
+          <div class="col-head"><img src="../assets/fluent/card_index_dividers_3d.png" alt=""><div><small>Bab 2 · <span class="num">1/4</span></small><b>Mengumpulkan dari catatan administrasi</b></div></div>
+          <div class="tile done"><img src="../assets/fluent/check_mark_button_3d.png" alt="Selesai"><span>Rekap register kelahiran</span></div>
+          <div class="tile now" aria-current="step"><span class="n num">2</span><span>Dua kantor, dua angka</span><small>Langkah 3 dari 4 tersimpan</small><a class="btn dark" href="#sesi">Lanjutkan</a></div>
+          <div class="tile"><span class="n num">3</span><span>NIK yang tercatat dua kali</span></div>
+          <div class="tile"><span class="n num">4</span><span>Catat sumber dan tanggal tarik data</span></div>
+        </div>
+        <div class="col is-lock">
+          <div class="col-head"><img src="../assets/fluent/magnifying_glass_tilted_left_3d.png" alt=""><div><small>Bab 3</small><b>Memeriksa data</b></div></div>
+          <span class="mini"><img src="../assets/fluent/locked_3d.png" alt=""><span class="num">0/4</span></span>
+          <div class="tile locked"><img src="../assets/fluent/locked_3d.png" alt=""><span><span class="num">4</span> sesi · terbuka setelah Bab 2</span></div>
+        </div>
+        <div class="col is-lock">
+          <div class="col-head"><img src="../assets/fluent/bar_chart_3d.png" alt=""><div><small>Bab 4</small><b>Menyajikan dan meninjau</b></div></div>
+          <span class="mini"><img src="../assets/fluent/locked_3d.png" alt=""><span class="num">0/4</span></span>
+          <div class="tile locked"><img src="../assets/fluent/locked_3d.png" alt=""><span><span class="num">4</span> sesi · terbuka setelah Bab 3</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- =============== SCREEN 2: WORK-CASE SESSION =============== -->
+<div class="app" id="sesi" aria-label="Layar 2: Sesi kasus kerja">
+  <aside class="side">
+    <a class="logo" href="#"><img src="../brand/Logo%20BPS%20Horizontal-no%20bg.png" alt="Badan Pusat Statistik"></a>
+    <div class="app-name">PINTAR-STAT<small>Pembinaan Statistik Sektoral</small></div>
+    <nav class="menu" aria-label="Menu utama">
+      <a class="is-active" href="#"><img src="../assets/fluent/open_book_3d.png" alt="">Belajar</a>
+      <a href="#"><img src="../assets/fluent/classical_building_3d.png" alt="">Capaian OPD</a>
+      <a href="#"><img src="../assets/fluent/bookmark_tabs_3d.png" alt="">Catatan saya</a>
+    </nav>
+    <div class="side-user">
+      <span class="avatar">RM</span>
+      <div><b>Rina Marlina</b><small>Dinas Kesehatan</small></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="s-top">
+      <div>
+        <p class="crumb">Dasar Data Sektoral / Bab 2 / <b>Sesi 2</b></p>
+        <h1>Dua kantor, dua angka</h1>
+      </div>
+      <div class="dots" aria-label="Sesi 2 dari 4"><i class="done"></i><i class="now"></i><i></i><i></i><span>Sesi <span class="num">2</span>/<span class="num">4</span></span></div>
+    </div>
+
+    <div class="work">
+      <article class="card sheet" aria-label="Lembar kasus">
+        <div class="sheet-tag"><img src="../assets/fluent/clipboard_3d.png" alt="">Kasus kerja</div>
+        <h2>Kepala dinas minta satu angka kelahiran 2025 di Kecamatan Sangir untuk laporan tahunan.</h2>
+        <p>Dua catatan memberi angka yang berbeda.</p>
+        <table class="cmp">
+          <thead><tr><th scope="col"></th><th scope="col">Dinas Kesehatan</th><th scope="col">Disdukcapil</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Yang dicatat</th><td class="hl">Bayi lahir di puskesmas</td><td class="hl">Akta kelahiran terbit</td></tr>
+            <tr><th scope="row">Periode</th><td>Jan–Des 2025</td><td>Jan–Des 2025</td></tr>
+            <tr><th scope="row">Wilayah</th><td>Tempat lahir</td><td>Alamat ibu</td></tr>
+            <tr><th scope="row">Jumlah</th><td class="big num">412</td><td class="big num">389</td></tr>
+          </tbody>
+        </table>
+        <div class="gap"><span>Selisih</span><b class="num">23</b></div>
+      </article>
+
+      <section class="card panel" aria-label="Susunan langkah">
+        <div class="panel-head">
+          <h3>Susunan langkah Anda</h3>
+          <span class="chip sun"><span class="num">2</span> dari <span class="num">4</span> di posisi tepat</span>
+        </div>
+        <ol class="slist">
+          <li class="srow ok">
+            <svg class="grip" viewBox="0 0 20 20" aria-hidden="true"><g fill="currentColor"><circle cx="7" cy="5" r="1.6"/><circle cx="13" cy="5" r="1.6"/><circle cx="7" cy="10" r="1.6"/><circle cx="13" cy="10" r="1.6"/><circle cx="7" cy="15" r="1.6"/><circle cx="13" cy="15" r="1.6"/></g></svg>
+            <span class="n num">1</span><b>Cek definisi yang dipakai tiap kantor</b><span class="res"><img src="../assets/fluent/check_mark_button_3d.png" alt="">Tepat</span>
+            <p class="why">Puskesmas mencatat bayi lahir, Disdukcapil mencatat akta terbit.</p>
+          </li>
+          <li class="srow swap is-selected">
+            <svg class="grip" viewBox="0 0 20 20" aria-hidden="true"><g fill="currentColor"><circle cx="7" cy="5" r="1.6"/><circle cx="13" cy="5" r="1.6"/><circle cx="7" cy="10" r="1.6"/><circle cx="13" cy="10" r="1.6"/><circle cx="7" cy="15" r="1.6"/><circle cx="13" cy="15" r="1.6"/></g></svg>
+            <span class="n num">2</span><b>Cocokkan catatan berdasarkan NIK ibu</b><span class="res">Ke urutan <span class="num">3</span></span>
+            <p class="why">Benar, tapi samakan periode dan wilayah dulu agar selisihnya tidak bercampur.</p>
+          </li>
+          <li class="srow swap">
+            <svg class="grip" viewBox="0 0 20 20" aria-hidden="true"><g fill="currentColor"><circle cx="7" cy="5" r="1.6"/><circle cx="13" cy="5" r="1.6"/><circle cx="7" cy="10" r="1.6"/><circle cx="13" cy="10" r="1.6"/><circle cx="7" cy="15" r="1.6"/><circle cx="13" cy="15" r="1.6"/></g></svg>
+            <span class="n num">3</span><b>Samakan periode dan wilayah</b><span class="res">Ke urutan <span class="num">2</span></span>
+            <p class="why">Tempat lahir dan alamat ibu bisa beda kecamatan.</p>
+          </li>
+          <li class="srow ok">
+            <svg class="grip" viewBox="0 0 20 20" aria-hidden="true"><g fill="currentColor"><circle cx="7" cy="5" r="1.6"/><circle cx="13" cy="5" r="1.6"/><circle cx="7" cy="10" r="1.6"/><circle cx="13" cy="10" r="1.6"/><circle cx="7" cy="15" r="1.6"/><circle cx="13" cy="15" r="1.6"/></g></svg>
+            <span class="n num">4</span><b>Tulis sumber, definisi, dan selisih di metadata</b><span class="res"><img src="../assets/fluent/check_mark_button_3d.png" alt="">Tepat</span>
+            <p class="why">Petugas berikutnya bisa melacak angka ini saat Anda pindah tugas.</p>
+          </li>
+        </ol>
+        <p class="sub-h">Tidak Anda pilih</p>
+        <ul class="slist">
+          <li class="srow out"><span></span><span class="n">–</span><b>Pakai angka yang lebih besar</b><span class="res">Tepat dilewati</span></li>
+          <li class="srow out"><span></span><span class="n">–</span><b>Ambil rata-rata kedua angka</b><span class="res">Tepat dilewati</span></li>
+        </ul>
+
+        <div class="fb">
+          <div class="bust"><img src="../brand/canva-karakter/portrait-DAHb5IQU0sI/page-03.png" alt="Pandu, maskot BPS Solok Selatan, sedang berpikir"></div>
+          <div class="fb-body">
+            <h4>Langkahnya benar, urutannya tertukar.</h4>
+            <p>Samakan periode dan wilayah sebelum mencocokkan nama.</p>
+          </div>
+          <div class="acts" style="grid-column:1 / -1; padding:0 var(--s-4) var(--s-4)">
+            <a class="btn line" href="#">Susun ulang</a>
+            <a class="btn primary" href="#">Sesi berikutnya</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

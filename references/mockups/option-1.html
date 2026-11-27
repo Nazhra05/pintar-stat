@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PINTAR-STAT · Opsi 1 · Langit Pagi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Option 1: "Langit Pagi". Follows references/inspiration/Referensi Warna dan Gaya.png
+   (sky-blue to warm-dawn gradient, white rounded cards, sunny yellow and orange, deep blue ink, bubbly display type). */
+:root{
+  --sky-1:#4A9DE6; --sky-2:#86C5F0; --sky-3:#CDEAFA; --dawn:#FDF1C8;
+  --card:#FFFFFF; --card-soft:#EEF6FE; --card-sun:#FFF6D9;
+  --line:rgba(22,51,110,.12); --line-strong:rgba(22,51,110,.20);
+  --ink:#15316B; --ink-2:#344F82; --ink-3:#4F6591;
+  --blue:#1E5ECF; --blue-deep:#16409A; --blue-soft:#DCEBFC;
+  --yellow:#FFC83D; --yellow-deep:#E9A400; --orange:#F5862B; --orange-soft:#FFE7D3;
+  --ok:#13804F; --ok-soft:#DCF4E8; --swap:#B4521A; --swap-soft:#FFE9DA;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px;
+  --r-sm:12px; --r-md:16px; --r-lg:24px; --r-xl:32px; --r-pill:999px;
+  --shadow:0 1px 2px rgba(21,49,107,.06), 0 12px 32px rgba(30,94,207,.14);
+  --shadow-lift:0 2px 4px rgba(21,49,107,.08), 0 16px 40px rgba(30,94,207,.22);
+  --font-display:"Baloo 2", "Nunito", system-ui, sans-serif;
+  --font-body:"Nunito", system-ui, sans-serif;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font-body); font-size:16px; line-height:1.5; color:var(--ink); font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; background:var(--sky-3)}
+img{display:block; max-width:100%}
+a{color:inherit; text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+.wrap{width:min(1216px, calc(100% - 2 * var(--s-6))); margin-inline:auto}
+
+/* Screen frame: sky gradient + grain + soft clouds, as in the reference */
+.screen{position:relative; min-height:100vh; padding-bottom:var(--s-8); overflow:hidden; isolation:isolate;
+  background:
+    radial-gradient(60% 40% at 8% 100%, rgba(255,255,255,.75), transparent 70%),
+    radial-gradient(50% 35% at 96% 92%, rgba(255,255,255,.65), transparent 70%),
+    linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 26%, var(--sky-3) 58%, var(--dawn) 100%);}
+.screen::before{content:""; position:absolute; inset:0; z-index:-1; background-image:var(--grain); opacity:.18; mix-blend-mode:soft-light; pointer-events:none}
+.screen + .screen{border-top:4px solid #fff}
+
+/* Top bar */
+.topbar{display:flex; align-items:center; gap:var(--s-5); padding-block:var(--s-5)}
+.brand{display:flex; align-items:center; gap:var(--s-3)}
+.logo-chip{display:grid; place-items:center; height:44px; padding:0 var(--s-3); background:#fff; border-radius:var(--r-sm); box-shadow:var(--shadow)}
+.logo-chip img{height:28px; width:auto}
+.wordmark{font-family:var(--font-display); font-weight:800; font-size:24px; line-height:1; color:#fff; letter-spacing:.5px; text-shadow:0 2px 0 rgba(22,64,154,.35)}
+.nav{display:flex; gap:var(--s-2); margin-left:auto; padding:var(--s-1); background:rgba(255,255,255,.28); border:1px solid rgba(255,255,255,.55); border-radius:var(--r-pill)}
+.nav a{height:40px; display:flex; align-items:center; padding:0 var(--s-4); border-radius:var(--r-pill); font-weight:700; font-size:15px; color:#fff}
+.nav a.is-active{background:#fff; color:var(--blue-deep); box-shadow:0 4px 12px rgba(22,64,154,.18)}
+.user{display:flex; align-items:center; gap:var(--s-3); padding:var(--s-1) var(--s-4) var(--s-1) var(--s-1); background:#fff; border-radius:var(--r-pill); box-shadow:var(--shadow)}
+.avatar{width:40px; height:40px; border-radius:50%; display:grid; place-items:center; background:var(--yellow); color:var(--ink); font-weight:800; font-size:14px}
+.user b{display:block; font-size:14px; line-height:1.2}
+.user small{display:block; font-size:12px; font-weight:600; color:var(--ink-3); line-height:1.3}
+
+/* Hero */
+.hero{display:grid; grid-template-columns:minmax(0,1fr) 300px; grid-template-rows:1fr auto auto auto; grid-template-areas:"space mascot" "eyebrow mascot" "title mascot" "resume mascot"; column-gap:var(--s-6); align-items:end; padding-top:var(--s-5)}
+.eyebrow{grid-area:eyebrow; display:inline-flex; justify-self:start; align-items:center; gap:var(--s-2); padding:var(--s-1) var(--s-3); background:rgba(255,255,255,.9); border-radius:var(--r-pill); font-weight:700; font-size:13px; color:var(--blue-deep)}
+.hero h1{grid-area:title; position:relative; font-family:var(--font-display); font-weight:800; font-size:64px; line-height:1.02; color:#fff; margin-top:var(--s-4);
+  text-shadow:0 3px 0 #3B86D8, 0 6px 0 rgba(22,64,154,.25), 0 16px 32px rgba(22,64,154,.25)}
+.hero h1 .spark{position:absolute; width:28px; height:28px; color:#FFF5C9; filter:drop-shadow(0 0 8px rgba(255,245,201,.9))}
+.hero h1 .spark.a{right:12%; top:-8px}
+.hero h1 .spark.b{right:6%; top:32px; width:18px; height:18px}
+.resume{grid-area:resume; display:grid; grid-template-columns:64px minmax(0,1fr) auto; align-items:center; gap:var(--s-4); margin-top:var(--s-5); margin-bottom:var(--s-6); padding:var(--s-4) var(--s-4) var(--s-4) var(--s-4); background:#fff; border-radius:var(--r-lg); box-shadow:var(--shadow-lift)}
+.resume .ico{width:64px; height:64px; border-radius:var(--r-md); background:var(--card-sun); display:grid; place-items:center}
+.resume .ico img{width:44px; height:44px}
+.resume small{display:block; font-size:13px; font-weight:700; color:var(--orange); text-transform:none}
+.resume b{display:block; font-family:var(--font-display); font-weight:700; font-size:24px; line-height:1.15}
+.resume span{display:block; font-size:14px; font-weight:600; color:var(--ink-3)}
+.hero-mascot{grid-area:mascot; margin:0; align-self:end; position:relative}
+.hero-mascot img{width:100%; height:auto; filter:drop-shadow(0 16px 24px rgba(22,64,154,.25))}
+
+/* Buttons */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:var(--s-2); height:44px; padding:0 var(--s-5); border-radius:var(--r-pill); font-family:var(--font-body); font-weight:800; font-size:15px; border:0; cursor:pointer; white-space:nowrap}
+.btn.primary{background:var(--blue); color:#fff; box-shadow:0 4px 0 var(--blue-deep), 0 10px 20px rgba(30,94,207,.25)}
+.btn.sun{background:var(--yellow); color:var(--ink); box-shadow:0 4px 0 var(--yellow-deep)}
+.btn.ghost{background:#fff; color:var(--blue-deep); box-shadow:inset 0 0 0 1px var(--line-strong)}
+.btn svg{width:18px; height:18px}
+
+/* Main grid */
+.grid{display:grid; grid-template-columns:minmax(0,1fr) 384px; gap:var(--s-5); align-items:start}
+.card{background:var(--card); border-radius:var(--r-lg); box-shadow:var(--shadow)}
+.side{display:grid; gap:var(--s-5)}
+
+/* Learning path card */
+.path{padding:var(--s-5)}
+.path-head{display:flex; align-items:center; gap:var(--s-4)}
+.path-head img{width:48px; height:48px}
+.path-head h2{font-family:var(--font-display); font-weight:700; font-size:28px; line-height:1.1}
+.path-head p{font-size:14px; font-weight:600; color:var(--ink-3)}
+.tabs{display:flex; gap:var(--s-2); margin-top:var(--s-4); overflow-x:auto; scrollbar-width:none}
+.tabs a{flex:none; height:40px; display:flex; align-items:center; gap:var(--s-2); padding:0 var(--s-4); border-radius:var(--r-pill); font-size:14px; font-weight:700; color:var(--ink-2); background:var(--card-soft)}
+.tabs a.is-active{background:var(--blue-soft); color:var(--blue-deep); box-shadow:inset 0 0 0 2px var(--blue)}
+.tabs a .pct{font-size:12px; color:var(--ink-3)}
+.tabs a.is-active .pct{color:var(--blue-deep)}
+
+.chapters{list-style:none; margin:var(--s-5) 0 0; padding:0; display:grid; gap:var(--s-3)}
+.chapter{border-radius:var(--r-md); border:1px solid var(--line)}
+.ch-row{display:grid; grid-template-columns:48px minmax(0,1fr) auto; align-items:center; gap:var(--s-4); padding:var(--s-3) var(--s-4)}
+.ch-ico{width:48px; height:48px; border-radius:var(--r-sm); display:grid; place-items:center; background:var(--card-soft)}
+.ch-ico img{width:32px; height:32px}
+.ch-row small{display:block; font-size:12px; font-weight:800; letter-spacing:.4px; color:var(--ink-3); text-transform:uppercase}
+.ch-row b{display:block; font-size:16px; font-weight:800; line-height:1.3}
+.ch-meta{display:flex; align-items:center; gap:var(--s-2); font-size:14px; font-weight:800; color:var(--ink-2)}
+.pill{display:inline-flex; align-items:center; gap:var(--s-1); height:28px; padding:0 var(--s-3); border-radius:var(--r-pill); font-size:13px; font-weight:800}
+.pill.done{background:var(--ok-soft); color:var(--ok)}
+.pill.now{background:var(--yellow); color:var(--ink)}
+.pill.lock{background:var(--card-soft); color:var(--ink-3)}
+.pill img{width:16px; height:16px}
+.chapter.is-open{border-color:transparent; background:linear-gradient(180deg, var(--card-sun), #fff 120px); box-shadow:inset 0 0 0 2px var(--yellow)}
+.chapter.is-open .ch-ico{background:#fff}
+.chapter.is-locked .ch-ico img{opacity:.55}
+
+.sessions{list-style:none; margin:0; padding:0 var(--s-4) var(--s-4) var(--s-4); position:relative}
+.sessions::before{content:""; position:absolute; left:calc(var(--s-4) + 23px); top:8px; bottom:40px; border-left:3px dashed rgba(30,94,207,.28)}
+.sess{position:relative; display:grid; grid-template-columns:48px minmax(0,1fr) auto; align-items:center; gap:var(--s-4); min-height:56px; padding:var(--s-1) 0}
+.node{position:relative; z-index:1; width:48px; height:48px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:16px; background:#fff; color:var(--ink-3); box-shadow:inset 0 0 0 2px var(--line-strong)}
+.node img{width:28px; height:28px}
+.sess.done .node{background:var(--ok-soft); box-shadow:none}
+.sess.now{margin-block:var(--s-1); padding:var(--s-3) var(--s-3) var(--s-3) 0; }
+.sess.now::after{content:""; position:absolute; inset:0 calc(-1 * var(--s-2)) 0 calc(-1 * var(--s-2)); border-radius:var(--r-md); background:#fff; box-shadow:0 0 0 2px var(--blue), 0 8px 20px rgba(30,94,207,.16)}
+.sess.now > *{position:relative; z-index:1}
+.sess.now .node{background:var(--blue); color:#fff; box-shadow:0 0 0 6px rgba(30,94,207,.18)}
+.sess-name{font-size:16px; font-weight:700; line-height:1.35}
+.sess-sub{display:block; font-size:13px; font-weight:600; color:var(--ink-3)}
+.sess.done .sess-name{color:var(--ink-2)}
+.sess.next .sess-name{color:var(--ink-2)}
+
+/* Progress card */
+.progress{padding:var(--s-5); display:grid; grid-template-columns:112px minmax(0,1fr); gap:var(--s-5); align-items:center}
+.ring{--p:31; width:112px; height:112px; border-radius:50%; display:grid; place-items:center;
+  background:conic-gradient(var(--orange) 0 calc(var(--p) * 1%), var(--yellow-soft, #FFF1C2) 0)}
+.ring::before{content:""; grid-area:1/1; width:84px; height:84px; border-radius:50%; background:#fff}
+.ring b{grid-area:1/1; font-family:var(--font-display); font-weight:800; font-size:30px; line-height:1}
+.progress h3{font-size:13px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; color:var(--ink-3)}
+.progress p{font-family:var(--font-display); font-weight:700; font-size:22px; line-height:1.2; margin-top:var(--s-1)}
+.progress .meta{font-family:var(--font-body); font-size:14px; font-weight:600; color:var(--ink-3); margin-top:var(--s-2)}
+
+/* OPD recognition card */
+.opd{padding:var(--s-5)}
+.opd-head{display:flex; align-items:center; gap:var(--s-3)}
+.opd-head img{width:40px; height:40px}
+.opd-head h3{font-family:var(--font-display); font-weight:700; font-size:22px; line-height:1.1}
+.opd-head small{display:block; font-size:13px; font-weight:600; color:var(--ink-3)}
+.mine{display:grid; grid-template-columns:56px minmax(0,1fr); gap:var(--s-3); align-items:center; margin-top:var(--s-4); padding:var(--s-3); border-radius:var(--r-md); background:linear-gradient(120deg, var(--yellow-soft, #FFF1C2), var(--orange-soft))}
+.mine img{width:56px; height:56px}
+.mine b{display:block; font-size:15px; font-weight:800; line-height:1.3}
+.mine span{display:block; font-size:13px; font-weight:600; color:var(--ink-2)}
+.mine span span{display:inline}
+.bars{list-style:none; margin:var(--s-4) 0 0; padding:0; display:grid; gap:var(--s-3)}
+.bar{display:grid; grid-template-columns:minmax(0,1fr) 44px; gap:var(--s-1) var(--s-3); align-items:center; font-size:14px; font-weight:700}
+.bar .track{display:block; grid-column:1 / -1; height:10px; border-radius:var(--r-pill); background:var(--card-soft); overflow:hidden}
+.bar .fill{display:block; height:100%; border-radius:inherit; background:var(--sky-1)}
+.bar .val{text-align:right; color:var(--ink-2)}
+.bar.is-mine{color:var(--blue-deep)}
+.bar.is-mine .fill{background:var(--orange)}
+.opd-note{margin-top:var(--s-4); font-size:13px; font-weight:600; color:var(--ink-3)}
+
+/* ---------- Screen 2: work-case session ---------- */
+.sbar{display:grid; grid-template-columns:auto minmax(0,1fr) 280px; align-items:center; gap:var(--s-5); padding-block:var(--s-5)}
+.sbar-title small{display:block; font-size:13px; font-weight:800; color:#fff; opacity:.95}
+.sbar-title b{display:block; font-family:var(--font-display); font-weight:800; font-size:32px; line-height:1.1; color:#fff; text-shadow:0 2px 0 #3B86D8, 0 10px 24px rgba(22,64,154,.25)}
+.seg{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s-2)}
+.seg i{height:12px; border-radius:var(--r-pill); background:rgba(255,255,255,.55)}
+.seg i.done{background:var(--ok)}
+.seg i.now{background:#fff; box-shadow:inset 0 0 0 3px var(--yellow)}
+.seg-label{grid-column:1 / -1; font-size:13px; font-weight:800; color:#fff; text-align:right}
+
+.sgrid{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:var(--s-5); align-items:start}
+.case{padding:var(--s-5)}
+.case-tag{display:inline-flex; align-items:center; gap:var(--s-2); height:32px; padding:0 var(--s-3) 0 var(--s-1); border-radius:var(--r-pill); background:var(--card-sun); font-size:13px; font-weight:800; color:var(--swap)}
+.case-tag img{width:24px; height:24px}
+.case h2{font-family:var(--font-display); font-weight:700; font-size:26px; line-height:1.2; margin-top:var(--s-4)}
+.case > p{font-size:16px; color:var(--ink-2); margin-top:var(--s-2)}
+.sources{display:grid; grid-template-columns:1fr 1fr; gap:var(--s-3); margin-top:var(--s-5)}
+.src{padding:var(--s-4); border-radius:var(--r-md); background:var(--card-soft)}
+.src:nth-child(2){background:var(--card-sun)}
+.src small{display:block; font-size:13px; font-weight:800; color:var(--ink-3)}
+.src b{display:block; font-family:var(--font-display); font-weight:800; font-size:48px; line-height:1.05; color:var(--blue-deep)}
+.src:nth-child(2) b{color:var(--swap)}
+.src span{display:block; font-size:14px; font-weight:600; color:var(--ink-2); line-height:1.4}
+.diff{display:flex; align-items:center; justify-content:space-between; gap:var(--s-3); margin-top:var(--s-3); padding:var(--s-3) var(--s-4); border-radius:var(--r-md); border:1px dashed var(--line-strong); font-size:15px; font-weight:700; color:var(--ink-2)}
+.diff b{font-family:var(--font-display); font-size:24px; color:var(--ink)}
+
+.steps{padding:var(--s-5)}
+.steps-head{display:flex; align-items:baseline; justify-content:space-between; gap:var(--s-3); flex-wrap:wrap}
+.steps-head h3{font-family:var(--font-display); font-weight:700; font-size:24px; line-height:1.15}
+.score{display:inline-flex; align-items:center; gap:var(--s-2); height:32px; padding:0 var(--s-3); border-radius:var(--r-pill); background:var(--yellow); font-size:14px; font-weight:800}
+.order{list-style:none; margin:var(--s-4) 0 0; padding:0; display:grid; gap:var(--s-3)}
+.step{display:grid; grid-template-columns:40px minmax(0,1fr) 32px; gap:var(--s-3); align-items:start; padding:var(--s-3) var(--s-4); border-radius:var(--r-md); background:#fff; box-shadow:inset 0 0 0 1px var(--line)}
+.step .no{width:40px; height:40px; border-radius:var(--r-sm); display:grid; place-items:center; font-family:var(--font-display); font-weight:800; font-size:20px; background:var(--card-soft); color:var(--blue-deep)}
+.step b{display:block; font-size:16px; font-weight:800; line-height:1.35; padding-top:var(--s-1)}
+.step p{font-size:14px; font-weight:600; color:var(--ink-2); margin-top:var(--s-1); line-height:1.45}
+.step .why{display:inline-block; margin-top:var(--s-2); font-size:13px; font-weight:800}
+.step .mark{width:32px; height:32px; margin-top:var(--s-1)}
+.step.ok{background:linear-gradient(90deg, var(--ok-soft), #fff 60%); box-shadow:inset 4px 0 0 var(--ok), inset 0 0 0 1px rgba(19,128,79,.22)}
+.step.ok .no{background:var(--ok); color:#fff}
+.step.ok .why{color:var(--ok)}
+.step.swap{background:linear-gradient(90deg, var(--swap-soft), #fff 60%); box-shadow:inset 4px 0 0 var(--orange), inset 0 0 0 1px rgba(245,134,43,.3)}
+.step.swap .no{background:var(--orange); color:#fff}
+.step.swap .why{color:var(--swap)}
+.step.is-selected{box-shadow:inset 4px 0 0 var(--orange), 0 0 0 3px var(--blue), 0 10px 24px rgba(30,94,207,.18)}
+.skip-title{margin-top:var(--s-5); font-size:13px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; color:var(--ink-3)}
+.skips{list-style:none; margin:var(--s-2) 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:var(--s-3)}
+.skip{padding:var(--s-3) var(--s-4); border-radius:var(--r-md); background:var(--card-soft)}
+.skip b{display:block; font-size:15px; font-weight:800; line-height:1.35; color:var(--ink-2); text-decoration:line-through; text-decoration-color:rgba(21,49,107,.35)}
+.skip p{font-size:13px; font-weight:600; color:var(--ink-2); margin-top:var(--s-1)}
+.skip .why{display:inline-flex; align-items:center; gap:var(--s-1); margin-top:var(--s-2); font-size:13px; font-weight:800; color:var(--ok)}
+.skip .why img{width:16px; height:16px}
+
+.coach{display:grid; grid-template-columns:168px minmax(0,1fr) auto; gap:var(--s-5); align-items:center; margin-top:var(--s-5); padding:0 var(--s-5) 0 0; overflow:hidden; background:linear-gradient(100deg, #fff 40%, var(--card-sun)); border-radius:var(--r-lg); box-shadow:var(--shadow-lift)}
+.bust{position:relative; width:168px; aspect-ratio:1/1; overflow:hidden; align-self:end; background:radial-gradient(70% 70% at 50% 80%, var(--orange-soft), transparent 70%)}
+.bust img{position:absolute; width:167%; max-width:none; left:-37%; top:2%}
+.coach h3{font-family:var(--font-display); font-weight:700; font-size:24px; line-height:1.2}
+.coach p{font-size:15px; font-weight:600; color:var(--ink-2); margin-top:var(--s-1); max-width:60ch}
+.coach .acts{display:flex; gap:var(--s-3); padding-block:var(--s-5)}
+
+/* ---------- Mobile 390 ---------- */
+@media (max-width: 760px){
+  .wrap{width:calc(100% - 2 * var(--s-4))}
+  .topbar{gap:var(--s-3); padding-block:var(--s-4)}
+  .nav{display:none}
+  .user{margin-left:auto; padding:var(--s-1)}
+  .user > span:last-child{display:none}
+  .logo-chip{height:40px; padding:0 var(--s-2)}
+  .logo-chip img{height:22px}
+  .wordmark{font-size:20px}
+  .hero{grid-template-rows:auto; grid-template-columns:minmax(0,1fr) 128px; grid-template-areas:"eyebrow mascot" "title mascot" "resume resume"; column-gap:var(--s-2); padding-top:var(--s-2)}
+  .hero h1{font-size:40px; margin-top:var(--s-3)}
+  .hero h1 .spark{display:none}
+  .hero-mascot{align-self:end; margin-bottom:-24px; z-index:0}
+  .resume{grid-template-columns:48px minmax(0,1fr); gap:var(--s-3); margin-top:var(--s-4); margin-bottom:var(--s-5); position:relative; z-index:1}
+  .resume .ico{width:48px; height:48px}
+  .resume .ico img{width:32px; height:32px}
+  .resume b{font-size:20px}
+  .resume .btn{grid-column:1 / -1; width:100%}
+  .grid{grid-template-columns:minmax(0,1fr); gap:var(--s-4)}
+  .side{gap:var(--s-4)}
+  .path, .opd, .progress, .case, .steps{padding:var(--s-4)}
+  .path-head h2{font-size:24px}
+  .ch-row{grid-template-columns:40px minmax(0,1fr) auto; gap:var(--s-3); padding:var(--s-3)}
+  .ch-ico{width:40px; height:40px}
+  .ch-ico img{width:28px; height:28px}
+  .ch-row b{font-size:15px}
+  .ch-meta .txt{display:none}
+  .sessions{padding:0 var(--s-3) var(--s-3)}
+  .sessions::before{left:calc(var(--s-3) + 19px)}
+  .sess{grid-template-columns:40px minmax(0,1fr); gap:var(--s-3)}
+  .node{width:40px; height:40px; font-size:15px}
+  .sess .pill{display:none}
+  .sess.now .btn{grid-column:2; justify-self:start; height:40px}
+  .progress{grid-template-columns:96px minmax(0,1fr); gap:var(--s-4)}
+  .ring{width:96px; height:96px}
+  .ring::before{width:72px; height:72px}
+  .ring b{font-size:26px}
+  .sbar{grid-template-columns:auto minmax(0,1fr); grid-template-areas:"back seg" "title title"; gap:var(--s-3) var(--s-4); padding-block:var(--s-4)}
+  .sbar .btn{grid-area:back; height:40px; padding:0 var(--s-4)}
+  .sbar-title{grid-area:title}
+  .sbar-title b{font-size:28px}
+  .seg{grid-area:seg}
+  .sgrid{grid-template-columns:minmax(0,1fr); gap:var(--s-4)}
+  .case h2{font-size:22px}
+  .src b{font-size:40px}
+  .steps-head h3{font-size:22px}
+  .step{grid-template-columns:36px minmax(0,1fr) 28px; padding:var(--s-3)}
+  .step .no{width:36px; height:36px; font-size:18px}
+  .step .mark{width:28px; height:28px}
+  .step b{font-size:15px}
+  .skips{grid-template-columns:minmax(0,1fr)}
+  .coach{grid-template-columns:112px minmax(0,1fr); gap:var(--s-3); padding:0 var(--s-4) 0 0; margin-top:var(--s-4)}
+  .bust{width:112px}
+  .coach > div:nth-child(2){padding-block:var(--s-4)}
+  .coach h3{font-size:20px}
+  .coach p{font-size:14px}
+  .coach .acts{grid-column:1 / -1; padding:0 0 var(--s-4) var(--s-4); flex-wrap:wrap}
+  .coach .acts .btn{flex:1 1 140px}
+}
+</style>
+</head>
+<body>
+
+<!-- =============== SCREEN 1: LEARNING PATH (FR-02, FR-04) =============== -->
+<section class="screen" aria-label="Layar 1: Jalur belajar">
+  <header class="topbar wrap">
+    <a class="brand" href="#">
+      <span class="logo-chip"><img src="../brand/Logo%20BPS%20Horizontal-no%20bg.png" alt="Badan Pusat Statistik"></span>
+      <span class="wordmark">PINTAR-STAT</span>
+    </a>
+    <nav class="nav" aria-label="Menu utama">
+      <a class="is-active" href="#">Belajar</a>
+      <a href="#">Capaian OPD</a>
+      <a href="#">Bantuan</a>
+    </nav>
+    <div class="user">
+      <span class="avatar">RM</span>
+      <span><b>Rina Marlina</b><small>Dinas Kesehatan</small></span>
+    </div>
+  </header>
+
+  <div class="hero wrap">
+    <p class="eyebrow">Jumat, 27 November 2026</p>
+    <h1>Selamat pagi, Rina!
+      <svg class="spark a" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.9 6.6 4.5 10.2 12 12-7.5 1.8-11.1 5.4-12 12-.9-6.6-4.5-10.2-12-12 7.5-1.8 11.1-5.4 12-12z"/></svg>
+      <svg class="spark b" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.9 6.6 4.5 10.2 12 12-7.5 1.8-11.1 5.4-12 12-.9-6.6-4.5-10.2-12-12 7.5-1.8 11.1-5.4 12-12z"/></svg>
+    </h1>
+    <div class="resume">
+      <span class="ico"><img src="../assets/fluent/file_folder_3d.png" alt=""></span>
+      <div>
+        <small>Lanjutkan dari terakhir</small>
+        <b>Dua kantor, dua angka</b>
+        <span>Bab 2 · Sesi 2 dari 4</span>
+      </div>
+      <a class="btn primary" href="#sesi">Lanjutkan
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <figure class="hero-mascot"><img src="../brand/canva-karakter/portrait-DAHb5IQU0sI/page-01.png" alt="Pandu, maskot BPS Solok Selatan"></figure>
+  </div>
+
+  <main class="grid wrap">
+    <section class="card path" aria-label="Jalur belajar">
+      <div class="path-head">
+        <img src="../assets/fluent/open_book_3d.png" alt="">
+        <div>
+          <h2>Dasar Data Sektoral</h2>
+          <p><span class="num">4</span> bab · <span class="num">16</span> sesi</p>
+        </div>
+      </div>
+      <div class="tabs" role="tablist">
+        <a class="is-active" href="#" role="tab" aria-selected="true">Dasar Data Sektoral <span class="pct num">31%</span></a>
+        <a href="#" role="tab">Standar Data dan Metadata <span class="pct num">0%</span></a>
+        <a href="#" role="tab">Meninjau Data Berkala <span class="pct num">0%</span></a>
+      </div>
+
+      <ol class="chapters">
+        <li class="chapter">
+          <div class="ch-row">
+            <span class="ch-ico"><img src="../assets/fluent/memo_3d.png" alt=""></span>
+            <div><small>Bab 1</small><b>Merencanakan data</b></div>
+            <span class="pill done"><img src="../assets/fluent/check_mark_button_3d.png" alt=""><span class="num">4/4</span></span>
+          </div>
+        </li>
+        <li class="chapter is-open">
+          <div class="ch-row">
+            <span class="ch-ico"><img src="../assets/fluent/card_index_dividers_3d.png" alt=""></span>
+            <div><small>Bab 2</small><b>Mengumpulkan dari catatan administrasi</b></div>
+            <span class="pill now"><span class="num">1/4</span></span>
+          </div>
+          <ol class="sessions">
+            <li class="sess done">
+              <span class="node"><img src="../assets/fluent/check_mark_button_3d.png" alt="Selesai"></span>
+              <div><span class="sess-name">Rekap register kelahiran</span><span class="sess-sub">Selesai kemarin</span></div>
+              <span class="pill done">Selesai</span>
+            </li>
+            <li class="sess now" aria-current="step">
+              <span class="node num">2</span>
+              <div><span class="sess-name">Dua kantor, dua angka</span><span class="sess-sub">Langkah 3 dari 4 tersimpan</span></div>
+              <a class="btn primary" href="#sesi">Lanjutkan</a>
+            </li>
+            <li class="sess next">
+              <span class="node num">3</span>
+              <div><span class="sess-name">NIK yang tercatat dua kali</span><span class="sess-sub">Berikutnya</span></div>
+            </li>
+            <li class="sess next">
+              <span class="node num">4</span>
+              <div><span class="sess-name">Catat sumber dan tanggal tarik data</span><span class="sess-sub">Berikutnya</span></div>
+            </li>
+          </ol>
+        </li>
+        <li class="chapter is-locked">
+          <div class="ch-row">
+            <span class="ch-ico"><img src="../assets/fluent/magnifying_glass_tilted_left_3d.png" alt=""></span>
+            <div><small>Bab 3</small><b>Memeriksa data</b></div>
+            <span class="pill lock"><img src="../assets/fluent/locked_3d.png" alt=""><span class="num">0/4</span></span>
+          </div>
+        </li>
+        <li class="chapter is-locked">
+          <div class="ch-row">
+            <span class="ch-ico"><img src="../assets/fluent/bar_chart_3d.png" alt=""></span>
+            <div><small>Bab 4</small><b>Menyajikan dan meninjau data</b></div>
+            <span class="pill lock"><img src="../assets/fluent/locked_3d.png" alt=""><span class="num">0/4</span></span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <aside class="side">
+      <section class="card progress" aria-label="Progres pribadi">
+        <div class="ring" style="--p:31"><b class="num">31%</b></div>
+        <div>
+          <h3>Progres Anda</h3>
+          <p><span class="num">5</span> dari <span class="num">16</span> sesi selesai</p>
+          <div class="meta">Bab 1 sudah tuntas</div>
+        </div>
+      </section>
+
+      <section class="card opd" aria-label="Capaian OPD">
+        <div class="opd-head">
+          <img src="../assets/fluent/classical_building_3d.png" alt="">
+          <div><h3>Capaian OPD</h3><small>November 2026 · rata-rata sesi selesai</small></div>
+        </div>
+        <div class="mine">
+          <img src="../assets/fluent/sports_medal_3d.png" alt="">
+          <div><b>Dinas Kesehatan tuntas Bab 1 bersama</b><span><span class="num">7</span> dari <span class="num">9</span> pengelola data aktif bulan ini</span></div>
+        </div>
+        <ol class="bars">
+          <li class="bar"><span>Disdukcapil</span><span class="val num">58%</span><span class="track"><span class="fill" style="width:58%"></span></span></li>
+          <li class="bar is-mine"><span>Dinas Kesehatan</span><span class="val num">42%</span><span class="track"><span class="fill" style="width:42%"></span></span></li>
+          <li class="bar"><span>DP2KBP3A</span><span class="val num">37%</span><span class="track"><span class="fill" style="width:37%"></span></span></li>
+          <li class="bar"><span>Dinas Pertanian</span><span class="val num">25%</span><span class="track"><span class="fill" style="width:25%"></span></span></li>
+          <li class="bar"><span>Dinas Pendidikan</span><span class="val num">19%</span><span class="track"><span class="fill" style="width:19%"></span></span></li>
+        </ol>
+        <p class="opd-note">Dihitung per OPD, bukan per orang.</p>
+      </section>
+    </aside>
+  </main>
+</section>
+
+<!-- =============== SCREEN 2: WORK-CASE SESSION (FR-03) =============== -->
+<section class="screen" id="sesi" aria-label="Layar 2: Sesi kasus kerja">
+  <header class="sbar wrap">
+    <a class="btn ghost" href="#">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5m4-5-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Keluar
+    </a>
+    <div class="sbar-title"><small>Bab 2 · Sesi 2 dari 4</small><b>Dua kantor, dua angka</b></div>
+    <div class="seg" aria-label="Sesi 2 dari 4">
+      <i class="done"></i><i class="now"></i><i></i><i></i>
+    </div>
+  </header>
+
+  <main class="sgrid wrap">
+    <article class="card case">
+      <span class="case-tag"><img src="../assets/fluent/clipboard_3d.png" alt="">Kasus kerja</span>
+      <h2>Kepala dinas minta satu angka kelahiran 2025 di Kecamatan Sangir.</h2>
+      <p>Dua catatan memberi angka yang berbeda.</p>
+      <div class="sources">
+        <div class="src"><small>Dinas Kesehatan</small><b class="num">412</b><span>bayi lahir, dari register persalinan puskesmas</span></div>
+        <div class="src"><small>Disdukcapil</small><b class="num">389</b><span>akta kelahiran yang terbit</span></div>
+      </div>
+      <div class="diff"><span>Selisih</span><b class="num">23</b></div>
+    </article>
+
+    <section class="card steps" aria-label="Susunan langkah">
+      <div class="steps-head">
+        <h3>Susunan langkah Anda</h3>
+        <span class="score"><span class="num">2</span> dari <span class="num">4</span> di posisi tepat</span>
+      </div>
+      <ol class="order">
+        <li class="step ok">
+          <span class="no num">1</span>
+          <div><b>Cek definisi yang dipakai tiap kantor</b><p>Puskesmas mencatat bayi lahir, Disdukcapil mencatat akta terbit. Itu dua hal berbeda.</p><span class="why">Tepat di urutan 1</span></div>
+          <img class="mark" src="../assets/fluent/check_mark_button_3d.png" alt="Benar">
+        </li>
+        <li class="step swap is-selected">
+          <span class="no num">2</span>
+          <div><b>Cocokkan catatan berdasarkan NIK ibu</b><p>Langkahnya benar, tapi samakan periode dan wilayah dulu agar selisihnya tidak bercampur.</p><span class="why">Seharusnya urutan 3</span></div>
+          <img class="mark" src="../assets/fluent/light_bulb_3d.png" alt="Urutan tertukar">
+        </li>
+        <li class="step swap">
+          <span class="no num">3</span>
+          <div><b>Samakan periode dan wilayah</b><p>Akta bisa terbit tahun berikutnya, dan alamat ibu bisa beda dengan tempat lahir.</p><span class="why">Seharusnya urutan 2</span></div>
+          <img class="mark" src="../assets/fluent/light_bulb_3d.png" alt="Urutan tertukar">
+        </li>
+        <li class="step ok">
+          <span class="no num">4</span>
+          <div><b>Tulis sumber, definisi, dan selisih di metadata</b><p>Petugas berikutnya bisa melacak angka ini saat Anda pindah tugas.</p><span class="why">Tepat di urutan 4</span></div>
+          <img class="mark" src="../assets/fluent/check_mark_button_3d.png" alt="Benar">
+        </li>
+      </ol>
+      <h4 class="skip-title">Tidak Anda pilih</h4>
+      <ul class="skips">
+        <li class="skip"><b>Pakai angka yang lebih besar</b><p>Angka lebih besar belum tentu lebih benar.</p><span class="why"><img src="../assets/fluent/check_mark_button_3d.png" alt="">Tepat dilewati</span></li>
+        <li class="skip"><b>Ambil rata-rata kedua angka</b><p>Rata-rata <span class="num">400,5</span> tidak mewakili kejadian apa pun.</p><span class="why"><img src="../assets/fluent/check_mark_button_3d.png" alt="">Tepat dilewati</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <section class="coach wrap" aria-label="Umpan balik">
+    <div class="bust"><img src="../brand/canva-karakter/portrait-DAHb5IQU0sI/page-07.png" alt="Susi, maskot BPS Solok Selatan"></div>
+    <div>
+      <h3>Langkahnya sudah benar, urutannya tertukar.</h3>
+      <p>Samakan periode dan wilayah sebelum mencocokkan nama, supaya selisih <span class="num">23</span> bisa dijelaskan satu per satu.</p>
+    </div>
+    <div class="acts">
+      <a class="btn ghost" href="#">Susun ulang</a>
+      <a class="btn sun" href="#">Sesi berikutnya</a>
+    </div>
+  </section>
+</section>
+
+</body>
+</html>

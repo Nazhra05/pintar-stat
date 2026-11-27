@@ -33,4 +33,9 @@ Files live in `references/brand/` (logos, brand assets), `references/inspiration
 | REF-04 | `references/brand/canva-karakter/` | brand | Canva exports of the official characters (landscape, portrait) |
 | REF-05 | `references/inspiration/ref.jfif`, `ref2.jfif` to `ref5.jfif` | inspiration | Owner's references; what to take is read by `designer` at the gate |
 | REF-06 | `references/inspiration/Splash CRM Gamification.jfif` | inspiration | Owner's reference for gamification layout |
-| REF-07 | `references/inspiration/banner.jpeg` | inspiration | Owner's reference image |
+| REF-07 | `references/inspiration/banner.jpeg` | inspiration | Owner's reference image; bright and cheerful, overrides the cold side of the neutral-ratio rule |
+| REF-08 | `references/inspiration/Referensi Warna dan Gaya.png` | inspiration | Owner-ordered colour and style reference (sky-blue to warm-dawn gradient, white rounded cards, sunny yellow and orange, deep blue ink, bubbly display type); followed by `option-1` |
+| REF-09 | `references/assets/fluent/` (18 PNG) and `references/assets/SOURCES.md` | asset | Microsoft Fluent Emoji 3D icons, MIT; source URL and license per file in `SOURCES.md` |
+| REF-10 | `references/mockups/option-1.html`, `option-1-desktop.png`, `option-1-mobile.png` | mockup | "Langit Pagi": top nav, hero with mascot, path card plus side rail; Baloo 2 + Nunito; follows REF-08. Status: awaiting owner pick |
+| REF-11 | `references/mockups/option-2.html`, `option-2-desktop.png`, `option-2-mobile.png` | mockup | "Meja Kerja Siang": yellow sidebar shell, chapters as a 4-column data-cycle board, case as a comparison table; Plus Jakarta Sans. Status: awaiting owner pick |
+| REF-12 | `references/mockups/option-3.html`, `option-3-desktop.png`, `option-3-mobile.png` | mockup | "Tiga Warna Maskot": header tabs, colour-coded chapter stepper (mascot blue, orange, green, hat red), full-width case band, 3-column step cards; Lexend + Noto Sans. Status: awaiting owner pick |
