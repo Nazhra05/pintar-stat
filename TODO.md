@@ -14,7 +14,7 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | U-03 Beranda for a new learner (option C) | Claude | D-19 order, step 1 |
+| - | (empty) Waiting for the owner: review of Beranda (U-03) and of the cerita 1 script (P-05) | - | D-19: owner judges each piece before the next |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -31,11 +31,12 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | B-01 | Replace the old schema with a minimal `opds` + `users` schema (no role, no password, no login; D-17), remove the Concept Lab tables and code that depend on them (owner approved 2026-11-27), fresh migration, idempotent seed of 1 OPD "Dinas Kominfo Solok Selatan" and 1 dev user "Pandu" with zero progress | Claude | Done | - | `npm test`, `npm run type-check`, `npm run lint`, `npm run build` exit 0; `db:migrate` and `db:seed` run twice on the local DB leave exactly 1 OPD and 1 user |
 | B-02 | Beranda reads the dev account from the database (no session, no login; local development only) and the greeting shows its name | Claude | Done | - | Verify suite exit 0; greeting checked in a browser at `1440x900` and `390x844` |
 | B-03 | Rename the dev account from "Pandu" to "Rahmi" (name and email) in the seed and its tests; the local DB keeps exactly 1 user (D-19) | Claude | Done | - | Verify suite exit 0; `db:seed` twice leaves 1 user named Rahmi |
-| U-03 | Beranda for a new learner, option C (D-19): Pandu speaks the hook of cerita 1 with answer buttons, short Course 0 map (7 cerita, 6 bekal, first node "Mulai di sini"), Course 1 locked icon; no ranking yet, no mascot image (art route open) | Claude | In progress | - | Verify suite exit 0; checked in a browser at `1440x900` and `390x844`; owner judges |
+| U-03 | Beranda for a new learner, option C (D-19): Pandu speaks the hook of cerita 1 with answer buttons, short Course 0 map (7 cerita, 6 bekal, first node "Mulai di sini"), Course 1 locked icon; no ranking yet, no mascot image (art route open) | Claude | Done | - | Verify suite exit 0; checked in a browser at `1440x900` and `390x844`; owner judges |
 | P-05 | Script of Course 0 cerita 1 "Satu angka, dua versi" (Situasi, Coba, Kenapa, Bawa ke kerja) and its bekal "Data dan Statistik" as a document in `docs/content/` for owner review; draft in `docs/content/course-0/cerita-1.md` (4 open points in its section 7) | Claude | Waiting decision | - | Owner agrees the script |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Waiting decision | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
+- **Beranda review notes (U-03):** the white 24px "Perjalananmu" heading is weak on the light sky on mobile (allowed by `DESIGN.md` 3.6 item 3, but low contrast); the lock icon renders at 40px, not one of the 24/32/48/64 sizes of `DESIGN.md` 4.3; the left column on desktop is empty below the Pandu card; the answer links lead to a 404 until the cerita 1 route exists. Owner judges.
 - **E2E cannot run on the main checkout while `next dev` runs there:** 2026-11-27 Playwright `webServer` failed with "Another next dev server is already running" (PID 8000, port 3000). Next 16 allows one dev server per project folder. Worktree E2E is unaffected. Impact: post-merge E2E on `main` needs the owner's dev server stopped.
 - **`DESIGN.md` behind D-17 and D-19:** 4.1 and 4.2 still say no mascot on home, and the nav list (Belajar, Capaian OPD, Bantuan) predates the five menus of D-17. Update at the next design ticket.
 - **Mascot art route (D-19):** the Canva exports are references only. Decide how app art for mascots and courses is produced before any session needs images. Owner decision.
@@ -47,12 +48,14 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 - **B-01 review notes (minor):** `src/infrastructure/db/seed-data.ts:29` returns a hardcoded `{ opds: 1, users: 1 }` instead of counting; `db.integration.test.ts:42` FK test uses `.rejects.toThrow()` without checking the FK error code 23503. Fix when the seed or test is next touched.
 - **Concept Lab back end without UI after F-01:** removed in B-01 (`a3bf9f1`); keep this line only as history until the next board cleanup. F-01 removes the old `/lab` route and dashboard (owner approved 2026-11-27); `src/app/api/concept-labs/progress/route.ts`, `src/domain/` concept-lab and mascot manifest code, the schema, and `src/infrastructure/db/concept-lab-repository.integration.test.ts` stay without a UI caller. Decide with W-02 when saved progress (FR-05, sign-in) is designed.
 - **Rebuild the application code** (D-05): `src/`, `public/`, and `e2e/` come from the rejected sessions; replace them through tickets after P-01 and the 3-mockup gate. Each removal is checked with the three YAGNI questions (W-02).
-- **E2E timeout:** 2026-11-27 `npm run test:e2e` gave 13 passed, 1 failed: `[desktop-edge] e2e/foundation.spec.ts:182` timed out after 30000 ms on the first `page.goto("/")`. Not rerun; may be a cold dev-server compile. Impact: the E2E suite is not a reliable gate yet.
+- **E2E timeout:** seen again twice on 2026-11-27 in U-03 (first test of the run, `page.goto` 30 s, machine busy; rerun 14 passed in 54 s). Earlier: `npm run test:e2e` gave 13 passed, 1 failed: `[desktop-edge] e2e/foundation.spec.ts:182` timed out after 30000 ms on the first `page.goto("/")`. Not rerun; may be a cold dev-server compile. Impact: the E2E suite is not a reliable gate yet.
 - **Existing tests not proven genuine** (W-01): 57 Vitest tests and 14 E2E tests exist; none were audited by mutation at setup. Mostly superseded by the rebuild.
 - **Leftover folders in `_wt/`:** four empty folders from old worktrees (`P-02b-app`, `R-01-app`, `R-03-app`, `R-05-app`) remain, holding only `.next/node_modules/pg-*` link entries and no files; removal was blocked at setup. Harmless for `tools/wt.sh` (different IDs), but clutter.
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-11-27 · U-03 · Beranda for a new learner (option C): Pandu speaks the hook of cerita 1 with answer links, Course 0 map of 7 cerita, Course 1 locked; checked in Edge at both viewports · `c97c866`
+- 2026-11-27 · P-05 (draft) · script of cerita 1 and its bekal written for owner review · `542b4c4`
 - 2026-11-27 · B-03 · dev account renamed from Pandu to Rahmi (Pandu is the mascot); local DB holds 1 user · `e5e246c`
 - 2026-11-27 · A-01 · one 10 s clip per character (Susi, Tani, Pandu) exported from Canva; both character designs reviewed in `references/brand/canva-karakter/README.md`; sources recorded · this commit
 - 2026-11-27 · B-02 · `/` renders at request time and greets the dev account from the database ("Halo, Pandu!" with the OPD name); checked in Edge at both viewports · `fa64151`
