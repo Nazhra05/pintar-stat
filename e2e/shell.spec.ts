@@ -6,9 +6,12 @@ test("home shows the layout shell", async ({ page }) => {
 
   const heading = page.getByRole("heading", {
     level: 1,
-    name: "Selamat datang di PINTAR-STAT",
+    name: "Halo, Pandu!",
   });
   await expect(heading).toBeVisible();
+  await expect(
+    page.getByText("Dinas Komunikasi dan Informatika Kabupaten Solok Selatan"),
+  ).toBeVisible();
 
   await expect(
     page.getByRole("img", { name: "Badan Pusat Statistik" }),
