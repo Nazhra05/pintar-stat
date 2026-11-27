@@ -133,7 +133,7 @@ Each rule was added after a concrete failure in real use. The evidence is kept s
 ### D-18 Compact by context size, not per ticket pair (Decided, 2026-11-27; amends W-06 for this project)
 - **Reason:** the owner saw a `/compact` request after B-01 and B-02 at 9% context and judged it needless.
 - **Decision:** the router asks for `/compact` only at 50% context or more (or a usage limit), not after every ticket pair. Ticket boundaries stay compact-ready (docs committed, files current).
-- **Consequence:** the "per ticket pair" compact line in `.claude/agents/router.md` steps 9 and 10 and `WORKFLOW.md` "Context and tokens" is superseded by this entry until those files are aligned.
+- **Consequence:** `.claude/agents/router.md` steps 9 and 10 and `WORKFLOW.md` ("Queue, merge, and push", "Context and tokens") aligned the same day. With the owner's approval the router profile also got ten read and export Canva MCP tools (search, list, read, assets, export, shortlink, help), because its `tools:` list had blocked all MCP tools and A-01 could not run; creating, editing, or generating Canva designs stays outside the router.
 
 ## C. Waiting for the owner
 - **Sign-in method** without an LMS (`PRD.md` section 7, question 1).
