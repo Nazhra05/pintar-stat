@@ -1,4 +1,6 @@
 import { connection } from "next/server";
+import { Journey } from "@/components/home/journey";
+import { PanduCard } from "@/components/home/pandu-card";
 import { Hero } from "@/components/shell/hero";
 import { TopBar } from "@/components/shell/top-bar";
 import { getDevAccount } from "@/infrastructure/db/dev-account";
@@ -15,6 +17,10 @@ export default async function HomePage() {
       <TopBar />
       <main>
         <Hero fullName={account.fullName} opdName={account.opdName} />
+        <div className="home-grid wrap">
+          <PanduCard />
+          <Journey />
+        </div>
       </main>
     </div>
   );

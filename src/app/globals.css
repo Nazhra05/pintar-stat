@@ -263,3 +263,213 @@ body {
     margin: var(--s-4) 0 var(--s-5);
   }
 }
+
+/* Beranda (DESIGN.md 3.5, 4.1, 4.2, 4.4) */
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 384px;
+  gap: var(--s-5);
+  align-items: start;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow);
+  padding: var(--s-5);
+}
+
+.pandu-card {
+  box-shadow: var(--shadow-lift);
+}
+
+.pandu-text {
+  margin: var(--s-4) 0 var(--s-5);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card-title {
+  margin: var(--s-1) 0 0;
+  font-family: var(--font-baloo), "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.meta {
+  margin: var(--s-1) 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  margin: 0;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-pill);
+  background: var(--card-soft);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.pill-current {
+  background: var(--yellow);
+}
+
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 var(--s-5);
+  border-radius: var(--r-pill);
+  font-weight: 800;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+  box-shadow:
+    0 4px 0 var(--blue-deep),
+    0 10px 20px rgba(30, 94, 207, 0.25);
+}
+
+.btn-ghost {
+  background: #fff;
+  color: var(--blue-deep);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.journey {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+/* Heading is 24px, so it may sit on the sky (DESIGN.md 3.6 item 3) */
+.journey-title {
+  margin: 0;
+  font-family: var(--font-baloo), "Nunito", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(22, 64, 154, 0.35);
+}
+
+.path {
+  position: relative;
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path::before {
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 24px;
+  bottom: 24px;
+  border-left: 3px dashed rgba(30, 94, 207, 0.28);
+}
+
+.node {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+}
+
+.node-num {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--card-soft);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+  font-weight: 800;
+  color: var(--ink-3);
+}
+
+.node-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.node.is-current .node-num {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 0 0 6px rgba(30, 94, 207, 0.18);
+}
+
+.node.is-current .node-title {
+  color: var(--ink);
+}
+
+.card.locked {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-4);
+  background: var(--card-soft);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+}
+
+.lock-icon {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+@media (max-width: 760px) {
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+
+  .card {
+    padding: var(--s-4);
+  }
+
+  .pandu-text {
+    font-size: 18px;
+  }
+
+  .node {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+  }
+
+  .node-num {
+    width: 40px;
+    height: 40px;
+  }
+
+  .path::before {
+    left: 19px;
+  }
+}
