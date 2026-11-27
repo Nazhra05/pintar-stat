@@ -14,9 +14,8 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | B-04 Development data for Beranda | Claude | Beranda's path and OPD card need data; provisional data agreed (D-23); dispatch `scoper` first |
-| 2 | U-06 Sidebar shell and mobile bottom bar (Beranda part 1) | Claude | After B-04 (profile shows the title); split from the old U-06 so each part fits one worker (W-07) |
-| 3 | U-08 Beranda content: greeting, Langkah path card, OPD card (Beranda part 2) | Claude | After U-06 (same files: `page.tsx`, `globals.css`) |
+| 1 | U-06 Sidebar shell and mobile bottom bar (Beranda part 1) | Claude | After B-04 (profile shows the title); split from the old U-06 so each part fits one worker (W-07) |
+| 2 | U-08 Beranda content: greeting, Langkah path card, OPD card (Beranda part 2) | Claude | After U-06 (same files: `page.tsx`, `globals.css`) |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -37,15 +36,16 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | P-05 | Script of Course 0 cerita 1 "Satu angka, dua versi" (Situasi, Coba, Kenapa, Bawa ke kerja) and its bekal "Data dan Statistik" as a document in `docs/content/` for owner review; draft in `docs/content/course-0/cerita-1.md`; parked until the course discussion (D-21) | Claude | Waiting decision | - | Owner agrees the script |
 | U-04 | Beranda on the agreed wireframe and the Laws of UX (D-20): (a) `designer` adds the UX checklist to `DESIGN.md` and builds a Beranda mockup for a new learner at both viewports; (b) owner sees it; (c) worker replaces the U-03 Beranda to match it; step (a) done, (b) and (c) dropped by D-21 | Claude | Dropped | - | Mockup screenshots viewed by the owner; then verify suite exit 0 and `/` matches the mockup at `1440x900` and `390x844` |
 | U-05 | `designer` folds the D-22 pending note into `DESIGN.md` (sidebar shell replacing the top bar in 4.1, no mascot on Beranda, components: title badge, horizontal Langkah path, OPD card, Kelas-finished moment, mobile bottom navigation); text only, no mockups (D-21); widened 2026-11-27 to own SVG icons (navigation, Langkah nodes, OPD emblem, title badge frame and 9 emblems) | Claude | Done | - | `DESIGN.md` sections 4.1 and 4.2 match D-22 and the pending note is removed |
-| B-04 | Development data for Beranda: provisional introduction Kelas with its Langkah and dummy OPDs with a monthly rank, seeded for local development only (D-23) | Claude | In progress | - | `db:seed` twice gives the same data; verify suite exit 0 |
+| B-04 | Development data for Beranda: provisional introduction Kelas with its Langkah and dummy OPDs with a monthly rank, seeded for local development only (D-23) | Claude | Done | - | `db:seed` twice gives the same data; verify suite exit 0 |
 | U-07 | `designer` applies D-24: remove the large title badge beside the greeting and the seal frame everywhere (`DESIGN.md` 4.5 greeting, title badge, celebration moment; `references/assets/icons/preview.html` and its two screenshots); delete `title-frame.svg` (W-02); emblems shown without a frame; no mockups | Claude | Done | - | `DESIGN.md` and the preview show no seal frame and no large badge beside the greeting; viewed in Edge at both viewports |
-| U-06 | Sidebar shell and mobile bottom bar per `DESIGN.md` 4.1 and 4.5 (FR-09): replaces the top bar; profile with name and title pill (`tickets/U-06.md`) | Claude | Blocked | B-04 | Verify suite exit 0; checked in a browser at `1440x900` and `390x844` |
+| U-06 | Sidebar shell and mobile bottom bar per `DESIGN.md` 4.1 and 4.5 (FR-09): replaces the top bar; profile with name and title pill (`tickets/U-06.md`) | Claude | In progress | - | Verify suite exit 0; checked in a browser at `1440x900` and `390x844` |
 | U-08 | Beranda content per `PRD.md` FR-10, FR-11 and `DESIGN.md` 4.5: greeting, Langkah path card, OPD card; replaces the U-03 Beranda and removes what becomes dead (W-02) (`tickets/U-08.md`) | Claude | Blocked | U-06 | Verify suite exit 0; checked in a browser at `1440x900` and `390x844` for each dev state; owner judges on localhost |
 | P-07 | Agree the build order of the `PRD.md` v5.1 features with the owner | Owner | Waiting decision | - | Execution order in this file lists the first build tickets |
 | P-06 | Discuss Beranda content with the owner, one question at a time, derived from `PRD.md` v5 | Owner | Done | - | Beranda requirement agreed and written into `PRD.md` |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Done | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
+- **Vitest runs integration files in parallel against one DB** (B-04 worker, 2026-11-27): the new DB tests sit in one file to avoid races, but two integration files can still race on shared rows. Consider `fileParallelism: false` for integration tests when a race shows up.
 - **Router decisions for Beranda, provisional (2026-11-27):** routes `/belajar`, `/pustaka`, `/peringkat`, `/saya` (404 until built) and the path link `/belajar/kelas-<n>#langkah-<n>`; greeting "back after a while" after 7 days and "Selamat pagi/siang/sore/malam" by the hour in `Asia/Jakarta`; first word of the full name. Owner may change any of them (wording is content).
 - **Beranda parts with no data yet:** the pending-approval OPD card (FR-06 has no approval data) and the Kelas-finished celebration (needs a record of the celebrated title; Langkah completion happens on the Kelas page, not built). Build with FR-06 and the Kelas page.
 - **Dead code needing the owner (W-02):** `src/domain/dashboard/` and `src/domain/mascot/` have no caller (only their own tests); `public/mascots/` (17 PNGs) is used only by the mascot manifest. Deleting tests and bulk deletes need the owner (`WORKFLOW.md`). Ask after U-08.
@@ -61,7 +61,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 - **Unused Tailwind colour mappings:** `src/app/globals.css` `@theme inline` maps 24 `--color-*` tokens and `--font-display`/`--font-body` that nothing uses yet (F-01 reviewer). Drop or start using them in F-02 (W-02).
 - **Wordmark 20px white on the sky (mobile):** `DESIGN.md` 4.1 locks it, but 3.6 item 3 says text under 24px never sits on the sky. Design tension to settle in a later visual tweak.
 - **Dead domain code after F-01 and B-01:** `src/domain/dashboard/` (view model of the removed dashboard, imports only curriculum) and `src/domain/mascot/mascot-manifest.ts` (reads `public/mascots`) have no UI caller (B-01 scoper, 2026-11-27). Check with W-02 when Beranda is built.
-- **Stale test counts in `CLAUDE.md`:** "Commands" still says 8 files, 57 tests; after B-01 and B-02 `npm test` gives 6 files, 29 tests and E2E 4 passed (2026-11-27). `CLAUDE.md` says status numbers belong in command output, so drop or refresh them.
+- **Stale test counts in `CLAUDE.md`:** "Commands" still says 8 files, 57 tests; after B-04 `npm test` gives 7 files, 39 tests (2026-11-27). `CLAUDE.md` says status numbers belong in command output, so drop or refresh them.
 - **B-01 review notes (minor):** `src/infrastructure/db/seed-data.ts:29` returns a hardcoded `{ opds: 1, users: 1 }` instead of counting; `db.integration.test.ts:42` FK test uses `.rejects.toThrow()` without checking the FK error code 23503. Fix when the seed or test is next touched.
 - **Concept Lab back end without UI after F-01:** removed in B-01 (`a3bf9f1`); keep this line only as history until the next board cleanup. F-01 removes the old `/lab` route and dashboard (owner approved 2026-11-27); `src/app/api/concept-labs/progress/route.ts`, `src/domain/` concept-lab and mascot manifest code, the schema, and `src/infrastructure/db/concept-lab-repository.integration.test.ts` stay without a UI caller. Decide with W-02 when saved progress (FR-05, sign-in) is designed.
 - **Rebuild the application code** (D-05): `src/`, `public/`, and `e2e/` come from the rejected sessions; replace them through tickets after P-01 and the 3-mockup gate. Each removal is checked with the three YAGNI questions (W-02).
@@ -71,6 +71,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-11-27 · B-04 · tables `courses`, `course_steps`, `step_completions`; seed of Kelas 0 with 7 Langkah, 10 OPDs, 12 dummy agents; dev states `new`, `step-3`, `returning`, `course-done` via `npm run db:seed -- <state>`; queries for the learner path and the OPD rank this month (placeholder formula); mutation-audited · `f120574`
 - 2026-11-27 · U-07 · seal frame removed everywhere and no large badge beside the greeting (D-24); `title-frame.svg` deleted; preview checked by the router in both screenshots · this commit
 - 2026-11-27 · U-05 · Beranda design system: 22 own SVG icons (navigation, Langkah, OPD emblem, title seal and 9 emblems), `DESIGN.md` 4.1 sidebar shell and 4.5 components; checked in Edge at both viewports · this commit
 - 2026-11-27 · P-06 · Beranda agreed one question at a time (D-22); 9 Kelas with 9 titles; screen terms Kelas and Langkah; `PRD.md` v5.1 · this commit
