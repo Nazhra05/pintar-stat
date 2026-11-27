@@ -1,7 +1,7 @@
 # HANDOFF: state of the last session
 
 Start here when opening a new session. Open Claude Code from the project root `C:\Z_Hamdan\BPS\Pintar-Stat` so `CLAUDE.md`, the agents, and the project skills load.
-Updated: 2026-11-27 (U-01 and F-01 done; F-02 next).
+Updated: 2026-11-27 (end of session: U-01, F-01, P-04, U-02 done; A-01 next in a new session).
 
 ## Current state (checked by command, 2026-11-27)
 - Setup committed (`db4c251`); P-01 discussion docs committed (`2bbc81b`). No remote. `.codex/` is untracked and not ours.
@@ -15,7 +15,10 @@ Updated: 2026-11-27 (U-01 and F-01 done; F-02 next).
 - Agent Vault (`C:\Z_Hamdan\Agent Vault`) filled and its protocol set (D-15). The router updates it at the end of each ticket pair or session.
 
 ## Next step (start here)
-D-17 replaced the plan: no F-02 or F-03. (1) P-04: discuss Course 0 in depth with the owner (`docs/research/app-architecture-draft.md` sections 6 and 7: session list, mascot roles). (2) U-02: low-fidelity wireframes of Beranda, Belajar, Pustaka, Peringkat. Then icons and course illustrations through Canva (the owner bought Canva; check that the Canva MCP tools are loaded), a mascot animation approach, and UI tickets. Progress step by step; the owner does not want rushing. Every worker brief must say: stop any dev server you start before reporting.
+Architecture and Course 0 are agreed (D-17, `docs/research/app-architecture-draft.md`); wireframes of six screens are in `references/wireframes/` (owner: good enough). Work one piece at a time; the owner judges each result before the next.
+1. A-01: check that the Canva MCP tools are loaded; fetch the three character videos (Pandu, Susi, Tani) and review the two character designs in the owner's Canva projects; save under `references/brand/canva-karakter/`, record sources.
+2. Then, one at a time: course illustrations (Course 0, Course 1) made in Canva on one visual concept; the Beranda mascot approach (state-aware greeting; never a static PNG shaken with CSS, never new generated poses); build Beranda in Next.js from `references/wireframes/beranda.html` on the locked `DESIGN.md`.
+Every worker brief must say: stop any dev server you start before reporting.
 
 Still open for the owner: sign-in method; certificates or JP (blocks FR-01 and saved progress, not F-01 to F-03).
 

@@ -14,7 +14,7 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | U-02 Low-fidelity wireframes: Beranda, Belajar, Pustaka, Peringkat | Claude | D-17 architecture agreed; structure before visuals |
+| 1 | A-01 Fetch the Canva character videos and designs (new session) | Claude | Owner opens a new session so the Canva MCP tools load; needed for Beranda mascot and course art |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -26,11 +26,11 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | F-02 | (Replaced by D-17) GSBPM journey map as home content | Claude | Dropped | - | - |
 | F-03 | (Replaced by D-17) Story session 1 on the old first journey | Claude | Dropped | - | - |
 | P-04 | Course 0 "Kenapa Data Perlu Diurus" in depth: session list, roles of the official mascots, size (`docs/research/app-architecture-draft.md` sections 6 and 7) | Owner | Done | - | Owner agrees section 6 and answers section 7 |
-| U-02 | `designer` builds low-fidelity wireframes (grey boxes, no visual style) of Beranda, Belajar (course chain, Course 0 path with cerita and bekal nodes, Course 1 locked icon), Pustaka, Peringkat (OPD and Individu tabs, dummy data) at 1440x900 and 390x844 into `references/wireframes/` | Claude | Waiting decision | - | HTML files and screenshots exist and are viewed in a browser; owner reviews |
+| U-02 | `designer` builds low-fidelity wireframes (grey boxes, no visual style) of Beranda, Belajar (course chain, Course 0 path with cerita and bekal nodes, Course 1 locked icon), Pustaka, Peringkat (OPD and Individu tabs, dummy data) at 1440x900 and 390x844 into `references/wireframes/` | Claude | Done | - | HTML files and screenshots exist and are viewed in a browser; owner reviews |
+| A-01 | In the owner's Canva projects, fetch the three character videos (Pandu, Susi, Tani) and review the two character designs; save under `references/brand/canva-karakter/` and record sources in `references/assets/SOURCES.md` | Claude | Ready | - | Files exist and are viewed; sources recorded |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Waiting decision | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
-- **Canva character videos:** the owner's Canva projects hold one video per character (Pandu, Susi, Tani) besides the two designs already exported to `references/brand/canva-karakter/`. The Canva MCP is connected but its tools load only in a new session; fetch them there, or the owner exports them by hand. Needed for the Beranda mascot (D-17).
 - **Favicon colour:** `src/app/icon.svg` still fills with the old `#0093DD`; outside F-01 Allow. Small hygiene ticket.
 - **Unused Tailwind colour mappings:** `src/app/globals.css` `@theme inline` maps 24 `--color-*` tokens and `--font-display`/`--font-body` that nothing uses yet (F-01 reviewer). Drop or start using them in F-02 (W-02).
 - **Wordmark 20px white on the sky (mobile):** `DESIGN.md` 4.1 locks it, but 3.6 item 3 says text under 24px never sits on the sky. Design tension to settle in a later visual tweak.
@@ -42,6 +42,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-11-27 · U-02 · wireframes of six screens; owner: good enough · `8571b4c`
 - 2026-11-27 · P-04 · Course 0 session list and mascot roles agreed (Pandu colleague and guide, Susi head of division, Tani health centre officer) · this commit
 - 2026-11-27 · P-04 (part) · app architecture agreed: menus, course chain, Course 0 first (D-17); F-02 and F-03 dropped · this commit
 - 2026-11-27 · F-01 · UI foundation rebuilt from the locked design (tokens, Baloo 2 + Nunito, sky backdrop, top bar, greeting); old dashboard and Concept Lab UI removed; date chip and hero mascot dropped after owner review (D-16) · `93b3b9b`
