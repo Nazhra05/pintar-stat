@@ -17,7 +17,7 @@ Updated: 2026-11-27, router session (U-07, B-04, U-06 done and merged; U-08 Bera
 
 ## Next step (start here)
 Owner order 2026-11-27: "Lanjutkan pekerjaan dan selesaikan tampilan beranda". Execution order in `TODO.md`: U-08 only.
-1. **U-08 (Beranda content, `tickets/U-08.md`) is In progress** in `_wt/U-08-app` (branch `t/U-08`). If the worker report is missing: run `tools/wt.sh check app U-08`; if green, dispatch `reviewer` (sonnet), one fix round, then `tools/wt.sh land app U-08 "<msg>"`. If the worktree is half-done, diagnose and write a fix brief (no blind retry).
+1. **U-08 (Beranda content, `tickets/U-08.md`) is in Review** in `_wt/U-08-app` (branch `t/U-08`, uncommitted): worker done, guard OK, verify green (59 unit, 12 E2E), router viewed 3 screenshots. Paused at 90% 5-hour usage (reset 23:30 WIB). Next: dispatch `reviewer` (sonnet) with the checks listed in the ticket's Router result, one fix round (retake screenshots after the `.kicker` rename, red proof for the greeting E2E assertion), then `tools/wt.sh land app U-08 "<msg>"`.
 2. Post-merge E2E on `main` cannot start while the owner's `next dev` runs in the main checkout (Inbox); E2E passes in worktrees.
 3. After U-08: report to the owner and ask, one question at a time: (a) the provisional router decisions in the Inbox (routes, greeting threshold 7 days, time-of-day greeting); (b) deleting dead code with its tests (`src/domain/dashboard/`, `src/domain/mascot/`, `public/mascots/`); (c) the U-05 and U-07 open points.
 - Done this session: U-07 (`c0e4c05`), B-04 (`f120574`: tables `courses`, `course_steps`, `step_completions`; dev states `npm run db:seed -- new|step-3|returning|course-done`), U-06 (`12a97ec`: sidebar shell and bottom bar).

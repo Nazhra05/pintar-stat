@@ -44,6 +44,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Done | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
+- **U-08 content for the owner:** at state `course-done` the greeting and the path card head both say "Kelas berikutnya sedang disiapkan." (same sentence twice, from `DESIGN.md` 4.5); the card's second line "Kami kabari kamu begitu Kelas baru dibuka." and the node alt texts were written by the worker. Owner picks the wording.
 - **Title emblem by name (U-06):** `title-pill.tsx` maps the 9 FR-11 title names to their emblem files and throws on an unknown title, because `buildLearnerPath` returns the title text, not the finished Kelas position. Switch to the position when the learner path next changes.
 - **Sticky sidebar ends with the frame (U-06):** on a page only slightly taller than the viewport the sidebar scrolls up by the `.screen` bottom padding at the very end (measured -40px at the maximum scroll on the U-03 content). Recheck after U-08.
 - **Vitest runs integration files in parallel against one DB** (B-04 worker, 2026-11-27): the new DB tests sit in one file to avoid races, but two integration files can still race on shared rows. Consider `fileParallelism: false` for integration tests when a race shows up.
