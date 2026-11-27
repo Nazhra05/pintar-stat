@@ -1,7 +1,7 @@
 # HANDOFF: state of the last session
 
 Start here when opening a new session. Open Claude Code from the project root `C:\Z_Hamdan\BPS\Pintar-Stat` so `CLAUDE.md`, the agents, and the project skills load.
-Updated: 2026-11-27, end of session (D-21 framework, D-22 Beranda, D-23 build Beranda first; U-05 Beranda design system done and committed; next B-04).
+Updated: 2026-11-27, router session (U-07, B-04, U-06 done and merged; U-08 Beranda content in progress in `_wt/U-08-app`).
 
 ## Current state (checked by command, 2026-11-27)
 - **Single reference: `PRD.md` v5.1** (D-21, D-22). Earlier drafts carry an "Archived" banner and are history only: `docs/PRD-v3.0-draft.md`, `docs/research/app-skeleton-draft.md`, `docs/research/app-architecture-draft.md`. Open points are in `PRD.md` section 7 and `DECISIONS.md` section C.
@@ -16,13 +16,12 @@ Updated: 2026-11-27, end of session (D-21 framework, D-22 Beranda, D-23 build Be
 - No remote. `.codex/` is untracked and not ours. Agent Vault (`C:\Z_Hamdan\Agent Vault`, D-15) has `design/laws-of-ux.md` and the project card with D-19 to D-21.
 
 ## Next step (start here)
-Owner direction (D-23): build Beranda first; every icon, element, and component on it is the app's own design (not cheap, no third-party packs, no screen mockups). Execution order in `TODO.md`: U-05, B-04, U-06.
-1. **U-05 is done** (own icons and `DESIGN.md` 4.1 and 4.5, checked by the router in Edge). Its open points are in the `TODO.md` Inbox; ask the owner when U-06 is reviewed.
-   **Owner note on U-05 (D-24), do first as U-07 with `designer`:** no large title badge beside the greeting (the small title pill is enough) and no seal frame around title emblems anywhere; delete `title-frame.svg`, update `DESIGN.md` 4.5 and `preview.html` plus its screenshots. U-07 can run beside B-04.
-2. **B-04 (development data, `tickets/B-04.md`):** provisional data is agreed (D-23). Dispatch `scoper` with the ticket's four questions, fill Allow, Verify, and Test depth, then the worker. Uses the local DB (shared resource).
-3. **U-06 (build Beranda):** after B-04 and U-07. Write the ticket from `PRD.md` FR-09, FR-10, FR-11 and `DESIGN.md` 4.1 and 4.5 (icons in `references/assets/icons/`, copied unaltered into `public/` as needed); base the layout on D-22, never invent structure in the brief (D-20). It replaces the U-03 Beranda and removes what becomes dead (W-02). Check in a browser at both viewports; the owner judges on localhost.
-- E2E on `main` cannot start while the owner's `next dev` runs in the main checkout (one dev server per folder in Next 16); run E2E in worktrees. Every worker brief must say: stop any dev server you start before reporting. Compact only at 50% context (D-18).
-- Discussion style the owner asked for: one question at a time, recommendation included; screen words Kelas and Langkah; no time estimates.
+Owner order 2026-11-27: "Lanjutkan pekerjaan dan selesaikan tampilan beranda". Execution order in `TODO.md`: U-08 only.
+1. **U-08 (Beranda content, `tickets/U-08.md`) is In progress** in `_wt/U-08-app` (branch `t/U-08`). If the worker report is missing: run `tools/wt.sh check app U-08`; if green, dispatch `reviewer` (sonnet), one fix round, then `tools/wt.sh land app U-08 "<msg>"`. If the worktree is half-done, diagnose and write a fix brief (no blind retry).
+2. Post-merge E2E on `main` cannot start while the owner's `next dev` runs in the main checkout (Inbox); E2E passes in worktrees.
+3. After U-08: report to the owner and ask, one question at a time: (a) the provisional router decisions in the Inbox (routes, greeting threshold 7 days, time-of-day greeting); (b) deleting dead code with its tests (`src/domain/dashboard/`, `src/domain/mascot/`, `public/mascots/`); (c) the U-05 and U-07 open points.
+- Done this session: U-07 (`c0e4c05`), B-04 (`f120574`: tables `courses`, `course_steps`, `step_completions`; dev states `npm run db:seed -- new|step-3|returning|course-done`), U-06 (`12a97ec`: sidebar shell and bottom bar).
+- Discussion style the owner asked for: one question at a time, recommendation included; screen words Kelas and Langkah; no time estimates. Compact only at 50% context (D-18).
 
 ## How to work
 - Ticket flow: `WORKFLOW.md`. Router: `claude --agent router --model opus --effort high` from the root in a terminal, or router mode in `.claude/settings.local.json` for the desktop app (`WORKFLOW.md`, "Starting a router session"). Discussion or doc sessions may run without the router.
