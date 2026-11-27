@@ -110,6 +110,11 @@ Each rule was added after a concrete failure in real use. The evidence is kept s
 - **Decision:** (1) GSBPM (8 phases) is the backbone of the learning path; module content is pulled in when a phase needs it. (2) The first journey "Kenalan dengan GSBPM" has 7 sessions: a messy case first, then the map and the name GSBPM, then one data set followed through the 8 phases in 4 sessions, then the user sorts their own tasks onto the map. (3) The story data is the number of births in one kecamatan, shared by all users; personalisation comes in session 7. (4) Phase names appear in plain words with the official term beside them. (5) Session 7 uses "Pilah ke peta", which extends FR-03. Source: `docs/research/app-skeleton-draft.md` revision 2; the owner answered "Ya" to its section 7.
 - **Consequence:** `PRD.md` (FR-03, FR-05), `TODO.md`, U-01 (signature element: the 8-phase map and phase icons).
 
+### D-14 No second mockup round; build in Next.js from option 1 and tweak as we go (Decided, 2026-11-27; amends W-10 for this project)
+- **Reason:** the owner judged the design direction clear enough (D-12, D-13) and wants one direction built in the real stack, then tweaked continuously.
+- **Decision:** the 3-mockup gate is closed without another round. `designer` locks `DESIGN.md` once from `references/mockups/option-1.html` (tokens, type, background, shell) as a living direction that later tickets may adjust, and draws the custom SVG icons (8 GSBPM phases, states) into `references/assets/icons/`. Then the app is rebuilt in Next.js (D-02, D-05) through tickets: foundation (tokens and shell), the first journey map (FR-02, FR-05), the story session (FR-03). Visual tweaks after that go through normal tickets, each checked in a browser.
+- **Consequence:** `DESIGN.md`, `TODO.md`, `HANDOFF.md`.
+
 ## C. Waiting for the owner
 - **Sign-in method** without an LMS (`PRD.md` section 7, question 1).
 - **Certificates or study hours (JP)** issued by the app, or badges only (`PRD.md` section 7, question 2).

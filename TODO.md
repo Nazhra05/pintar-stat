@@ -14,14 +14,20 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | U-01 3-mockup gate (map, phase icons, session components) | Claude | P-03 agreed (D-13); option 1 colour direction chosen (D-12) |
+| 1 | U-01 Lock `DESIGN.md` from option 1 and draw phase icons | Claude | D-14: no second mockup round; workers need locked tokens |
+| 2 | F-01 Rebuild foundation: tokens, fonts, layout shell | Claude | First UI ticket after lock; replaces old UI per D-05 |
+| 3 | F-02 First journey map page (static content) | Claude | FR-02, FR-05; no sign-in needed for static content |
+| 4 | F-03 Story session 1 "Satu angka, dua versi" | Claude | FR-03; builds the first interaction components |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
 | ID | Task | Owner | Status | Blocked by | Done criteria |
 |---|---|---|---|---|---|
 | P-02 | Study: EPSS indicators, what an OPD data manager actually does, and a general statistical foundation (`docs/research/epss-foundation.md`); input for P-01 | Claude | In progress | - | Owner agrees or rejects each hypothesis in the study; gaps in its section 6 are closed or recorded |
-| U-01 | 3-mockup gate (W-10): Canva and open-source assets per D-10, then `designer` builds `references/mockups/option-{1,2,3}.html` for the learning path (FR-02) and the work-case session (FR-03), verified at `1440x900` and `390x844`; owner picks; `designer` locks `DESIGN.md` | Claude | Ready | - | Three option files and screenshots exist; owner choice recorded; `DESIGN.md` shows `Status: Locked` |
+| U-01 | Close the design gate (D-14): `designer` locks `DESIGN.md` from `references/mockups/option-1.html` as a living direction and draws custom SVG icons (8 GSBPM phases, states) into `references/assets/icons/` | Claude | Ready | - | `DESIGN.md` shows `Status: Locked`; icon files exist and are viewed in a browser |
+| F-01 | Rebuild the UI foundation in `src/` from the locked `DESIGN.md`: tokens, fonts, background, layout shell; remove the old UI it replaces (D-05, W-02) | Claude | Planned | U-01 | `npm run type-check`, `npm run lint`, `npm run build` exit 0; shell checked at `1440x900` and `390x844` |
+| F-02 | First journey map page "Kenalan dengan GSBPM" with the 8-phase map and 7 sessions, static content (FR-02, FR-05) | Claude | Planned | F-01 | E2E opens the page at both viewports; browser check |
+| F-03 | Story session 1 "Satu angka, dua versi" with "Susun langkah" and per-choice feedback (FR-03) | Claude | Planned | F-02 | Unit tests for answer checking (red-green); E2E completes the session; browser check |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Waiting decision | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)

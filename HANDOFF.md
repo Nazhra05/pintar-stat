@@ -1,7 +1,7 @@
 # HANDOFF: state of the last session
 
 Start here when opening a new session. Open Claude Code from the project root `C:\Z_Hamdan\BPS\Pintar-Stat` so `CLAUDE.md`, the agents, and the project skills load.
-Updated: 2026-11-27 (skeleton agreed, D-13; U-01 next). This file holds only the current state; history is in the Done log of `TODO.md` and `git log`.
+Updated: 2026-11-27 (D-14: build in Next.js from option 1; U-01 lock next). This file holds only the current state; history is in the Done log of `TODO.md` and `git log`.
 
 ## Current state (checked by command, 2026-11-27)
 - Setup committed (`db4c251`); P-01 discussion docs committed (`2bbc81b`). No remote. `.codex/` is untracked and not ours.
@@ -14,10 +14,10 @@ Updated: 2026-11-27 (skeleton agreed, D-13; U-01 next). This file holds only the
 - Application code in `src/`, `public/`, `e2e/` is still marked for rebuild (D-05).
 
 ## Next step (start here, after the owner's /compact)
-Run U-01 (3-mockup gate) again as router, now with the agreed skeleton:
-1. Dispatch `designer` (compact brief, 6 to 8 lines): base = `references/mockups/option-1.html` colour and background (D-12); screens = the first journey map with 8 GSBPM phases lighting up (FR-02, FR-05) and one story session (FR-03), plus custom vector icons for the 8 phases, overarching processes, and states, replacing generic emoji; inputs = `docs/research/app-skeleton-draft.md` sections 3 to 6, `references/brand/`, `references/inspiration/`; viewports `1440x900` and `390x844`.
-2. Show the owner, then dispatch `designer` to lock `DESIGN.md`.
-Still open for the owner: sign-in method; certificates or JP.
+No second mockup round (D-14). Run the "Execution order" in `TODO.md` as router:
+1. U-01: dispatch `designer` in locking mode (compact brief): lock `DESIGN.md` from `references/mockups/option-1.html` as a living direction; draw custom SVG icons for the 8 GSBPM phases and states into `references/assets/icons/`, using `docs/research/app-skeleton-draft.md` sections 3 and 6. Check the result yourself.
+2. F-01, F-02, F-03: scoper, ticket, worktree, worker, check, reviewer, land, per `WORKFLOW.md`. The old code in `src/` is replaced, not kept beside (D-05). Content is static until sign-in is decided.
+Still open for the owner: sign-in method; certificates or JP (blocks FR-01 and saved progress, not F-01 to F-03).
 
 ## How to work
 - Ticket flow: `WORKFLOW.md`. Router: `claude --agent router --model opus --effort high` from the root in a terminal, or router mode in `.claude/settings.local.json` for the desktop app (`WORKFLOW.md`, "Starting a router session"). Discussion or doc sessions may run without the router.
