@@ -17,8 +17,10 @@ Reviewed by the router on 2026-11-27 (A-01) from page PNGs and video frames.
 
 **Portrait** (`DAHb5IQU0sI`), transparent: 1 Pandu presenting (half body), 2 Pandu "stop" palm, 3 Pandu thinking, 4 Pandu with laptop, 5 Pandu pointing, 6 Pandu back, 7 Susi pointing with "STATISTIK" book, 8 Susi back, 9 Tani with tablet, 10 Tani back.
 
-## Notes for use
+## Status: reference only (owner, 2026-11-27, D-19)
+These files show the official character style and poses. They are not app assets and are not placed in the app as they are; the production route for app art is decided separately.
+
+## Observations
 - Pandu has the most poses (about seven); Susi and Tani each have one front pose and one back view, plus their clip.
-- The clips have an opaque beige backdrop, so they cannot sit over the sky background as they are; a transparent version would need a new Canva export route (open question for the mascot ticket).
-- The portrait PNGs are the only transparent stills; they are the natural source for static mascot placements.
+- The clips have an opaque beige backdrop and an audio track; the portrait PNGs have a transparent background.
 - Same character style across both designs: Minang-style headwear, black BPS vest, colour per character (Pandu blue, Susi orange, Tani green), matching `references/brand/Karakter BPS (Maskot)/`.
