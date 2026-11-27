@@ -12,7 +12,7 @@ describe("getDevAccount", () => {
   it("returns the seeded dev user with the OPD name", async () => {
     await seedCoreData(db);
     expect(await getDevAccount()).toEqual({
-      fullName: "Pandu",
+      fullName: "Rahmi",
       opdName: "Dinas Komunikasi dan Informatika Kabupaten Solok Selatan",
     });
   });

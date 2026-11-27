@@ -17,7 +17,7 @@ describe("account data foundation", () => {
     expect(result.rows.map((row) => row.table_name)).toEqual(["opds", "users"]);
   });
 
-  it("seeds idempotently: one OPD, one user Pandu linked to it", async () => {
+  it("seeds idempotently: one OPD, one user Rahmi linked to it", async () => {
     await seedCoreData(db);
     await seedCoreData(db);
 
@@ -25,7 +25,7 @@ describe("account data foundation", () => {
     const userRows = await db.select().from(users);
     expect(opdRows).toHaveLength(1);
     expect(userRows).toHaveLength(1);
-    expect(userRows[0].fullName).toBe("Pandu");
+    expect(userRows[0].fullName).toBe("Rahmi");
     expect(userRows[0].opdId).toBe(opdRows[0].id);
     expect(opdRows[0].slug).toBe("diskominfo-solsel");
   });
