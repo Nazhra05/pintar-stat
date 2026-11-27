@@ -6,11 +6,13 @@ test("home shows the layout shell", async ({ page }) => {
 
   const heading = page.getByRole("heading", {
     level: 1,
-    name: "Halo, Rahmi!",
+    name: "Selamat datang, Rahmi.",
   });
   await expect(heading).toBeVisible();
   await expect(
-    page.getByRole("main").getByText("Dinas Komunikasi dan Informatika Kabupaten Solok Selatan"),
+    page
+      .getByRole("region", { name: "OPD kamu" })
+      .getByText("Dinas Komunikasi dan Informatika Kabupaten Solok Selatan"),
   ).toBeVisible();
 
   const isMobile = (page.viewportSize()?.width ?? 0) <= 760;

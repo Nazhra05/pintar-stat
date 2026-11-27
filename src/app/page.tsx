@@ -1,12 +1,15 @@
 import { connection } from "next/server";
-import { Journey } from "@/components/home/journey";
-import { PanduCard } from "@/components/home/pandu-card";
+import { Greeting } from "@/components/home/greeting";
+import { OpdCard } from "@/components/home/opd-card";
+import { PathCard } from "@/components/home/path-card";
 import { BottomBar } from "@/components/shell/bottom-bar";
-import { Hero } from "@/components/shell/hero";
 import { HeaderChip, Sidebar } from "@/components/shell/sidebar";
+import { chooseGreeting } from "@/domain/beranda/greeting";
+import { periodOf } from "@/domain/beranda/period";
 import { db } from "@/infrastructure/db/client";
 import { getDevAccount } from "@/infrastructure/db/dev-account";
 import { getLearnerProgress } from "@/infrastructure/db/learner-progress";
+import { getOpdRankThisMonth } from "@/infrastructure/db/opd-rank";
 
 export default async function HomePage() {
   await connection();
@@ -14,7 +17,11 @@ export default async function HomePage() {
   if (!account) {
     throw new Error("Dev account not found. Run npm run db:migrate and npm run db:seed.");
   }
-  const { title } = await getLearnerProgress(db, account.id);
+  const now = new Date();
+  const progress = await getLearnerProgress(db, account.id);
+  const { rank } = await getOpdRankThisMonth(db, account.opdId, now);
+  const { monthName, daysLeft } = periodOf(now);
+  const { title } = progress;
 
   return (
     <div className="screen">
@@ -23,10 +30,10 @@ export default async function HomePage() {
         <div className="shell-main">
           <HeaderChip />
           <main>
-            <Hero fullName={account.fullName} opdName={account.opdName} />
-            <div className="home-grid wrap">
-              <PanduCard />
-              <Journey />
+            <Greeting sentence={chooseGreeting(progress, account.fullName, now)} title={title} />
+            <div className="beranda-grid">
+              <PathCard course={progress.course} />
+              <OpdCard opdName={account.opdName} monthName={monthName} rank={rank} daysLeft={daysLeft} />
             </div>
           </main>
         </div>
