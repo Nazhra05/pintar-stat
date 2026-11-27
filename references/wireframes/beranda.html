@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beranda · PINTAR-STAT (wireframe U-02)</title>
+<link rel="stylesheet" href="wireframe.css">
+<style>
+  .home { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s6); align-items: start; }
+  .home-main { display: grid; gap: var(--s6); min-width: 0; }
+
+  /* 1. Mascot + Lanjutkan */
+  .resume { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--s5); align-items: start; }
+  .resume .mascot { width: 160px; height: 176px; border-radius: 8px; }
+  .bubble { position: relative; border: 1px solid var(--line); border-radius: 8px; padding: var(--s3) var(--s4); background: var(--fill-2); }
+  .bubble::before { content: ""; position: absolute; left: -7px; top: 24px; width: 12px; height: 12px; background: var(--fill-2); border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); transform: rotate(45deg); }
+  .next { margin-top: var(--s4); border: 1.5px solid var(--ink); border-radius: 8px; padding: var(--s4); display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
+  .next h3 { font-size: 18px; line-height: 1.3; margin-top: var(--s1); }
+  .resume-note { grid-column: 1 / -1; }
+
+  /* 2. Short course chain */
+  .chain { display: grid; }
+  .chain-item { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: var(--s4); align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: var(--s3) var(--s4); }
+  .chain-item .ph { width: 56px; height: 56px; border-radius: 6px; }
+  .chain-item h3 { font-size: 16px; line-height: 1.3; margin-top: 2px; }
+  .chain-item .bar { margin-top: var(--s2); max-width: 280px; }
+  .chain-item.here { border: 1.5px solid var(--ink); }
+  .chain-item.locked { border-style: dashed; color: var(--ink-3); cursor: not-allowed; }
+  .chain-item.locked .eyebrow { color: var(--ink-3); }
+  .chain-link { width: 2px; height: var(--s4); background: var(--line); margin-left: calc(var(--s4) + 27px); }
+
+  /* 3. Ranking snippet */
+  .mine { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s3); align-items: center; padding: var(--s3); border: 1.5px solid var(--ink); border-radius: 6px; background: var(--fill); margin-bottom: var(--s4); }
+  .mine .pos { font-size: 28px; font-weight: 800; line-height: 1; min-width: 48px; text-align: center; }
+  .mine b { display: block; }
+
+  @media (max-width: 899px) {
+    .home { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+    .home-main { gap: var(--s5); }
+    .resume { grid-template-columns: 96px minmax(0, 1fr); gap: var(--s3); }
+    .resume .mascot { width: 96px; height: 112px; }
+    .next { grid-column: 1 / -1; flex-direction: column; align-items: stretch; }
+    .next .btn { width: 100%; }
+    .chain-item { grid-template-columns: 48px minmax(0, 1fr); }
+    .chain-item .ph { width: 48px; height: 48px; }
+    .chain-item .tag { grid-column: 2; justify-self: start; }
+    .chain-link { margin-left: calc(var(--s4) + 23px); }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="beranda.html"><span class="ph">Logo</span><span>PINTAR-STAT</span></a>
+    <nav class="nav" aria-label="Menu utama">
+      <a href="beranda.html" aria-current="page"><span class="ico"></span>Beranda</a>
+      <a href="belajar.html"><span class="ico"></span>Belajar</a>
+      <a href="pustaka.html"><span class="ico"></span>Pustaka</a>
+      <a href="peringkat.html"><span class="ico"></span>Peringkat</a>
+      <a href="saya.html" class="nav-saya"><span class="ava">RA</span><span class="lbl">Saya</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="home">
+    <div class="home-main">
+
+      <!-- 1. Mascot with Lanjutkan card -->
+      <section class="card" aria-labelledby="h-lanjut">
+        <h2 id="h-lanjut" class="eyebrow" style="margin-bottom: var(--s4);">Lanjutkan belajar</h2>
+        <div class="resume">
+          <div class="ph mascot">Maskot<br>(animasi, pose menunjuk)</div>
+          <div>
+            <p class="bubble">Halo, Bu Rahmi. Kemarin kita menemukan bahwa OPD juga produsen statistik. Sekarang kita cari tahu dari mana angka 412 kelahiran itu datang.</p>
+          </div>
+          <div class="next resume-next" style="grid-column: 1 / -1;">
+            <div>
+              <p class="eyebrow">Course 0 · Cerita 3 dari 7</p>
+              <h3>Dari mana angkamu datang?</h3>
+            </div>
+            <a class="btn" href="course-0.html">Lanjutkan</a>
+          </div>
+          <p class="note resume-note">Sapaan maskot berganti sesuai keadaan: pengguna baru, lama tidak masuk, OPD naik peringkat. Satu ketukan membuka sesi berikutnya.</p>
+        </div>
+      </section>
+
+      <!-- 2. Short course chain -->
+      <section aria-labelledby="h-chain">
+        <div class="sec-head">
+          <h2 id="h-chain">Perjalananmu</h2>
+          <a class="link" href="belajar.html">Lihat semua course</a>
+        </div>
+        <div class="chain">
+          <a class="chain-item here" href="course-0.html">
+            <span class="ph">Ikon</span>
+            <div>
+              <span class="eyebrow">Course 0</span>
+              <h3>Kenapa Data Perlu Diurus</h3>
+              <span class="small muted">4 dari 13 sesi selesai</span>
+              <span class="bar" style="display:block"><i style="width: 31%"></i></span>
+            </div>
+            <span class="tag solid">Kamu di sini</span>
+          </a>
+          <div class="chain-link" aria-hidden="true"></div>
+          <div class="chain-item locked" aria-disabled="true">
+            <span class="ph">Ikon</span>
+            <div>
+              <span class="eyebrow">Course 1</span>
+              <h3>Perencanaan</h3>
+              <span class="small">Terbuka setelah Course 0 selesai</span>
+            </div>
+            <span class="tag dashed">Terkunci</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. Ranking snippet -->
+    <aside class="card" aria-labelledby="h-rank">
+      <div class="sec-head">
+        <h2 id="h-rank">Peringkat OPD</h2>
+        <a class="link" href="peringkat.html">Lihat semua</a>
+      </div>
+      <div class="mine">
+        <span class="pos">7</span>
+        <span><b>Dinas Pertanian</b><span class="small muted">OPD kamu · naik 2 peringkat minggu ini</span></span>
+      </div>
+      <p class="eyebrow" style="margin-bottom: var(--s2);">5 teratas</p>
+      <ol class="rank-list">
+        <li class="rank-row"><span class="no">1</span><span class="name"><b>Dinas Kesehatan</b></span><span class="val">1.284</span></li>
+        <li class="rank-row"><span class="no">2</span><span class="name"><b>Bappeda</b></span><span class="val">1.170</span></li>
+        <li class="rank-row"><span class="no">3</span><span class="name"><b>Dinas Dukcapil</b></span><span class="val">1.096</span></li>
+        <li class="rank-row"><span class="no">4</span><span class="name"><b>Dinas Kominfo</b></span><span class="val">942</span></li>
+        <li class="rank-row"><span class="no">5</span><span class="name"><b>Dinas Pendidikan</b></span><span class="val">875</span></li>
+      </ol>
+      <p class="note" style="margin-top: var(--s4);">Data dummy. Rumus skor menyusul dari BPS.</p>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

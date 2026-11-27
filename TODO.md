@@ -26,7 +26,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | F-02 | (Replaced by D-17) GSBPM journey map as home content | Claude | Dropped | - | - |
 | F-03 | (Replaced by D-17) Story session 1 on the old first journey | Claude | Dropped | - | - |
 | P-04 | Course 0 "Kenapa Data Perlu Diurus" in depth: session list, roles of the official mascots, size (`docs/research/app-architecture-draft.md` sections 6 and 7) | Owner | Done | - | Owner agrees section 6 and answers section 7 |
-| U-02 | `designer` builds low-fidelity wireframes (grey boxes, no visual style) of Beranda, Belajar (course chain, Course 0 path with cerita and bekal nodes, Course 1 locked icon), Pustaka, Peringkat (OPD and Individu tabs, dummy data) at 1440x900 and 390x844 into `references/wireframes/` | Claude | In progress | - | HTML files and screenshots exist and are viewed in a browser; owner reviews |
+| U-02 | `designer` builds low-fidelity wireframes (grey boxes, no visual style) of Beranda, Belajar (course chain, Course 0 path with cerita and bekal nodes, Course 1 locked icon), Pustaka, Peringkat (OPD and Individu tabs, dummy data) at 1440x900 and 390x844 into `references/wireframes/` | Claude | Waiting decision | - | HTML files and screenshots exist and are viewed in a browser; owner reviews |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Waiting decision | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)

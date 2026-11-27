@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Course 0 · Kenapa Data Perlu Diurus · PINTAR-STAT (wireframe U-02)</title>
+<link rel="stylesheet" href="wireframe.css">
+<style>
+  .back { display: inline-flex; align-items: center; gap: var(--s2); font-size: 14px; font-weight: 600; margin-bottom: var(--s5); }
+  .course-layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--s7); align-items: start; }
+
+  /* Course info panel */
+  .info { position: sticky; top: var(--s5); display: grid; gap: var(--s4); }
+  .info .ph.hero { width: 100%; height: 160px; border-radius: 8px; }
+  .info h1 { font-size: 26px; line-height: 1.2; margin-top: var(--s1); }
+  .info .goal { color: var(--ink-2); }
+  .info .prog { display: grid; gap: var(--s2); }
+  .info .prog-row { display: flex; justify-content: space-between; font-size: 14px; }
+  .legend { list-style: none; display: grid; gap: var(--s2); font-size: 13px; color: var(--ink-2); border-top: 1px solid var(--line-soft); padding-top: var(--s4); }
+  .legend li { display: flex; align-items: center; gap: var(--s3); }
+  .legend .d { flex: none; border-radius: 50%; border: 1.5px solid var(--ink); }
+
+  /* Path */
+  .path { list-style: none; position: relative; max-width: 600px; }
+  .path::before { content: ""; position: absolute; left: 31px; top: 32px; bottom: 32px; width: 2px; background: var(--line); }
+  .node { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--s4); align-items: center; padding: var(--s2) 0; }
+  .dot { position: relative; z-index: 1; justify-self: center; display: grid; place-items: center; border-radius: 50%; background: var(--bg); border: 2px solid var(--ink); font-weight: 800; }
+  .cerita .dot { width: 64px; height: 64px; font-size: 20px; }
+  .bekal .dot { width: 36px; height: 36px; font-size: 12px; border-width: 1.5px; }
+  .done .dot { background: var(--ink-2); border-color: var(--ink-2); color: #fff; }
+  .now .dot { width: 72px; height: 72px; border-width: 4px; box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--ink); }
+  .locked .dot { border-style: dashed; border-color: var(--line); color: var(--ink-3); background: var(--fill-2); }
+
+  .body { min-width: 0; }
+  .body .eyebrow { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+  .cerita .body h3 { font-size: 17px; line-height: 1.3; margin-top: 2px; }
+  .bekal .body { border: 1px solid var(--line-soft); border-radius: 6px; padding: var(--s2) var(--s3); background: var(--fill-2); }
+  .bekal .body h3 { font-size: 14px; line-height: 1.35; font-weight: 600; }
+  .bekal .body .eyebrow { font-size: 11px; }
+  .locked .body { color: var(--ink-3); }
+  .locked .body .eyebrow { color: var(--ink-3); }
+  .bekal.locked .body { background: transparent; border-style: dashed; }
+
+  .now .body { border: 1.5px solid var(--ink); border-radius: 8px; padding: var(--s4); }
+  .now .body p { margin-top: var(--s2); color: var(--ink-2); font-size: 14px; }
+  .now .body .btn { margin-top: var(--s4); }
+
+  .finish .dot { width: 48px; height: 48px; border-radius: 8px; font-size: 11px; font-weight: 600; border-style: dashed; border-color: var(--line); background: var(--fill-2); color: var(--ink-3); }
+
+  @media (max-width: 899px) {
+    .back { margin-bottom: var(--s4); }
+    .course-layout { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+    .info { position: static; grid-template-columns: 88px minmax(0, 1fr); gap: var(--s3) var(--s4); align-items: center; }
+    .info .ph.hero { width: 88px; height: 88px; }
+    .info h1 { font-size: 20px; }
+    .info .goal, .info .prog { grid-column: 1 / -1; }
+    .legend { display: none; }
+    .path::before { left: 27px; }
+    .node { grid-template-columns: 56px minmax(0, 1fr); gap: var(--s3); }
+    .cerita .dot { width: 56px; height: 56px; font-size: 18px; }
+    .now .dot { width: 60px; height: 60px; }
+    .now .body .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="beranda.html"><span class="ph">Logo</span><span>PINTAR-STAT</span></a>
+    <nav class="nav" aria-label="Menu utama">
+      <a href="beranda.html"><span class="ico"></span>Beranda</a>
+      <a href="belajar.html" aria-current="page"><span class="ico"></span>Belajar</a>
+      <a href="pustaka.html"><span class="ico"></span>Pustaka</a>
+      <a href="peringkat.html"><span class="ico"></span>Peringkat</a>
+      <a href="saya.html" class="nav-saya"><span class="ava">RA</span><span class="lbl">Saya</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <a class="back" href="belajar.html">&lsaquo; Semua course</a>
+
+  <div class="course-layout">
+    <aside class="info">
+      <div class="ph hero">Ikon Course 0</div>
+      <div>
+        <p class="eyebrow">Course 0</p>
+        <h1>Kenapa Data Perlu Diurus</h1>
+      </div>
+      <p class="goal">Kenapa sebuah angka butuh definisi, kenapa OPD juga produsen statistik, dan kenapa perlu satu proses bersama.</p>
+      <div class="prog">
+        <div class="prog-row"><span>Progres</span><b>4 dari 13 sesi</b></div>
+        <div class="bar"><i style="width: 31%"></i></div>
+        <div class="prog-row small muted"><span>Cerita 2 dari 7</span><span>Bekal 2 dari 6</span></div>
+      </div>
+      <ul class="legend">
+        <li><span class="d" style="width: 24px; height: 24px;"></span>Cerita: sesi kasus, 4 babak (Situasi, Coba, Kenapa, Bawa ke kerja)</li>
+        <li><span class="d" style="width: 16px; height: 16px; margin: 0 4px;"></span>Bekal: 1 sampai 2 menit, muncul saat cerita membutuhkannya</li>
+        <li><span class="d" style="width: 24px; height: 24px; border-style: dashed; border-color: var(--line);"></span>Terkunci: terbuka setelah sesi sebelumnya</li>
+      </ul>
+    </aside>
+
+    <ol class="path" aria-label="Jalur Course 0">
+      <li class="node cerita done">
+        <a class="dot" href="#" aria-label="Cerita 1, selesai">1</a>
+        <div class="body"><p class="eyebrow">Cerita 1 <span class="tag">Selesai</span></p><h3>Satu angka, dua versi</h3></div>
+      </li>
+      <li class="node bekal done">
+        <a class="dot" href="pustaka.html" aria-label="Bekal, sudah dibuka">B</a>
+        <div class="body"><p class="eyebrow">Bekal · ada di Pustaka</p><h3>Data dan Statistik</h3></div>
+      </li>
+      <li class="node cerita done">
+        <a class="dot" href="#" aria-label="Cerita 2, selesai">2</a>
+        <div class="body"><p class="eyebrow">Cerita 2 <span class="tag">Selesai</span></p><h3>Kamu juga produsen statistik</h3></div>
+      </li>
+      <li class="node bekal done">
+        <a class="dot" href="pustaka.html" aria-label="Bekal, sudah dibuka">B</a>
+        <div class="body"><p class="eyebrow">Bekal · ada di Pustaka</p><h3>Jenis Statistik</h3></div>
+      </li>
+      <li class="node cerita now">
+        <a class="dot" href="#" aria-current="step" aria-label="Cerita 3, sesi berikutnya">3</a>
+        <div class="body">
+          <p class="eyebrow">Cerita 3 <span class="tag solid">Kamu di sini</span></p>
+          <h3>Dari mana angkamu datang?</h3>
+          <p>Angka 412 kelahiran ternyata berasal dari register di puskesmas. Bagaimana angka itu dikumpulkan?</p>
+          <a class="btn" href="#">Mulai</a>
+        </div>
+      </li>
+      <li class="node bekal locked">
+        <span class="dot">B</span>
+        <div class="body"><p class="eyebrow">Bekal</p><h3>Cara Pengumpulan Data</h3></div>
+      </li>
+      <li class="node cerita locked">
+        <span class="dot">4</span>
+        <div class="body"><p class="eyebrow">Cerita 4</p><h3>Kalau tiap OPD punya angkanya sendiri</h3></div>
+      </li>
+      <li class="node bekal locked">
+        <span class="dot">B</span>
+        <div class="body"><p class="eyebrow">Bekal</p><h3>Satu Data Indonesia</h3></div>
+      </li>
+      <li class="node cerita locked">
+        <span class="dot">5</span>
+        <div class="body"><p class="eyebrow">Cerita 5</p><h3>Ternyata ada urutannya</h3></div>
+      </li>
+      <li class="node bekal locked">
+        <span class="dot">B</span>
+        <div class="body"><p class="eyebrow">Bekal</p><h3>GSBPM</h3></div>
+      </li>
+      <li class="node bekal locked">
+        <span class="dot">B</span>
+        <div class="body"><p class="eyebrow">Bekal</p><h3>Tahapan SDI</h3></div>
+      </li>
+      <li class="node cerita locked">
+        <span class="dot">6</span>
+        <div class="body"><p class="eyebrow">Cerita 6</p><h3>Kalau satu langkah dilewati</h3></div>
+      </li>
+      <li class="node cerita locked">
+        <span class="dot">7</span>
+        <div class="body"><p class="eyebrow">Cerita 7</p><h3>Pekerjaan saya ada di mana?</h3></div>
+      </li>
+      <li class="node finish locked">
+        <span class="dot">Badge</span>
+        <div class="body"><p class="eyebrow">Course 0 selesai</p><h3>Badge Course 0, lalu Course 1 terbuka</h3></div>
+      </li>
+    </ol>
+  </div>
+</main>
+</body>
+</html>

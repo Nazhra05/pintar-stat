@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peringkat · PINTAR-STAT (wireframe U-02)</title>
+<link rel="stylesheet" href="wireframe.css">
+<style>
+  .board { max-width: 880px; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; max-width: 400px; border: 1.5px solid var(--ink); border-radius: 8px; overflow: hidden; margin-bottom: var(--s5); }
+  .tabs a { display: grid; place-items: center; height: 44px; font-weight: 600; color: var(--ink-2); }
+  .tabs a + a { border-left: 1.5px solid var(--ink); }
+  /* Default: OPD tab active. #individu in the URL switches the tab. */
+  .tabs a[href="#opd"] { background: var(--ink); color: #fff; }
+  body:has(#individu:target) .tabs a[href="#opd"] { background: var(--bg); color: var(--ink-2); }
+  body:has(#individu:target) .tabs a[href="#individu"] { background: var(--ink); color: #fff; }
+  .panel { display: none; }
+  #opd { display: block; }
+  body:has(#individu:target) #opd { display: none; }
+  #individu:target { display: block; }
+
+  .tbl-head, .tbl-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) 120px 136px 88px; gap: var(--s4); align-items: center; padding: 0 var(--s4); }
+  .tbl-head { height: 40px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+  .tbl-row { min-height: 56px; border-bottom: 1px solid var(--line-soft); list-style: none; }
+  .tbl-row .no { font-weight: 800; font-size: 16px; text-align: center; }
+  .tbl-row .nm { min-width: 0; }
+  .tbl-row .nm b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tbl-row .nm span { font-size: 13px; color: var(--ink-2); }
+  .tbl-row .sub { display: none; }
+  .num { text-align: right; }
+  .tbl-row .score { font-weight: 800; }
+  .tbl-row.me { background: var(--fill); border: 1.5px solid var(--ink); border-radius: 6px; }
+  .tbl-head .c1 { text-align: center; }
+  .gap { text-align: center; color: var(--ink-3); letter-spacing: .3em; padding: var(--s1) 0; list-style: none; }
+  .board .note { margin-top: var(--s5); }
+
+  @media (max-width: 899px) {
+    .tabs { max-width: none; }
+    .tbl-head, .tbl-row { grid-template-columns: 40px minmax(0, 1fr) 64px; gap: var(--s3); padding: 0 var(--s3); }
+    .tbl-head .c3, .tbl-head .c4, .tbl-row .c3, .tbl-row .c4 { display: none; }
+    .tbl-row .sub { display: block; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="beranda.html"><span class="ph">Logo</span><span>PINTAR-STAT</span></a>
+    <nav class="nav" aria-label="Menu utama">
+      <a href="beranda.html"><span class="ico"></span>Beranda</a>
+      <a href="belajar.html"><span class="ico"></span>Belajar</a>
+      <a href="pustaka.html"><span class="ico"></span>Pustaka</a>
+      <a href="peringkat.html" aria-current="page"><span class="ico"></span>Peringkat</a>
+      <a href="saya.html" class="nav-saya"><span class="ava">RA</span><span class="lbl">Saya</span></a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="board">
+    <div class="page-head">
+      <h1>Peringkat</h1>
+      <p>Progres dan keaktifan agen statistik sektoral di setiap OPD Kabupaten Solok Selatan.</p>
+    </div>
+
+    <nav class="tabs" aria-label="Jenis peringkat">
+      <a href="#opd">OPD</a>
+      <a href="#individu">Individu</a>
+    </nav>
+
+    <!-- Tab OPD -->
+    <section id="opd" class="panel" aria-label="Peringkat OPD">
+      <div class="tbl-head"><span class="c1">#</span><span>OPD</span><span class="c3 num">Agen aktif</span><span class="c4 num">Progres rata-rata</span><span class="num">Skor</span></div>
+      <ol>
+        <li class="tbl-row"><span class="no">1</span><span class="nm"><b>Dinas Kesehatan</b><span class="sub">7 dari 8 agen aktif · 64%</span></span><span class="c3 num">7 / 8</span><span class="c4 num">64%</span><span class="num score">1.284</span></li>
+        <li class="tbl-row"><span class="no">2</span><span class="nm"><b>Bappeda</b><span class="sub">5 dari 6 agen aktif · 58%</span></span><span class="c3 num">5 / 6</span><span class="c4 num">58%</span><span class="num score">1.170</span></li>
+        <li class="tbl-row"><span class="no">3</span><span class="nm"><b>Dinas Dukcapil</b><span class="sub">4 dari 5 agen aktif · 55%</span></span><span class="c3 num">4 / 5</span><span class="c4 num">55%</span><span class="num score">1.096</span></li>
+        <li class="tbl-row"><span class="no">4</span><span class="nm"><b>Dinas Kominfo</b><span class="sub">4 dari 6 agen aktif · 47%</span></span><span class="c3 num">4 / 6</span><span class="c4 num">47%</span><span class="num score">942</span></li>
+        <li class="tbl-row"><span class="no">5</span><span class="nm"><b>Dinas Pendidikan</b><span class="sub">6 dari 9 agen aktif · 41%</span></span><span class="c3 num">6 / 9</span><span class="c4 num">41%</span><span class="num score">875</span></li>
+        <li class="tbl-row"><span class="no">6</span><span class="nm"><b>Dinas Sosial</b><span class="sub">3 dari 5 agen aktif · 38%</span></span><span class="c3 num">3 / 5</span><span class="c4 num">38%</span><span class="num score">803</span></li>
+        <li class="tbl-row me"><span class="no">7</span><span class="nm"><b>Dinas Pertanian</b><span>OPD kamu · naik 2</span><span class="sub">3 dari 6 agen aktif · 33%</span></span><span class="c3 num">3 / 6</span><span class="c4 num">33%</span><span class="num score">761</span></li>
+        <li class="tbl-row"><span class="no">8</span><span class="nm"><b>Dinas PUPR</b><span class="sub">2 dari 5 agen aktif · 26%</span></span><span class="c3 num">2 / 5</span><span class="c4 num">26%</span><span class="num score">640</span></li>
+      </ol>
+    </section>
+
+    <!-- Tab Individu (open with #individu) -->
+    <section id="individu" class="panel" aria-label="Peringkat individu">
+      <div class="tbl-head"><span class="c1">#</span><span>Nama</span><span class="c3 num">Sesi selesai</span><span class="c4 num">Bekal dibuka</span><span class="num">Skor</span></div>
+      <ol>
+        <li class="tbl-row"><span class="no">1</span><span class="nm"><b>Yulia Fitri</b><span>Dinas Kesehatan</span></span><span class="c3 num">13</span><span class="c4 num">6 / 6</span><span class="num score">412</span></li>
+        <li class="tbl-row"><span class="no">2</span><span class="nm"><b>Teguh Prasetyo</b><span>Bappeda</span></span><span class="c3 num">12</span><span class="c4 num">6 / 6</span><span class="num score">388</span></li>
+        <li class="tbl-row"><span class="no">3</span><span class="nm"><b>Rini Oktaviani</b><span>Dinas Dukcapil</span></span><span class="c3 num">11</span><span class="c4 num">5 / 6</span><span class="num score">351</span></li>
+        <li class="tbl-row"><span class="no">4</span><span class="nm"><b>Fajar Hidayat</b><span>Dinas Kesehatan</span></span><span class="c3 num">10</span><span class="c4 num">5 / 6</span><span class="num score">326</span></li>
+        <li class="tbl-row"><span class="no">5</span><span class="nm"><b>Novi Andriani</b><span>Dinas Kominfo</span></span><span class="c3 num">9</span><span class="c4 num">4 / 6</span><span class="num score">297</span></li>
+        <li class="tbl-row"><span class="no">6</span><span class="nm"><b>Syafril Anwar</b><span>Dinas Pendidikan</span></span><span class="c3 num">8</span><span class="c4 num">4 / 6</span><span class="num score">268</span></li>
+        <li class="tbl-row"><span class="no">7</span><span class="nm"><b>Mega Puspita</b><span>Dinas Sosial</span></span><span class="c3 num">7</span><span class="c4 num">3 / 6</span><span class="num score">241</span></li>
+        <li class="gap" aria-hidden="true">...</li>
+        <li class="tbl-row me"><span class="no">14</span><span class="nm"><b>Rahmi Aulia (kamu)</b><span>Dinas Pertanian</span></span><span class="c3 num">4</span><span class="c4 num">2 / 6</span><span class="num score">136</span></li>
+      </ol>
+    </section>
+
+    <p class="note">Data dummy. Rumus peringkat dan skor menyusul dari BPS; kolom di sini hanya contoh struktur.</p>
+  </div>
+</main>
+</body>
+</html>
