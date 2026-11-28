@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import { Dashboard } from "@/components/home/dashboard";
 import { BottomBar } from "@/components/shell/bottom-bar";
-import { HeaderChip, Sidebar } from "@/components/shell/sidebar";
+import { Sidebar, TopBar } from "@/components/shell/sidebar";
 import { chooseGreeting } from "@/domain/beranda/greeting";
 import { periodOf } from "@/domain/beranda/period";
 import { db } from "@/infrastructure/db/client";
@@ -18,25 +18,21 @@ export default async function HomePage() {
   const now = new Date();
   const progress = await getLearnerProgress(db, account.id);
   const ranking = await getOpdRankingThisMonth(db, now);
-  const { monthName, daysLeft, daysInMonth } = periodOf(now);
+  const { monthName } = periodOf(now);
 
   return (
     <div className="screen">
-      <div className="frame">
-        <Sidebar fullName={account.fullName} opdName={account.opdName} title={progress.title} />
+      <div className="shell">
+        <Sidebar greeting={chooseGreeting(progress, account.fullName, now)} path={progress} />
         <div className="shell-main">
-          <HeaderChip />
-          <main>
+          <TopBar fullName={account.fullName} opdName={account.opdName} title={progress.title} />
+          <main className="board-panel">
             <Dashboard
               now={now}
-              fullName={account.fullName}
               opdId={account.opdId}
-              greeting={chooseGreeting(progress, account.fullName, now)}
               path={progress}
               ranking={ranking}
               monthName={monthName}
-              daysLeft={daysLeft}
-              daysInMonth={daysInMonth}
             />
           </main>
         </div>

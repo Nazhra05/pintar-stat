@@ -15,3 +15,8 @@ export function initialsOf(fullName: string): string {
     .map((part) => part[0].toUpperCase())
     .join("");
 }
+
+// OPD name without the regency suffix every OPD shares.
+export function shortOpdName(name: string): string {
+  return name.replace(/ Kabupaten Solok Selatan$/, "");
+}

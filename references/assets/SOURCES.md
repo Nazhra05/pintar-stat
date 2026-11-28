@@ -47,3 +47,6 @@ Official BPS characters (D-03), exported unaltered from the owner's Canva accoun
 
 ## Custom PINTAR-STAT icons (`icons/`)
 `icons/*.svg` (8 GSBPM phases, overarching processes, 3 states), `icons/preview.html`, and its screenshots were drawn for PINTAR-STAT on 2026-11-27 (U-01); the navigation icons (`nav-*`), `langkah-upcoming`, `state-pending`, `opd-emblem`, `chevron-right`, and the 9 title emblems (`title-0` to `title-8`) were added the same day (U-05); `title-frame` was removed by U-07 (D-24). No third-party source. Rules: `DESIGN.md` section 4.3.
+
+## Regency emblem (`public/brand/logo-solsel.png`)
+Lambang Kabupaten Solok Selatan, PNG 292x320 (72,563 bytes), downloaded unaltered on 2026-11-28 from https://diskominfo.solselkab.go.id/images/logo-kabupaten.png. The Diskominfo Solok Selatan site uses this same emblem as its own OPD logo; no separate logo per OPD was found. Used as the OPD avatar on the Beranda leaderboard with the owner's approval (2026-11-28).
