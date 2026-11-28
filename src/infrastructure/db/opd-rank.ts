@@ -1,7 +1,9 @@
 import { sql } from "drizzle-orm";
 import type { Database } from "@/infrastructure/db/client";
 
-export async function getOpdRankThisMonth(db: Database, opdId: string, now: Date) {
+export type OpdStanding = { id: string; name: string; score: number; rank: number };
+
+export async function getOpdRankingThisMonth(db: Database, now: Date): Promise<OpdStanding[]> {
   const nowTs = sql`${now.toISOString()}::timestamptz`;
   const result = await db.execute(sql`
     select o.id, o.name,
@@ -27,6 +29,11 @@ export async function getOpdRankThisMonth(db: Database, opdId: string, now: Date
     }))
     .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, "en"));
 
-  const index = scored.findIndex((o) => o.id === opdId);
-  return { rank: index + 1, total: scored.length };
+  return scored.map((o, i) => ({ ...o, rank: i + 1 }));
+}
+
+export async function getOpdRankThisMonth(db: Database, opdId: string, now: Date) {
+  const ranking = await getOpdRankingThisMonth(db, now);
+  const index = ranking.findIndex((o) => o.id === opdId);
+  return { rank: index + 1, total: ranking.length };
 }

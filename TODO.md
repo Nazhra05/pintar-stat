@@ -14,7 +14,6 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | U-10 | Claude | The journey is the heart of Beranda (D-25); shares files with U-09, so it runs after it |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -40,7 +39,9 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | U-06 | Sidebar shell and mobile bottom bar per `DESIGN.md` 4.1 and 4.5 (FR-09): replaces the top bar; profile with name and title pill (`tickets/U-06.md`) | Claude | Done | - | Verify suite exit 0; checked in a browser at `1440x900` and `390x844` |
 | U-08 | Beranda content per `PRD.md` FR-10, FR-11 and `DESIGN.md` 4.5: greeting, Langkah path card, OPD card; replaces the U-03 Beranda and removes what becomes dead (W-02) (`tickets/U-08.md`) | Claude | Done | - | Verify suite exit 0; checked in a browser at `1440x900` and `390x844` for each dev state; owner judges on localhost |
 | U-09 | Full-height sidebar and an OPD card that reads like a standing: no kicker, rank number and phrase, strip of all OPDs, days-left ring, Magic UI source (D-25, `tickets/U-09.md`) | Claude | Done | - | Verify suite exit 0; checked in Edge at `1440x900` and `390x844`; router judges against D-25 |
-| U-10 | Langkah path as the agent's growth curve with tally tokens, tactile "Lanjutkan", and the title emblem as the goal (D-25, `tickets/U-10.md`) | Claude | In progress | - | Verify suite exit 0; checked in Edge at `1440x900` and `390x844` for `new`, `step-3`, `course-done`; router judges against D-25 |
+| U-10 | Langkah path as the agent's growth curve with tally tokens, tactile "Lanjutkan", and the title emblem as the goal (D-25, `tickets/U-10.md`); superseded by D-26, worktree `_wt/U-10-app` kept for possible reuse of the curve and tally | Claude | Dropped | - | Verify suite exit 0; checked in Edge at `1440x900` and `390x844` for `new`, `step-3`, `course-done`; router judges against D-25 |
+| U-11 | Beranda design iterations after dashboard-v26 on `main`, Executor router, no tests or verify until the owner accepts the look (D-26) | Claude | In progress | - | Owner accepts the look on localhost |
+| U-12 | Beranda cleanup after U-11: restore E2E and unit tests for the new layout, update `DESIGN.md` 4.1 and 4.5 and `PRD.md` FR-10 text, delete dead code (`src/domain/beranda/path-curve.ts` and its test need the owner's yes, `state-*.svg`, `langkah-upcoming.svg`), remove the U-10 worktree | Claude | Blocked | U-11 | Verify suite exit 0; checked in Edge at both viewports |
 | P-07 | Agree the build order of the `PRD.md` v5.1 features with the owner | Owner | Waiting decision | - | Execution order in this file lists the first build tickets |
 | P-06 | Discuss Beranda content with the owner, one question at a time, derived from `PRD.md` v5 | Owner | Done | - | Beranda requirement agreed and written into `PRD.md` |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Done | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
