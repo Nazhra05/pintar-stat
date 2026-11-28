@@ -45,9 +45,6 @@ export function Dashboard({
               </span>
             </Fragment>
           ))}
-          <svg className="dv-title-mark" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M3 8C40 3 82 4 120 6s58 2 77-2" pathLength={1} />
-          </svg>
         </h2>
         <p className="dv-crumb dv-rv" style={v({ "--i": 1 })}>
           {course ? (
@@ -70,10 +67,12 @@ export function Dashboard({
 
       <div className="dv-body">
         <div className="dv-main">
-          <section className="dv-course" style={v({ "--d": "60ms" })}>
+          <section className="glow-panel dv-course" style={v({ "--d": "60ms" })}>
+            <span className="glow dv-course-glow" />
+            <span className="glow dv-course-glow dv-course-glow--2" />
             <header className="dv-card-head dv-rv">
               <h3>{course ? `Langkah Kelas ${course.position}` : "Langkah"}</h3>
-              <Link className="btn-hand" href={kelasPage}>
+              <Link className="btn-blue" href={kelasPage}>
                 {course ? `Buka Kelas ${course.position}` : "Belajar"}
                 <ArrowUpRight size={14} />
               </Link>

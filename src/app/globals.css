@@ -79,30 +79,25 @@
   --color-swap-soft: var(--swap-soft);
 }
 
-/* Shell as a planning board: dotted board, a notepad for the menu, paper everywhere else (2026-11-28, owner's choice). */
+/* Shell in the leaderboard's dark style: near-black panels with a blue glow (2026-11-28, trial after the paper style). */
 .screen {
   --font: var(--font-inter), -apple-system, "Segoe UI", Roboto, sans-serif;
-  --hand: var(--font-caveat), "Segoe Print", cursive;
-  --board: #f4f1e8;
-  --dot: #d6d0bf;
-  --paper: #fffdf8;
-  --soft-3: #d9d4c5;
-  --ink: #23211c;
-  --ink-2: #4a463d;
-  --muted: #8a8577;
-  --faint: #bdb8aa;
+  --bg: #0a0a0c;
+  --panel: #121212;
+  --tile: rgba(255, 255, 255, 0.06);
+  --edge: rgba(255, 255, 255, 0.08);
+  --ink: #ffffff;
+  --ink-2: rgba(255, 255, 255, 0.86);
+  --muted: rgba(255, 255, 255, 0.6);
+  --faint: rgba(255, 255, 255, 0.35);
   --blue: #2f6bff;
-  --paper-shadow:
-    0 1px 1px rgba(60, 45, 0, 0.1),
-    0 2px 3px -1px rgba(60, 45, 0, 0.08),
-    0 14px 22px -14px rgba(60, 45, 0, 0.38);
+  --blue-2: #5a8dff;
+  --green: #2fd27a;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   min-height: 100vh;
-  background-color: var(--board);
-  background-image: radial-gradient(circle, var(--dot) 1.1px, transparent 1.6px);
-  background-size: 24px 24px;
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font);
   font-size: 14px;
@@ -113,12 +108,12 @@
 
 body {
   margin: 0;
-  background: #f4f1e8;
+  background: #0a0a0c;
   font-family: var(--font-inter), system-ui, sans-serif;
 }
 
 :focus-visible {
-  outline: 3px solid #2f6bff;
+  outline: 3px solid #5a8dff;
   outline-offset: 2px;
 }
 
@@ -142,19 +137,51 @@ body {
   }
 }
 
-@keyframes paper-in {
+@keyframes panel-in {
   from {
     opacity: 0;
-    transform: translateY(-18px) rotate(var(--tilt, 0deg)) scale(1.03);
+    transform: translateY(22px) scale(0.98);
   }
+}
+
+/* a dark panel with the blue glow of the leaderboard */
+.glow-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--edge);
+  animation: panel-in 0.75s var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.glow-panel > :not(.glow) {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes glow-drift {
+  50% {
+    transform: translate(-18px, 10px) scale(1.08);
+  }
+}
+
+.glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--blue) 55%, transparent), transparent 68%);
+  pointer-events: none;
+  animation: glow-drift 9s ease-in-out infinite;
 }
 
 .shell {
   display: grid;
   grid-template-columns: 252px minmax(0, 1fr);
-  gap: 40px;
+  gap: 20px;
   min-height: 100vh;
-  padding: 18px 26px 18px 22px;
+  padding: 14px 22px 16px 14px;
 }
 
 .shell-main {
@@ -164,44 +191,21 @@ body {
   gap: 10px;
 }
 
-/* Left column: a spiral notepad with the menu as index flags */
+/* Left column: brand, greeting, menu on a glowing panel */
 .side {
-  --tilt: -0.6deg;
-
   position: sticky;
-  top: 18px;
+  top: 14px;
   align-self: start;
   display: flex;
   flex-direction: column;
-  min-height: calc(100vh - 36px);
-  padding: 34px 20px 20px;
-  border-radius: 4px 4px 8px 8px;
-  background: var(--paper);
-  box-shadow: var(--paper-shadow);
-  transform: rotate(var(--tilt));
-  animation: paper-in 0.6s var(--ease) both;
-}
-
-/* spiral rings and their holes across the top */
-.side::before {
-  content: "";
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  top: -9px;
-  height: 22px;
-  background: repeating-linear-gradient(90deg, transparent 0 7px, #7d848c 7px 10px, #c4cad1 10px 11px, transparent 11px 20px);
-  border-radius: 4px;
-}
-
-.side::after {
-  content: "";
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  top: 10px;
-  height: 6px;
-  background: radial-gradient(circle, #d6d0bf 2.6px, transparent 3px) 4px 0 / 20px 6px repeat-x;
+  min-height: calc(100vh - 30px);
+  padding: 18px 16px;
+  border-radius: 24px;
+  background:
+    radial-gradient(120% 45% at 0% 0%, color-mix(in srgb, var(--blue) 30%, transparent), transparent 70%),
+    radial-gradient(90% 35% at 100% 100%, color-mix(in srgb, var(--blue) 18%, transparent), transparent 70%),
+    var(--panel);
+  box-shadow: inset 0 0 0 1px var(--edge);
 }
 
 .brand-row {
@@ -225,16 +229,15 @@ body {
 }
 
 .side-greet {
-  margin-top: 26px;
+  margin-top: 34px;
 }
 
 .side-greet h1 {
   margin: 0;
-  font-family: var(--hand);
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
 }
 
 .word {
@@ -244,7 +247,7 @@ body {
 }
 
 .side-greet p {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   font-size: 13.5px;
   color: var(--muted);
   animation: rise-in 0.6s var(--ease) 0.35s both;
@@ -253,74 +256,57 @@ body {
 .side-menu {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin: 30px -48px 0 0;
+  gap: 4px;
+  margin-top: 30px;
 }
 
-/* index flags sticking out past the right edge of the pad */
 .nav-item {
-  --flag: #fff0a0;
-
-  position: relative;
   display: grid;
   grid-template-columns: 30px minmax(0, 1fr);
   align-items: center;
   gap: 10px;
   height: 44px;
-  padding: 0 14px 0 10px;
-  margin-right: 18px;
-  border-radius: 3px 12px 12px 3px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--flag) 55%, #fff), var(--flag) 22%);
-  box-shadow:
-    0 1px 1px rgba(60, 45, 0, 0.1),
-    2px 6px 8px -6px rgba(60, 45, 0, 0.35);
+  padding: 0 12px 0 8px;
+  border-radius: 999px;
   font-size: 15px;
-  color: var(--ink-2);
+  color: var(--muted);
   transition:
-    margin-right 0.35s var(--spring),
-    transform 0.35s var(--spring);
+    background-color 0.2s,
+    color 0.2s;
 }
 
-.side-menu .nav-item:nth-child(2) {
-  --flag: #ffd0e0;
-}
-
-.side-menu .nav-item:nth-child(3) {
-  --flag: #cfe2ff;
-}
-
-.side-menu .nav-item:nth-child(4) {
-  --flag: #d3f0cb;
-}
-
-.nav-item:hover {
-  margin-right: 8px;
-}
-
-.nav-item[aria-current="page"] {
-  margin-right: 0;
-  font-weight: 600;
-  color: var(--ink);
-  background: linear-gradient(90deg, color-mix(in srgb, var(--flag) 40%, #fff), color-mix(in srgb, var(--flag) 85%, #e0b800) 22%);
-  transform: rotate(-1deg);
-}
-
+/* the menu icons are drawn for a light ground, so each sits on a light disc */
 .nav-item-ic {
   display: grid;
   place-items: center;
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.88);
 }
 
-/* Top bar: brand on mobile, a name tag on the right */
+.nav-item:hover {
+  background: var(--tile);
+  color: var(--ink);
+}
+
+.nav-item[aria-current="page"] {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 10px 24px -12px var(--blue);
+}
+
+.nav-item[aria-current="page"] .nav-item-ic {
+  background: #fff;
+}
+
+/* Top bar: brand on mobile, profile on the right */
 .top {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 12px;
-  height: 64px;
+  height: 60px;
 }
 
 .top .brand-row {
@@ -328,42 +314,25 @@ body {
 }
 
 .who {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 54px;
-  padding: 4px 18px 4px 5px;
-  border-radius: 4px;
-  background: var(--paper);
-  box-shadow: var(--paper-shadow);
-  transform: rotate(1.2deg);
-  transition: transform 0.35s var(--spring);
-}
-
-/* a strip of tape holding the tag */
-.who::before {
-  content: "";
-  position: absolute;
-  top: -8px;
-  left: 50%;
-  width: 52px;
-  height: 16px;
-  transform: translateX(-50%) rotate(-3deg);
-  background: rgba(255, 255, 255, 0.7);
-  box-shadow: 0 1px 2px rgba(60, 45, 0, 0.14);
+  height: 52px;
+  padding: 3px 18px 3px 3px;
+  border-radius: 999px;
+  transition: background-color 0.2s;
 }
 
 .who:hover {
-  transform: rotate(0deg) translateY(-2px);
+  background: var(--tile);
 }
 
 .avatar {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: linear-gradient(140deg, #8caeff, #2f6bff);
   color: #fff;
@@ -385,9 +354,8 @@ body {
 }
 
 .who-text strong {
-  font-family: var(--hand);
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
   line-height: 22px;
 }
 
@@ -396,7 +364,7 @@ body {
   align-items: center;
   gap: 5px;
   overflow: hidden;
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 18px;
   color: var(--muted);
   white-space: nowrap;
@@ -415,8 +383,8 @@ body {
 @media (max-width: 1100px) {
   .shell {
     grid-template-columns: 224px minmax(0, 1fr);
-    gap: 34px;
-    padding: 16px 16px 16px 18px;
+    gap: 16px;
+    padding: 12px 14px;
   }
 }
 
@@ -426,7 +394,7 @@ body {
     flex-direction: column;
     gap: 14px;
     min-height: 0;
-    padding: 10px 16px calc(64px + 16px + env(safe-area-inset-bottom));
+    padding: 10px 14px calc(64px + 16px + env(safe-area-inset-bottom));
   }
 
   .shell-main {
@@ -436,7 +404,7 @@ body {
   .top {
     order: -1;
     justify-content: space-between;
-    height: 56px;
+    height: 52px;
   }
 
   .top .brand-row {
@@ -444,7 +412,7 @@ body {
   }
 
   .who {
-    padding: 4px;
+    padding: 3px;
   }
 
   .who-text {
@@ -454,7 +422,6 @@ body {
   .side {
     position: static;
     min-height: 0;
-    padding: 30px 18px 18px;
   }
 
   .side .brand-row,
@@ -467,7 +434,7 @@ body {
   }
 
   .side-greet h1 {
-    font-size: 34px;
+    font-size: 28px;
   }
 
   .bottom-bar {
@@ -478,8 +445,8 @@ body {
     grid-template-columns: repeat(5, 1fr);
     height: calc(64px + env(safe-area-inset-bottom));
     padding-bottom: env(safe-area-inset-bottom);
-    background: var(--paper);
-    box-shadow: 0 -10px 20px -14px rgba(60, 45, 0, 0.35);
+    background: rgba(18, 18, 18, 0.96);
+    border-top: 1px solid var(--edge);
   }
 
   .tab {
@@ -497,17 +464,20 @@ body {
   .tab-indicator {
     display: grid;
     place-items: center;
-    width: 56px;
+    width: 32px;
     height: 32px;
     border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
   }
 
   .tab[aria-current="page"] {
-    color: var(--ink);
+    color: #fff;
   }
 
   .tab[aria-current="page"] .tab-indicator {
-    background: #fff0a0;
+    width: 56px;
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--blue);
   }
 }
 

@@ -21,7 +21,7 @@ function OpdBadge({ size }: { size: number }) {
   );
 }
 
-// Two branches of leaves around the rank number, drawn in ink on the bar.
+// Two branches of leaves around the rank number.
 function Laurel() {
   const cx = 40;
   const cy = 34;
@@ -63,8 +63,7 @@ function Laurel() {
   );
 }
 
-// OPD ranking of the month as a sheet taped to the board: a hand-drawn bar chart for the top three
-// (bar height follows the level), then a written list with the learner's OPD marked by a highlighter.
+// OPD ranking of the month: box podium for the top three, rows for the rest; the learner's OPD is highlighted.
 export function OpdLeaderboard({
   ranking,
   opdId,
@@ -76,18 +75,17 @@ export function OpdLeaderboard({
 }) {
   const podium = [1, 0, 2].map((i) => ranking[i]).filter((o): o is OpdStanding => o !== undefined);
   const rest = ranking.slice(3);
-  const top = Math.max(...podium.map((o) => o.score), 0);
 
   return (
-    <section className="lb" aria-label={`Peringkat OPD bulan ${monthName}`}>
-      <span className="lb-tape lb-tape--l" aria-hidden="true" />
-      <span className="lb-tape lb-tape--r" aria-hidden="true" />
+    <section className="glow-panel lb" aria-label={`Peringkat OPD bulan ${monthName}`} style={v({ "--d": "180ms" })}>
+      <span className="glow lb-glow" />
+      <span className="glow lb-glow lb-glow--2" />
       <header className="lb-head dv-rv">
         <div>
           <h3>Peringkat OPD</h3>
           <p>Rata-rata lvl per agen bulan {monthName}</p>
         </div>
-        <Link className="btn-hand btn-hand--icon" href="/peringkat" aria-label="Lihat Peringkat">
+        <Link className="btn-blue btn-blue--icon" href="/peringkat" aria-label="Lihat Peringkat">
           <ArrowUpRight />
         </Link>
       </header>
@@ -98,20 +96,20 @@ export function OpdLeaderboard({
             key={o.id}
             value={o.rank}
             className={`lb-place is-${MEDAL[o.rank as 1 | 2 | 3]}${o.id === opdId ? " is-me" : ""}`}
-            style={v({
-              "--i": o.rank === 1 ? 1 : o.rank === 2 ? 0 : 2,
-              "--bar": `${44 + (top === 0 ? 0 : (o.score / top) * 60)}px`,
-            })}
+            style={v({ "--i": o.rank === 1 ? 1 : o.rank === 2 ? 0 : 2 })}
           >
-            <OpdBadge size={o.rank === 1 ? 50 : 42} />
+            <OpdBadge size={o.rank === 1 ? 58 : 48} />
             <span className="lb-place-name" title={o.name}>
               {shortOpdName(o.name)}
             </span>
             <span className="lb-level">{level(o)} lvl</span>
-            <span className="lb-bar">
-              <span className="lb-medal">
-                <Laurel />
-                <b>{o.rank}</b>
+            <span className="lb-block">
+              <span className="lb-block-top" />
+              <span className="lb-block-face">
+                <span className="lb-medal">
+                  <Laurel />
+                  <b>{o.rank}</b>
+                </span>
               </span>
             </span>
           </li>
@@ -123,7 +121,7 @@ export function OpdLeaderboard({
           {rest.map((o, k) => (
             <li key={o.id} value={o.rank} className={o.id === opdId ? "lb-row is-me" : "lb-row"} style={v({ "--i": k })}>
               <span className="lb-rank">{o.rank}</span>
-              <OpdBadge size={30} />
+              <OpdBadge size={34} />
               <span className="lb-name" title={o.name}>
                 {shortOpdName(o.name)}
               </span>

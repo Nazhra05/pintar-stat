@@ -1,19 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  display: "swap",
-});
-
-// Handwriting for headings written on the Beranda board.
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-caveat",
   display: "swap",
 });
 
@@ -40,7 +32,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${inter.variable} ${caveat.variable}`}>
+    <html lang="id" className={inter.variable}>
       <body className="antialiased">{children}</body>
     </html>
   );
