@@ -14,8 +14,7 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | U-09 | Claude | Owner judged Beranda not designed and not fun (D-25); frame and OPD card first, U-10 builds on its `cn` and Magic UI folder |
-| 2 | U-10 | Claude | The journey is the heart of Beranda (D-25); shares files with U-09, so it runs after it |
+| 1 | U-10 | Claude | The journey is the heart of Beranda (D-25); shares files with U-09, so it runs after it |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -40,13 +39,16 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | U-07 | `designer` applies D-24: remove the large title badge beside the greeting and the seal frame everywhere (`DESIGN.md` 4.5 greeting, title badge, celebration moment; `references/assets/icons/preview.html` and its two screenshots); delete `title-frame.svg` (W-02); emblems shown without a frame; no mockups | Claude | Done | - | `DESIGN.md` and the preview show no seal frame and no large badge beside the greeting; viewed in Edge at both viewports |
 | U-06 | Sidebar shell and mobile bottom bar per `DESIGN.md` 4.1 and 4.5 (FR-09): replaces the top bar; profile with name and title pill (`tickets/U-06.md`) | Claude | Done | - | Verify suite exit 0; checked in a browser at `1440x900` and `390x844` |
 | U-08 | Beranda content per `PRD.md` FR-10, FR-11 and `DESIGN.md` 4.5: greeting, Langkah path card, OPD card; replaces the U-03 Beranda and removes what becomes dead (W-02) (`tickets/U-08.md`) | Claude | Done | - | Verify suite exit 0; checked in a browser at `1440x900` and `390x844` for each dev state; owner judges on localhost |
-| U-09 | Full-height sidebar and an OPD card that reads like a standing: no kicker, rank number and phrase, strip of all OPDs, days-left ring, Magic UI source (D-25, `tickets/U-09.md`) | Claude | Ready | - | Verify suite exit 0; checked in Edge at `1440x900` and `390x844`; router judges against D-25 |
-| U-10 | Langkah path as the agent's growth curve with tally tokens, tactile "Lanjutkan", and the title emblem as the goal (D-25, `tickets/U-10.md`) | Claude | Blocked | U-09 | Verify suite exit 0; checked in Edge at `1440x900` and `390x844` for `new`, `step-3`, `course-done`; router judges against D-25 |
+| U-09 | Full-height sidebar and an OPD card that reads like a standing: no kicker, rank number and phrase, strip of all OPDs, days-left ring, Magic UI source (D-25, `tickets/U-09.md`) | Claude | Done | - | Verify suite exit 0; checked in Edge at `1440x900` and `390x844`; router judges against D-25 |
+| U-10 | Langkah path as the agent's growth curve with tally tokens, tactile "Lanjutkan", and the title emblem as the goal (D-25, `tickets/U-10.md`) | Claude | In progress | - | Verify suite exit 0; checked in Edge at `1440x900` and `390x844` for `new`, `step-3`, `course-done`; router judges against D-25 |
 | P-07 | Agree the build order of the `PRD.md` v5.1 features with the owner | Owner | Waiting decision | - | Execution order in this file lists the first build tickets |
 | P-06 | Discuss Beranda content with the owner, one question at a time, derived from `PRD.md` v5 | Owner | Done | - | Beranda requirement agreed and written into `PRD.md` |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Done | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
+- **`tools/guard.sh` from inside a worktree** (U-09 worker, 2026-11-28): run there it prints `line 9: 1: worktree` and gives no result; the router runs it through `tools/wt.sh check` from the main checkout, which works. Fix or document when the tools are next touched.
+- **New dependencies after a merge** (U-09, 2026-11-28): `tools/wt.sh land` reran verify on `main` before `npm install`, so type-check failed on `clsx` and `tailwind-merge` until the router ran `npm install`. `land` could install when `package-lock.json` changed.
+- **Prefetch 404s** (U-09): in production the sidebar links prefetch `/belajar`, `/pustaka`, `/peringkat` and get 404 until those pages exist (FR-09 gap above).
 - **FR-09 pages not built (PRD Partial):** Belajar, Pustaka, Peringkat, Saya give the Next 404 from the sidebar and bottom bar. Build order waits for P-07.
 - **E2E covers Beranda only at seed state `new`** (U-08 review): the counter branch with progress, the after-last-Kelas card, and the 1119px break are checked by screenshots and measurement only. Add state seeding to E2E if these regress.
 - **U-08 content for the owner:** at state `course-done` the greeting and the path card head both say "Kelas berikutnya sedang disiapkan." (same sentence twice, from `DESIGN.md` 4.5); the card's second line "Kami kabari kamu begitu Kelas baru dibuka." and the node alt texts were written by the worker. Owner picks the wording.
@@ -78,6 +80,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-11-28 · U-09 · full-height sidebar (not a card); OPD card without kicker or stat tiles: rank number with "dari N OPD", strip of all OPDs with the agent's OPD lit (CSS pop, final state in server HTML), days-left ring; Magic UI number ticker and ring copied as owned source (D-25) · `e3b366c`
 - 2026-11-27 · U-08 · Beranda content: state-aware greeting with title pill, curved Langkah path card (one link, "Lanjutkan"), OPD card (rank this month, days left); U-03 Beranda and its CSS removed; checked in Edge for 4 dev states at both viewports; post-merge E2E on `main` blocked by the owner's dev server (passed in the worktree), localhost:3000 serves the new Beranda · `9ae3746`
 - 2026-11-27 · U-06 · sidebar shell (brand, 4 menu items, profile with name and title pill or OPD name) and mobile header chip plus bottom bar with 5 tabs replace the top bar; sticky sidebar via `overflow:clip`; checked in Edge at both viewports; post-merge E2E on `main` blocked by the owner's dev server (passed in the worktree) · `12a97ec`
 - 2026-11-27 · B-04 · tables `courses`, `course_steps`, `step_completions`; seed of Kelas 0 with 7 Langkah, 10 OPDs, 12 dummy agents; dev states `new`, `step-3`, `returning`, `course-done` via `npm run db:seed -- <state>`; queries for the learner path and the OPD rank this month (placeholder formula); mutation-audited · `f120574`
