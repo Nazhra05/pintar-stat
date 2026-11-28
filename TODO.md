@@ -47,6 +47,8 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Done | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
+- **D-27 wording for the owner (U-11, 2026-11-28):** router-written lines on Beranda: "Siap mulai/lanjut Langkah n?", "Langkah n dari m di Kelas ...", "+N OPD lain di Peringkat", "rata-rata x Langkah per agen", "OPD di bawahmu", "dari Kelas ini", "Selesaikan Kelas n", "Peringkat {bulan} ditutup", status words Selesai/Sekarang/Nanti. Owner picks the final wording.
+- **Calendar arrows and agenda are display only (U-11):** the week arrows do nothing and the agenda is derived (last completion, today, month end); no events data exists. Decide when a schedule feature is wanted.
 - **`tools/guard.sh` from inside a worktree** (U-09 worker, 2026-11-28): run there it prints `line 9: 1: worktree` and gives no result; the router runs it through `tools/wt.sh check` from the main checkout, which works. Fix or document when the tools are next touched.
 - **New dependencies after a merge** (U-09, 2026-11-28): `tools/wt.sh land` reran verify on `main` before `npm install`, so type-check failed on `clsx` and `tailwind-merge` until the router ran `npm install`. `land` could install when `package-lock.json` changed.
 - **Prefetch 404s** (U-09): in production the sidebar links prefetch `/belajar`, `/pustaka`, `/peringkat` and get 404 until those pages exist (FR-09 gap above).
