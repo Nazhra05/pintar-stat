@@ -1,10 +1,14 @@
-/* Beranda main area in the leaderboard's dark style: glowing panels, glass tiles for the Langkah, a box podium for Peringkat. */
+/* Beranda main area: the blueprint Kelas panel with the greeting beside a compact dark Peringkat panel. On desktop
+   the row fills the screen height, and the Langkah art and the podium grow with it, up to a cap. */
 .dv {
   --il-ink: rgba(255, 255, 255, 0.92);
   --il-paper: #1d2333;
   --il-accent: var(--blue);
 
+  flex: 1;
   display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  align-items: stretch;
   gap: 14px;
 }
 
@@ -52,85 +56,106 @@
   background: var(--blue-2);
 }
 
-.btn-blue--icon {
-  justify-content: center;
-  width: 38px;
-  padding: 0;
-}
-
-.btn-blue--icon:hover {
-  transform: rotate(45deg);
-}
-
-.dv-card-head {
+/* ---------- Kelas panel head: greeting and the next step ---------- */
+.dv-course-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
 }
 
-.dv-card-head h3 {
+.dv-greet {
   margin: 0;
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-/* ---------- page head ---------- */
-.dv-title {
-  margin: 0;
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 500;
-  line-height: 30px;
-  letter-spacing: -0.03em;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
 }
 
-.dv-crumb {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.dv-question {
   margin: 6px 0 0;
-  font-size: 13.5px;
-  color: var(--muted);
+  font-size: 15px;
+  color: var(--ink-2);
 }
 
-.dv-crumb a:hover {
-  color: var(--ink);
-}
-
-/* ---------- rows ---------- */
-.dv-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 14px;
-}
-
-.dv-main {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-
-/* ---------- Langkah Kelas panel ---------- */
+/* ---------- Langkah Kelas panel: a blueprint of the learner's own plan ---------- */
 .dv-course {
+  --bp: #0d2252;
+  --bp-line: #cfe0ff;
+  --bp-soft: rgba(190, 215, 255, 0.38);
+  --il-ink: #dbe8ff;
+  --il-paper: #13306b;
+  --il-accent: #5aa0ff;
+
+  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
   padding: 18px 18px 16px;
+  border-radius: 24px;
+  background-color: var(--bp);
+  background-image:
+    linear-gradient(rgba(190, 215, 255, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(190, 215, 255, 0.11) 1px, transparent 1px),
+    linear-gradient(rgba(190, 215, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(190, 215, 255, 0.05) 1px, transparent 1px);
+  background-size:
+    60px 60px,
+    60px 60px,
+    12px 12px,
+    12px 12px;
+  background-position: -1px -1px;
+  box-shadow: inset 0 0 0 1px rgba(190, 215, 255, 0.22);
+  animation: panel-in 0.75s var(--ease) both;
+  animation-delay: var(--d, 0ms);
 }
 
-.dv-course-glow {
-  top: -140px;
-  right: -90px;
+/* crop marks in the corners of the drawing */
+.dv-course::before,
+.dv-course::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
 }
 
-.dv-course-glow--2 {
-  top: auto;
-  right: auto;
-  bottom: -170px;
-  left: -120px;
-  animation-delay: -4s;
+.dv-course::before {
+  top: 10px;
+  left: 10px;
+  border-top: 1.5px solid var(--bp-soft);
+  border-left: 1.5px solid var(--bp-soft);
+}
+
+.dv-course::after {
+  right: 10px;
+  bottom: 10px;
+  border-right: 1.5px solid var(--bp-soft);
+  border-bottom: 1.5px solid var(--bp-soft);
+}
+
+/* outline button drawn on the blueprint */
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 16px;
+  border: 1.5px solid var(--bp-soft);
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--bp-line);
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.btn-line:hover {
+  border-color: var(--bp-line);
+  background: rgba(190, 215, 255, 0.1);
 }
 
 .dv-empty {
@@ -138,19 +163,7 @@
   color: var(--muted);
 }
 
-/* ---------- Langkah in order from the top, joined by a line ---------- */
-@keyframes dv-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-}
-
-@keyframes dv-ahead {
-  to {
-    stroke-dashoffset: -0.05;
-  }
-}
-
+/* ---------- the Kelas strip: every stop on one scrolling row, three in view ---------- */
 @keyframes dv-tile-in {
   from {
     opacity: 0;
@@ -168,151 +181,226 @@
   }
 }
 
-.dv-chart {
+@keyframes dv-route-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.dv-strip-wrap {
+  --gap: 20px;
+  --slot: calc((100cqw - 2 * var(--gap)) / 3);
+
   position: relative;
   flex: 1;
-  min-height: calc(var(--rows) * 250px);
-  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  /* a size container, so the art can grow with the panel; the minimum fits a card with three lines of name */
+  min-height: 344px;
+  margin: 8px -18px 0;
+  container-type: size;
 }
 
-.dv-plot {
-  position: absolute;
-  inset: 0;
-  container-type: inline-size;
+.dv-strip {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-block: 28px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
 }
 
-.dv-plot-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+.dv-strip::-webkit-scrollbar {
+  display: none;
 }
 
-.dv-plot-svg path {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.dv-plot-line {
-  stroke: var(--blue);
-  stroke-width: 4;
-  stroke-dasharray: 1;
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--blue) 80%, transparent));
-  animation: dv-draw 1.3s var(--ease) both;
-  animation-delay: 0.9s;
-}
-
-.dv-plot-ahead {
-  stroke: rgba(255, 255, 255, 0.22);
-  stroke-width: 2;
-  stroke-dasharray: 0.012 0.013;
-  animation: dv-ahead 2.4s linear infinite;
-}
-
-.dv-pts {
+.dv-track {
+  position: relative;
+  display: flex;
+  gap: var(--gap);
+  width: max-content;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.dv-pt {
+/* the route from the start to the finish: solid up to the Langkah in progress, dashed after it */
+.dv-route {
   position: absolute;
+  top: 50%;
+  left: calc(var(--slot) / 2 + var(--focus) * (var(--slot) + var(--gap)));
+  right: calc(var(--slot) / 2);
+  border-top: 2px dashed var(--bp-soft);
+}
+
+.dv-route.is-walked {
+  left: calc(var(--slot) / 2);
+  right: auto;
+  width: calc(var(--focus) * (var(--slot) + var(--gap)));
+  margin-top: -0.5px;
+  border-top: 3px solid var(--bp-line);
+  transform-origin: left;
+  animation: dv-route-in 0.9s var(--ease) both;
+  animation-delay: 0.6s;
+}
+
+.dv-pt {
+  position: relative;
   z-index: 1;
-  left: var(--x);
-  top: var(--y);
-  width: 0;
-  height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 var(--slot);
+  scroll-snap-align: center;
 }
 
 .dv-pt-link {
-  position: absolute;
-  left: 0;
-  top: 0;
   display: block;
-  transform: translate(-50%, -50%);
 }
 
-/* glass tile; four per row leaves a tile at most 21% of the panel */
+.dv-pt.is-focus .dv-pt-link {
+  scale: 1.08;
+}
+
+/* arrows on hover, as on the first strip */
+.dv-strip-nav {
+  position: absolute;
+  z-index: 3;
+  right: 22px;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.dv-strip-wrap:hover .dv-strip-nav,
+.dv-strip-wrap:focus-within .dv-strip-nav {
+  opacity: 1;
+}
+
+.dv-strip-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--bp-soft);
+  border-radius: 50%;
+  background: var(--bp);
+  color: var(--bp-line);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    transform 0.25s var(--spring);
+}
+
+.dv-strip-btn:hover {
+  border-color: var(--bp-line);
+}
+
+.dv-strip-btn:active {
+  transform: scale(0.92);
+}
+
+/* Light card on the blueprint, one per strip slot. A halo in the panel colour
+   makes the route stop just short of the card instead of running under it. */
 .dv-tile {
-  --tw: min(150px, 21cqw);
+  --tw: min(300px, calc(var(--slot) - 28px));
+  --il-ink: #17193a;
+  --il-paper: #ffffff;
+  --il-accent: #2f6bff;
+  --halo: 0 0 0 8px var(--bp);
 
   position: relative;
   display: flex;
   flex-direction: column;
+  gap: 12px;
   width: var(--tw);
-  padding: 12px 12px 11px;
-  border-radius: 18px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+  padding: 10px 10px 14px;
+  border-radius: 14px;
+  background: #f6f9ff;
+  color: #10204a;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
-    0 16px 30px -18px rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(8px);
+    var(--halo),
+    0 18px 30px -14px rgba(0, 0, 0, 0.55);
   animation: dv-tile-in 0.6s var(--spring) both;
-  animation-delay: calc(250ms + var(--i) * 90ms);
-  transition:
-    transform 0.4s var(--spring),
-    box-shadow 0.3s var(--ease);
+  animation-delay: calc(250ms + var(--i) * 70ms);
+  transition: transform 0.4s var(--spring);
 }
 
 .dv-pt-link:hover .dv-tile {
   transform: translateY(-5px);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    0 22px 36px -18px rgba(0, 0, 0, 0.85);
 }
 
+/* the illustration sits straight on the card, large; it grows with the strip's height up to the card's width
+   (the art is drawn 160 by 130), and the 196px are the strip padding, the card padding, and the text */
 .dv-tile-art {
   display: grid;
   place-items: center;
-  height: 66px;
-  color: var(--blue-2);
+  height: clamp(150px, 100cqh - 196px, (var(--tw) - 20px) * 0.8);
+  color: var(--blue);
 }
 
 .dv-tile-art .dv-il {
   width: 100%;
-  height: 66px;
+  height: calc(100% - 4px);
+}
+
+/* text under the illustration */
+.dv-tile-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 0 6px;
+  text-align: center;
+}
+
+.dv-tile small {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #5b6b8f;
 }
 
 .dv-tile strong {
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  margin-top: 8px;
-  font-size: 12.5px;
-  font-weight: 600;
+  margin-top: 3px;
+  font-size: 15px;
+  font-weight: 650;
   line-height: 1.25;
 }
 
-.dv-tile small {
-  margin-top: auto;
-  padding-top: 4px;
-  font-size: 11px;
-  color: var(--muted);
-}
-
 .dv-tile em {
-  margin-left: 6px;
+  width: fit-content;
+  margin-top: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e6eefc;
+  font-size: 11px;
   font-style: normal;
   font-weight: 600;
+  color: #5b6b8f;
 }
 
 .dv-pt.is-done .dv-tile em {
-  color: var(--green);
+  background: #d8f5e2;
+  color: #0d7a3c;
 }
 
 .dv-pt.is-current .dv-tile em {
-  color: var(--blue-2);
+  background: var(--blue);
+  color: #fff;
 }
 
 .dv-pt.is-current .dv-tile {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--blue) 34%, transparent), rgba(255, 255, 255, 0.04));
-  box-shadow:
-    inset 0 0 0 1.5px var(--blue-2),
-    0 16px 34px -14px color-mix(in srgb, var(--blue) 70%, transparent);
+  --halo: 0 0 0 3px #8fc1ff, 0 0 0 9px var(--bp);
 }
 
 .dv-pt.is-current .dv-tile::after {
@@ -325,19 +413,23 @@
 }
 
 .dv-pt.is-upcoming .dv-tile {
-  opacity: 0.6;
+  background: #dfe7f5;
+}
+
+.dv-pt.is-upcoming .dv-tile strong {
+  color: #51628a;
 }
 
 .dv-tile-check {
   position: absolute;
-  top: -8px;
-  right: -8px;
-  width: 24px;
-  height: 24px;
+  top: -9px;
+  right: -9px;
+  width: 26px;
+  height: 26px;
   padding: 4px;
   border-radius: 50%;
   background: var(--green);
-  box-shadow: 0 0 0 3px var(--panel);
+  box-shadow: 0 0 0 3px var(--bp);
 }
 
 .dv-tile-check path {
@@ -348,40 +440,37 @@
   stroke-linejoin: round;
 }
 
-/* finish at the end of the line */
-.dv-pt--finish .dv-pt-dot {
-  position: absolute;
-  left: -30px;
-  top: -30px;
+/* start and finish marks at the ends of the route */
+.dv-pt--mark .dv-pt-dot {
   display: grid;
   place-items: center;
   width: 60px;
   height: 60px;
+  border: 1.5px dashed var(--bp-soft);
   border-radius: 50%;
-  background: var(--tile);
-  color: var(--faint);
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
+  background: var(--bp);
+  box-shadow: 0 0 0 8px var(--bp);
+  color: var(--bp-soft);
   animation: dv-tile-in 0.6s var(--spring) both;
-  animation-delay: calc(250ms + var(--i) * 90ms);
+  animation-delay: calc(250ms + var(--i) * 70ms);
 }
 
-.dv-pt--finish.is-done .dv-pt-dot {
-  background: var(--blue);
-  color: #fff;
-  box-shadow: 0 0 0 8px color-mix(in srgb, var(--blue) 22%, transparent);
+.dv-pt--mark.is-done .dv-pt-dot {
+  border-style: solid;
+  border-color: var(--bp-line);
+  color: var(--bp-line);
 }
 
-.dv-pt--finish .dv-pt-label {
+.dv-pt--mark .dv-pt-label {
   position: absolute;
-  left: -60px;
-  top: 38px;
-  width: 120px;
+  left: 50%;
+  top: calc(50% + 40px);
+  width: 140px;
+  transform: translateX(-50%);
   text-align: center;
   font-size: 12px;
   font-weight: 500;
-  color: var(--muted);
-  animation: dv-rise 0.6s var(--ease) both;
-  animation-delay: calc(400ms + var(--i) * 90ms);
+  color: rgba(207, 224, 255, 0.6);
 }
 
 /* Langkah illustrations (D-28) */
@@ -493,7 +582,7 @@
 .lb {
   display: flex;
   flex-direction: column;
-  padding: 18px 16px 16px;
+  padding: 24px 20px 20px;
 }
 
 .lb-glow {
@@ -522,7 +611,7 @@
 }
 
 .lb-head p {
-  margin: 2px 0 0;
+  margin: 6px 0 0;
   font-size: 12px;
   color: rgba(255, 255, 255, 0.62);
 }
@@ -543,18 +632,21 @@
   height: 66%;
 }
 
-/* podium: 2, 1, 3 as boxes */
+/* podium: 2, 1, 3 as boxes. It takes the panel's spare height; the minimum is the first place at its smallest block. */
 .lb-podium {
   --gold: #f7bd45;
   --silver: #cfd7e6;
   --bronze: #dc9361;
 
+  flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr) minmax(0, 1fr);
   align-items: end;
-  margin: 12px -4px 0;
+  min-height: 266px;
+  margin: 34px -4px 0;
   padding: 0;
   list-style: none;
+  container-type: size;
 }
 
 .lb-place {
@@ -630,16 +722,18 @@
   color: #fff;
 }
 
+/* Blocks grow with the podium's height. The first place takes all of it under its badge, name, and level (146px);
+   second and third keep 72% of that, so the steps stay in proportion. */
 .lb-block {
   position: relative;
   display: block;
   width: 100%;
-  height: 64px;
-  margin-top: 18px;
+  height: clamp(90px, (100cqh - 146px) * 0.72, 216px);
+  margin-top: 24px;
 }
 
 .lb-place.is-gold .lb-block {
-  height: 88px;
+  height: clamp(120px, 100cqh - 146px, 300px);
 }
 
 .lb-block-top {
@@ -658,7 +752,7 @@
   display: flex;
   justify-content: center;
   overflow: hidden;
-  padding-top: 6px;
+  padding-top: 28px;
   border-top: 1px solid rgba(255, 255, 255, 0.28);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.01));
 }
@@ -687,14 +781,14 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 52px;
+  width: 72px;
+  height: 58px;
   color: var(--medal);
 }
 
 .lb-place.is-gold .lb-medal {
-  width: 74px;
-  height: 60px;
+  width: 84px;
+  height: 68px;
 }
 
 .lb-laurel {
@@ -708,7 +802,7 @@
 .lb-medal b {
   position: relative;
   margin-top: 2px;
-  font-size: 26px;
+  font-size: 29px;
   font-weight: 700;
   line-height: 1;
   color: var(--medal);
@@ -716,15 +810,15 @@
 }
 
 .lb-place.is-gold .lb-medal b {
-  font-size: 32px;
+  font-size: 36px;
 }
 
-/* rows: 4 and below */
+/* the learner's OPD when it is outside the top three */
 .lb-list {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  margin: auto 0 0;
+  margin: 0;
   padding: 12px 0 0;
   list-style: none;
 }
@@ -793,57 +887,42 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
+.lb-more {
+  justify-content: center;
+  height: 42px;
+  margin-top: 14px;
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1180px) {
-  .dv-body {
+  /* stacked panels keep their content height */
+  .dv {
     grid-template-columns: minmax(0, 1fr);
+    align-content: start;
   }
 }
 
 @media (max-width: 760px) {
-  /* the tiles flow in two columns */
-  .dv-chart {
-    min-height: 0;
+  .dv-course-head {
+    flex-direction: column;
+    gap: 12px;
   }
 
-  .dv-plot-svg {
+  .dv-greet {
+    font-size: 28px;
+  }
+
+  /* one card in view, the neighbours peeking; swipe instead of arrows */
+  .dv-strip-wrap {
+    --slot: calc(100cqw - 84px);
+    --gap: 14px;
+  }
+
+  .dv-strip-nav {
     display: none;
   }
 
-  .dv-plot {
-    position: static;
-  }
-
-  .dv-pts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .dv-pt,
-  .dv-pt-link {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: auto;
-    height: auto;
-    transform: none;
-  }
-
-  .dv-tile {
-    width: 100%;
-  }
-
-  .dv-pt--finish {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
-
-  .dv-pt--finish .dv-pt-dot,
-  .dv-pt--finish .dv-pt-label {
-    position: static;
+  .dv-pt.is-focus .dv-pt-link {
+    scale: none;
   }
 }

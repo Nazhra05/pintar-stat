@@ -21,6 +21,12 @@ function Icon({ size, width = 1.8, children }: { size: number; width?: number; c
 
 type P = { size?: number; width?: number };
 
+export const ChevronLeft = ({ size = 17, width }: P) => (
+  <Icon size={size} width={width}>
+    <path d="M14.6 6.2 8.8 12l5.8 5.8" />
+  </Icon>
+);
+
 export const ChevronRight = ({ size = 17, width }: P) => (
   <Icon size={size} width={width}>
     <path d="M9.4 6.2 15.2 12l-5.8 5.8" />

@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import { Dashboard } from "@/components/home/dashboard";
 import { BottomBar } from "@/components/shell/bottom-bar";
-import { Sidebar, TopBar } from "@/components/shell/sidebar";
+import { Navbar } from "@/components/shell/navbar";
 import { chooseGreeting } from "@/domain/beranda/greeting";
 import { periodOf } from "@/domain/beranda/period";
 import { db } from "@/infrastructure/db/client";
@@ -23,19 +23,16 @@ export default async function HomePage() {
   return (
     <div className="screen">
       <div className="shell">
-        <Sidebar greeting={chooseGreeting(progress, account.fullName, now)} path={progress} />
-        <div className="shell-main">
-          <TopBar fullName={account.fullName} opdName={account.opdName} title={progress.title} />
-          <main className="board-panel">
-            <Dashboard
-              now={now}
-              opdId={account.opdId}
-              path={progress}
-              ranking={ranking}
-              monthName={monthName}
-            />
-          </main>
-        </div>
+        <Navbar fullName={account.fullName} opdName={account.opdName} title={progress.title} />
+        <main className="board-panel">
+          <Dashboard
+            greeting={chooseGreeting(progress, account.fullName, now)}
+            opdId={account.opdId}
+            path={progress}
+            ranking={ranking}
+            monthName={monthName}
+          />
+        </main>
       </div>
       <BottomBar fullName={account.fullName} />
     </div>

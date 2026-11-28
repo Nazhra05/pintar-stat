@@ -63,7 +63,8 @@ function Laurel() {
   );
 }
 
-// OPD ranking of the month: box podium for the top three, rows for the rest; the learner's OPD is highlighted.
+// OPD ranking of the month on Beranda: box podium for the top three and, when it is not among them, the learner's
+// OPD as a highlighted row; the full list lives on the Peringkat page.
 export function OpdLeaderboard({
   ranking,
   opdId,
@@ -74,7 +75,8 @@ export function OpdLeaderboard({
   monthName: string;
 }) {
   const podium = [1, 0, 2].map((i) => ranking[i]).filter((o): o is OpdStanding => o !== undefined);
-  const rest = ranking.slice(3);
+  const mine = ranking.find((o) => o.id === opdId);
+  const mineBelow = mine && mine.rank > 3 ? mine : null;
 
   return (
     <section className="glow-panel lb" aria-label={`Peringkat OPD bulan ${monthName}`} style={v({ "--d": "180ms" })}>
@@ -85,9 +87,6 @@ export function OpdLeaderboard({
           <h3>Peringkat OPD</h3>
           <p>Rata-rata lvl per agen bulan {monthName}</p>
         </div>
-        <Link className="btn-blue btn-blue--icon" href="/peringkat" aria-label="Lihat Peringkat">
-          <ArrowUpRight />
-        </Link>
       </header>
 
       <ol className="lb-podium">
@@ -116,23 +115,26 @@ export function OpdLeaderboard({
         ))}
       </ol>
 
-      {rest.length > 0 ? (
+      {mineBelow ? (
         <ol className="lb-list">
-          {rest.map((o, k) => (
-            <li key={o.id} value={o.rank} className={o.id === opdId ? "lb-row is-me" : "lb-row"} style={v({ "--i": k })}>
-              <span className="lb-rank">{o.rank}</span>
-              <OpdBadge size={34} />
-              <span className="lb-name" title={o.name}>
-                {shortOpdName(o.name)}
-              </span>
-              <strong className="lb-score">
-                {level(o)}
-                <small>lvl</small>
-              </strong>
-            </li>
-          ))}
+          <li value={mineBelow.rank} className="lb-row is-me" style={v({ "--i": 0 })}>
+            <span className="lb-rank">{mineBelow.rank}</span>
+            <OpdBadge size={34} />
+            <span className="lb-name" title={mineBelow.name}>
+              {shortOpdName(mineBelow.name)}
+            </span>
+            <strong className="lb-score">
+              {level(mineBelow)}
+              <small>lvl</small>
+            </strong>
+          </li>
         </ol>
       ) : null}
+
+      <Link className="btn-blue lb-more dv-rv" href="/peringkat" style={v({ "--i": 4 })}>
+        Lihat semua peringkat
+        <ArrowUpRight size={14} />
+      </Link>
     </section>
   );
 }
