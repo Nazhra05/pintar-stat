@@ -28,6 +28,9 @@
   --shadow-card: 0 1px 2px rgba(23, 25, 58, 0.025), 0 14px 34px -22px rgba(64, 60, 150, 0.22);
   --shadow-lift: 0 2px 4px rgba(23, 25, 58, 0.03), 0 22px 44px -18px rgba(64, 60, 150, 0.3);
   --shadow-accent: 0 12px 26px -12px color-mix(in srgb, var(--accent) 70%, transparent);
+  --il-ink: #17193a;
+  --il-paper: #ffffff;
+  --il-accent: var(--accent);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
@@ -570,9 +573,8 @@
 
 .dv-board-badge {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  margin: 18px 0 0 18px;
+  top: 16px;
+  left: 16px;
   width: 26px;
   height: 26px;
   border-radius: 50%;
@@ -581,6 +583,89 @@
   background: var(--green);
   color: #fff;
   box-shadow: 0 0 0 3px var(--card);
+}
+
+.dv-board--current {
+  box-shadow: var(--shadow-card), inset 0 0 0 2px var(--accent-soft);
+}
+
+/* Langkah illustrations (D-28) */
+.dv-il {
+  display: block;
+  width: 100%;
+  height: 128px;
+  overflow: visible;
+  transition: transform 0.5s var(--spring);
+}
+
+.dv-board:hover .dv-il {
+  transform: scale(1.06) rotate(-1.5deg);
+}
+
+.dv-il text {
+  font-family: var(--font);
+}
+
+.dv-board--upcoming .dv-il {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.dv-board--upcoming .dv-il * {
+  animation-play-state: paused;
+}
+
+.dv-il-swing {
+  animation: dv-swing 3.6s ease-in-out infinite alternate;
+}
+
+.dv-il-bob {
+  animation: dv-float 3.4s ease-in-out infinite;
+}
+
+.dv-il-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dv-twinkle 2.4s var(--ease) infinite;
+}
+
+.dv-il-march {
+  animation: dv-il-march 1.2s linear infinite;
+}
+
+.dv-il-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: dv-il-bar 2.4s ease-in-out infinite;
+}
+
+@keyframes dv-swing {
+  from {
+    transform: rotate(calc(var(--sw) * -4deg));
+  }
+
+  to {
+    transform: rotate(calc(var(--sw) * 4deg));
+  }
+}
+
+@keyframes dv-twinkle {
+  50% {
+    opacity: 0.25;
+    transform: scale(0.7) rotate(20deg);
+  }
+}
+
+@keyframes dv-il-march {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes dv-il-bar {
+  50% {
+    transform: scaleY(0.6);
+  }
 }
 
 .dv-board h4 {

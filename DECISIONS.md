@@ -181,6 +181,11 @@ Each rule was added after a concrete failure in real use. The evidence is kept s
 - **Decision:** (1) layout, proportions (desktop zoom 0.82), palette, Plus Jakarta Sans, and motion follow the reference as measured from the rendered DOM; markup, class names, icons, and art are our own; no file from the reference enters the repo. (2) Slots: hero = date, state-aware greeting plus "Siap mulai/lanjut Langkah n?", Kelas line, live OPD rank pill; board strip = "Lanjutkan" plus one board per Langkah with a tally token; KPI tiles = Langkah done, OPD rank, days left in the month, next title; panels = OPD ranking top 3 (or top 2 plus the agent's OPD), Langkah deck, week calendar with last completion, today, and the month's ranking close. (3) Breakpoints moved for the 256px sidebar. The `.screen` backdrop outside main is unchanged.
 - **Consequence:** wording written by the router is provisional (TODO Inbox); `DESIGN.md`, E2E, and PRD text wait for U-12.
 
+### D-28 Kelas 0 Langkah get animated line illustrations in the dashboard-v26 style (Decided, 2026-11-28)
+- **Reason:** the owner pointed at the reference board art ("Stay organized" and the others): inked, layered, and moving, not flat. He wants that kind of icon for the Langkah of Course 0; Kelas icons are a separate, later decision.
+- **Decision:** seven own illustrations (viewBox 160x130, ink stroke 2.4 with round caps, ink, paper, and accent fills, one looping motion each: swing, bob, twinkle, marching dashes, growing bars) in `src/components/home/langkah-art.tsx`, one per Kelas 0 Langkah; done and current play, upcoming are grey and paused; hover scales by 1.06. Other Kelas fall back to the tally token. Nothing is copied from the reference.
+- **Consequence:** the Langkah boards on Beranda use them now; the Kelas page uses them when built.
+
 ## C. Waiting for the owner
 - **Build order** of the `PRD.md` v5.1 features (next discussion).
 - **Test, certificate, and prizes** (`PRD.md` section 7, question 1): parked until the owner has discussed them with the team.

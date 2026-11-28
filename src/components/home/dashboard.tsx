@@ -17,6 +17,7 @@ import {
   Stairs,
   Up,
 } from "@/components/home/dv-icons";
+import { hasLangkahArt, LangkahArt } from "@/components/home/langkah-art";
 import { StepDeck } from "@/components/home/step-deck";
 import { Tally } from "@/components/home/tally";
 import { NumberTicker } from "@/components/magicui/number-ticker";
@@ -289,16 +290,22 @@ export function Dashboard({
               style={v({ "--d": `${140 + k * 90}ms` })}
             >
               <div className="dv-board-art dv-rv" style={v({ "--i": 0 })} aria-hidden="true">
-                <span className="dv-board-track" />
-                <span className="dv-board-token">
-                  <Tally count={s.position} />
-                </span>
-                {s.status === "done" ? (
-                  <span className="dv-board-badge">
-                    <Check size={14} width={2.6} />
-                  </span>
-                ) : null}
+                {hasLangkahArt(course!.position, s.position) ? (
+                  <LangkahArt step={s.position} />
+                ) : (
+                  <>
+                    <span className="dv-board-track" />
+                    <span className="dv-board-token">
+                      <Tally count={s.position} />
+                    </span>
+                  </>
+                )}
               </div>
+              {s.status === "done" ? (
+                <span className="dv-board-badge" aria-hidden="true">
+                  <Check size={14} width={2.6} />
+                </span>
+              ) : null}
               <h4 className="dv-rv" style={v({ "--i": 1 })}>
                 {s.name}
               </h4>
