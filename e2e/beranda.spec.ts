@@ -36,23 +36,36 @@ test("Langkah path card links to the current Langkah", async ({ page }) => {
   expect(node?.height).toBe(isMobile ? 48 : 64);
 });
 
-test("OPD card shows the OPD name, rank and days left, and links to Peringkat", async ({ page }) => {
+test("OPD card shows the standing, the strip, the days ring and links to Peringkat", async ({ page }) => {
+  const isMobile = (page.viewportSize()?.width ?? 0) <= 760;
   const card = page.getByRole("region", { name: "OPD kamu" });
-  await expect(card.getByText(/^OPD kamu · [A-Z][a-z]+$/)).toBeVisible();
   await expect(card.getByRole("heading", { level: 2 })).toHaveText(
     "Dinas Komunikasi dan Informatika Kabupaten Solok Selatan",
   );
-  await expect(card.getByText("Peringkat", { exact: true })).toBeVisible();
-  await expect(card.locator(".opd-stat").filter({ hasText: "Peringkat" }).locator(".stat-value")).toHaveText("7");
-  await expect(card.getByText("Sisa periode")).toBeVisible();
-  await expect(card.getByText("hari")).toBeVisible();
+  const rank = card.locator(".opd-rank");
+  await expect(rank).toHaveText("7");
+  await expect(rank).toHaveCSS("font-size", isMobile ? "40px" : "48px");
+  await expect(card.getByText("dari 10 OPD")).toBeVisible();
+
+  const segments = card.locator(".rank-strip .rank-seg");
+  await expect(segments).toHaveCount(10);
+  await expect(segments.nth(6)).toHaveClass(/rank-seg--me/);
+  await expect(card.locator(".rank-seg--me")).toHaveCount(1);
+  await expect(segments.nth(6)).toHaveCSS("height", "20px");
+  await expect(segments.nth(0)).toHaveCSS("height", "12px");
+
+  await expect(card.getByText(/^Sisa \d+ hari di bulan [A-Z][a-z]+$/)).toBeVisible();
+  const ring = await card.locator(".opd-ring").boundingBox();
+  expect(ring?.width).toBe(56);
+  expect(ring?.height).toBe(56);
+  await expect(card.locator(".opd-ring-num")).toHaveText(/^\d+$/);
   await expect(card.getByRole("link", { name: "Lihat Peringkat" })).toHaveAttribute(
     "href",
     "/peringkat",
   );
 });
 
-test("Beranda grid: 744px and 336px columns on desktop, one column on mobile", async ({ page }) => {
+test("Beranda grid: 768px and 336px columns on desktop, one column on mobile", async ({ page }) => {
   const isMobile = (page.viewportSize()?.width ?? 0) <= 760;
   const path = await page.locator("a.path-card").boundingBox();
   const opd = await page.getByRole("region", { name: "OPD kamu" }).boundingBox();
@@ -61,8 +74,22 @@ test("Beranda grid: 744px and 336px columns on desktop, one column on mobile", a
     expect(opd?.width).toBe(358);
     expect(opd!.y).toBeGreaterThan(path!.y + path!.height);
   } else {
-    expect(path?.width).toBe(744);
+    expect(path?.width).toBe(768);
     expect(opd?.width).toBe(336);
     expect(opd!.x).toBeGreaterThan(path!.x + path!.width);
   }
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the rank and the whole strip are already visible", async ({ page }) => {
+    const card = page.getByRole("region", { name: "OPD kamu" });
+    await expect(card.locator(".opd-rank")).toHaveText("7");
+    const segments = card.locator(".rank-strip .rank-seg");
+    await expect(segments).toHaveCount(10);
+    for (let i = 0; i < 10; i++) {
+      await expect(segments.nth(i)).toHaveCSS("opacity", "1");
+    }
+  });
 });

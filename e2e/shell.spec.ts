@@ -35,7 +35,12 @@ test("home shows the layout shell", async ({ page }) => {
   } else {
     await expect(bottomBar).toBeHidden();
     await expect(sidebar).toBeVisible();
-    expect((await sidebar.boundingBox())?.width).toBe(256);
+    const box = await sidebar.boundingBox();
+    expect(box).toMatchObject({ x: 0, y: 0, width: 256, height: page.viewportSize()?.height });
+    await expect(sidebar).toHaveCSS("border-top-left-radius", "0px");
+    await expect(sidebar).toHaveCSS("box-shadow", "none");
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    expect((await sidebar.boundingBox())?.y).toBe(0);
     await expect(sidebar.getByRole("img", { name: "Badan Pusat Statistik" })).toBeVisible();
     const menu = sidebar.getByRole("navigation");
     await expect(menu.getByRole("link")).toHaveText([
