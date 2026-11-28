@@ -118,13 +118,13 @@ Components in today's `src/components/` are marked for rebuild (D-05) and are no
 ### 4.1 Shell anatomy (D-22, FR-09)
 | Part | 1440x900 | 390x844 |
 |---|---|---|
-| Page frame | `.screen` backdrop; `display:grid; grid-template-columns:256px minmax(0,1fr); gap:32px; padding:24px` (edges 24px left and right) | one column, `padding:16px 16px calc(64px + 16px + env(safe-area-inset-bottom))` |
-| Sidebar | white card, `--r-lg`, `--shadow`, width 256px, `position:sticky; top:24px; height:calc(100vh - 48px)`, `overflow:auto`, padding `24px 16px`, flex column | hidden; replaced by the bottom bar |
+| Page frame | `.screen` backdrop; `.frame` is `display:grid; grid-template-columns:256px minmax(0,1fr); gap:32px; padding:0 24px 0 0` (the sidebar touches the left edge); `.shell-main` carries `padding:24px 0 88px` (24px top, 24px plus the 64px page tail at the bottom, 24px gap to the right edge via the frame) | one column, `padding:16px 16px calc(64px + 16px + env(safe-area-inset-bottom))` |
+| Sidebar | full-height panel, not a card: `--card`, `border-right:1px solid var(--line)`, no radius, no shadow; width 256px, `position:sticky; top:0; height:100vh` (measured at 1440x900: x 0, y 0, 256x900, still y 0 after scrolling to the bottom), `overflow:auto`, padding `24px 16px`, flex column | hidden; replaced by the bottom bar |
 | Sidebar brand | row 48px tall, padding `0 8px`, gap 12px: BPS logo 32px (REF-01) + wordmark Baloo 2 800 20px `--ink` | header chip at the top of the page: white pill 40px tall, `--shadow`, padding `0 16px 0 8px`, gap 8px, logo 24px, wordmark 18px `--ink`; padding-bottom 16px |
 | Menu | margin-top 24px, items stacked with gap 4px: Beranda, Belajar, Pustaka, Peringkat (4.5 "Navigation item") | bottom bar (4.5) with the same 4 plus Saya |
 | Profile (Saya) | `margin-top:auto`, one link to Saya: grid `40px minmax(0,1fr) 24px`, gap 12px, padding `16px 8px 0`, `border-top:1px solid var(--line)`; avatar 40px `--yellow` circle with initials Baloo 2 800 16px `--ink`; name Nunito 800 15px (one line, ellipsis); title pill (4.5) 4px below the name; chevron 24px | the fifth tab of the bottom bar (avatar 24px, label "Saya") |
-| Main region | 1104px wide (1440 minus 24, 256, 32, 24) | 358px |
-| Beranda grid | greeting row across the full main region (padding-top 8px, margin-bottom 24px); below it `grid-template-columns:minmax(0,1fr) 336px; gap:24px; align-items:start` (744px / 336px): main column holds the Langkah path card, right column holds the OPD card. At `max-width:1119px` one column, OPD card below the path card | one column, gap 16px: header chip, greeting, Langkah path card, OPD card |
+| Main region | 1128px wide (1440 minus 256, 32, 24) | 358px |
+| Beranda grid | greeting row across the full main region (padding-top 8px, margin-bottom 24px); below it `grid-template-columns:minmax(0,1fr) 336px; gap:24px; align-items:start` (768px / 336px): main column holds the Langkah path card, right column holds the OPD card. At `max-width:1119px` one column, OPD card below the path card | one column, gap 16px: header chip, greeting, Langkah path card, OPD card |
 | Session screen | session bar grid `auto minmax(0,1fr) 280px` (back button, title, 4-segment progress); content grid `5fr 7fr`, gap 24px; feedback band full width below | bar: back + segments on row 1, title on row 2; content one column, gap 16px |
 | Card padding | 24px | 16px |
 
@@ -210,11 +210,12 @@ Beranda has one job, the next Langkah; its one primary action is "Lanjutkan" ins
 - Label (only the current Langkah): desktop a 280px centred column under the current node, `margin-left: clamp(0px, calc(var(--inset) + (100% - 2 * var(--inset)) * c - 140px), calc(100% - 280px))` for current index fraction c; overline "Langkah 3 dari 7", Langkah title (3.3), 4px gaps, then the primary "Lanjutkan" (styled span, not a nested link) 12px below. Mobile: full width, left aligned, the button full width.
 - After the last available Kelas: the same card without path and without link: overline "Kelas berikutnya", the sentence "Kelas berikutnya sedang disiapkan." in the `h3` role, one line of secondary text.
 
-**OPD card.** `--card`, `--r-lg`, `--shadow`, width 336px (full width on mobile), padding 24px / 16px, grid gap 16px.
-- Head: grid `64px minmax(0,1fr)`, gap 16px; emblem tile 64px `--orange-soft` (your-OPD highlight), `--r-md`, `opd-emblem.svg` 48px; overline "OPD kamu · November" and the OPD name (22px role, wraps).
-- Stats: two tiles, grid `1fr 1fr`, gap 12px, `--card-soft`, `--r-md`, padding `12px 16px`: label 13px 700 `--ink-3` ("Peringkat", "Sisa periode"), value in the stat number role 4px below ("7"; "4" plus "hari" Nunito 800 15px `--ink-2`).
-- Link row: "Lihat Peringkat" Nunito 800 15px `--blue-deep` with the chevron 24px, min-height 44px, padding-top 12px, `border-top: 1px solid var(--line)`.
-- Pending approval (FR-06): the emblem tile carries `state-pending.svg` 28px at the bottom right (`-8px`, white 2px ring); the stats and the link are replaced by one `--card-sun` panel (`--r-md`, padding `12px 16px`): "Akunmu sedang diperiksa admin." Nunito 800 15px, then "Langkah yang kamu selesaikan tetap tersimpan dan dihitung setelah disetujui." 14px 600 `--ink-2`.
+**OPD card.** `--card`, `--r-lg`, `--shadow`, width 336px (full width on mobile), padding 24px / 16px, grid gap 16px. No kicker and no labelled tiles (D-25); the standing reads at a glance.
+- Head: grid `64px minmax(0,1fr)`, gap 16px; emblem tile 64px `--orange-soft`, `--r-md`, `opd-emblem.svg` 48px; the OPD name as `h2` (22px role), clamped to 2 lines.
+- Standing: rank in Baloo 2 800 48px (40px mobile) `--ink` with Number Ticker (final value in the server HTML), then "dari {total} OPD" Nunito 700 16px `--ink-2` on the same baseline, gap 8px.
+- Strip: one row of `total` segments, rank 1 left, gap 4px, row height 20px; segment 12px tall, `--r-pill`, `flex:1`: higher ranks `--blue-soft`, lower ranks `--card-soft`; the agent's OPD 20px tall `--yellow` with a 3px inner bottom lip `--yellow-deep`. Segments pop in left to right (CSS keyframe with a short overshoot, 40ms stagger, only without reduced motion). `aria-hidden`.
+- Days left: Magic UI circular progress 56px (`--orange` on `--orange-soft`, value days left, max days in the month) with the number inside (Baloo 2 800 20px `--ink`), and beside it "Sisa {n} hari di bulan {Bulan}" Nunito 700 15px `--ink-2`, gap 12px.
+- Link row: "Lihat Peringkat" Nunito 800 15px `--blue-deep` with the chevron 24px, min-height 44px, padding-top 12px, `border-top: 1px solid var(--line)`. With `prefers-reduced-motion: reduce` the final state shows at once.
 
 **Kelas-finished celebration (spec only, not a card).** Shown once per new title when Beranda opens after the last Langkah of a Kelas.
 - Layer: fixed full screen, the `.screen` backdrop (3.4), above the shell including the bottom bar; content centred in a column `max-width: 480px`, text centred, gap 16px.
@@ -244,7 +245,7 @@ Files live in `references/brand/` (logos, brand assets), `references/inspiration
 | REF-15 | `references/mockups/beranda-new-learner.html`, `beranda-new-learner-desktop.png`, `beranda-new-learner-mobile.png` | mockup | Beranda for a new learner (U-04, D-20). Its structure (top bar, mascot, course wording) predates D-22; superseded by sections 4.1 and 4.5, kept as history |
 
 ## 6. UX laws checklist (D-20)
-Every UI brief and review runs these 8 checks; the reasoning and sources are in `C:\Z_Hamdan\Agent Vault\design\laws-of-ux.md` (do not copy it here).
+Every UI brief and review runs these 9 checks; the reasoning and sources are in `C:\Z_Hamdan\Agent Vault\design\laws-of-ux.md` (do not copy it here).
 1. **One job, one primary action** (Von Restorff, Hick): name both; `--blue` fill is used by that action only on the screen.
 2. **Every element earns its place now** (Occam, progressive disclosure): Kelas details live on the Kelas page, not on Beranda.
 3. **Count choices:** more than one primary action is a defect; secondary paths are ghost, text, or card links.
@@ -252,4 +253,5 @@ Every UI brief and review runs these 8 checks; the reasoning and sources are in 
 5. **Squint test:** blur the screenshot; the primary action must still stand out.
 6. **Familiar patterns** (Jakob): left sidebar on desktop, bottom tab bar on mobile, whole-card links with a chevron.
 7. **Designed empty state:** a new learner sees one path to start; no zero counters, empty bars, empty columns, or lists of things not started; state-dependent blocks (ranking, progress) appear only when they have content.
-8. **Wireframe first:** the layout follows `references/wireframes/` (Beranda: D-22 and section 4.5 replace the older wireframe); a new screen gets a `designer` mockup the owner sees before a worker builds it.
+8. **No eyebrow or kicker labels:** a label above a title must add information the title does not; numbers read as plain sentences (D-25).
+9. **Wireframe first:** the layout follows `references/wireframes/` (Beranda: D-22 and section 4.5 replace the older wireframe); a new screen gets a `designer` mockup the owner sees before a worker builds it.

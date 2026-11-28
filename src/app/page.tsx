@@ -19,8 +19,8 @@ export default async function HomePage() {
   }
   const now = new Date();
   const progress = await getLearnerProgress(db, account.id);
-  const { rank } = await getOpdRankThisMonth(db, account.opdId, now);
-  const { monthName, daysLeft } = periodOf(now);
+  const { rank, total } = await getOpdRankThisMonth(db, account.opdId, now);
+  const { monthName, daysLeft, daysInMonth } = periodOf(now);
   const { title } = progress;
 
   return (
@@ -33,7 +33,14 @@ export default async function HomePage() {
             <Greeting sentence={chooseGreeting(progress, account.fullName, now)} title={title} />
             <div className="beranda-grid">
               <PathCard course={progress.course} />
-              <OpdCard opdName={account.opdName} monthName={monthName} rank={rank} daysLeft={daysLeft} />
+              <OpdCard
+                opdName={account.opdName}
+                monthName={monthName}
+                rank={rank}
+                total={total}
+                daysLeft={daysLeft}
+                daysInMonth={daysInMonth}
+              />
             </div>
           </main>
         </div>
