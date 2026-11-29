@@ -35,7 +35,9 @@ export function LangkahJourney({ kelas, steps }: { kelas: number; steps: Step[] 
   const stops: Stop[] = [{ kind: "start" }, ...steps.map((step) => ({ kind: "step" as const, step })), { kind: "finish" }];
   const finished = steps.every((s) => s.status === "done");
   const focus = finished ? stops.length - 1 : steps.findIndex((s) => s.status === "current") + 1;
-  const href = (step: number) => `/belajar/kelas-${kelas}#langkah-${step}`;
+  // Kelas 0 Langkah 1 has its own scene; the other Langkah point at their place on the Kelas page
+  const href = (step: number) =>
+    kelas === 0 && step === 1 ? "/belajar/kelas-0/langkah-1" : `/belajar/kelas-${kelas}#langkah-${step}`;
 
   return (
     <JourneyScroller>
