@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import * as THREE from "three";
@@ -22,14 +23,19 @@ const OPENING: Msg[] = [
     time: "16:45",
     text: "Sore. Besok jam 08.00 saya dampingi Pak Bupati rapat evaluasi Kecamatan X. Dinkes lapor kelahiran 412, Dukcapil 389.",
   },
-  { from: "sekda", time: "16:45", text: "Angka mana yang saya pakai? Tolong dijawab sore ini." },
+  { from: "sekda", time: "16:45", text: "Angka mana yang saya pakai? Tolong jawab sekarang, bahannya mau saya siapkan malam ini." },
 ];
+// three answers of the same weight, each with a reason that sounds right, so the choice is a real one
 const REPLIES: Record<Reply, string> = {
-  "412": "Pakai 412 saja, Pak. Itu angka Dinkes.",
-  "389": "Pakai 389, Pak. Dukcapil yang pegang data kependudukan.",
-  cek: "Izin cek dulu, Pak. Dua angka itu bisa jadi menghitung hal yang berbeda. Saya kabari sebelum jam 19.00.",
+  "412": "Pakai 412, Pak. Data puskesmas paling dekat dengan kejadian di lapangan.",
+  "389": "Pakai 389, Pak. Angka Dukcapil itu data resmi kependudukan.",
+  cek: "Saya cek dulu sumber kedua angka itu, Pak. Paling lambat jam 19.00 saya kabari.",
 };
-const ACK: Record<Reply, string> = { "412": "Oke, terima kasih.", "389": "Oke, terima kasih.", cek: "Baik, saya tunggu." };
+const ACK: Record<Reply, string> = {
+  "412": "Oke, terima kasih.",
+  "389": "Oke, terima kasih.",
+  cek: "Baik. Jangan lewat jam 19.00, ya.",
+};
 const MORNING: Record<Reply, string[]> = {
   "412": [
     "Tadi Pak Bupati tanya kenapa angka 412 yang saya sampaikan beda dengan laporan Dukcapil, 389. Saya tidak bisa jelaskan.",
@@ -44,31 +50,72 @@ const MORNING: Record<Reply, string[]> = {
   ],
 };
 const EXPLANATION =
-  "412 dari Dinkes: bayi yang lahir di puskesmas, menurut tanggal lahir dan tempat bersalin.\n389 dari Dukcapil: kelahiran yang didaftarkan untuk akta, menurut tanggal didaftarkan dan alamat keluarga.\nDua-duanya benar, hanya menghitung hal yang berbeda.";
+  "412 dari Dinkes: bayi lahir hidup yang dilaporkan puskesmas, menurut bulan lahir dan tempat tinggal ibu.\n389 dari Dukcapil: kelahiran yang sudah dibuatkan akta, menurut tanggal akta terbit dan alamat di KK.\nDua-duanya benar, tapi menghitung hal yang berbeda.";
 const LESSON = "Jelas sekarang. Lain kali sebelum menjawab, cek dulu angka itu menghitung apa.";
 
-const FOLDERS: { source: Source; name: string; number: string; record: string; note: string }[] = [
+// what each folder says about its number: source, what it counts, where, and when (see src/domain/learning/langkah-1.ts)
+const FOLDERS: { source: Source; name: string; number: string; record: string; notes: string[] }[] = [
   {
     source: "dinkes",
     name: "Dinas Kesehatan",
     number: "412",
-    record: "Register persalinan puskesmas",
-    note: "Setiap ibu yang bersalin di puskesmas dicatat, dari kecamatan mana pun asalnya. Tanggal yang ditulis adalah tanggal lahir bayi.",
+    record: "Laporan kesehatan ibu dan anak dari puskesmas",
+    notes: [
+      "Setiap bulan puskesmas melaporkan bayi yang lahir hidup dari ibu yang tinggal di wilayah kerjanya.",
+      "Bayi yang lahir di rumah sakit ikut dilaporkan, asal ibunya tinggal di wilayah itu.",
+      "Bayi masuk ke bulan ia lahir: Januari sampai Desember 2025.",
+    ],
   },
   {
     source: "dukcapil",
     name: "Dukcapil",
     number: "389",
-    record: "Pencatatan akta kelahiran",
-    note: "Kelahiran dicatat saat didaftarkan untuk akta, menurut alamat keluarga, pada tanggal didaftarkan.",
+    record: "Akta kelahiran yang diterbitkan Disdukcapil",
+    notes: [
+      "Kelahiran dilaporkan ke Disdukcapil sesuai alamat di Kartu Keluarga, bukan tempat bayi lahir.",
+      "Batas melapor 60 hari. Yang terlambat tetap bisa diurus, kadang baru tahun berikutnya.",
+      "Yang dihitung: akta yang terbit Januari sampai Desember 2025.",
+    ],
   },
 ];
 // the facts in a mixed order, so the pool does not already read as the answer
 const POOL_ORDER: FactId[] = ["kapan-dukcapil", "apa-dinkes", "dimana-dukcapil", "kapan-dinkes", "apa-dukcapil", "dimana-dinkes"];
+// the debrief: Pandu asks first, then explains in short beats, so the conclusion is not a wall of text to skip
+const QUIZ = [
+  {
+    id: "salah",
+    text: "Karena salah satu dinas salah input",
+    reply: "Bukan itu. Dua-duanya dihitung sesuai aturannya masing-masing, tidak ada yang salah input. Coba lagi.",
+  },
+  { id: "beda", text: "Karena keduanya menghitung hal yang berbeda", reply: "" },
+  {
+    id: "besar",
+    text: "Karena angka yang lebih besar lebih lengkap",
+    reply: "Bukan itu. Besar kecilnya angka tidak menunjukkan mana yang benar. Coba lagi.",
+  },
+];
+// Pandu's eyes in each pose image (505x640): centre, radii, and the skin colour just below, measured from the files.
+// A drawn lid in that colour closes over them for a blink; the drawings themselves stay unaltered.
+const EYES: Record<"thinking" | "stop" | "pointing", [number, number, number, number, string][]> = {
+  thinking: [
+    [240, 239, 23, 24, "#fecda9"],
+    [312, 219, 19.5, 21, "#fecdab"],
+  ],
+  stop: [
+    [247.5, 234, 21.5, 23, "#fed0b5"],
+    [322, 219, 18, 21.5, "#fdcfb3"],
+  ],
+  pointing: [
+    [236, 240.5, 21, 24.5, "#f4c7a0"],
+    [310, 222.5, 19, 22.5, "#f7c5a2"],
+  ],
+};
+// time to read a line before what follows it appears: about a quarter second per word
+const readTime = (line: string) => Math.max(1.2, line.split(/\s+/).length * 0.22);
 const ROWS = [
-  { label: "Apa yang dihitung", dinkes: "Bayi yang lahir di puskesmas", dukcapil: "Kelahiran yang didaftarkan untuk akta" },
-  { label: "Kapan", dinkes: "Tanggal lahir", dukcapil: "Tanggal didaftarkan" },
-  { label: "Di mana", dinkes: "Tempat bersalin", dukcapil: "Alamat keluarga" },
+  { label: "Apa yang dihitung", dinkes: "Bayi lahir hidup yang dilaporkan puskesmas", dukcapil: "Kelahiran yang sudah dibuatkan akta" },
+  { label: "Kapan", dinkes: "Bulan bayi lahir", dukcapil: "Tanggal akta terbit" },
+  { label: "Di mana", dinkes: "Tempat tinggal ibu (wilayah kerja puskesmas)", dukcapil: "Alamat di Kartu Keluarga" },
 ];
 
 // Blender (z up) to three.js (y up), the same conversion the glTF export applies.
@@ -110,6 +157,8 @@ export function DeskScene() {
   const [placed, setPlaced] = useState<Partial<Record<FactId, Source>>>({});
   const [picked, setPicked] = useState<FactId | null>(null);
   const [wrong, setWrong] = useState<FactId[] | null>(null);
+  const [beat, setBeat] = useState(0);
+  const [tried, setTried] = useState<string[]>([]);
   const root = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const thread = useRef<HTMLDivElement>(null);
@@ -320,6 +369,8 @@ export function DeskScene() {
     setPlaced({});
     setPicked(null);
     setWrong(null);
+    setBeat(0);
+    setTried([]);
     setPhase("buzz");
   };
 
@@ -350,6 +401,21 @@ export function DeskScene() {
   const hotspot = phase === "buzz" ? "Ketuk HP" : phase === "cue" ? "Buka map" : null;
   const goal =
     phase === "buzz" ? "Ada pesan masuk. Cek HP-mu." : phase === "cue" || phase === "files" ? "Cek dua map di mejamu." : null;
+  const lines = [
+    "Hai, aku Pandu. Tadi kamu sudah lihat sendiri: 412 dan 389, dua-duanya benar. Kok bisa?",
+    "Betul! Setiap angka menjawab tiga pertanyaan: apa yang dihitung, kapan, dan di mana.",
+    "Contohnya bayi ini. Ia lahir Desember 2025, tapi aktanya baru terbit Januari 2026.",
+    "Jadi, pakai angka yang definisinya cocok dengan pertanyaannya. Keterangan apa, kapan, dan di mana itu namanya metadata.",
+    reply === "cek"
+      ? "Tadi kamu cek dulu sebelum menjawab Pak Sekda. Itu kebiasaan yang tepat, bawa terus ke pekerjaanmu."
+      : `Tadi kamu langsung memilih ${reply}. Alasannya masuk akal, tapi tanpa tahu apa, kapan, dan di mana, angka itu sulit dijelaskan di rapat.`,
+    "Langkah 1 selesai. Ini ringkasannya. Sampai jumpa di Langkah 2!",
+  ];
+  const lastTry = QUIZ.find((q) => q.id === tried[tried.length - 1]);
+  const line = beat === 0 && lastTry ? lastTry.reply : lines[beat];
+  const pose = beat === 0 ? (lastTry ? "stop" : "thinking") : beat === 3 ? "thinking" : "pointing";
+  // what follows Pandu's line waits until the line has been read
+  const after = (extra: number) => ({ animationDelay: `${readTime(line) + extra}s` });
   const card = morning || phase === "night" ? ["09:30 WIB", "Keesokan harinya."] : ["16:45 WIB", "Ruang kerjamu. Sebentar lagi jam pulang."];
 
   return (
@@ -476,7 +542,9 @@ export function DeskScene() {
                   {open ? (
                     <span className="ds-folder-note">
                       <b>{f.record}</b>
-                      {f.note}
+                      {f.notes.map((n) => (
+                        <span key={n}>{n}</span>
+                      ))}
                     </span>
                   ) : (
                     <span className="ds-folder-hint">Ketuk untuk membuka</span>
@@ -560,53 +628,125 @@ export function DeskScene() {
       ) : null}
 
       {phase === "debrief" && reply ? (
-        <section className="ds-sheet is-debrief" aria-label="Langkah 1 selesai">
-          <small className="ds-kicker">Langkah 1 selesai</small>
-          <h2>Satu angka, dua versi</h2>
-          <p className="ds-lead">
-            {reply === "cek"
-              ? "Kamu memeriksa dulu sebelum menjawab, jadi Pak Sekda bisa menjelaskan kedua angka di rapat."
-              : `Kamu langsung memilih ${reply}. Di rapat, angka itu tidak bisa dijelaskan saat dibandingkan dengan angka lainnya.`}
-          </p>
-          <table className="ds-table">
-            <thead>
-              <tr>
-                <th scope="col" />
-                <th scope="col">412 Dinkes</th>
-                <th scope="col">389 Dukcapil</th>
-              </tr>
-            </thead>
-            <tbody>
-              {ROWS.map((r) => (
-                <tr key={r.label}>
-                  <th scope="row">{r.label}</th>
-                  <td>{r.dinkes}</td>
-                  <td>{r.dukcapil}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="ds-key">
-            Setiap angka menjawab tiga pertanyaan: apa yang dihitung, kapan, dan di mana. Dua angka yang berbeda bisa
-            sama-sama benar.
-          </p>
-          <p className="ds-note">
-            <b>Di GSBPM</b>
-            Ini tahap 1, Identifikasi Kebutuhan (Specify Needs): pahami dulu angka seperti apa yang dibutuhkan sebelum
-            mencari atau mengirim angka.
-          </p>
-          <p className="ds-note">
-            <b>Bawa ke kerja</b>
-            Ambil satu angka yang terakhir kamu kirim dari OPD-mu. Bisakah kamu menjawab: apa yang dihitung, kapan, dan di
-            mana?
-          </p>
-          <div className="ds-sheet-actions">
-            <button type="button" className="ds-btn is-ghost" onClick={restart}>
-              Ulangi Langkah 1
-            </button>
-            <Link className="ds-btn" href="/">
-              Kembali ke Beranda
-            </Link>
+        <section className="ds-debrief" aria-label="Penjelasan dari Pandu">
+          <div className="ds-debrief-panel">
+            <div key={pose} className="ds-pandu">
+              <div className="ds-pandu-body">
+                <Image src={`/pandu/${pose}.webp`} alt="Pandu" width={505} height={640} priority />
+                <svg className="ds-lids" viewBox="0 0 505 640" aria-hidden="true">
+                  {EYES[pose].map(([cx, cy, rx, ry, skin]) => (
+                    <g key={cx} className="ds-lid">
+                      <ellipse cx={cx} cy={cy} rx={rx + 2} ry={ry + 2} fill={skin} />
+                      <path
+                        d={`M${cx - rx} ${cy + 2}Q${cx} ${cy + ry * 0.45} ${cx + rx} ${cy + 2}`}
+                        stroke="#3a2216"
+                        strokeWidth={3.5}
+                        strokeLinecap="round"
+                        fill="none"
+                      />
+                    </g>
+                  ))}
+                </svg>
+              </div>
+            </div>
+            <div className="ds-talk">
+              <p key={`${beat}-${line}`} className="ds-bubble" aria-live="polite">
+                <b>Pandu</b>
+                {line}
+              </p>
+              <div key={`${beat}-${tried.length}`} className="ds-beat" style={after(0)}>
+                {beat === 0
+                  ? QUIZ.map((q) => (
+                      <button
+                        key={q.id}
+                        type="button"
+                        className="ds-choice"
+                        disabled={tried.includes(q.id)}
+                        onClick={() => (q.reply ? setTried([...tried, q.id]) : setBeat(1))}
+                      >
+                        {q.text}
+                      </button>
+                    ))
+                  : null}
+                {beat === 1 || beat === 5 ? (
+                  <table className="ds-table">
+                    <thead>
+                      <tr>
+                        <th scope="col" />
+                        <th scope="col">412 Dinkes</th>
+                        <th scope="col">389 Dukcapil</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {ROWS.map((r, k) => (
+                        <tr key={r.label} className={beat === 1 ? "ds-row" : undefined} style={beat === 1 ? after(0.3 + k * 0.8) : undefined}>
+                          <th scope="row">{r.label}</th>
+                          <td>{r.dinkes}</td>
+                          <td>{r.dukcapil}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ) : null}
+                {beat === 2 ? (
+                  <>
+                    <div className="ds-timeline">
+                      <span className="ds-event">
+                        <small>Bayi lahir</small>
+                        <strong>20 Desember 2025</strong>
+                      </span>
+                      <span className="ds-arrow" aria-hidden="true">
+                        &rarr;
+                      </span>
+                      <span className="ds-event">
+                        <small>Akta terbit</small>
+                        <strong>8 Januari 2026</strong>
+                      </span>
+                    </div>
+                    <div className="ds-results">
+                      <span className="ds-result is-in" style={after(0.6)}>
+                        <b>412</b>Masuk, karena lahir tahun 2025
+                      </span>
+                      <span className="ds-result is-out" style={after(1.2)}>
+                        <b>389</b>Belum masuk, karena aktanya terbit 2026
+                      </span>
+                    </div>
+                  </>
+                ) : null}
+                {beat === 3 ? (
+                  <div className="ds-tags">
+                    <span>Metadata: prinsip Satu Data Indonesia</span>
+                    <span>GSBPM 1.4 Mengidentifikasi konsep dan definisi</span>
+                    <span>GSBPM 2.2 Merancang deskripsi variabel</span>
+                  </div>
+                ) : null}
+                {beat === 4 ? (
+                  <p className="ds-task">
+                    <b>Bawa ke kerja</b>
+                    Minggu ini, ambil satu angka yang kamu kirim dari OPD-mu. Bisakah kamu menjawab: apa yang dihitung,
+                    kapan, dan di mana?
+                  </p>
+                ) : null}
+                {beat > 0 ? (
+                  <div className="ds-sheet-actions ds-later" style={after(beat === 1 ? 2.8 : beat === 2 ? 1.8 : 0.4)}>
+                    {beat === 5 ? (
+                      <>
+                        <button type="button" className="ds-btn is-ghost" onClick={restart}>
+                          Ulangi Langkah 1
+                        </button>
+                        <Link className="ds-btn" href="/">
+                          Kembali ke Beranda
+                        </Link>
+                      </>
+                    ) : (
+                      <button type="button" className="ds-btn" onClick={() => setBeat(beat + 1)}>
+                        {beat === 4 ? "Siap, saya coba" : "Lanjut"}
+                      </button>
+                    )}
+                  </div>
+                ) : null}
+              </div>
+            </div>
           </div>
         </section>
       ) : null}

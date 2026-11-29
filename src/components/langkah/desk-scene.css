@@ -299,7 +299,16 @@
   .ds-msg.is-new,
   .ds-phone,
   .ds-phone-actions,
-  .ds-sheet {
+  .ds-sheet,
+  .ds-debrief,
+  .ds-pandu,
+  .ds-pandu-body,
+  .ds-lid,
+  .ds-bubble,
+  .ds-beat,
+  .ds-later,
+  .ds-row,
+  .ds-result {
     animation: none;
   }
 
@@ -735,34 +744,6 @@
   color: rgba(255, 255, 255, 0.7);
 }
 
-.ds-key {
-  margin: 0;
-  padding: 12px 14px;
-  border-left: 3px solid #ffc46b;
-  border-radius: 10px;
-  background: rgba(255, 196, 107, 0.12);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.ds-note {
-  display: grid;
-  gap: 2px;
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.ds-note b {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #ffd59a;
-}
-
 @media (max-width: 640px) {
   .ds-phone {
     bottom: 0;
@@ -799,5 +780,289 @@
 
   .ds-sheet-actions .ds-btn {
     flex: 1;
+  }
+}
+
+/* the debrief: Pandu explains over the dimmed scene, one short beat at a time */
+.ds-debrief {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  padding: 72px 16px 16px;
+  background: rgba(18, 10, 5, 0.74);
+  backdrop-filter: blur(6px);
+  touch-action: pan-y;
+  animation: ds-fade 0.5s var(--ease) both;
+}
+
+@keyframes ds-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.ds-debrief-panel {
+  display: grid;
+  grid-template-columns: minmax(150px, 280px) minmax(0, 540px);
+  gap: 20px;
+  align-items: end;
+  width: min(860px, 100%);
+}
+
+.ds-pandu {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.35));
+  animation: ds-pop 0.5s var(--spring) both;
+}
+
+/* a small hop when Pandu changes pose */
+@keyframes ds-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.01);
+  }
+}
+
+.ds-pandu img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* breathing: a slow rise and sway from the feet */
+.ds-pandu-body {
+  position: relative;
+  transform-origin: 50% 100%;
+  animation: ds-breathe 3.8s ease-in-out infinite;
+}
+
+@keyframes ds-breathe {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(-2px) scale(1.008, 1.016) rotate(-0.4deg);
+  }
+}
+
+/* the drawn lids close over the eyes for a blink every few seconds */
+.ds-lids {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-lid {
+  transform: scaleY(0);
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: ds-blink 4.6s ease-in-out 1.2s infinite;
+}
+
+@keyframes ds-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(0);
+  }
+  95% {
+    transform: scaleY(1);
+  }
+}
+
+.ds-talk {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 12px;
+}
+
+.ds-bubble {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border-bottom-left-radius: 4px;
+  background: #faf6f0;
+  color: #1b1b1f;
+  font-size: 17px;
+  line-height: 1.5;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+  animation: ds-rise 0.45s var(--ease) both;
+}
+
+.ds-bubble b {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1d6fb8;
+}
+
+.ds-beat,
+.ds-later,
+.ds-result {
+  display: grid;
+  gap: 12px;
+  animation: ds-rise 0.45s var(--ease) both;
+}
+
+.ds-row {
+  animation: ds-fade 0.5s ease both;
+}
+
+.ds-choice {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ds-choice:hover {
+  border-color: #ffc46b;
+}
+
+.ds-choice:disabled {
+  opacity: 0.45;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+.ds-timeline {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.ds-event {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ds-event small {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.ds-event strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ds-arrow {
+  font-size: 22px;
+  color: #ffc46b;
+}
+
+.ds-results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ds-result {
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.ds-result b {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-result.is-in {
+  border: 1px solid #5fae7a;
+  background: rgba(63, 125, 82, 0.35);
+}
+
+.ds-result.is-out {
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ds-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ds-tags span {
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 196, 107, 0.5);
+  border-radius: 999px;
+  background: rgba(255, 196, 107, 0.16);
+  font-size: 14px;
+}
+
+.ds-task {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 14px 16px;
+  border-left: 3px solid #ffc46b;
+  border-radius: 12px;
+  background: rgba(255, 196, 107, 0.12);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ds-task b {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffd59a;
+}
+
+@media (max-width: 640px) {
+  .ds-debrief {
+    place-items: end center;
+    padding: 72px 12px 12px;
+  }
+
+  .ds-debrief-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .ds-pandu {
+    justify-self: start;
+    width: 150px;
+  }
+
+  .ds-bubble {
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+
+  .ds-timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .ds-arrow {
+    justify-self: center;
+    rotate: 90deg;
   }
 }
