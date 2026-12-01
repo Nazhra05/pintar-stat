@@ -1,0 +1,16 @@
+{
+  "env-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "read_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ../tools/env-guard.js",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

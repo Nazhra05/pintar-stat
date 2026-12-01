@@ -1,3 +1,5 @@
+> **Archived (2026-12-01):** Superseded during the Super-set upgrade to Antigravity 0.5.1 (UI design flow removed from the workflow templates in 0.4.0; Beranda design also moved past the sidebar layout). Kept as history only.
+
 # DESIGN.md: UI and design system for PINTAR-STAT
 
 Last updated: 2026-11-27 (U-05, D-22 folded in; U-07, D-24: no title frame, no badge beside the greeting; U-06: `.screen` uses `overflow:clip` so the sticky sidebar works, narrow title pill and OPD name rules). Status: **Locked** (living direction, D-14).

@@ -1,9 +1,13 @@
 _wt/
 .workflow-setup/
+.vault-cache/
+tools/workflow.local.conf
 .claude/settings.local.json
 .claude/usage.json
 .env*
 !.env.example
+!.env.sample
+!.env.template
 node_modules/
 .next/
 out/
