@@ -29,39 +29,36 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 20px;
+  gap: 18px;
   min-width: 0;
+}
+
+.hero-kelas-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .hero-title {
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
   font-family: var(--font-display);
-  font-size: clamp(38px, 4.3vw, 56px);
+  font-size: clamp(40px, 4.5vw, 58px);
   font-weight: 400;
-  line-height: 1.04;
+  line-height: 1.03;
   letter-spacing: 0.015em;
   text-transform: uppercase;
   color: var(--ink);
   text-wrap: balance;
-}
-
-.hero-title-main {
-  display: block;
-}
-
-.hero-title-highlight {
-  display: inline-block;
-  padding: 5px 16px 7px;
-  border-radius: 12px;
-  background: var(--ink);
-  color: var(--white);
-  font-size: clamp(28px, 3.1vw, 42px);
-  line-height: 1.08;
-  letter-spacing: 0.02em;
 }
 
 .hero-desc {
@@ -168,51 +165,111 @@
   min-width: 0;
 }
 
+.dv-vscroll-wrap {
+  --card-h: 236px;
+  --card-gap: 16px;
+  --scroll-pt: 10px;
+  --scroll-pb: 16px;
+  --scroll-px: 4px;
+
+  position: relative;
+  min-width: 0;
+}
+
 .dv-vscroll {
   position: relative;
-  max-height: clamp(440px, 60vh, 520px);
+  max-height: calc(var(--card-h) * 2 + var(--card-gap) + var(--scroll-pt) + var(--scroll-pb));
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 4px 10px 10px 2px;
+  padding: var(--scroll-pt) var(--scroll-px) var(--scroll-pb);
+  scroll-padding-top: var(--scroll-pt);
   scroll-snap-type: y proximity;
   scroll-behavior: smooth;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ink-24) transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
 }
 
 .dv-vscroll::-webkit-scrollbar {
-  width: 6px;
+  display: none;
 }
 
-.dv-vscroll::-webkit-scrollbar-track {
-  background: transparent;
+.dv-vscroll-btn {
+  position: absolute;
+  left: 50%;
+  z-index: 12;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--bg-card);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) scale(0.9);
+  transition:
+    opacity 0.16s var(--ease),
+    transform 0.16s var(--ease-out),
+    background-color 0.14s var(--ease),
+    box-shadow 0.14s var(--ease-out);
 }
 
-.dv-vscroll::-webkit-scrollbar-thumb {
-  border-radius: var(--r-pill);
-  background: var(--ink-24);
+.dv-vscroll-btn.is-up {
+  top: -22px;
+}
+
+.dv-vscroll-btn.is-down {
+  bottom: -20px;
+}
+
+.dv-vscroll-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) scale(1);
+}
+
+.dv-vscroll-btn.is-visible:hover,
+.dv-vscroll-btn.is-visible:focus-visible {
+  background: var(--accent-lime);
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.dv-vscroll-btn.is-visible:active {
+  transform: translateX(-50%) translateY(1px);
+  box-shadow: 0 1px 0 var(--ink);
 }
 
 .step-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  grid-auto-rows: var(--card-h);
+  gap: var(--card-gap);
 }
 
 .step-slot {
   scroll-snap-align: start;
   min-width: 0;
+  height: 100%;
 }
 
 /* ---------- Neo-Brutalist Stormlikes Langkah Card ---------- */
 .step-card {
+  --il-ink: var(--ink);
+  --il-paper: var(--bg-card);
+  --il-accent: var(--accent-lime);
+  --il-accent-ink: var(--ink);
+
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 32px;
-  min-height: 214px;
+  gap: 12px;
   height: 100%;
-  padding: 20px;
+  padding: 16px 18px 16px;
   border-radius: var(--r-lg);
   border: 1.5px solid var(--ink);
   box-shadow: 0 4px 0 var(--ink);
@@ -220,39 +277,99 @@
   color: var(--ink);
   text-align: left;
   transition:
-    transform 0.18s var(--ease-out),
-    box-shadow 0.18s var(--ease-out),
-    background-color 0.16s var(--ease);
+    transform 0.16s var(--ease-out),
+    box-shadow 0.16s var(--ease-out),
+    background-color 0.16s var(--ease),
+    border-color 0.16s var(--ease);
 }
 
-.step-card.is-upcoming {
-  background: var(--bg-card-muted);
+/* Tone accent mapping for active Langkah cards and their artwork */
+.step-card.tone-0 {
+  --il-accent: var(--accent-lime);
 }
 
-.step-card:hover,
-.step-card:focus-visible {
+.step-card.tone-1 {
+  --il-accent: var(--accent-yellow);
+}
+
+.step-card.tone-2 {
+  --il-accent: var(--accent-sky);
+}
+
+.step-card.tone-3 {
+  --il-accent: var(--accent-magenta);
+}
+
+/* State: Current (active hero card — elevated pure white + thicker ink border + live art) */
+.step-card.is-current {
+  border-width: 2px;
+  box-shadow: 0 6px 0 var(--ink);
   background: var(--bg-card);
-  transform: translateY(-3px);
-  box-shadow: 0 7px 0 var(--ink);
 }
 
-.step-card:active {
+.step-card.is-current:hover,
+.step-card.is-current:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 var(--ink);
+}
+
+.step-card.is-current:active {
   transform: translateY(2px);
   box-shadow: 0 2px 0 var(--ink);
 }
 
-.step-card-top {
+/* State: Done (completed — soft lime surface, solid ink frame, reviewable) */
+.step-card.is-done {
+  --il-paper: #ffffff;
+  --il-accent: var(--accent-lime);
+  --il-accent-ink: var(--ink);
+
+  background: #f3fce7;
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.step-card.is-done:hover,
+.step-card.is-done:focus-visible {
+  background: #ecfad9;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.step-card.is-done:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+/* State: Upcoming (not yet accessible — recessed translucent card, dashed border, flat, monochrome art) */
+.step-card.is-upcoming {
+  --il-ink: rgba(22, 19, 33, 0.44);
+  --il-paper: #f8f7fc;
+  --il-accent: rgba(22, 19, 33, 0.13);
+  --il-accent-ink: rgba(22, 19, 33, 0.58);
+
+  background: rgba(255, 255, 255, 0.48);
+  border: 1.5px dashed var(--ink-24);
+  box-shadow: none;
+  color: var(--ink-secondary);
+  cursor: default;
+}
+
+.step-card-head {
   display: flex;
-  align-items: center;
-  justify-content: flex-start;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
 }
 
 .step-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 5px;
   height: 28px;
-  padding: 0 14px;
+  padding: 0 12px;
   border-radius: var(--r-pill);
   font-family: var(--font-display);
   font-size: 13px;
@@ -262,6 +379,7 @@
   text-transform: uppercase;
   color: var(--ink);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .step-pill.tone-0 {
@@ -280,19 +398,149 @@
   background: var(--accent-magenta);
 }
 
+.step-pill.is-done {
+  background: var(--accent-lime);
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+
+.step-pill.is-upcoming {
+  background: var(--ink-10);
+  color: var(--ink-secondary);
+}
+
+/* ---------- Restored Kelas 0 LangkahArt Illustrations ---------- */
+.step-card-art {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 112px;
+  height: 90px;
+  flex-shrink: 0;
+}
+
+.step-card-art .dv-il {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.24s var(--ease-out);
+}
+
+.step-card.is-current:hover .dv-il,
+.step-card.is-current:focus-visible .dv-il,
+.step-card.is-done:hover .dv-il,
+.step-card.is-done:focus-visible .dv-il {
+  transform: scale(1.05);
+}
+
+.step-art-tally {
+  width: auto;
+  height: 28px;
+  color: var(--il-ink);
+}
+
+.dv-il text {
+  font-family: var(--font-body);
+  font-weight: 700;
+}
+
+/* Looping micro-animations for LangkahArt (D-28): live on current, calm on done/upcoming */
+@keyframes dv-float {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes dv-swing {
+  from {
+    transform: rotate(calc(var(--sw) * -4deg));
+  }
+
+  to {
+    transform: rotate(calc(var(--sw) * 4deg));
+  }
+}
+
+@keyframes dv-twinkle {
+  50% {
+    opacity: 0.25;
+    transform: scale(0.7) rotate(20deg);
+  }
+}
+
+@keyframes dv-il-march {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes dv-il-bar {
+  50% {
+    transform: scaleY(0.6);
+  }
+}
+
+.dv-il-swing {
+  animation: dv-swing 3.6s ease-in-out infinite alternate;
+}
+
+.dv-il-bob {
+  animation: dv-float 3.4s ease-in-out infinite;
+}
+
+.dv-il-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dv-twinkle 2.4s var(--ease) infinite;
+}
+
+.dv-il-march {
+  animation: dv-il-march 1.2s linear infinite;
+}
+
+.dv-il-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: dv-il-bar 2.4s ease-in-out infinite;
+}
+
+.step-card.is-upcoming .dv-il-swing,
+.step-card.is-upcoming .dv-il-bob,
+.step-card.is-upcoming .dv-il-twinkle,
+.step-card.is-upcoming .dv-il-march,
+.step-card.is-upcoming .dv-il-bar,
+.step-card.is-done .dv-il-swing,
+.step-card.is-done .dv-il-bob,
+.step-card.is-done .dv-il-twinkle,
+.step-card.is-done .dv-il-march,
+.step-card.is-done .dv-il-bar {
+  animation-play-state: paused;
+}
+
+.step-card.is-done:hover .dv-il-swing,
+.step-card.is-done:hover .dv-il-bob,
+.step-card.is-done:hover .dv-il-twinkle,
+.step-card.is-done:hover .dv-il-march,
+.step-card.is-done:hover .dv-il-bar {
+  animation-play-state: running;
+}
+
 .step-card-foot {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
+  margin-top: auto;
 }
 
 .step-active-tag {
   display: inline-flex;
   align-items: center;
+  gap: 5px;
   height: 26px;
-  padding: 0 12px;
+  padding: 0 11px;
   border-radius: 8px;
   background: var(--ink);
   color: var(--white);
@@ -306,7 +554,7 @@
 .step-card-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 20.5px;
   font-weight: 400;
   line-height: 1.12;
   letter-spacing: 0.015em;
@@ -315,12 +563,16 @@
   text-wrap: balance;
 }
 
+.step-card.is-upcoming .step-card-title {
+  color: var(--ink-secondary);
+}
+
 .step-card-sub {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.45;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
   color: var(--ink-secondary);
 }
 
@@ -342,12 +594,12 @@
 @media (max-width: 1080px) {
   .stage-panel {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-    padding: 36px 32px;
+    gap: 36px;
+    padding: 36px 32px 44px;
   }
 
-  .dv-vscroll {
-    max-height: 468px;
+  .dv-vscroll-wrap {
+    --card-h: 228px;
   }
 }
 
@@ -366,24 +618,28 @@
     font-size: 36px;
   }
 
-  .hero-title-highlight {
-    font-size: 26px;
-    padding: 5px 12px 6px;
-  }
-
   .dv-vscroll {
     max-height: none;
     overflow-y: visible;
-    padding: 0 0 6px;
+    padding: 0 0 8px;
+  }
+
+  .dv-vscroll-btn {
+    display: none;
   }
 
   .step-grid {
     grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
     gap: 14px;
   }
 
   .step-card {
-    min-height: 176px;
-    gap: 24px;
+    min-height: 192px;
+  }
+
+  .step-card-art {
+    width: 96px;
+    height: 78px;
   }
 }

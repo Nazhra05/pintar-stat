@@ -10,8 +10,9 @@ const INK = {
 } as const;
 const PAPER = { ...INK, fill: "var(--il-paper)" };
 const ACCENT = { ...INK, fill: "var(--il-accent)" };
-const LIGHT = { ...INK, stroke: "var(--il-paper)" };
-const NUM = { fontSize: 17, fontWeight: 800, textAnchor: "middle", letterSpacing: -0.5 } as const;
+const ACCENT_INK = "var(--il-accent-ink, var(--il-paper))";
+const LIGHT = { ...INK, stroke: ACCENT_INK };
+const NUM = { fontSize: 17, fontWeight: 700, textAnchor: "middle", letterSpacing: -0.4 } as const;
 
 const swing = (x: number, y: number, dir: 1 | -1, delay = 0) =>
   ({ transformOrigin: `${x}px ${y}px`, "--sw": dir, animationDelay: `${delay}s` }) as CSSProperties;
@@ -41,7 +42,7 @@ function TwoVersions() {
       </g>
       <g className="dv-il-swing" style={swing(114, 16, 1, -1.4)}>
         <rect x="88" y="24" width="54" height="66" rx="7" transform="rotate(7 115 57)" {...ACCENT} />
-        <text x="115" y="60" transform="rotate(7 115 57)" fill="var(--il-paper)" {...NUM}>
+        <text x="115" y="60" transform="rotate(7 115 57)" fill={ACCENT_INK} {...NUM}>
           131
         </text>
         <path d="M101 70l26 3M101 79l16 2" {...LIGHT} />
@@ -118,9 +119,9 @@ function WhereFrom() {
 // 4. Kalau tiap OPD punya angkanya sendiri: three offices, each waving its own number.
 function OwnNumbers() {
   const offices = [
-    { x: 14, y: 60, w: 38, fill: PAPER, num: "12", tag: ACCENT, text: "var(--il-paper)" },
+    { x: 14, y: 60, w: 38, fill: PAPER, num: "12", tag: ACCENT, text: ACCENT_INK },
     { x: 62, y: 42, w: 38, fill: ACCENT, num: "17", tag: PAPER, text: "var(--il-ink)" },
-    { x: 110, y: 64, w: 36, fill: PAPER, num: "9", tag: ACCENT, text: "var(--il-paper)" },
+    { x: 110, y: 64, w: 36, fill: PAPER, num: "9", tag: ACCENT, text: ACCENT_INK },
   ];
   return (
     <>
@@ -152,7 +153,7 @@ function OwnNumbers() {
 function InOrder() {
   const blocks = [
     { x: 14, y: 86, n: "1", fill: PAPER, text: "var(--il-ink)" },
-    { x: 50, y: 64, n: "2", fill: ACCENT, text: "var(--il-paper)" },
+    { x: 50, y: 64, n: "2", fill: ACCENT, text: ACCENT_INK },
     { x: 86, y: 42, n: "3", fill: PAPER, text: "var(--il-ink)" },
   ];
   return (
@@ -194,7 +195,7 @@ function Skipped() {
       <g className="dv-il-swing" style={swing(28, 60, -1)}>
         <path d="M28 22 44 50H12Z" {...ACCENT} />
         <path d="M28 32v8" {...LIGHT} />
-        <circle cx="28" cy="45" r="1.6" fill="var(--il-paper)" />
+        <circle cx="28" cy="45" r="1.6" fill={ACCENT_INK} />
       </g>
       <Sparkle x={146} y={34} />
     </>
