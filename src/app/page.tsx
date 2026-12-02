@@ -8,6 +8,7 @@ import { periodOf } from "@/domain/beranda/period";
 import { db } from "@/infrastructure/db/client";
 import { getDevAccount } from "@/infrastructure/db/dev-account";
 import { getLearnerProgress } from "@/infrastructure/db/learner-progress";
+import { getOpdRankThisMonth } from "@/infrastructure/db/opd-rank";
 
 export default async function HomePage() {
   await connection();
@@ -17,6 +18,7 @@ export default async function HomePage() {
   }
   const now = new Date();
   const progress = await getLearnerProgress(db, account.id);
+  const opdRank = await getOpdRankThisMonth(db, account.opdId, now);
   const { monthName, daysLeft } = periodOf(now);
   const hasPanduRiv = existsSync(path.join(process.cwd(), "public/pandu/pandu.riv"));
 
@@ -31,7 +33,17 @@ export default async function HomePage() {
           daysLeft={daysLeft}
         />
         <main className="board-panel">
-          <Dashboard path={progress} hasPanduRiv={hasPanduRiv} />
+          <Dashboard
+            path={progress}
+            hasPanduRiv={hasPanduRiv}
+            opd={{
+              name: account.opdName,
+              rank: opdRank.rank,
+              total: opdRank.total,
+              monthName,
+              daysLeft,
+            }}
+          />
         </main>
       </div>
       <BottomBar fullName={account.fullName} />

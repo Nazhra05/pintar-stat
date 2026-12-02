@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import "./dashboard.css";
 import { ArrowUpRight } from "@/components/home/dv-icons";
@@ -8,10 +9,19 @@ import { JourneyScroller } from "@/components/home/journey-scroller";
 import { LangkahArt } from "@/components/home/langkah-art";
 import { PanduRiveStage } from "@/components/home/pandu-rive";
 import { Tally } from "@/components/home/tally";
-import { targetTitleForKelas } from "@/components/shell/title-pill";
+import { shortOpdName } from "@/components/shell/nav-items";
+import { targetTitleForKelas, titleInfoFor } from "@/components/shell/title-pill";
 import type { LearnerPath, PathStepStatus } from "@/domain/learning/learner-path";
 
 type Step = { position: number; name: string; status: PathStepStatus };
+
+export type OpdOverview = {
+  name: string;
+  rank: number;
+  total: number;
+  monthName: string;
+  daysLeft: number;
+};
 
 const STATUS_WORD: Record<PathStepStatus, string> = {
   done: "Selesai",
@@ -30,26 +40,23 @@ function hasLangkahArt(kelasPos: number, stepPos: number): boolean {
 export function Dashboard({
   path,
   hasPanduRiv,
+  opd,
 }: {
   path: LearnerPath;
   hasPanduRiv: boolean;
+  opd: OpdOverview;
 }) {
   const { course } = path;
   const steps: Step[] = course?.steps ?? [];
   const done = steps.filter((s) => s.status === "done").length;
-  const remaining = Math.max(0, steps.length - done);
-  const targetTitle = course ? (course.title ?? targetTitleForKelas(course.position).title) : path.title;
+  const target = course ? targetTitleForKelas(course.position) : titleInfoFor(path.title);
+  const targetTitle = course ? (course.title ?? target.title) : target.title;
+  const opdShortName = shortOpdName(opd.name);
 
   const [hoveredStep, setHoveredStep] = useState<Step | null>(null);
 
   return (
-    <>
-      {/* Full-bleed asymmetric Snow-White split backdrop (zero gradients, inspired by reference architecture) */}
-      <svg className="home-split-bg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-        <path className="split-white" d="M 1010,0 L 1440,0 L 1440,900 L 840,900 C 890,610 945,305 1010,0 Z" />
-      </svg>
-
-      <div className="ps-home">
+    <div className="ps-home">
       {/* Shared SVG clipPath for the signature top-center scalloped card notch */}
       <svg className="ps-defs" width="0" height="0" aria-hidden="true">
         <defs>
@@ -59,7 +66,7 @@ export function Dashboard({
         </defs>
       </svg>
 
-      {/* Main 2-Column Workspace: Left (Editorial Kelas Header + 3-Visible Tactile Cards) | Right (Tangerine Sun Disc + Official Pandu Rive) */}
+      {/* Main 2-Column Workspace: Left (Kelas Deck + 2 Calm Overview Widgets) | Right (Official Pandu Rive on Glacier Canvas) */}
       <div className="workspace-grid">
         <div className="left-col">
           <section className="deck-section" aria-label={course ? `Langkah di ${course.name}` : "Daftar Kelas"}>
@@ -128,37 +135,52 @@ export function Dashboard({
               </div>
             )}
           </section>
+
+          <div className="overview-row">
+            <section className="overview-card overview-title-card" aria-label={course ? "Target Gelar" : "Gelar Aktif"}>
+              <span className="overview-emblem-tile" aria-hidden="true">
+                <Image src={target.emblem} alt="" width={38} height={38} unoptimized />
+              </span>
+              <div className="overview-copy">
+                <span className="overview-eyebrow">{course ? "Target Gelar" : "Gelar Aktif"}</span>
+                <strong className="overview-heading">{targetTitle}</strong>
+                <p className="overview-desc">{target.description}</p>
+              </div>
+            </section>
+
+            <Link
+              className="overview-card overview-opd-card"
+              href="/peringkat"
+              aria-label={`Peringkat OPD ${opdShortName} bulan ${opd.monthName}: posisi ${opd.rank} dari ${opd.total} OPD, sisa ${opd.daysLeft} hari. Buka halaman Peringkat`}
+            >
+              <span className="overview-rank-badge" aria-hidden="true">
+                <strong className="overview-rank-num">#{opd.rank}</strong>
+                <span className="overview-rank-of">dari {opd.total}</span>
+              </span>
+              <div className="overview-copy">
+                <strong className="overview-heading overview-opd-name">{opdShortName}</strong>
+                <p className="overview-meta">
+                  Sisa {opd.daysLeft} hari di {opd.monthName}
+                </p>
+              </div>
+              <span className="overview-arrow" aria-hidden="true">
+                <ArrowUpRight size={16} />
+              </span>
+            </Link>
+          </div>
         </div>
 
-        {/* Right Column: Official Pandu Rive grounded on the full-height White split stage */}
+        {/* Right Column: Official Pandu Rive standing directly on the clean Glacier Blue canvas */}
         <aside className="right-col" aria-label="Karakter Pandu">
           <div className="pandu-showcase">
-            <PanduRiveStage hasRiv={hasPanduRiv} activeStep={course?.position === 0 ? (hoveredStep?.position ?? 0) : 0} celebrate={!course} />
+            <PanduRiveStage
+              hasRiv={hasPanduRiv}
+              activeStep={course?.position === 0 ? (hoveredStep?.position ?? 0) : 0}
+              celebrate={!course}
+            />
           </div>
         </aside>
       </div>
-
-      {/* Quiet editorial corner anchor typography (no extra containers/boxes) */}
-      <div className="home-anchors" aria-label="Ringkasan Kelas aktif">
-        <div className="anchor-group">
-          <span className="anchor-item">
-            <span className="anchor-label">{course ? "Target Gelar" : "Gelar Aktif"}</span>
-            <strong className="anchor-value">{targetTitle ?? "Melek Data"}</strong>
-          </span>
-          {course ? (
-            <span className="anchor-item">
-              <span className="anchor-label">Tersisa</span>
-              <strong className="anchor-value">{remaining} Langkah</strong>
-            </span>
-          ) : null}
-        </div>
-
-        <Link className="anchor-link" href="/belajar">
-          <span>Lihat semua Kelas</span>
-          <ArrowUpRight size={14} />
-        </Link>
-      </div>
     </div>
-    </>
   );
 }
