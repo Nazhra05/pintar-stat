@@ -14,7 +14,6 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | U-15 | Claude | Wires Beranda overview (clean Glacier canvas, Target Gelar badge, mini OPD summary) to `activeStep` hover now that U-14 is merged |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -44,7 +43,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | U-11 | Beranda design iterations after dashboard-v26 on `main`, Executor router, no tests or verify until the owner accepts the look (D-26) | Claude | In progress | - | Owner accepts the look on localhost |
 | U-12 | Beranda cleanup after U-11: restore E2E and unit tests for the new layout, update `DESIGN.md` 4.1 and 4.5 and `PRD.md` FR-10 text, delete dead code (`src/domain/beranda/path-curve.ts` and its test need the owner's yes, `state-*.svg`, `langkah-upcoming.svg`), remove the U-10 worktree | Claude | Blocked | U-11 | Verify suite exit 0; checked in Edge at both viewports |
 | U-14 | Custom standing Pandu Rive animation (`tools/rive/pandu/scene.rml` -> `public/pandu/pandu.riv`) and `PanduRiveStage` `activeStep` (`0..7`) hook: Pandu stands firmly planted (no levitation, no orbit rings, no stars), 7 Kelas 0 step props float around Pandu on idle and fly smoothly into Pandu's hand on matching card hover (`tickets/U-14.md`) | Claude | Done | - | `rive tools/rive/pandu --publish` exits 0 with 0 errors/warnings; `npm run type-check` and `npm run lint` exit 0; guard and reviewer clean |
-| U-15 | Beranda overview layout (FR-10, FR-11): remove diagonal split and duplicate remaining-step text, clean Glacier canvas behind standing Pandu (no disc/rings), add 2 calm white bottom widgets (Target Gelar with clear emblem + mini Duolingo-style OPD rank summary), wire card hover `activeStep` to Pandu (`tickets/U-15.md`) | Claude | In progress | - | `npm run type-check` and `npm run lint` exit 0; guard and reviewer clean |
+| U-15 | Beranda overview layout (FR-10, FR-11): remove diagonal split and duplicate remaining-step text, clean Glacier canvas behind standing Pandu (no disc/rings), add 2 calm white bottom widgets (Target Gelar with clear emblem + mini Duolingo-style OPD rank summary), wire card hover `activeStep` to Pandu (`tickets/U-15.md`) | Claude | Done | - | `npm run type-check` and `npm run lint` exit 0; guard and reviewer clean |
 | P-07 | Agree the build order of the `PRD.md` v5.1 features with the owner | Owner | Waiting decision | - | Execution order in this file lists the first build tickets |
 | P-06 | Discuss Beranda content with the owner, one question at a time, derived from `PRD.md` v5 | Owner | Done | - | Beranda requirement agreed and written into `PRD.md` |
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Done | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
@@ -86,6 +85,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-12-02 · U-15 · Beranda overview layout: removed diagonal split and duplicate remaining-step anchor, clean Glacier Blue canvas behind standing Pandu (desktop and mobile), sharpened `title-0-melek-data.svg`, added Target Gelar widget with 1-line description and mini OPD rank summary widget wired to `getOpdRankThisMonth` · `4ce9d2b`
 - 2026-12-02 · U-14 · custom standing Pandu Rive rig with 7 floating Kelas 0 step props and `activeStep` (`0..7`) hover-to-hand transitions (planted feet, zero orbit rings/stars/gradients); `PanduRiveStage` bound via `useViewModelInstanceNumber` and gated to Kelas 0 · `9b9a8af`
 - 2026-11-28 · U-09 · full-height sidebar (not a card); OPD card without kicker or stat tiles: rank number with "dari N OPD", strip of all OPDs with the agent's OPD lit (CSS pop, final state in server HTML), days-left ring; Magic UI number ticker and ring copied as owned source (D-25) · `e3b366c`
 - 2026-11-27 · U-08 · Beranda content: state-aware greeting with title pill, curved Langkah path card (one link, "Lanjutkan"), OPD card (rank this month, days left); U-03 Beranda and its CSS removed; checked in Edge for 4 dev states at both viewports; post-merge E2E on `main` blocked by the owner's dev server (passed in the worktree), localhost:3000 serves the new Beranda · `9ae3746`
