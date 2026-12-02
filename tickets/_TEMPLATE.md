@@ -11,10 +11,10 @@
 - **Test depth:** (one line: why new tests are or are not needed, W-06)
 
 ## Goal
-One paragraph: what must be different after this ticket, and why.
+One short paragraph: the owner's cleaned-up request (what must be different after this ticket, and why). Keep it lean without micromanaging implementation details (D-29).
 
 ## Context
-Only what the agent needs: file paths and line ranges, relevant pitfalls from `AGENTS.md`, `DECISIONS.md` refs, and at most 2 to 3 distilled rules from `.vault-cache/` when an external Agent Vault is configured (project docs always override vault rules, W-11). Subagents do not see the conversation.
+Only what the agent needs: narrow target file paths and line ranges, visual reference file paths (for example `references/inspiration/...`) with a 1-line note on the owner's intent so `worker` and `reviewer` inspect them directly, relevant pitfalls from `AGENTS.md`, `DECISIONS.md` refs, and exact `<repo-root>/.vault-cache/<domain>/<rule>.md` file paths (at most 2 to 3, not summarized) when an external Agent Vault is configured (project docs always override vault rules, W-11, D-29). Subagents do not see the conversation.
 
 ## Allow
 One glob per line in backticks (relative to the repo root). Anything outside is a violation for `tools/guard.sh`.
