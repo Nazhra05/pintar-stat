@@ -133,7 +133,7 @@ export function Dashboard({
         {/* Right Column: Official Pandu Rive grounded on the full-height White split stage */}
         <aside className="right-col" aria-label="Karakter Pandu">
           <div className="pandu-showcase">
-            <PanduRiveStage hasRiv={hasPanduRiv} engaged={hoveredStep !== null} celebrate={!course} />
+            <PanduRiveStage hasRiv={hasPanduRiv} activeStep={course?.position === 0 ? (hoveredStep?.position ?? 0) : 0} celebrate={!course} />
           </div>
         </aside>
       </div>
