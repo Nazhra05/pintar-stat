@@ -267,9 +267,10 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   height: 100%;
-  padding: 16px 18px 16px;
+  min-width: 0;
+  padding: 14px 16px 16px;
   border-radius: var(--r-lg);
   border: 1.5px solid var(--ink);
   box-shadow: 0 4px 0 var(--ink);
@@ -318,20 +319,20 @@
   box-shadow: 0 2px 0 var(--ink);
 }
 
-/* State: Done (completed — soft lime surface, solid ink frame, reviewable) */
+/* State: Done (completed — soft lime surface, solid ink frame, settled shadow, calm art) */
 .step-card.is-done {
   --il-paper: #ffffff;
   --il-accent: var(--accent-lime);
   --il-accent-ink: var(--ink);
 
-  background: #f3fce7;
+  background: #eefbe0;
   border: 1.5px solid var(--ink);
   box-shadow: 0 3px 0 var(--ink);
 }
 
 .step-card.is-done:hover,
 .step-card.is-done:focus-visible {
-  background: #ecfad9;
+  background: #e5f7d2;
   transform: translateY(-2px);
   box-shadow: 0 5px 0 var(--ink);
 }
@@ -355,24 +356,16 @@
   cursor: default;
 }
 
-.step-card-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-  min-width: 0;
-}
-
 .step-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  height: 28px;
-  padding: 0 12px;
+  height: 27px;
+  padding: 0 11px;
   border-radius: var(--r-pill);
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 400;
   letter-spacing: 0.04em;
   line-height: 1;
@@ -399,7 +392,7 @@
 }
 
 .step-pill.is-done {
-  background: var(--accent-lime);
+  background: #d5f5b0;
   border: 1.5px solid var(--ink);
   color: var(--ink);
 }
@@ -409,20 +402,23 @@
   color: var(--ink-secondary);
 }
 
-/* ---------- Restored Kelas 0 LangkahArt Illustrations ---------- */
+/* ---------- Visual-First Kelas 0 LangkahArt Stage ---------- */
 .step-card-art {
+  flex: 1 1 0%;
+  min-height: 0;
+  width: 100%;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  width: 112px;
-  height: 90px;
-  flex-shrink: 0;
+  justify-content: center;
+  padding: 2px 4px;
 }
 
 .step-card-art .dv-il {
   display: block;
   width: 100%;
   height: 100%;
+  max-width: 196px;
+  max-height: 152px;
   overflow: visible;
   transition: transform 0.24s var(--ease-out);
 }
@@ -436,7 +432,7 @@
 
 .step-art-tally {
   width: auto;
-  height: 28px;
+  height: 44px;
   color: var(--il-ink);
 }
 
@@ -528,39 +524,31 @@
 
 .step-card-foot {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
   min-width: 0;
   margin-top: auto;
-}
-
-.step-active-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 26px;
-  padding: 0 11px;
-  border-radius: 8px;
-  background: var(--ink);
-  color: var(--white);
-  font-family: var(--font-body);
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 1;
-  margin-bottom: 2px;
 }
 
 .step-card-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 20.5px;
+  font-size: clamp(17px, 1.45vw, 20px);
   font-weight: 400;
   line-height: 1.12;
   letter-spacing: 0.015em;
   text-transform: uppercase;
   color: var(--ink);
   text-wrap: balance;
+}
+
+.step-card-foot .step-card-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: right;
+  overflow-wrap: break-word;
+  padding-bottom: 1px;
 }
 
 .step-card.is-upcoming .step-card-title {
@@ -635,11 +623,15 @@
   }
 
   .step-card {
-    min-height: 192px;
+    min-height: 212px;
   }
 
   .step-card-art {
-    width: 96px;
-    height: 78px;
+    flex: 0 0 auto;
+    height: 132px;
+  }
+
+  .step-card-title {
+    font-size: 19px;
   }
 }

@@ -51,13 +51,6 @@ export const CheckIcon = ({ size = 14, width = 2.6 }: P) => (
   </Icon>
 );
 
-export const LockIcon = ({ size = 13, width = 2.2 }: P) => (
-  <Icon size={size} width={width}>
-    <rect x="5.5" y="10.8" width="13" height="9.2" rx="2.4" />
-    <path d="M8.5 10.8V7.8a3.5 3.5 0 0 1 7 0v3" />
-  </Icon>
-);
-
 export const ArrowUpRight = ({ size = 16, width = 2.2 }: P) => (
   <Icon size={size} width={width}>
     <path d="M7.2 16.8 16.6 7.4M9 7.2h7.8V15" />

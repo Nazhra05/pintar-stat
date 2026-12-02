@@ -4,7 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 const INK = {
   fill: "none",
   stroke: "var(--il-ink)",
-  strokeWidth: 2.4,
+  strokeWidth: 2.1,
   strokeLinecap: "round",
   strokeLinejoin: "round",
 } as const;
@@ -107,7 +107,7 @@ function WhereFrom() {
       <g className="dv-il-bob">
         <circle cx="104" cy="96" r="15" {...PAPER} />
         <circle cx="104" cy="96" r="7" fill="var(--il-accent)" opacity=".35" />
-        <path d="M115 107l14 14" {...INK} strokeWidth={5} />
+        <path d="M115 107l14 14" {...INK} strokeWidth={4.5} />
       </g>
       <text x="30" y="58" fill="var(--il-ink)" className="dv-il-twinkle" {...NUM}>
         ?

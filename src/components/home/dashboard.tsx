@@ -1,6 +1,6 @@
 import Link from "next/link";
 import "./dashboard.css";
-import { ArrowUpRight, CheckIcon, LockIcon } from "@/components/home/dv-icons";
+import { ArrowUpRight, CheckIcon } from "@/components/home/dv-icons";
 import { JourneyScroller } from "@/components/home/journey-scroller";
 import { hasLangkahArt, LangkahArt } from "@/components/home/langkah-art";
 import { Tally } from "@/components/home/tally";
@@ -93,40 +93,24 @@ export function Dashboard({ path }: { path: LearnerPath }) {
               <div className="step-grid">
                 {steps.map((step) => {
                   const tone = (step.position - 1) % 4;
+                  const ariaLabel = `Langkah ${step.position}: ${step.name} (${STEP_ARIA_STATUS[step.status]})`;
                   const cardBody = (
                     <>
-                      <div className="step-card-head">
-                        <span
-                          className={`step-pill is-${step.status}${step.status === "current" ? ` tone-${tone}` : ""}`}
-                        >
-                          {step.status === "done" ? <CheckIcon size={13} width={2.8} /> : null}
-                          {step.status === "upcoming" ? <LockIcon size={12} width={2.2} /> : null}
-                          <span>Langkah {formatStepNumber(step.position)}</span>
-                        </span>
-
-                        <span className="step-card-art" aria-hidden="true">
-                          {hasLangkahArt(course.position, step.position) ? (
-                            <LangkahArt step={step.position} />
-                          ) : (
-                            <Tally count={step.position} className="step-art-tally" />
-                          )}
-                        </span>
+                      <div className="step-card-art" aria-hidden="true">
+                        {hasLangkahArt(course.position, step.position) ? (
+                          <LangkahArt step={step.position} />
+                        ) : (
+                          <Tally count={step.position} className="step-art-tally" />
+                        )}
                       </div>
 
                       <div className="step-card-foot">
-                        {step.status === "current" ? (
-                          <span className="step-active-tag">
-                            <span>{done > 0 ? "Lanjutkan" : "Mulai sekarang"}</span>
-                            <ArrowUpRight size={13} width={2.4} />
-                          </span>
-                        ) : null}
+                        <span
+                          className={`step-pill is-${step.status}${step.status === "current" ? ` tone-${tone}` : ""}`}
+                        >
+                          Langkah {formatStepNumber(step.position)}
+                        </span>
                         <h2 className="step-card-title">{step.name}</h2>
-                        {step.status === "done" ? (
-                          <p className="step-card-sub">Sudah selesai</p>
-                        ) : null}
-                        {step.status === "upcoming" ? (
-                          <p className="step-card-sub">Belum terbuka</p>
-                        ) : null}
                       </div>
                     </>
                   );
@@ -137,14 +121,17 @@ export function Dashboard({ path }: { path: LearnerPath }) {
                       className={`dv-pt step-slot is-${step.status}${step.status === "current" ? " is-focus" : ""}`}
                     >
                       {step.status === "upcoming" ? (
-                        <article className={`step-card is-upcoming tone-${tone}`}>
+                        <article
+                          className={`step-card is-upcoming tone-${tone}`}
+                          aria-label={ariaLabel}
+                        >
                           {cardBody}
                         </article>
                       ) : (
                         <Link
                           className={`step-card is-${step.status} tone-${tone}`}
                           href={stepHref(course.position, step.position)}
-                          aria-label={`Langkah ${step.position}: ${step.name} (${STEP_ARIA_STATUS[step.status]})`}
+                          aria-label={ariaLabel}
                         >
                           {cardBody}
                         </Link>
