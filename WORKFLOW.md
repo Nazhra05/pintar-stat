@@ -11,13 +11,13 @@ The router skill is `.agents/skills/router/SKILL.md`. The flow is the same on ev
 |---|---|---|---|
 | router (main session) | Gemini 4 Neon | plan, brief, dispatch, verify, merge, write `TODO.md` | only writer of `TODO.md`, `HANDOFF.md`, `DECISIONS.md`, `tickets/`; in `PRD.md` only the Status and Evidence of a requirement; does not read raw source files |
 | scoper | `flash_lite` | locate `path:line` and return a ready ticket draft | read-only, max 35-line report |
-| worker | `flash` | implement one ticket in a worktree | only files in Allow, no commit |
-| tester | `flash` | red-green tests, mutation checks | only test files |
-| reviewer | `inherit` (Gemini 4 Neon) or `flash` (Gemini 4 Hydrogen), by risk tier (below) | read-only review of ticket + diff | no writes, no test runs |
+| worker | `flash` | implement one ticket in the assigned workspace (main checkout for direct execution, or worktree for isolated execution) | only files in Allow, no commit |
+| tester | `flash` | red-green tests, mutation checks in the assigned workspace | only test files |
+| reviewer | `inherit` (Gemini 4 Neon) or `flash` (Gemini 4 Hydrogen), by risk tier (below) | read-only review of ticket + diff in the assigned workspace | no writes, no test runs |
 | Explore | `flash_lite` | locate (`path:line`) | not for judging logic or security |
 
 ## Ticket lifecycle
-`Ready` -> `In progress` (worktree created) -> `Review` (worker/tester done) -> `Verified` (guard, verify, reviewer clean) -> `Merged` -> `Done`. When `tester` runs before `worker` to write a red test, the router runs `guard.sh` and confirms the new test fails (red) before dispatching `worker` to make `wt.sh check` green. Two failures: the router takes over, splits the ticket, or diagnoses and writes a new fix brief (raising the worker model to `inherit` / Gemini 4 Neon if needed); no third identical attempt without a diagnosis, and the router does not stop to wait for the owner (W-06).
+`Ready` -> `In progress` (direct workspace prepared or worktree created) -> `Review` (worker/tester done) -> `Verified` (guard, verify, reviewer clean) -> `Merged` (or committed on working branch in direct execution) -> `Done`. When `tester` runs before `worker` to write a red test, the router runs `guard.sh` and confirms the new test fails (red) before dispatching `worker` to make verify green. Two failures: the router takes over, splits the ticket, or diagnoses and writes a new fix brief (raising the worker model to `inherit` / Gemini 4 Neon if needed); no third identical attempt without a diagnosis, and the router does not stop to wait for the owner (W-06).
 
 ### Queue, merge, and push (W-06)
 - The router runs the "Execution order" in `TODO.md` until it is empty, without `Ready` per ticket. Inbox or `Proposed` items may be promoted to the next ticket when they need no owner decision and are not irreversible; the reason goes in one line in the queue.
@@ -34,12 +34,37 @@ The router skill is `.agents/skills/router/SKILL.md`. The flow is the same on ev
 
 One round of fixes for reviewer findings may be verified by the router without a second review, as long as each finding gets evidence (command output or code line). Exception: auth, session, authorization, and security tickets are always reviewed again.
 
-### Execution tiers by risk (W-10)
-| Tier | Scope | Flow |
+### Execution tiers by risk (W-10, amended by D-30)
+Risk tier controls **verification and review rigor**; execution isolation (`direct` vs `isolated`) is chosen separately per the adaptive strategy below.
+| Tier | Scope | Verification and review flow |
 |---|---|---|
-| Tier 0 (Trivial) | Text, docs, small config, one-file copy without logic | `Executor: router` directly, no worktree/scoper/reviewer; run relevant verify/suite |
-| Tier 1 (Standard) | Routine features, ordinary bugs, bounded refactors | Worktree + `scoper` (when paths are unknown) + `worker` + `wt.sh check` + `flash` reviewer (Gemini 4 Hydrogen) + `wt.sh land` |
-| Tier 2 (High-risk) | Auth, session, authorization, security, database migrations, critical business logic | Worktree + `scoper` + `tester` (red + `guard.sh`) + `worker` (green) + `tester` (mutation check for security) + `wt.sh check` + `inherit` reviewer (Gemini 4 Neon, always re-reviewed after fixes) + `wt.sh land` |
+| Tier 0 (Trivial) | Text, docs, small config, one-file copy without logic | `Executor: router` directly, no scoper/reviewer; run relevant verify/suite |
+| Tier 1 (Standard) | Routine features, UI/visual iterations, ordinary bugs, bounded refactors | `scoper` (when paths are unknown) + `worker` (in direct workspace or worktree) + `guard.sh` + `verify.sh` + `flash` reviewer (Gemini 4 Hydrogen) + commit or `wt.sh land` |
+| Tier 2 (High-risk) | Auth, session, authorization, security, database migrations, critical business logic | `scoper` + `tester` (red + `guard.sh`) + `worker` (green) + `tester` (mutation check for security) + `guard.sh` + `verify.sh` + `inherit` reviewer (Gemini 4 Neon, always re-reviewed after fixes) + commit or `wt.sh land` |
+
+### Adaptive execution strategy: Direct vs Isolated (D-30)
+**Core principle:** execution isolation must be justified by the requirements and risks of a task, not imposed as a universal prerequisite for development. Prefer the simplest execution strategy that safely satisfies the task requirements.
+
+**Soft policy (preference-based, not rigid rules):**
+> Direct execution is preferred for sequential and iterative development when isolation provides no meaningful benefit. Isolated execution should be selected when justified by concurrency requirements, conflict risk, environment separation, or workspace safety. The Main Agent retains responsibility for contextual strategy selection and may adapt its decision when task conditions change.
+
+- **Direct Execution (primary working directory, no extra worktree/branch):**
+  - Preferred for sequential and iterative work where isolation adds overhead without value: UI/UX exploration, homepage redesign iterations, visual refinements, animation/Rive experiments, prototypes, small bug fixes, localized changes, and sequential changes building on the previous result.
+  - Reuses the existing environment and dependencies while keeping normal verification, `guard.sh` scope checks, and review procedures intact.
+- **Isolated Execution (`git worktree` via `tools/wt.sh`):**
+  - Selected when there is a concrete reason to isolate: genuine parallel execution across independent modules, high conflict potential with existing work, risky architectural experiments or large refactors, tasks requiring separate dependency/environment configurations (`--fresh-deps`), or work that must stay isolated from the primary checkout.
+- **Exploratory vs Structured development (conceptual guidance, not mandatory task states):**
+  - **Exploratory development** (requirements evolving, multiple visual or prototype iterations expected, latest attempt may be replaced): Direct Execution is preferred when workspace safety holds.
+  - **Structured development** (clear requirements and verification criteria, e.g., auth, API, DB integration, approved refactor): context-dependent; Direct Execution remains valid for sequential work, and Isolated Execution is used when concurrency, conflict risk, or environment separation justifies it.
+- **Main Agent contextual decision factors (judgment, not mandatory checkboxes):** concurrency benefit, file overlap between agents, conflict risk with existing work, task maturity, dependency/environment needs, current workspace state (`git status`), and operational cost vs benefit. Never pick a strategy solely from task size, file count, or ticket ID; never create successive worktrees for iterations of the same exploratory goal without concrete justification. Record a concise 1-line strategy reason in the ticket (`Execution: direct | isolated (...)`).
+- **Direct Execution safety guardrails (mandatory before editing the primary checkout):**
+  1. Inspect `git status`, current branch, and pre-existing modifications before editing.
+  2. Never assume all dirty files belong to the current task; never overwrite uncommitted user changes.
+  3. Allow **at most one writer** (router, worker, or tester) on the primary working directory at a time; never let multiple agents edit the primary checkout concurrently.
+  4. Never run destructive git operations (`git reset --hard`, `git clean -fd`) without explicit owner authorization.
+  5. Capture a pre-task dirty-file baseline when pre-existing uncommitted work exists on the working branch, run `tools/guard.sh --baseline <file>` and `tools/verify.sh`, and stage/commit only the ticket's `Allow` files so unrelated user work stays intact.
+- **Adaptive strategy transitions (e.g., Direct -> Isolated):**
+  - Execution strategy is not fixed for life. If scope expands into parallel tracks or conflict/dependency risk grows, the Main Agent may transition strategies after: (1) inspecting `git status`, (2) identifying all uncommitted changes, (3) preserving or transferring affected files safely, (4) verifying the original working tree stays recoverable, and (5) stating the reason when the transition materially affects workflow. Never silently discard, overwrite, or reset existing work during a transition.
 
 ### Database migrations and schema changes
 - Keep the test database strictly separate from local dev or production databases.
@@ -53,13 +78,14 @@ One round of fixes for reviewer findings may be verified by the router without a
 
 ## Tools (`tools/`)
 On Windows, `run_command` runs in PowerShell and `bash` is not on the default `PATH`; invoke shell scripts with `& "C:\Program Files\Git\bin\bash.exe" tools/<script>.sh ...` (or `bash tools/<script>.sh ...` when Git Bash is on `PATH`).
-- `workflow.conf`: repos (`alias|path|working branch[|install_cmd]`), files copied into worktrees, default install command, `LAND_MODE` (`merge` or `pr`), guard patterns, and `VERIFY_TIMEOUT`.
-- `wt.sh add|rm|check|land <repo-alias> <ID> [args...]`:
-  - `add`: creates worktree in `_wt/<ID>-<alias>`, branch `t/<ID>` from the working branch, copies `COPY_FILES` without reading them, runs the repo-specific or default `INSTALL_CMD`.
+- `workflow.conf`: repos (`alias|path|working branch[|install_cmd]`), files copied into worktrees, default install command, `NODE_MODULES_REUSE` (`auto` or `off`), `LAND_MODE` (`merge` or `pr`), guard patterns, and `VERIFY_TIMEOUT`.
+- `wt.sh add|rm|check|land|status <repo-alias> [ID] [args...]`:
+  - `add [--fresh-deps]`: creates worktree in `_wt/<ID>-<alias>`, branch `t/<ID>` from the working branch, copies `COPY_FILES` without reading them, and prepares dependencies: when `NODE_MODULES_REUSE=auto` (default), `--fresh-deps` is not set, main `node_modules` exists, and `package-lock.json` matches main byte-for-byte, links main `node_modules` via NTFS junction (Windows) or symlink (POSIX) instead of running `npm ci`; otherwise runs the repo-specific or default `INSTALL_CMD`. Always pass `--fresh-deps` for tasks that modify `package.json` or `package-lock.json`.
   - `check`: runs `guard.sh`, `verify.sh`, and `git diff --stat` in one command before any commit.
-  - `land "<commit-msg>"`: in `merge` mode (default), verifies the main checkout is on the working branch with no uncommitted non-doc changes, runs `guard.sh`, commits on `t/<ID>`, merges `--no-ff`, reruns `verify.sh` on the working branch **before** removing the worktree (rolling back the merge and keeping the worktree if post-merge verify fails); in `pr` mode, runs `guard.sh` and `verify.sh`, commits, pushes `t/<ID>`, opens a PR via `gh` when available, and removes the worktree.
-  - `rm`: refuses a worktree with uncommitted changes (`WT_DISCARD=1` to discard on purpose), then removes it and runs `branch -d` (refuses if unmerged).
-- `guard.sh <wt> <base> <ticket>`: fails on a file outside Allow (`*` stays inside one directory; `**` crosses directories), an empty Allow list, a deleted test, an added skip/only/todo marker (in modified or new untracked test files), fewer assertion lines in test files, or any commit on the ticket branch above base (subagents must not commit). So the router runs guard **before** it commits.
+  - `land "<commit-msg>"`: in `merge` mode (default), verifies the main checkout is on the working branch and that no uncommitted dirty file on the working branch overlaps with files changed on `t/<ID>` (still refusing on any overlap), runs `guard.sh`, commits on `t/<ID>`, merges `--no-ff`, refreshes main dependencies if `package-lock.json` changed, reruns `verify.sh` on the working branch **before** removing the worktree (rolling back the merge and keeping the worktree if post-merge verify fails); in `pr` mode, runs `guard.sh` and `verify.sh`, commits, pushes `t/<ID>`, opens a PR via `gh` when available, and removes the worktree.
+  - `rm`: refuses a worktree with uncommitted changes (`WT_DISCARD=1` to discard on purpose), safely unlinks any `node_modules` junction/symlink first so main `node_modules` is never touched, removes the worktree and any residual Windows `.next` reparse-point shell, and runs `branch -d` (refuses if unmerged).
+  - `status`: read-only inventory of registered worktrees, dirty counts, unmerged branch status, and unregistered leftover folders in `_wt/`.
+- `guard.sh [--baseline <file>] <workspace> <base> <ticket>`: fails on a file outside Allow (`*` stays inside one directory; `**` crosses directories), an empty Allow list, a deleted test, an added skip/only/todo marker (in modified or new untracked test files), fewer assertion lines in test files, or any commit on the ticket branch above base (subagents must not commit). In Direct Execution on a dirty working tree, `--baseline <file>` (created via `guard.sh --snapshot <workspace> <out-file>` before dispatching) ignores untouched pre-existing dirty files outside `Allow` while still failing if any pre-existing file is newly modified or any new out-of-scope file appears.
 - `verify.sh <wt> <ticket>`: runs each non-comment line of the ticket's `verify` block, prints only the last 3 non-empty lines and exit code on pass (set `VERIFY_VERBOSE=1` for full tail) or the last 30 lines on failure, and fails if the block is missing or empty (supports optional `VERIFY_TIMEOUT` from `workflow.conf`).
 - `vault.sh sync|status|link <dir>|init <dir> [--link]|inbox <domain> <issue> [context] [idea]`: optional external Agent Vault helper (W-11). Reads `AGENT_VAULT_PATH` or gitignored `tools/workflow.local.conf` (`VAULT_PATH`); `sync` mirrors `*.md` files read-only into gitignored `.vault-cache/` and exits `0` quietly when unconfigured; `init <dir> [--link]` creates a minimal 3-file starter vault (`index.md`, `_TEMPLATE.md`, `_INBOX.md`) outside the repo without overwriting existing files; `inbox` appends one formatted note to `<vault>/_INBOX.md` (never touches active rules; run only after explicit owner approval).
 - `env-guard.js`: `PreToolUse` hook script configured in `.agents/hooks.json` (`matcher: "read_file"`, relative path `node ../tools/env-guard.js`) that blocks reading secret `.env` files while allowing `.env.example`, `.env.sample`, and `.env.template`.

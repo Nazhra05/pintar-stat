@@ -41,7 +41,7 @@ Applies to replies, reports, and documents written in a language other than Engl
 | Reward Vault | brankas hadiah |
 
 ## Commands (verified 2026-11-27)
-- Install: `npm install` (lockfile present; worktrees use `npm ci --prefer-offline --no-audit --no-fund`)
+- Install: `npm install` (lockfile present; worktrees reuse main `node_modules` via directory junction when `package-lock.json` matches, or run `npm ci --prefer-offline --no-audit --no-fund` with `--fresh-deps`)
 - Create a safe `.env` (copies `.env.example` and writes a secret): `npm run env:init`
 - Dev server: `npm run dev`
 - DB: `npm run db:generate`, `npm run db:migrate`, `npm run db:seed`
@@ -56,13 +56,14 @@ Add an entry only after it has been proven by command output, with the date.
 - **2026-11-27 (Windows, `agent-browser`):** Google Chrome is not installed (`C:\Program Files\Google\Chrome\Application\chrome.exe` does not exist). Run `agent-browser` with `--executable-path "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"` or set `AGENT_BROWSER_EXECUTABLE_PATH`.
 - **2026-11-27 (npm):** the user-level `~/.npmrc` sets `legacy-peer-deps=true`, so peer dependencies (for example `vite` for Vitest) are not installed automatically and must be listed explicitly in `package.json`.
 - **2026-12-01 (Windows, PowerShell `bash`):** `bash` is not on the default PowerShell `PATH`; invoke workflow shell scripts with `& "C:\Program Files\Git\bin\bash.exe" tools/<script>.sh ...`.
+- **2026-12-02 (Windows, NTFS worktrees):** Next.js creates `.next/.../node_modules/pg-*` NTFS reparse points that `git worktree remove --force` can leave behind as empty folders; use `tools/wt.sh rm` (unlinks `node_modules` junctions and `.next` reparse points safely). Use `--fresh-deps` with `tools/wt.sh add` whenever a task modifies `package.json` or `package-lock.json`.
 
 ## Skills
-- In `.agents/skills/`: `router`, `verification-before-completion`, `systematic-debugging`, `test-driven-development`, `receiving-code-review`, `writing-plans` (plus project-installed `impeccable`). Reasons: `DECISIONS.md` W-08; license: `.agents/skills/NOTICE`.
+- In `.agents/skills/`: `router`, `verification-before-completion`, `systematic-debugging`, `test-driven-development`, `receiving-code-review`, `writing-plans`. Reasons: `DECISIONS.md` W-08; license: `.agents/skills/NOTICE`.
 - One hook only in Antigravity: `.agents/hooks.json` running `node ../tools/env-guard.js` on `read_file` (blocks secret `.env` reads while allowing `.env.example`, `.env.sample`, `.env.template`).
 - TDD only for business logic (locations above).
 - Do not add skills or hooks that force a ritual before every reply, or separate worktree or subagent skills; the ticket flow covers them (W-04, W-08).
-- **Ticket flow (W-04):** splitting work into worktrees and subagents happens only through `WORKFLOW.md`, in a router session (`router` skill). Outside that flow, subagents are created only when I ask. Rules 1 to 8 apply to every agent.
+- **Ticket flow (W-04, D-30):** adaptive execution (Direct Execution on the primary checkout vs Isolated Execution in a worktree) and subagent delegation follow `WORKFLOW.md` in a router session (`router` skill). Prefer Direct Execution for sequential/iterative work when isolation brings no meaningful benefit; use worktrees when concurrency, conflict risk, or dependency separation justifies it. Outside the router flow, subagents are created only when I ask. Rules 1 to 8 apply to every agent.
 
 ## Document map (read what the task needs, not everything)
 `PRD.md` (what and why) · `ARCHITECTURE.md` (module map, data model, API and auth boundaries) · `WORKFLOW.md` (ticket flow) · `TODO.md` (the only work board) · `HANDOFF.md` (last session state, start here) · `DECISIONS.md` (decisions and what is waiting) · `AGENTS.md` (working, code, and test rules for any agent) · `docs/kurikulum/README.md` (index of the official PSS/EPSS curriculum converted to Markdown) · `docs/archive/DESIGN.md` (archived UI design notes, history only) · `docs/PRD-v3.0-draft.md` (archived v3.0 draft, history only; its LMS integration parts no longer apply, D-04)
