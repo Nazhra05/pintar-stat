@@ -246,15 +246,20 @@
 
 .step-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-rows: var(--card-h);
   gap: var(--card-gap);
 }
 
 .step-slot {
+  grid-column: span 2;
   scroll-snap-align: start;
   min-width: 0;
   height: 100%;
+}
+
+.step-slot:last-child:nth-child(odd) {
+  grid-column: 2 / span 2;
 }
 
 /* ---------- Neo-Brutalist Stormlikes Langkah Card ---------- */
@@ -715,6 +720,11 @@
     grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: auto;
     gap: 14px;
+  }
+
+  .step-slot,
+  .step-slot:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 
   .step-card {
