@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import Image from "next/image";
 import {
   Alignment,
@@ -9,6 +9,7 @@ import {
   RuntimeLoader,
   useRive,
   useViewModelInstanceBoolean,
+  useViewModelInstanceNumber,
 } from "@rive-app/react-canvas";
 
 RuntimeLoader.setWasmUrl("/rive/rive.wasm");
@@ -16,10 +17,10 @@ RuntimeLoader.setWasmUrl("/rive/rive.wasm");
 const STATE_MACHINE = "PanduMachine";
 
 function PanduRiveLive({
-  engaged,
+  activeStep,
   celebrate,
 }: {
-  engaged: boolean;
+  activeStep: number;
   celebrate: boolean;
 }) {
   const layout = useMemo(
@@ -39,8 +40,8 @@ function PanduRiveLive({
     { useOffscreenRenderer: false },
   );
 
-  const { setValue: setEngaged } = useViewModelInstanceBoolean(
-    "isEngaged",
+  const { setValue: setActiveStep } = useViewModelInstanceNumber(
+    "activeStep",
     rive?.viewModelInstance,
   );
   const { setValue: setCelebrate } = useViewModelInstanceBoolean(
@@ -49,8 +50,8 @@ function PanduRiveLive({
   );
 
   useEffect(() => {
-    setEngaged(engaged);
-  }, [engaged, setEngaged]);
+    setActiveStep(activeStep);
+  }, [activeStep, setActiveStep]);
 
   useEffect(() => {
     setCelebrate(celebrate);
@@ -66,24 +67,21 @@ function PanduRiveLive({
 
 export function PanduRiveStage({
   hasRiv,
-  engaged,
+  activeStep = 0,
   celebrate,
 }: {
   hasRiv: boolean;
-  engaged: boolean;
+  activeStep?: number;
   celebrate: boolean;
 }) {
-  const [selfHover, setSelfHover] = useState(false);
-  const active = engaged || selfHover;
+  const step = activeStep >= 1 && activeStep <= 7 ? activeStep : 0;
 
   return (
     <div
-      className={`pandu-hero-stage${active ? " is-engaged" : ""}${celebrate ? " is-celebrate" : ""}`}
-      onMouseEnter={() => setSelfHover(true)}
-      onMouseLeave={() => setSelfHover(false)}
+      className={`pandu-hero-stage${celebrate ? " is-celebrate" : ""}`}
     >
       {hasRiv ? (
-        <PanduRiveLive engaged={active} celebrate={celebrate} />
+        <PanduRiveLive activeStep={step} celebrate={celebrate} />
       ) : (
         <Image
           src="/pandu/pointing.webp"
