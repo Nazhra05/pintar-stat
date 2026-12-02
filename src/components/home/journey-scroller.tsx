@@ -45,7 +45,7 @@ export function JourneyScroller({ children }: { children: ReactNode }) {
     if (focus) {
       const padTop = parseFloat(getComputedStyle(scroller).paddingTop) || 8;
       const bottom = focus.offsetTop + focus.offsetHeight;
-      if (bottom > scroller.clientHeight - 10) {
+      if (bottom > scroller.clientHeight - 4) {
         scroller.scrollTop = Math.max(0, focus.offsetTop - padTop);
       }
     }

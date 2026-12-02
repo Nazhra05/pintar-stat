@@ -108,6 +108,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 30;
+  flex-shrink: 0;
   width: 100%;
   padding: 16px 32px 10px;
   background: var(--bg-canvas);
@@ -332,6 +333,27 @@ body {
 
   .board-panel {
     padding: 16px 24px 28px;
+  }
+}
+
+/* Desktop single-viewport framing scoped strictly to Beranda */
+@media (min-width: 1081px) {
+  .screen:has(.ps-home) {
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+
+  .screen:has(.ps-home) .app-frame {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .screen:has(.ps-home) .board-panel {
+    flex: 1 1 0%;
+    min-height: 0;
+    padding-block: 10px 22px;
+    overflow: hidden;
   }
 }
 

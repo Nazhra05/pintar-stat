@@ -106,9 +106,11 @@ export function Dashboard({ path }: { path: LearnerPath }) {
 
                       <div className="step-card-foot">
                         <span
-                          className={`step-pill is-${step.status}${step.status === "current" ? ` tone-${tone}` : ""}`}
+                          className={`step-badge is-${step.status}${step.status === "current" ? ` tone-${tone}` : ""}`}
+                          aria-hidden="true"
                         >
-                          Langkah {formatStepNumber(step.position)}
+                          <span className="step-badge-label">Langkah</span>
+                          <span className="step-badge-num">{formatStepNumber(step.position)}</span>
                         </span>
                         <h2 className="step-card-title">{step.name}</h2>
                       </div>

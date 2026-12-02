@@ -15,10 +15,10 @@
 /* ---------- Main Soft-Lavender Stage Panel ---------- */
 .stage-panel {
   display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-  gap: 48px;
+  grid-template-columns: minmax(290px, 0.65fr) minmax(0, 1.35fr);
+  gap: clamp(28px, 3vw, 40px);
   align-items: center;
-  padding: 44px 52px;
+  padding: clamp(26px, 3.4vh, 38px) clamp(28px, 3vw, 44px);
   border-radius: var(--r-xl);
   background: var(--bg-panel);
   min-width: 0;
@@ -29,20 +29,20 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 18px;
+  gap: clamp(12px, 1.6vh, 18px);
   min-width: 0;
 }
 
 .hero-kelas-badge {
   display: inline-flex;
   align-items: center;
-  height: 30px;
-  padding: 0 14px;
+  height: 28px;
+  padding: 0 12px;
   border-radius: 9px;
   background: var(--ink);
   color: var(--white);
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 400;
   letter-spacing: 0.05em;
   line-height: 1;
@@ -52,7 +52,7 @@
 .hero-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(40px, 4.5vw, 58px);
+  font-size: clamp(34px, 3.6vw, 50px);
   font-weight: 400;
   line-height: 1.03;
   letter-spacing: 0.015em;
@@ -63,11 +63,11 @@
 
 .hero-desc {
   margin: 0;
-  max-width: 44ch;
+  max-width: 36ch;
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--ink-secondary);
   text-wrap: pretty;
 }
@@ -115,8 +115,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
-  margin-top: 4px;
+  gap: 10px;
+  margin-top: 2px;
 }
 
 .hero-btn {
@@ -124,8 +124,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
-  padding: 0 20px;
+  min-height: 44px;
+  padding: 0 18px;
   border-radius: var(--r-sm);
   font-family: var(--font-body);
   font-size: 14px;
@@ -168,8 +168,8 @@
 .dv-vscroll-wrap {
   --card-h: 236px;
   --card-gap: 16px;
-  --scroll-pt: 10px;
-  --scroll-pb: 16px;
+  --scroll-pt: 8px;
+  --scroll-pb: 14px;
   --scroll-px: 4px;
 
   position: relative;
@@ -200,8 +200,8 @@
   z-index: 12;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border: 1.5px solid var(--ink);
   border-radius: 50%;
   background: var(--bg-card);
@@ -219,11 +219,11 @@
 }
 
 .dv-vscroll-btn.is-up {
-  top: -22px;
+  top: -18px;
 }
 
 .dv-vscroll-btn.is-down {
-  bottom: -20px;
+  bottom: -16px;
 }
 
 .dv-vscroll-btn.is-visible {
@@ -259,6 +259,8 @@
 
 /* ---------- Neo-Brutalist Stormlikes Langkah Card ---------- */
 .step-card {
+  --card-pad: 16px;
+  --card-radius: 24px;
   --il-ink: var(--ink);
   --il-paper: var(--bg-card);
   --il-accent: var(--accent-lime);
@@ -270,8 +272,8 @@
   gap: 10px;
   height: 100%;
   min-width: 0;
-  padding: 14px 16px 16px;
-  border-radius: var(--r-lg);
+  padding: 14px var(--card-pad) var(--card-pad);
+  border-radius: var(--card-radius);
   border: 1.5px solid var(--ink);
   box-shadow: 0 4px 0 var(--ink);
   background: var(--bg-card);
@@ -356,6 +358,68 @@
   cursor: default;
 }
 
+/* Stacked squared Langkah / nn badge (concentric radius = card-radius - card-pad per UI-07) */
+.step-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 54px;
+  padding: 6px 8px 5px;
+  border-radius: max(6px, calc(var(--card-radius) - var(--card-pad)));
+  border: 1.5px solid transparent;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.step-badge-label {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.step-badge-num {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.94;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-badge.tone-0 {
+  background: var(--accent-lime);
+}
+
+.step-badge.tone-1 {
+  background: var(--accent-yellow);
+}
+
+.step-badge.tone-2 {
+  background: var(--accent-sky);
+}
+
+.step-badge.tone-3 {
+  background: var(--accent-magenta);
+}
+
+.step-badge.is-done {
+  background: #d5f5b0;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.step-badge.is-upcoming {
+  background: var(--ink-10);
+  color: var(--ink-secondary);
+}
+
+/* Status pill for the completed-all-Kelas empty state */
 .step-pill {
   display: inline-flex;
   align-items: center;
@@ -375,31 +439,10 @@
   flex-shrink: 0;
 }
 
-.step-pill.tone-0 {
-  background: var(--accent-lime);
-}
-
-.step-pill.tone-1 {
-  background: var(--accent-yellow);
-}
-
-.step-pill.tone-2 {
-  background: var(--accent-sky);
-}
-
-.step-pill.tone-3 {
-  background: var(--accent-magenta);
-}
-
 .step-pill.is-done {
   background: #d5f5b0;
   border: 1.5px solid var(--ink);
   color: var(--ink);
-}
-
-.step-pill.is-upcoming {
-  background: var(--ink-10);
-  color: var(--ink-secondary);
 }
 
 /* ---------- Visual-First Kelas 0 LangkahArt Stage ---------- */
@@ -417,8 +460,8 @@
   display: block;
   width: 100%;
   height: 100%;
-  max-width: 196px;
-  max-height: 152px;
+  max-width: 240px;
+  max-height: 192px;
   overflow: visible;
   transition: transform 0.24s var(--ease-out);
 }
@@ -526,7 +569,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
   margin-top: auto;
 }
@@ -534,9 +577,9 @@
 .step-card-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(17px, 1.45vw, 20px);
+  font-size: clamp(18px, 1.5vw, 22px);
   font-weight: 400;
-  line-height: 1.12;
+  line-height: 1.1;
   letter-spacing: 0.015em;
   text-transform: uppercase;
   color: var(--ink);
@@ -548,7 +591,7 @@
   min-width: 0;
   text-align: right;
   overflow-wrap: break-word;
-  padding-bottom: 1px;
+  padding-bottom: 2px;
 }
 
 .step-card.is-upcoming .step-card-title {
@@ -576,6 +619,58 @@
   border: 1.5px solid var(--ink);
   box-shadow: 0 4px 0 var(--ink);
   background: var(--bg-card);
+}
+
+/* ---------- Desktop Single-Viewport Framing (Zero Page Scroll) ---------- */
+@media (min-width: 1081px) {
+  .ps-home {
+    flex: 1 1 0%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .stage-panel {
+    height: 100%;
+    max-height: 760px;
+    min-height: 0;
+    align-items: stretch;
+  }
+
+  .hero-col {
+    align-self: center;
+  }
+
+  .cards-col {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .dv-vscroll-wrap {
+    flex: 1 1 0%;
+    min-height: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    container-type: size;
+  }
+
+  .dv-vscroll {
+    flex: 1 1 0%;
+    min-height: 0;
+    height: 100%;
+    max-height: none;
+  }
+
+  .step-grid {
+    grid-auto-rows: clamp(
+      190px,
+      calc((100cqh - var(--scroll-pt) - var(--scroll-pb) - var(--card-gap)) / 2),
+      320px
+    );
+  }
 }
 
 /* ---------- Responsive Breakpoints ---------- */
