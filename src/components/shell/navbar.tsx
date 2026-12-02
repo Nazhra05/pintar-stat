@@ -8,10 +8,18 @@ import { emblemFor } from "./title-pill";
 
 type NavKey = (typeof NAV_ITEMS)[number]["key"];
 
-export function RailIcon({ kind, active = false }: { kind: NavKey; active?: boolean }) {
+export function RailIcon({
+  kind,
+  active = false,
+  size = 21,
+}: {
+  kind: NavKey;
+  active?: boolean;
+  size?: number;
+}) {
   if (kind === "beranda") {
     return (
-      <svg width={21} height={21} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
           d="M4 10.6 12 4l8 6.6V19a1.8 1.8 0 0 1-1.8 1.8h-3.7v-5.2a2.5 2.5 0 0 0-5 0v5.2H5.8A1.8 1.8 0 0 1 4 19v-8.4Z"
           fill={active ? "currentColor" : "none"}
@@ -24,7 +32,7 @@ export function RailIcon({ kind, active = false }: { kind: NavKey; active?: bool
   }
   if (kind === "belajar") {
     return (
-      <svg width={21} height={21} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
           d="M4.5 6.4c0-.9.7-1.6 1.6-1.6h3.2c1.5 0 2.7 1 2.7 2.4v11.6c0-1.1-1.1-1.9-2.4-1.9H6.1c-.9 0-1.6-.7-1.6-1.6V6.4Zm15 0c0-.9-.7-1.6-1.6-1.6h-3.2c-1.5 0-2.7 1-2.7 2.4v11.6c0-1.1 1.1-1.9 2.4-1.9h3.5c.9 0 1.6-.7 1.6-1.6V6.4Z"
           stroke="currentColor"
@@ -36,7 +44,7 @@ export function RailIcon({ kind, active = false }: { kind: NavKey; active?: bool
   }
   if (kind === "pustaka") {
     return (
-      <svg width={21} height={21} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
           d="M6.8 4.8h10.4a1.6 1.6 0 0 1 1.6 1.6v13.2l-6.8-3.8-6.8 3.8V6.4a1.6 1.6 0 0 1 1.6-1.6Z"
           stroke="currentColor"
@@ -47,7 +55,7 @@ export function RailIcon({ kind, active = false }: { kind: NavKey; active?: bool
     );
   }
   return (
-    <svg width={21} height={21} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
         d="M5 19.2V12.5m7 6.7V5.5m7 13.7V9.4"
         stroke="currentColor"
@@ -58,7 +66,7 @@ export function RailIcon({ kind, active = false }: { kind: NavKey; active?: bool
   );
 }
 
-// Horizontal top navbar on desktop; brand on left, 4 agent areas in center, period bell and Saya avatar on right.
+// Floating top navbar adapted from the Stormlikes reference; brand left, 4 main areas center, period bell and Saya right.
 export function Navbar({
   fullName,
   opdName,
@@ -79,7 +87,7 @@ export function Navbar({
       <div className="topbar-inner">
         <Link className="topbar-brand" href="/" aria-label="PINTAR-STAT BPS Kabupaten Solok Selatan">
           <span className="topbar-brand-tile" aria-hidden="true">
-            <Image src="/brand/logo-bps.png" alt="" width={28} height={28} priority unoptimized />
+            <Image src="/brand/logo-bps.png" alt="" width={24} height={24} priority unoptimized />
           </span>
           <span className="topbar-brand-name">PINTAR-STAT</span>
         </Link>
@@ -94,7 +102,8 @@ export function Navbar({
                 href={item.href}
                 aria-current={active ? "page" : undefined}
               >
-                {item.label}
+                <RailIcon kind={item.key} active={active} size={16} />
+                <span>{item.label}</span>
               </Link>
             );
           })}

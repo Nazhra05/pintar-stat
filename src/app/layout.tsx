@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Anton, Inter, Poppins } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
-const bricolage = Bricolage_Grotesque({
+const anton = Anton({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-bricolage",
+  weight: "400",
+  variable: "--font-anton",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  weight: ["400", "600"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#62A7EA",
+  themeColor: "#FFFFFF",
 };
 
 export default function RootLayout({
@@ -47,7 +47,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${bricolage.variable} ${plusJakarta.variable} ${inter.variable}`}>
+    <html lang="id" className={`${anton.variable} ${poppins.variable} ${inter.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );
