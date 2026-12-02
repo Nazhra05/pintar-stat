@@ -89,62 +89,62 @@
 
         <!-- ==================== SCENE HIERARCHY (Front-to-Back Draw Order) ==================== -->
 
-        <!-- 1. Floating Sparkles (strictly Navy #1B2A4A + Tangerine #F7941D) -->
-        <Node x="280" y="290" opacity="0.72" scaleX="0.92" scaleY="0.92" name="Sparkles" id="0:250">
+        <!-- 1. Floating Sparkles (White + Navy + restrained Lemon) -->
+        <Node x="280" y="290" opacity="0.78" scaleX="0.92" scaleY="0.92" name="Sparkles" id="0:250">
             <Shape x="-165" y="-160" name="StarGold">
                 <Star width="28" height="28" points="4" innerRadius="0.34" cornerRadius="2.5" name="Path"/>
-                <Fill name="F"><SolidColor colorValue="FFF7941D" name="C"/></Fill>
+                <Fill name="F"><SolidColor colorValue="FFF2EA1E" name="C"/></Fill>
             </Shape>
             <Shape x="172" y="-118" name="StarMint">
                 <Star width="22" height="22" points="4" innerRadius="0.34" cornerRadius="2" name="Path"/>
-                <Fill name="F"><SolidColor colorValue="FF1B2A4A" name="C"/></Fill>
+                <Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
             </Shape>
             <Shape x="-188" y="64" name="StarLilac">
                 <Star width="18" height="18" points="4" innerRadius="0.36" cornerRadius="2" name="Path"/>
-                <Fill name="F"><SolidColor colorValue="FFF7941D" name="C"/></Fill>
+                <Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
             </Shape>
             <Shape x="164" y="132" name="DotGold">
                 <Ellipse width="10" height="10" name="Path"/>
-                <Fill name="F"><SolidColor colorValue="FF1B2A4A" name="C"/></Fill>
+                <Fill name="F"><SolidColor colorValue="FF0C1B48" name="C"/></Fill>
             </Shape>
             <Shape x="-126" y="-212" name="DotSky">
                 <Ellipse width="9" height="9" name="Path"/>
-                <Fill name="F"><SolidColor colorValue="FFF7941D" name="C"/></Fill>
+                <Fill name="F"><SolidColor colorValue="FFF2EA1E" name="C"/></Fill>
             </Shape>
         </Node>
 
-        <!-- 2. Front Floating Data Card: Navy Card + Tangerine/Sand Bar Chart (Top-Left) -->
+        <!-- 2. Front Floating Data Card: White Card + Navy/Glacier/Lemon Bar Chart (Top-Left) -->
         <Node x="86" y="158" rotation="-0.11" scaleX="0.9" scaleY="0.9" name="Card_Bar" id="0:210">
             <Shape x="20" y="5" name="Bar3">
                 <Rectangle width="11" height="32" cornerRadiusTL="3" name="P"/>
-                <Fill name="F"><SolidColor colorValue="FFF7941D" name="C"/></Fill>
+                <Fill name="F"><SolidColor colorValue="FFF2EA1E" name="C"/></Fill>
             </Shape>
             <Shape x="2" y="10" name="Bar2">
                 <Rectangle width="11" height="22" cornerRadiusTL="3" name="P"/>
-                <Fill name="F"><SolidColor colorValue="FFEBDDB9" name="C"/></Fill>
+                <Fill name="F"><SolidColor colorValue="FF0C1B48" name="C"/></Fill>
             </Shape>
             <Shape x="-16" y="15" name="Bar1">
                 <Rectangle width="11" height="12" cornerRadiusTL="3" name="P"/>
-                <Fill name="F"><SolidColor colorValue="FFF7941D" name="C"/></Fill>
+                <Fill name="F"><SolidColor colorValue="FF62A7EA" name="C"/></Fill>
             </Shape>
             <Shape x="-14" y="-17" name="BarTitle">
                 <Rectangle width="28" height="4.5" cornerRadiusTL="2" name="P"/>
-                <Fill name="F"><SolidColor colorValue="FFEBDDB9" name="C"/></Fill>
+                <Fill name="F"><SolidColor colorValue="FF0C1B48" name="C"/></Fill>
             </Shape>
             <Shape x="0" y="0" name="BarSheet">
                 <Rectangle width="84" height="68" cornerRadiusTL="14" name="P"/>
-                <Fill name="F"><SolidColor colorValue="FF1B2A4A" name="C"/></Fill>
+                <Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
                 <Stroke thickness="2.4" join="round" name="S">
-                    <SolidColor colorValue="FFF7941D" name="C"/>
+                    <SolidColor colorValue="FF0C1B48" name="C"/>
                 </Stroke>
             </Shape>
         </Node>
 
-        <!-- 3. Front Floating Data Card: Navy Card + Tangerine Trend Line (Lower-Right) -->
+        <!-- 3. Front Floating Data Card: White Card + Navy Trend Line & Lemon Peak (Lower-Right) -->
         <Node x="472" y="388" rotation="0.1" scaleX="0.88" scaleY="0.88" name="Card_Trend" id="0:220">
             <Shape x="18" y="-11" name="TrendDot">
                 <Ellipse width="9" height="9" name="P"/>
-                <Fill name="F"><SolidColor colorValue="FFEBDDB9" name="C"/></Fill>
+                <Fill name="F"><SolidColor colorValue="FFF2EA1E" name="C"/></Fill>
             </Shape>
             <Shape x="0" y="2" name="TrendLine">
                 <PointsPath isClosed="false" isClockwise="true" name="Path">
@@ -154,14 +154,14 @@
                     <StraightVertex x="18" y="-13"/>
                 </PointsPath>
                 <Stroke thickness="3.5" cap="round" join="round" name="S">
-                    <SolidColor colorValue="FFF7941D" name="C"/>
+                    <SolidColor colorValue="FF0C1B48" name="C"/>
                 </Stroke>
             </Shape>
             <Shape x="0" y="0" name="TrendSheet">
                 <Rectangle width="82" height="64" cornerRadiusTL="14" name="P"/>
-                <Fill name="F"><SolidColor colorValue="FF1B2A4A" name="C"/></Fill>
+                <Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
                 <Stroke thickness="2.4" join="round" name="S">
-                    <SolidColor colorValue="FFF7941D" name="C"/>
+                    <SolidColor colorValue="FF0C1B48" name="C"/>
                 </Stroke>
             </Shape>
         </Node>
@@ -257,15 +257,15 @@
             </Node>
         </Node>
 
-        <!-- 5. Back Floating Data Card: Navy Card + Tangerine/Sand Pie Pill -->
+        <!-- 5. Back Floating Data Card: White Card + Glacier/Lemon Pie Pill -->
         <Node x="96" y="468" rotation="0.09" scaleX="0.86" scaleY="0.86" name="Card_Pie" id="0:230">
             <Shape x="14" y="5" name="PieLine2">
                 <Rectangle width="22" height="4.5" cornerRadiusTL="2" name="P"/>
-                <Fill name="F"><SolidColor colorValue="FFEBDDB9" name="C"/></Fill>
+                <Fill name="F"><SolidColor colorValue="FF62A7EA" name="C"/></Fill>
             </Shape>
             <Shape x="16" y="-6" name="PieLine1">
                 <Rectangle width="26" height="5" cornerRadiusTL="2" name="P"/>
-                <Fill name="F"><SolidColor colorValue="FFF7941D" name="C"/></Fill>
+                <Fill name="F"><SolidColor colorValue="FF0C1B48" name="C"/></Fill>
             </Shape>
             <Shape x="-16" y="0" name="PieWedge">
                 <PointsPath isClosed="true" isClockwise="true" name="Path">
@@ -273,33 +273,33 @@
                     <StraightVertex x="0" y="-14"/>
                     <StraightVertex x="13" y="-6"/>
                 </PointsPath>
-                <Fill name="F"><SolidColor colorValue="FFEBDDB9" name="C"/></Fill>
+                <Fill name="F"><SolidColor colorValue="FFF2EA1E" name="C"/></Fill>
             </Shape>
             <Shape x="-16" y="0" name="PieCircle">
                 <Ellipse width="28" height="28" name="P"/>
-                <Fill name="F"><SolidColor colorValue="FFF7941D" name="C"/></Fill>
+                <Fill name="F"><SolidColor colorValue="FF62A7EA" name="C"/></Fill>
             </Shape>
             <Shape x="0" y="0" name="PieSheet">
                 <Rectangle width="84" height="54" cornerRadiusTL="14" name="P"/>
-                <Fill name="F"><SolidColor colorValue="FF1B2A4A" name="C"/></Fill>
+                <Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill>
                 <Stroke thickness="2.4" join="round" name="S">
-                    <SolidColor colorValue="FFF7941D" name="C"/>
+                    <SolidColor colorValue="FF0C1B48" name="C"/>
                 </Stroke>
             </Shape>
         </Node>
 
-        <!-- 6. Delicate Orbit Rings Behind Pandu (Navy + Tangerine on flat Sand canvas) -->
-        <Node x="280" y="420" opacity="0.34" name="OrbitRings" id="0:240">
+        <!-- 6. Delicate Orbit Rings Behind Pandu (Navy + White on Glacier canvas) -->
+        <Node x="280" y="420" opacity="0.28" name="OrbitRings" id="0:240">
             <Shape x="0" y="-12" rotation="-0.08" name="OrbitRingTop">
                 <Ellipse width="390" height="92" name="P"/>
                 <Stroke thickness="1.8" name="S">
-                    <SolidColor colorValue="FF1B2A4A" name="C"/>
+                    <SolidColor colorValue="FF0C1B48" name="C"/>
                 </Stroke>
             </Shape>
             <Shape x="0" y="96" rotation="0.05" name="OrbitRingMid">
                 <Ellipse width="310" height="70" name="P"/>
                 <Stroke thickness="1.8" name="S">
-                    <SolidColor colorValue="FFF7941D" name="C"/>
+                    <SolidColor colorValue="FFFFFFFF" name="C"/>
                 </Stroke>
             </Shape>
         </Node>
@@ -307,7 +307,7 @@
         <!-- 7. Flat Ground Shadow (no gradient) -->
         <Shape x="280" y="638" scaleX="1" scaleY="1" opacity="0.16" name="GroundShadow" id="0:260">
             <Ellipse width="196" height="22" name="P"/>
-            <Fill name="F"><SolidColor colorValue="FF1B2A4A" name="C"/></Fill>
+            <Fill name="F"><SolidColor colorValue="FF0C1B48" name="C"/></Fill>
         </Shape>
 
         <!-- ==================== ANIMATIONS ==================== -->

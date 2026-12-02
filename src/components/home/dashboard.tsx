@@ -37,12 +37,19 @@ export function Dashboard({
   const { course } = path;
   const steps: Step[] = course?.steps ?? [];
   const done = steps.filter((s) => s.status === "done").length;
+  const remaining = Math.max(0, steps.length - done);
   const targetTitle = course ? (course.title ?? targetTitleForKelas(course.position).title) : path.title;
 
   const [hoveredStep, setHoveredStep] = useState<Step | null>(null);
 
   return (
-    <div className="ps-home">
+    <>
+      {/* Full-bleed asymmetric Snow-White split backdrop (zero gradients, inspired by reference architecture) */}
+      <svg className="home-split-bg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+        <path className="split-white" d="M 1010,0 L 1440,0 L 1440,900 L 840,900 C 890,610 945,305 1010,0 Z" />
+      </svg>
+
+      <div className="ps-home">
       {/* Shared SVG clipPath for the signature top-center scalloped card notch */}
       <svg className="ps-defs" width="0" height="0" aria-hidden="true">
         <defs>
@@ -123,60 +130,35 @@ export function Dashboard({
           </section>
         </div>
 
-        {/* Right Column: Flat Editorial Tangerine Sun Disc + Official Pandu Rive Showcase */}
+        {/* Right Column: Official Pandu Rive grounded on the full-height White split stage */}
         <aside className="right-col" aria-label="Karakter Pandu">
           <div className="pandu-showcase">
-            <svg className="pandu-sun-disc" viewBox="0 0 360 360" aria-hidden="true">
-              <defs>
-                <clipPath id="ps-sun-clip">
-                  <circle cx="180" cy="180" r="168" />
-                </clipPath>
-              </defs>
-              <g clipPath="url(#ps-sun-clip)">
-                <circle className="sun-fill" cx="180" cy="180" r="168" />
-                <rect className="sun-cut" x="0" y="232" width="360" height="8" />
-                <rect className="sun-cut" x="0" y="256" width="360" height="11" />
-                <rect className="sun-cut" x="0" y="284" width="360" height="14" />
-                <rect className="sun-cut" x="0" y="316" width="360" height="18" />
-              </g>
-            </svg>
             <PanduRiveStage hasRiv={hasPanduRiv} engaged={hoveredStep !== null} celebrate={!course} />
           </div>
         </aside>
       </div>
 
-      {/* Grounded Editorial Navy Wave Footer Band (strictly 3 solid colors, zero gradients) */}
-      <footer className="home-wave-band" aria-label="Ringkasan target Kelas">
-        <svg className="home-wave-crest" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true">
-          <path
-            className="wave-fill"
-            d="M0,28 C160,4 340,46 560,22 C760,2 980,44 1200,18 L1200,48 L0,48 Z"
-          />
-          <path
-            className="wave-dash"
-            d="M24,36 C180,14 350,50 560,30 C770,12 970,48 1176,26"
-            fill="none"
-          />
-        </svg>
-        <div className="home-wave-body">
-          <div className="wave-meta">
-            <span className="wave-eyebrow">{course ? "Target Gelar Kelas Ini" : "Gelar Aktif"}</span>
-            <strong className="wave-title">{targetTitle ?? "Melek Data"}</strong>
-          </div>
-
-          <div className="wave-actions">
-            {course ? (
-              <span className="wave-stat-badge">
-                {steps.length - done} Langkah tersisa
-              </span>
-            ) : null}
-            <Link className="wave-link" href="/belajar">
-              <span>Lihat semua Kelas</span>
-              <ArrowUpRight size={14} />
-            </Link>
-          </div>
+      {/* Quiet editorial corner anchor typography (no extra containers/boxes) */}
+      <div className="home-anchors" aria-label="Ringkasan Kelas aktif">
+        <div className="anchor-group">
+          <span className="anchor-item">
+            <span className="anchor-label">{course ? "Target Gelar" : "Gelar Aktif"}</span>
+            <strong className="anchor-value">{targetTitle ?? "Melek Data"}</strong>
+          </span>
+          {course ? (
+            <span className="anchor-item">
+              <span className="anchor-label">Tersisa</span>
+              <strong className="anchor-value">{remaining} Langkah</strong>
+            </span>
+          ) : null}
         </div>
-      </footer>
+
+        <Link className="anchor-link" href="/belajar">
+          <span>Lihat semua Kelas</span>
+          <ArrowUpRight size={14} />
+        </Link>
+      </div>
     </div>
+    </>
   );
 }

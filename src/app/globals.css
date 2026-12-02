@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  /* Strict 3-color palette ONLY: Navy (#1B2A4A), Sand (#EBDDB9), Tangerine (#F7941D) */
-  --navy: #1b2a4a;
-  --sand: #ebddb9;
-  --tangerine: #f7941d;
+  /* Cool editorial palette inspired by reference: Glacier Blue (#62A7EA), Navy (#0C1B48), Lemon (#F2EA1E), Snow White (#FFFFFF) */
+  --glacier: #62a7ea;
+  --navy: #0c1b48;
+  --lemon: #f2ea1e;
+  --white: #ffffff;
 
-  /* Alpha tints derived strictly from the 3 primary colors */
-  --navy-10: rgba(27, 42, 74, 0.1);
-  --navy-16: rgba(27, 42, 74, 0.16);
-  --navy-24: rgba(27, 42, 74, 0.24);
-  --navy-65: rgba(27, 42, 74, 0.65);
-  --sand-18: rgba(235, 221, 185, 0.18);
-  --tangerine-18: rgba(247, 148, 29, 0.18);
-  --tangerine-35: rgba(247, 148, 29, 0.35);
+  /* Soft alpha tints derived strictly from the 4 palette colors */
+  --navy-10: rgba(12, 27, 72, 0.08);
+  --navy-16: rgba(12, 27, 72, 0.14);
+  --navy-24: rgba(12, 27, 72, 0.24);
+  --navy-75: rgba(12, 27, 72, 0.72);
+  --glacier-14: rgba(98, 167, 234, 0.14);
+  --glacier-28: rgba(98, 167, 234, 0.28);
+  --white-16: rgba(255, 255, 255, 0.16);
+  --white-55: rgba(255, 255, 255, 0.55);
 
   /* Radii */
   --r-sm: 12px;
@@ -33,7 +35,7 @@
 }
 
 ::selection {
-  background: var(--tangerine);
+  background: var(--lemon);
   color: var(--navy);
 }
 
@@ -44,15 +46,15 @@ html {
 
 body {
   margin: 0;
-  background: var(--sand);
+  background: var(--glacier);
   color: var(--navy);
-  caret-color: var(--tangerine);
+  caret-color: var(--navy);
   font-family: var(--font-jakarta), system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--tangerine);
+  outline: 2.5px solid var(--lemon);
   outline-offset: 2px;
 }
 
@@ -64,7 +66,7 @@ body {
   min-height: 100vh;
   width: 100%;
   overflow-x: clip;
-  background: var(--sand);
+  background: var(--glacier);
   color: var(--navy);
   font-family: var(--font-body);
   font-size: 14.5px;
@@ -88,20 +90,22 @@ body {
 }
 
 .board-panel {
+  position: relative;
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: 24px 40px 32px;
+  padding: 20px 40px 24px;
+  overflow-x: clip;
 }
 
-/* ---------- Horizontal Top Navbar ---------- */
+/* ---------- Glacier Blue Horizontal Top Navbar ---------- */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 30;
   width: 100%;
-  background: var(--sand);
+  background: var(--glacier);
   border-bottom: 1.5px solid var(--navy-16);
 }
 
@@ -112,7 +116,7 @@ body {
   gap: 24px;
   max-width: 1400px;
   width: 100%;
-  height: 72px;
+  height: 70px;
   margin: 0 auto;
   padding: 0 40px;
 }
@@ -135,7 +139,7 @@ body {
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: var(--sand);
+  background: var(--glacier);
   border: 2px solid var(--navy);
 }
 
@@ -169,7 +173,7 @@ body {
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 700;
-  color: var(--navy-65);
+  color: var(--navy-75);
   transition:
     background-color 0.16s var(--ease),
     color 0.16s var(--ease);
@@ -182,7 +186,7 @@ body {
 
 .topbar-link[aria-current="page"] {
   background: var(--navy);
-  color: var(--tangerine);
+  color: var(--white);
 }
 
 .topbar-actions {
@@ -204,7 +208,7 @@ body {
   height: 40px;
   border: 1.5px solid var(--navy-24);
   border-radius: 50%;
-  background: var(--sand);
+  background: var(--glacier);
   color: var(--navy);
   cursor: pointer;
   transition:
@@ -224,8 +228,8 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--tangerine);
-  box-shadow: 0 0 0 2px var(--sand);
+  background: var(--lemon);
+  box-shadow: 0 0 0 2px var(--navy);
 }
 
 .topbar-popover {
@@ -235,9 +239,9 @@ body {
   width: 248px;
   padding: 14px 16px;
   border-radius: var(--r-md);
-  border: 2px solid var(--tangerine);
+  border: 2px solid var(--navy);
   background: var(--navy);
-  color: var(--sand);
+  color: var(--white);
   text-align: left;
   z-index: 60;
 }
@@ -247,13 +251,13 @@ body {
   font-family: var(--font-display);
   font-size: 13.5px;
   font-weight: 700;
-  color: var(--tangerine);
+  color: var(--lemon);
 }
 
 .topbar-popover p {
   margin: 4px 0 0;
   font-size: 12.5px;
-  color: var(--sand);
+  color: var(--white);
   line-height: 1.45;
 }
 
@@ -264,12 +268,11 @@ body {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--tangerine);
-  color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 800;
-  box-shadow: 0 0 0 2px var(--navy);
   transition: transform 0.16s var(--ease-out);
 }
 
@@ -286,8 +289,8 @@ body {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--sand);
-  border: 1px solid var(--navy);
+  background: var(--white);
+  border: 1.5px solid var(--navy);
 }
 
 .avatar--small {
@@ -296,8 +299,8 @@ body {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--tangerine);
-  color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
   font-family: var(--font-display);
   font-size: 11px;
   font-weight: 800;
@@ -341,7 +344,7 @@ body {
     grid-template-columns: repeat(5, 1fr);
     height: calc(66px + env(safe-area-inset-bottom));
     padding-bottom: env(safe-area-inset-bottom);
-    background: var(--sand);
+    background: var(--glacier);
     border-top: 1.5px solid var(--navy-16);
   }
 
@@ -355,7 +358,7 @@ body {
     font-size: 11.5px;
     font-weight: 600;
     line-height: 14px;
-    color: var(--navy-65);
+    color: var(--navy-75);
   }
 
   .tab-indicator {
@@ -364,7 +367,7 @@ body {
     width: 48px;
     height: 30px;
     border-radius: var(--r-pill);
-    color: var(--navy-65);
+    color: var(--navy-75);
     transition:
       background-color 0.16s var(--ease),
       color 0.16s var(--ease);
@@ -377,7 +380,7 @@ body {
 
   .tab[aria-current="page"] .tab-indicator {
     background: var(--navy);
-    color: var(--tangerine);
+    color: var(--white);
   }
 }
 

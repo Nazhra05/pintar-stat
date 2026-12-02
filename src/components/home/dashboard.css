@@ -1,12 +1,28 @@
-/* Beranda: Strict 3-Color Editorial Palette (Navy #1B2A4A, Sand #EBDDB9, Tangerine #F7941D) | Tactile 3D Cards + Sun Disc + Navy Wave Band */
+/* Beranda: Cool Asymmetric White-Split Editorial Layout (Glacier Blue #62A7EA, Navy #0C1B48, Lemon #F2EA1E, Snow White #FFFFFF) | Zero Gradients */
+
+/* Full-bleed asymmetric Snow-White split stage behind Pandu */
+.home-split-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home-split-bg .split-white {
+  fill: var(--white);
+}
 
 .ps-home {
+  position: relative;
+  z-index: 1;
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 28px;
-  padding-block: 8px 0;
+  gap: 18px;
+  padding-block: 10px 4px;
   min-width: 0;
   max-width: 1320px;
   width: 100%;
@@ -25,32 +41,32 @@
 .workspace-grid {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.56fr) minmax(320px, 420px);
-  gap: 40px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1.56fr) minmax(320px, 430px);
+  gap: 36px;
+  align-items: end;
+  align-content: center;
   min-height: 0;
 }
 
 .left-col {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
   min-width: 0;
 }
 
 .right-col {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   min-width: 0;
-  height: 100%;
 }
 
 /* ---------- Editorial Kelas Header + Progress Track ---------- */
 .deck-section {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
   min-width: 0;
 }
 
@@ -64,11 +80,11 @@
 .deck-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(36px, 3.6vw, 52px);
+  font-size: clamp(42px, 4.4vw, 64px);
   font-weight: 800;
-  line-height: 1.03;
-  letter-spacing: -0.035em;
-  color: var(--navy);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--lemon);
   text-wrap: balance;
 }
 
@@ -77,7 +93,7 @@
   align-items: center;
   gap: 14px;
   width: 100%;
-  max-width: 520px;
+  max-width: 540px;
 }
 
 .deck-seg-track {
@@ -92,7 +108,7 @@
   flex: 1;
   height: 10px;
   border-radius: var(--r-pill);
-  background: var(--navy-16);
+  background: var(--white-55);
 }
 
 .deck-seg.is-done {
@@ -100,7 +116,7 @@
 }
 
 .deck-seg.is-current {
-  background: var(--tangerine);
+  background: var(--lemon);
 }
 
 .deck-progress-pill {
@@ -111,7 +127,7 @@
   padding: 0 14px;
   border-radius: var(--r-pill);
   background: var(--navy);
-  color: var(--tangerine);
+  color: var(--white);
   font-family: var(--font-display);
   font-size: 12.5px;
   font-weight: 700;
@@ -133,7 +149,7 @@
   gap: var(--card-gap);
   overflow-x: auto;
   overflow-y: visible;
-  padding: 18px 6px 32px;
+  padding: 18px 6px 20px;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
@@ -161,7 +177,7 @@
   height: 44px;
   border: 2.5px solid var(--navy);
   border-radius: 50%;
-  background: var(--tangerine);
+  background: var(--white);
   color: var(--navy);
   box-shadow: 0 4px 0 var(--navy);
   cursor: pointer;
@@ -182,15 +198,15 @@
 }
 
 .dv-strip-btn:hover {
-  background: var(--navy);
-  color: var(--tangerine);
+  background: var(--lemon);
+  color: var(--navy);
 }
 
 /* Exactly 3 aligned spaced cards visible horizontally on desktop */
 .deck-slot {
   flex: 0 0 calc((100% - (var(--card-gap) * 2)) / 3);
   min-width: 214px;
-  height: 352px;
+  height: 372px;
   scroll-snap-align: start;
 }
 
@@ -203,23 +219,38 @@
   filter: drop-shadow(0 8px 0 var(--navy));
   transition:
     transform 0.2s var(--ease-out),
-    filter 0.2s var(--ease-out);
+    filter 0.2s var(--ease-out),
+    opacity 0.2s var(--ease);
+}
+
+.deck-slot.is-upcoming .deck-card-btn {
+  opacity: 0.88;
+}
+
+.deck-slot.is-upcoming .dv-il {
+  opacity: 0.82;
 }
 
 .deck-slot.is-current .deck-card-btn {
-  filter: drop-shadow(0 9px 0 var(--tangerine));
+  filter: drop-shadow(0 10px 0 var(--navy));
 }
 
 .deck-slot:hover .deck-card-btn,
 .deck-slot:focus-within .deck-card-btn {
+  opacity: 1;
   transform: translateY(-6px);
   filter: drop-shadow(0 14px 0 var(--navy));
+}
+
+.deck-slot:hover .dv-il,
+.deck-slot:focus-within .dv-il {
+  opacity: 1;
 }
 
 .deck-slot.is-current:hover .deck-card-btn,
 .deck-slot.is-current:focus-within .deck-card-btn {
   transform: translateY(-6px);
-  filter: drop-shadow(0 15px 0 var(--tangerine));
+  filter: drop-shadow(0 15px 0 var(--navy));
 }
 
 .deck-slot:active .deck-card-btn {
@@ -229,24 +260,24 @@
 
 .deck-slot.is-current:active .deck-card-btn {
   transform: translateY(4px);
-  filter: drop-shadow(0 2px 0 var(--tangerine));
+  filter: drop-shadow(0 2px 0 var(--navy));
 }
 
 .deck-card-frame {
   display: block;
   width: 100%;
   height: 100%;
-  padding: 3px;
+  padding: 2.5px;
   background: var(--navy);
   clip-path: url(#ps-notch-card);
   transition: background-color 0.18s var(--ease);
 }
 
-/* Unified Sand card body + Navy content + Tangerine focal accents (strictly 3 colors) */
+/* Bold Lemon card base + crisp White artwork window + Navy typography */
 .deck-card-body {
-  --il-ink: #1b2a4a;
-  --il-paper: #ebddb9;
-  --il-accent: #f7941d;
+  --il-ink: #0c1b48;
+  --il-paper: #ffffff;
+  --il-accent: #62a7ea;
 
   position: relative;
   display: flex;
@@ -255,9 +286,9 @@
   gap: 12px;
   width: 100%;
   height: 100%;
-  padding: 24px 16px 15px;
+  padding: 24px 16px 16px;
   clip-path: url(#ps-notch-card);
-  background: var(--sand);
+  background: var(--lemon);
   color: var(--navy);
   overflow: hidden;
 }
@@ -277,7 +308,7 @@
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--navy-65);
+  color: var(--navy);
 }
 
 .deck-pill-state {
@@ -288,7 +319,7 @@
   height: 26px;
   padding: 0 11px;
   border-radius: var(--r-pill);
-  background: var(--navy-10);
+  background: var(--white);
   color: var(--navy);
   font-family: var(--font-display);
   font-size: 11.5px;
@@ -297,16 +328,16 @@
 }
 
 .deck-pill-state.is-current {
-  background: var(--tangerine);
-  color: var(--navy);
+  background: var(--navy);
+  color: var(--lemon);
 }
 
 .deck-pill-state.is-done {
   background: var(--navy);
-  color: var(--sand);
+  color: var(--white);
 }
 
-/* Recessed inner illustration stage for physical card depth */
+/* Clean Snow-White illustration window inside Lemon card */
 .deck-art-wrap {
   flex: 1;
   display: grid;
@@ -314,16 +345,16 @@
   min-height: 0;
   padding: 14px 12px;
   border-radius: var(--r-md);
-  background: var(--navy-10);
-  border: 1.5px solid var(--navy-16);
+  background: var(--white);
+  border: 2px solid var(--navy);
 }
 
 .deck-art-wrap .dv-il {
   display: block;
   width: 100%;
-  max-width: 184px;
+  max-width: 190px;
   height: 100%;
-  max-height: 164px;
+  max-height: 174px;
   overflow: visible;
   transition: transform 0.28s var(--ease-out);
 }
@@ -420,9 +451,9 @@
   min-height: 180px;
   padding: 24px 26px;
   border-radius: var(--r-lg);
-  border: 3px solid var(--navy);
+  border: 2.5px solid var(--navy);
   box-shadow: 0 8px 0 var(--navy);
-  background: var(--sand);
+  background: var(--white);
   color: var(--navy);
 }
 
@@ -438,49 +469,31 @@
   padding: 0 20px;
   border-radius: var(--r-pill);
   background: var(--navy);
-  color: var(--sand);
+  color: var(--white);
   font-family: var(--font-display);
   font-size: 13.5px;
   font-weight: 800;
 }
 
-/* ---------- Right Column: Flat Editorial Sun Disc + Official Pandu Rive ---------- */
+/* ---------- Right Column: Official Pandu Rive on Full-Height White Split ---------- */
 .pandu-showcase {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   width: 100%;
-  height: clamp(440px, 64vh, 560px);
-}
-
-.pandu-sun-disc {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(92%, 356px);
-  height: auto;
-  transform: translate(-50%, -52%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.pandu-sun-disc .sun-fill {
-  fill: var(--tangerine);
-}
-
-.pandu-sun-disc .sun-cut {
-  fill: var(--sand);
+  height: clamp(480px, 64vh, 570px);
 }
 
 .pandu-hero-stage {
   position: relative;
   z-index: 1;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   width: 100%;
   height: 100%;
+  transform: translateY(14px);
   cursor: pointer;
 }
 
@@ -495,110 +508,71 @@
   object-fit: contain;
 }
 
-/* ---------- Bottom Grounded Editorial Navy Wave Band ---------- */
-.home-wave-band {
-  width: 100%;
+/* ---------- Quiet Editorial Corner Anchors (No Boxes / No Noise) ---------- */
+.home-anchors {
   display: flex;
-  flex-direction: column;
-  margin-top: auto;
-}
-
-.home-wave-crest {
-  display: block;
-  width: 100%;
-  height: 36px;
-  margin-bottom: -1px;
-}
-
-.home-wave-crest .wave-fill {
-  fill: var(--navy);
-}
-
-.home-wave-crest .wave-dash {
-  stroke: var(--sand);
-  stroke-width: 2;
-  stroke-dasharray: 12 12;
-  stroke-linecap: round;
-  opacity: 0.35;
-}
-
-.home-wave-body {
-  display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px 24px;
-  padding: 18px 28px 22px;
-  border-radius: 0 0 var(--r-xl) var(--r-xl);
-  background: var(--navy);
-  color: var(--sand);
+  gap: 16px 32px;
+  padding-top: 8px;
 }
 
-.wave-meta {
+.anchor-group {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px 36px;
+}
+
+.anchor-item {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.wave-eyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+.anchor-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--sand);
-  opacity: 0.72;
+  color: var(--navy-75);
 }
 
-.wave-title {
+.anchor-value {
   font-family: var(--font-display);
-  font-size: clamp(20px, 1.8vw, 26px);
+  font-size: 15.5px;
   font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--tangerine);
-}
-
-.wave-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.wave-stat-badge {
-  display: inline-flex;
-  align-items: center;
-  height: 36px;
-  padding: 0 15px;
-  border-radius: var(--r-pill);
-  background: var(--sand-18);
-  color: var(--sand);
-  font-family: var(--font-display);
-  font-size: 12.5px;
-  font-weight: 700;
-}
-
-.wave-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 16px;
-  border-radius: var(--r-pill);
-  background: var(--tangerine);
+  letter-spacing: -0.015em;
   color: var(--navy);
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 800;
-  transition: transform 0.16s var(--ease-out);
 }
 
-.wave-link:hover {
+.anchor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--navy);
+  padding: 6px 0;
+  border-bottom: 2px solid var(--navy);
+  transition:
+    transform 0.16s var(--ease-out),
+    opacity 0.16s var(--ease);
+}
+
+.anchor-link:hover {
   transform: translateY(-2px);
+  opacity: 0.78;
 }
 
 /* ---------- Responsive Breakpoints ---------- */
 @media (max-width: 1180px) {
+  .home-split-bg {
+    display: none;
+  }
+
   .workspace-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
@@ -608,12 +582,15 @@
     inset: 50% -10px auto -10px;
   }
 
-  .pandu-showcase {
-    height: 410px;
+  .right-col {
+    background: var(--white);
+    border-radius: var(--r-xl);
+    padding: 16px 16px 0;
+    overflow: hidden;
   }
 
-  .pandu-sun-disc {
-    width: 300px;
+  .pandu-showcase {
+    height: 410px;
   }
 }
 
@@ -625,16 +602,16 @@
   }
 
   .deck-section {
-    gap: 20px;
+    gap: 18px;
   }
 
   .deck-title {
-    font-size: 32px;
+    font-size: 36px;
   }
 
   .dv-strip {
     --card-gap: 14px;
-    padding: 12px 4px 24px;
+    padding: 12px 4px 20px;
   }
 
   .dv-strip-nav {
@@ -644,23 +621,10 @@
   .deck-slot {
     flex: 0 0 236px;
     min-width: 236px;
-    height: 316px;
+    height: 326px;
   }
 
   .pandu-showcase {
     height: 340px;
-  }
-
-  .pandu-sun-disc {
-    width: 256px;
-  }
-
-  .home-wave-crest {
-    height: 24px;
-  }
-
-  .home-wave-body {
-    padding: 16px 18px 18px;
-    border-radius: 0 0 var(--r-lg) var(--r-lg);
   }
 }

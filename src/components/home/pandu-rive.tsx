@@ -23,7 +23,7 @@ function PanduRiveLive({
   celebrate: boolean;
 }) {
   const layout = useMemo(
-    () => new Layout({ fit: Fit.Contain, alignment: Alignment.Center }),
+    () => new Layout({ fit: Fit.Contain, alignment: Alignment.BottomCenter }),
     [],
   );
 
