@@ -3,8 +3,8 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "@/components/home/dv-icons";
 
-// Horizontal strip of Langkah with hover arrows, as the first Course 0 strip; opens with the Langkah in progress
-// in the centre, and each arrow moves the strip by one stop.
+// Horizontal card strip with hover arrows (from 153a859); opens centred on the active Langkah
+// and each arrow scrolls smoothly by one card width + gap.
 export function JourneyScroller({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -23,7 +23,7 @@ export function JourneyScroller({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <section className="dv-strip-wrap" aria-label="Langkah di Kelas ini">
+    <div className="dv-strip-wrap">
       <div ref={ref} className="dv-strip">
         {children}
       </div>
@@ -35,6 +35,6 @@ export function JourneyScroller({ children }: { children: ReactNode }) {
           <ChevronRight size={18} />
         </button>
       </div>
-    </section>
+    </div>
   );
 }

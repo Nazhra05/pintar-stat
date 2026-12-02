@@ -1,527 +1,346 @@
-/* Beranda main area: the blueprint Kelas panel with the greeting beside a compact dark Peringkat panel. On desktop
-   the row fills the screen height, and the Langkah art and the podium grow with it, up to a cap. */
-.dv {
-  --il-ink: rgba(255, 255, 255, 0.92);
-  --il-paper: #1d2333;
-  --il-accent: var(--blue);
+/* Beranda: Strict 3-Color Editorial Palette (Navy #1B2A4A, Sand #EBDDB9, Tangerine #F7941D) | Tactile 3D Cards + Sun Disc + Navy Wave Band */
 
-  flex: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
-  align-items: stretch;
-  gap: 14px;
-}
-
-/* ---------- motion ---------- */
-@keyframes dv-rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-    filter: blur(5px);
-  }
-}
-
-@keyframes dv-float {
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.dv-rv {
-  animation: dv-rise 0.65s var(--ease) both;
-  animation-delay: calc(var(--d, 0ms) + 200ms + var(--i, 0) * 70ms);
-}
-
-/* ---------- buttons: the blue pill and circle of the leaderboard ---------- */
-.btn-blue {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-  height: 38px;
-  padding: 0 18px;
-  border-radius: 999px;
-  background: var(--blue);
-  box-shadow: 0 10px 22px -12px var(--blue);
-  font-size: 13.5px;
-  font-weight: 500;
-  white-space: nowrap;
-  color: #fff;
-  transition:
-    transform 0.35s var(--spring),
-    background-color 0.2s;
-}
-
-.btn-blue:hover {
-  background: var(--blue-2);
-}
-
-/* ---------- Kelas panel head: greeting and the next step ---------- */
-.dv-course-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.dv-greet {
-  margin: 0;
-  font-size: 30px;
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-}
-
-.dv-question {
-  margin: 6px 0 0;
-  font-size: 15px;
-  color: var(--ink-2);
-}
-
-/* ---------- Langkah Kelas panel: a blueprint of the learner's own plan ---------- */
-.dv-course {
-  --bp: #0d2252;
-  --bp-line: #cfe0ff;
-  --bp-soft: rgba(190, 215, 255, 0.38);
-  --il-ink: #dbe8ff;
-  --il-paper: #13306b;
-  --il-accent: #5aa0ff;
-
-  position: relative;
+.ps-home {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 18px 18px 16px;
-  border-radius: 24px;
-  background-color: var(--bp);
-  background-image:
-    linear-gradient(rgba(190, 215, 255, 0.11) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(190, 215, 255, 0.11) 1px, transparent 1px),
-    linear-gradient(rgba(190, 215, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(190, 215, 255, 0.05) 1px, transparent 1px);
-  background-size:
-    60px 60px,
-    60px 60px,
-    12px 12px,
-    12px 12px;
-  background-position: -1px -1px;
-  box-shadow: inset 0 0 0 1px rgba(190, 215, 255, 0.22);
-  animation: panel-in 0.75s var(--ease) both;
-  animation-delay: var(--d, 0ms);
+  justify-content: space-between;
+  gap: 28px;
+  padding-block: 8px 0;
+  min-width: 0;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
 }
 
-/* crop marks in the corners of the drawing */
-.dv-course::before,
-.dv-course::after {
-  content: "";
+.ps-defs {
   position: absolute;
-  width: 18px;
-  height: 18px;
+  width: 0;
+  height: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 
-.dv-course::before {
-  top: 10px;
-  left: 10px;
-  border-top: 1.5px solid var(--bp-soft);
-  border-left: 1.5px solid var(--bp-soft);
-}
-
-.dv-course::after {
-  right: 10px;
-  bottom: 10px;
-  border-right: 1.5px solid var(--bp-soft);
-  border-bottom: 1.5px solid var(--bp-soft);
-}
-
-/* outline button drawn on the blueprint */
-.btn-line {
-  display: inline-flex;
+/* ---------- Main 2-Column Workspace ---------- */
+.workspace-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.56fr) minmax(320px, 420px);
+  gap: 40px;
   align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-  height: 36px;
-  padding: 0 16px;
-  border: 1.5px solid var(--bp-soft);
-  border-radius: 999px;
-  font-size: 13.5px;
-  font-weight: 500;
-  white-space: nowrap;
-  color: var(--bp-line);
-  transition:
-    background-color 0.2s,
-    border-color 0.2s;
+  min-height: 0;
 }
 
-.btn-line:hover {
-  border-color: var(--bp-line);
-  background: rgba(190, 215, 255, 0.1);
+.left-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
 }
 
-.dv-empty {
-  margin: 20px 0 0;
-  color: var(--muted);
+.right-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 100%;
 }
 
-/* ---------- the Kelas strip: every stop on one scrolling row, three in view ---------- */
-@keyframes dv-tile-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.92);
-  }
+/* ---------- Editorial Kelas Header + Progress Track ---------- */
+.deck-section {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
 }
 
-@keyframes dv-ping {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 55%, transparent);
-  }
-
-  100% {
-    box-shadow: 0 0 0 14px transparent;
-  }
+.deck-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
 }
 
-@keyframes dv-route-in {
-  from {
-    transform: scaleX(0);
-  }
+.deck-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 3.6vw, 52px);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  color: var(--navy);
+  text-wrap: balance;
 }
 
-.dv-strip-wrap {
-  --gap: 20px;
-  --slot: calc((100cqw - 2 * var(--gap)) / 3);
+.deck-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 520px;
+}
 
-  position: relative;
+.deck-seg-track {
   flex: 1;
   display: flex;
   align-items: center;
-  /* a size container, so the art can grow with the panel; the minimum fits a card with three lines of name */
-  min-height: 344px;
-  margin: 8px -18px 0;
-  container-type: size;
+  gap: 6px;
+  min-width: 0;
+}
+
+.deck-seg {
+  flex: 1;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: var(--navy-16);
+}
+
+.deck-seg.is-done {
+  background: var(--navy);
+}
+
+.deck-seg.is-current {
+  background: var(--tangerine);
+}
+
+.deck-progress-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  background: var(--navy);
+  color: var(--tangerine);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Horizontal 3-Visible Card Scroller (JourneyScroller) ---------- */
+.dv-strip-wrap {
+  position: relative;
+  min-width: 0;
 }
 
 .dv-strip {
-  flex: 1;
-  min-width: 0;
+  --card-gap: 22px;
+
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: var(--card-gap);
   overflow-x: auto;
+  overflow-y: visible;
+  padding: 18px 6px 32px;
   scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
   scrollbar-width: none;
-  padding-block: 28px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  -webkit-overflow-scrolling: touch;
 }
 
 .dv-strip::-webkit-scrollbar {
   display: none;
 }
 
-.dv-track {
-  position: relative;
-  display: flex;
-  gap: var(--gap);
-  width: max-content;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* the route from the start to the finish: solid up to the Langkah in progress, dashed after it */
-.dv-route {
-  position: absolute;
-  top: 50%;
-  left: calc(var(--slot) / 2 + var(--focus) * (var(--slot) + var(--gap)));
-  right: calc(var(--slot) / 2);
-  border-top: 2px dashed var(--bp-soft);
-}
-
-.dv-route.is-walked {
-  left: calc(var(--slot) / 2);
-  right: auto;
-  width: calc(var(--focus) * (var(--slot) + var(--gap)));
-  margin-top: -0.5px;
-  border-top: 3px solid var(--bp-line);
-  transform-origin: left;
-  animation: dv-route-in 0.9s var(--ease) both;
-  animation-delay: 0.6s;
-}
-
-.dv-pt {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 var(--slot);
-  scroll-snap-align: center;
-}
-
-.dv-pt-link {
-  display: block;
-}
-
-.dv-pt.is-focus .dv-pt-link {
-  scale: 1.08;
-}
-
-/* arrows on hover, as on the first strip */
 .dv-strip-nav {
   position: absolute;
-  z-index: 3;
-  right: 22px;
-  top: 50%;
+  inset: 50% -18px auto -18px;
+  transform: translateY(-54%);
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  transform: translateY(-50%);
-  opacity: 0;
-  transition: opacity 0.25s;
-}
-
-.dv-strip-wrap:hover .dv-strip-nav,
-.dv-strip-wrap:focus-within .dv-strip-nav {
-  opacity: 1;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 10;
 }
 
 .dv-strip-btn {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 1.5px solid var(--bp-soft);
+  width: 44px;
+  height: 44px;
+  border: 2.5px solid var(--navy);
   border-radius: 50%;
-  background: var(--bp);
-  color: var(--bp-line);
+  background: var(--tangerine);
+  color: var(--navy);
+  box-shadow: 0 4px 0 var(--navy);
   cursor: pointer;
+  pointer-events: auto;
+  opacity: 0;
+  transform: scale(0.92);
   transition:
-    border-color 0.2s,
-    transform 0.25s var(--spring);
+    opacity 0.18s var(--ease),
+    transform 0.18s var(--ease-out),
+    background-color 0.16s var(--ease),
+    color 0.16s var(--ease);
+}
+
+.dv-strip-wrap:hover .dv-strip-btn,
+.dv-strip-wrap:focus-within .dv-strip-btn {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .dv-strip-btn:hover {
-  border-color: var(--bp-line);
+  background: var(--navy);
+  color: var(--tangerine);
 }
 
-.dv-strip-btn:active {
-  transform: scale(0.92);
+/* Exactly 3 aligned spaced cards visible horizontally on desktop */
+.deck-slot {
+  flex: 0 0 calc((100% - (var(--card-gap) * 2)) / 3);
+  min-width: 214px;
+  height: 352px;
+  scroll-snap-align: start;
 }
 
-/* Light card on the blueprint, one per strip slot. A halo in the panel colour
-   makes the route stop just short of the card instead of running under it. */
-.dv-tile {
-  --tw: min(300px, calc(var(--slot) - 28px));
-  --il-ink: #17193a;
-  --il-paper: #ffffff;
-  --il-accent: #2f6bff;
-  --halo: 0 0 0 8px var(--bp);
+/* Hard 3D tactile offset drop-shadow wrapping the notched card silhouette */
+.deck-card-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  filter: drop-shadow(0 8px 0 var(--navy));
+  transition:
+    transform 0.2s var(--ease-out),
+    filter 0.2s var(--ease-out);
+}
+
+.deck-slot.is-current .deck-card-btn {
+  filter: drop-shadow(0 9px 0 var(--tangerine));
+}
+
+.deck-slot:hover .deck-card-btn,
+.deck-slot:focus-within .deck-card-btn {
+  transform: translateY(-6px);
+  filter: drop-shadow(0 14px 0 var(--navy));
+}
+
+.deck-slot.is-current:hover .deck-card-btn,
+.deck-slot.is-current:focus-within .deck-card-btn {
+  transform: translateY(-6px);
+  filter: drop-shadow(0 15px 0 var(--tangerine));
+}
+
+.deck-slot:active .deck-card-btn {
+  transform: translateY(4px);
+  filter: drop-shadow(0 2px 0 var(--navy));
+}
+
+.deck-slot.is-current:active .deck-card-btn {
+  transform: translateY(4px);
+  filter: drop-shadow(0 2px 0 var(--tangerine));
+}
+
+.deck-card-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  background: var(--navy);
+  clip-path: url(#ps-notch-card);
+  transition: background-color 0.18s var(--ease);
+}
+
+/* Unified Sand card body + Navy content + Tangerine focal accents (strictly 3 colors) */
+.deck-card-body {
+  --il-ink: #1b2a4a;
+  --il-paper: #ebddb9;
+  --il-accent: #f7941d;
 
   position: relative;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 12px;
-  width: var(--tw);
-  padding: 10px 10px 14px;
-  border-radius: 14px;
-  background: #f6f9ff;
-  color: #10204a;
-  box-shadow:
-    var(--halo),
-    0 18px 30px -14px rgba(0, 0, 0, 0.55);
-  animation: dv-tile-in 0.6s var(--spring) both;
-  animation-delay: calc(250ms + var(--i) * 70ms);
-  transition: transform 0.4s var(--spring);
-}
-
-.dv-pt-link:hover .dv-tile {
-  transform: translateY(-5px);
-}
-
-/* the illustration sits straight on the card, large; it grows with the strip's height up to the card's width
-   (the art is drawn 160 by 130), and the 196px are the strip padding, the card padding, and the text */
-.dv-tile-art {
-  display: grid;
-  place-items: center;
-  height: clamp(150px, 100cqh - 196px, (var(--tw) - 20px) * 0.8);
-  color: var(--blue);
-}
-
-.dv-tile-art .dv-il {
   width: 100%;
-  height: calc(100% - 4px);
-}
-
-/* text under the illustration */
-.dv-tile-text {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-  padding: 0 6px;
-  text-align: center;
-}
-
-.dv-tile small {
-  font-size: 11.5px;
-  font-weight: 500;
-  color: #5b6b8f;
-}
-
-.dv-tile strong {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
+  height: 100%;
+  padding: 24px 16px 15px;
+  clip-path: url(#ps-notch-card);
+  background: var(--sand);
+  color: var(--navy);
   overflow: hidden;
-  margin-top: 3px;
-  font-size: 15px;
-  font-weight: 650;
-  line-height: 1.25;
 }
 
-.dv-tile em {
-  width: fit-content;
-  margin-top: 8px;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: #e6eefc;
-  font-size: 11px;
-  font-style: normal;
-  font-weight: 600;
-  color: #5b6b8f;
+.deck-card-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.dv-pt.is-done .dv-tile em {
-  background: #d8f5e2;
-  color: #0d7a3c;
+.deck-step-label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--navy-65);
 }
 
-.dv-pt.is-current .dv-tile em {
-  background: var(--blue);
-  color: #fff;
-}
-
-.dv-pt.is-current .dv-tile {
-  --halo: 0 0 0 3px #8fc1ff, 0 0 0 9px var(--bp);
-}
-
-.dv-pt.is-current .dv-tile::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  animation: dv-ping 2.2s ease-out infinite;
-}
-
-.dv-pt.is-upcoming .dv-tile {
-  background: #dfe7f5;
-}
-
-.dv-pt.is-upcoming .dv-tile strong {
-  color: #51628a;
-}
-
-.dv-tile-check {
-  position: absolute;
-  top: -9px;
-  right: -9px;
-  width: 26px;
+.deck-pill-state {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 26px;
-  padding: 4px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 0 3px var(--bp);
+  padding: 0 11px;
+  border-radius: var(--r-pill);
+  background: var(--navy-10);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
-.dv-tile-check path {
-  fill: none;
-  stroke: #0a2a17;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.deck-pill-state.is-current {
+  background: var(--tangerine);
+  color: var(--navy);
 }
 
-/* start and finish marks at the ends of the route */
-.dv-pt--mark .dv-pt-dot {
+.deck-pill-state.is-done {
+  background: var(--navy);
+  color: var(--sand);
+}
+
+/* Recessed inner illustration stage for physical card depth */
+.deck-art-wrap {
+  flex: 1;
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
-  border: 1.5px dashed var(--bp-soft);
-  border-radius: 50%;
-  background: var(--bp);
-  box-shadow: 0 0 0 8px var(--bp);
-  color: var(--bp-soft);
-  animation: dv-tile-in 0.6s var(--spring) both;
-  animation-delay: calc(250ms + var(--i) * 70ms);
+  min-height: 0;
+  padding: 14px 12px;
+  border-radius: var(--r-md);
+  background: var(--navy-10);
+  border: 1.5px solid var(--navy-16);
 }
 
-.dv-pt--mark.is-done .dv-pt-dot {
-  border-style: solid;
-  border-color: var(--bp-line);
-  color: var(--bp-line);
-}
-
-.dv-pt--mark .dv-pt-label {
-  position: absolute;
-  left: 50%;
-  top: calc(50% + 40px);
-  width: 140px;
-  transform: translateX(-50%);
-  text-align: center;
-  font-size: 12px;
-  font-weight: 500;
-  color: rgba(207, 224, 255, 0.6);
-}
-
-/* Langkah illustrations (D-28) */
-
-.dv-il {
+.deck-art-wrap .dv-il {
   display: block;
   width: 100%;
-  height: 96px;
+  max-width: 184px;
+  height: 100%;
+  max-height: 164px;
   overflow: visible;
-  transition: transform 0.5s var(--spring);
+  transition: transform 0.28s var(--ease-out);
 }
 
-.dv-pt-link:hover .dv-il {
-  transform: scale(1.06) rotate(-1.5deg);
+.deck-card-btn:hover .dv-il {
+  transform: scale(1.06);
 }
 
 .dv-il text {
-  font-family: var(--font);
+  font-family: var(--font-display);
 }
 
-.dv-pt.is-upcoming .dv-il {
-  filter: grayscale(1);
-  opacity: 0.5;
-}
-
-.dv-pt.is-upcoming .dv-il * {
-  animation-play-state: paused;
-}
-
-.dv-il-swing {
-  animation: dv-swing 3.6s ease-in-out infinite alternate;
-}
-
-.dv-il-bob {
-  animation: dv-float 3.4s ease-in-out infinite;
-}
-
-.dv-il-twinkle {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: dv-twinkle 2.4s var(--ease) infinite;
-}
-
-.dv-il-march {
-  animation: dv-il-march 1.2s linear infinite;
-}
-
-.dv-il-bar {
-  transform-box: fill-box;
-  transform-origin: bottom;
-  animation: dv-il-bar 2.4s ease-in-out infinite;
+/* Looping micro-animations for LangkahArt (D-28) */
+@keyframes dv-float {
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
 @keyframes dv-swing {
@@ -553,376 +372,295 @@
   }
 }
 
-/* ---------- OPD leaderboard ---------- */
-@keyframes lb-up {
-  from {
-    opacity: 0;
-    transform: translateY(46px);
-  }
+.dv-il-swing {
+  animation: dv-swing 3.6s ease-in-out infinite alternate;
 }
 
-@keyframes lb-in {
-  from {
-    opacity: 0;
-    transform: translateX(24px);
-  }
-}
-
-@keyframes lb-shine {
-  0%,
-  60% {
-    transform: translateX(-120%) skewX(-18deg);
-  }
-
-  100% {
-    transform: translateX(220%) skewX(-18deg);
-  }
-}
-
-.lb {
-  display: flex;
-  flex-direction: column;
-  padding: 24px 20px 20px;
-}
-
-.lb-glow {
-  top: -150px;
-  right: -140px;
-}
-
-.lb-glow--2 {
-  top: 300px;
-  left: -190px;
-  right: auto;
-}
-
-.lb-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.lb-head h3 {
-  margin: 0;
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-.lb-head p {
-  margin: 6px 0 0;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.62);
-}
-
-.lb-badge {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: var(--s);
-  height: var(--s);
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22);
-}
-
-.lb-badge img {
-  width: auto;
-  height: 66%;
-}
-
-/* podium: 2, 1, 3 as boxes. It takes the panel's spare height; the minimum is the first place at its smallest block. */
-.lb-podium {
-  --gold: #f7bd45;
-  --silver: #cfd7e6;
-  --bronze: #dc9361;
-
-  flex: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr) minmax(0, 1fr);
-  align-items: end;
-  min-height: 266px;
-  margin: 34px -4px 0;
-  padding: 0;
-  list-style: none;
-  container-type: size;
-}
-
-.lb-place {
-  --medal: var(--silver);
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-  text-align: center;
-  animation: lb-up 0.8s var(--spring) both;
-  animation-delay: calc(var(--d, 0ms) + 260ms + var(--i) * 110ms);
-}
-
-.lb-place.is-gold {
-  --medal: var(--gold);
-
-  z-index: 2;
-}
-
-.lb-place.is-bronze {
-  --medal: var(--bronze);
-}
-
-.lb-place .lb-badge {
-  box-shadow:
-    0 0 0 3px var(--medal),
-    0 10px 22px -8px color-mix(in srgb, var(--medal) 70%, transparent);
-}
-
-.lb-place.is-gold .lb-badge {
+.dv-il-bob {
   animation: dv-float 3.4s ease-in-out infinite;
 }
 
-.lb-place.is-me .lb-badge {
-  box-shadow:
-    0 0 0 3px var(--blue),
-    0 0 0 7px color-mix(in srgb, var(--blue) 35%, transparent),
-    0 10px 22px -6px var(--blue);
+.dv-il-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dv-twinkle 2.4s var(--ease) infinite;
 }
 
-.lb-place-name {
+.dv-il-march {
+  animation: dv-il-march 1.2s linear infinite;
+}
+
+.dv-il-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: dv-il-bar 2.4s ease-in-out infinite;
+}
+
+.deck-card-title {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  max-width: 100%;
-  min-height: 2.6em;
-  margin-top: 8px;
-  padding: 0 4px;
-  font-size: 11.5px;
-  font-weight: 500;
-  line-height: 1.3;
-  color: rgba(255, 255, 255, 0.9);
+  min-height: 2.46em;
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.23;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  text-wrap: balance;
 }
 
-.lb-level {
-  display: inline-flex;
-  align-items: center;
-  height: 22px;
-  margin-top: 4px;
-  padding: 0 8px;
-  border-radius: 999px;
-  background: #d8f5e2;
-  color: #0d7a3c;
-  font-size: 11.5px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.lb-place.is-me .lb-level {
-  background: var(--blue);
-  color: #fff;
-}
-
-/* Blocks grow with the podium's height. The first place takes all of it under its badge, name, and level (146px);
-   second and third keep 72% of that, so the steps stay in proportion. */
-.lb-block {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: clamp(90px, (100cqh - 146px) * 0.72, 216px);
-  margin-top: 24px;
-}
-
-.lb-place.is-gold .lb-block {
-  height: clamp(120px, 100cqh - 146px, 300px);
-}
-
-.lb-block-top {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 100%;
-  height: 12px;
-  clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.2));
-}
-
-.lb-block-face {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  overflow: hidden;
-  padding-top: 28px;
-  border-top: 1px solid rgba(255, 255, 255, 0.28);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.01));
-}
-
-.lb-place.is-gold .lb-block-top {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--blue) 45%, transparent), color-mix(in srgb, var(--blue-2) 75%, transparent));
-}
-
-.lb-place.is-gold .lb-block-face {
-  border-top-color: rgba(160, 190, 255, 0.7);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--blue) 62%, transparent), color-mix(in srgb, var(--blue) 4%, transparent));
-  box-shadow: 0 -12px 40px -10px color-mix(in srgb, var(--blue) 60%, transparent);
-}
-
-.lb-place.is-gold .lb-block-face::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 40%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
-  animation: lb-shine 4.5s ease-in-out infinite;
-  animation-delay: 1.6s;
-}
-
-.lb-medal {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 58px;
-  color: var(--medal);
-}
-
-.lb-place.is-gold .lb-medal {
-  width: 84px;
-  height: 68px;
-}
-
-.lb-laurel {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
-}
-
-.lb-medal b {
-  position: relative;
-  margin-top: 2px;
-  font-size: 29px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--medal);
-  text-shadow: 0 2px 8px color-mix(in srgb, var(--medal) 45%, transparent);
-}
-
-.lb-place.is-gold .lb-medal b {
-  font-size: 36px;
-}
-
-/* the learner's OPD when it is outside the top three */
-.lb-list {
+.deck-empty {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin: 0;
-  padding: 12px 0 0;
-  list-style: none;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+  min-height: 180px;
+  padding: 24px 26px;
+  border-radius: var(--r-lg);
+  border: 3px solid var(--navy);
+  box-shadow: 0 8px 0 var(--navy);
+  background: var(--sand);
+  color: var(--navy);
 }
 
-.lb-row {
+.deck-empty p {
+  margin: 0;
+  font-size: 14.5px;
+}
+
+.deck-reset {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--r-pill);
+  background: var(--navy);
+  color: var(--sand);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+/* ---------- Right Column: Flat Editorial Sun Disc + Official Pandu Rive ---------- */
+.pandu-showcase {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 4px 14px 4px 6px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  animation: lb-in 0.6s var(--ease) both;
-  animation-delay: calc(var(--d, 0ms) + 520ms + var(--i) * 60ms);
-}
-
-.lb-row.is-me {
-  background: var(--blue);
-  box-shadow: 0 10px 24px -12px var(--blue);
-}
-
-.lb-rank {
-  flex-shrink: 0;
-  width: 18px;
-  font-size: 12px;
-  font-weight: 600;
-  text-align: center;
-  color: rgba(255, 255, 255, 0.55);
-  font-variant-numeric: tabular-nums;
-}
-
-.lb-row.is-me .lb-rank {
-  color: #fff;
-}
-
-.lb-name {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  flex: 1;
-  min-width: 0;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.25;
-}
-
-.lb-score {
-  flex-shrink: 0;
-  display: flex;
-  align-items: baseline;
-  gap: 3px;
-  font-size: 16px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.lb-score small {
-  font-size: 11px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.lb-row.is-me .lb-score small {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.lb-more {
   justify-content: center;
-  height: 42px;
-  margin-top: 14px;
+  width: 100%;
+  height: clamp(440px, 64vh, 560px);
 }
 
-/* ---------- responsive ---------- */
+.pandu-sun-disc {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(92%, 356px);
+  height: auto;
+  transform: translate(-50%, -52%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pandu-sun-disc .sun-fill {
+  fill: var(--tangerine);
+}
+
+.pandu-sun-disc .sun-cut {
+  fill: var(--sand);
+}
+
+.pandu-hero-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.pandu-rive-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.pandu-fallback-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ---------- Bottom Grounded Editorial Navy Wave Band ---------- */
+.home-wave-band {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+}
+
+.home-wave-crest {
+  display: block;
+  width: 100%;
+  height: 36px;
+  margin-bottom: -1px;
+}
+
+.home-wave-crest .wave-fill {
+  fill: var(--navy);
+}
+
+.home-wave-crest .wave-dash {
+  stroke: var(--sand);
+  stroke-width: 2;
+  stroke-dasharray: 12 12;
+  stroke-linecap: round;
+  opacity: 0.35;
+}
+
+.home-wave-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding: 18px 28px 22px;
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+  background: var(--navy);
+  color: var(--sand);
+}
+
+.wave-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.wave-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sand);
+  opacity: 0.72;
+}
+
+.wave-title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--tangerine);
+}
+
+.wave-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.wave-stat-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: var(--r-pill);
+  background: var(--sand-18);
+  color: var(--sand);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.wave-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  background: var(--tangerine);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  transition: transform 0.16s var(--ease-out);
+}
+
+.wave-link:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Responsive Breakpoints ---------- */
 @media (max-width: 1180px) {
-  /* stacked panels keep their content height */
-  .dv {
+  .workspace-grid {
     grid-template-columns: minmax(0, 1fr);
-    align-content: start;
+    gap: 28px;
+  }
+
+  .dv-strip-nav {
+    inset: 50% -10px auto -10px;
+  }
+
+  .pandu-showcase {
+    height: 410px;
+  }
+
+  .pandu-sun-disc {
+    width: 300px;
   }
 }
 
 @media (max-width: 760px) {
-  .dv-course-head {
-    flex-direction: column;
-    gap: 12px;
+  .ps-home {
+    justify-content: flex-start;
+    padding-block: 4px 16px;
+    gap: 22px;
   }
 
-  .dv-greet {
-    font-size: 28px;
+  .deck-section {
+    gap: 20px;
   }
 
-  /* one card in view, the neighbours peeking; swipe instead of arrows */
-  .dv-strip-wrap {
-    --slot: calc(100cqw - 84px);
-    --gap: 14px;
+  .deck-title {
+    font-size: 32px;
+  }
+
+  .dv-strip {
+    --card-gap: 14px;
+    padding: 12px 4px 24px;
   }
 
   .dv-strip-nav {
     display: none;
   }
 
-  .dv-pt.is-focus .dv-pt-link {
-    scale: none;
+  .deck-slot {
+    flex: 0 0 236px;
+    min-width: 236px;
+    height: 316px;
+  }
+
+  .pandu-showcase {
+    height: 340px;
+  }
+
+  .pandu-sun-disc {
+    width: 256px;
+  }
+
+  .home-wave-crest {
+    height: 24px;
+  }
+
+  .home-wave-body {
+    padding: 16px 18px 18px;
+    border-radius: 0 0 var(--r-lg) var(--r-lg);
   }
 }

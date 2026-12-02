@@ -1,8 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Bricolage_Grotesque, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+// Kept for the 3D desk scene HUD in /belajar/kelas-0/langkah-1.
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -23,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4A9DE6",
+  themeColor: "#EBDDB9",
 };
 
 export default function RootLayout({
@@ -32,7 +47,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="id" className={inter.variable}>
+    <html lang="id" className={`${bricolage.variable} ${plusJakarta.variable} ${inter.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );

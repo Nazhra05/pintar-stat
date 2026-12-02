@@ -14,6 +14,7 @@ export type LearnerPath = {
   course: {
     position: number;
     name: string;
+    title?: string;
     steps: { position: number; name: string; status: PathStepStatus }[];
   } | null;
   lastCompletedAt: Date | null;
@@ -38,6 +39,7 @@ export function buildLearnerPath(
     course = {
       position: next.position,
       name: next.name,
+      title: next.title,
       steps: steps.map((s) => ({
         position: s.position,
         name: s.name,

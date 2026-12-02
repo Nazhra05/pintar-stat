@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { initialsOf, NAV_ITEMS, SAYA_HREF } from "./nav-items";
+import { RailIcon } from "./navbar";
 
 export function BottomBar({ fullName }: { fullName: string }) {
   return (
@@ -15,13 +15,7 @@ export function BottomBar({ fullName }: { fullName: string }) {
             aria-current={active ? "page" : undefined}
           >
             <span className="tab-indicator">
-              <Image
-                src={`/icons/nav-${item.key}${active ? "-active" : ""}.svg`}
-                alt=""
-                width={24}
-                height={24}
-                unoptimized
-              />
+              <RailIcon kind={item.key} active={active} />
             </span>
             {item.label}
           </Link>
@@ -29,7 +23,9 @@ export function BottomBar({ fullName }: { fullName: string }) {
       })}
       <Link className="tab" href={SAYA_HREF}>
         <span className="tab-indicator">
-          <span className="avatar avatar--small" aria-hidden="true">{initialsOf(fullName)}</span>
+          <span className="avatar--small" aria-hidden="true">
+            {initialsOf(fullName)}
+          </span>
         </span>
         Saya
       </Link>

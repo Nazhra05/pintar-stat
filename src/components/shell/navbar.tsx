@@ -1,53 +1,156 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { initialsOf, NAV_ITEMS, SAYA_HREF, shortOpdName } from "./nav-items";
 import { emblemFor } from "./title-pill";
 
-// Top navigation: brand, the menu, and the learner's profile; on mobile the menu moves to the bottom bar.
-export function Navbar({ fullName, opdName, title }: { fullName: string; opdName: string; title: string | null }) {
+type NavKey = (typeof NAV_ITEMS)[number]["key"];
+
+export function RailIcon({ kind, active = false }: { kind: NavKey; active?: boolean }) {
+  if (kind === "beranda") {
+    return (
+      <svg width={21} height={21} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M4 10.6 12 4l8 6.6V19a1.8 1.8 0 0 1-1.8 1.8h-3.7v-5.2a2.5 2.5 0 0 0-5 0v5.2H5.8A1.8 1.8 0 0 1 4 19v-8.4Z"
+          fill={active ? "currentColor" : "none"}
+          stroke="currentColor"
+          strokeWidth={1.9}
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+  if (kind === "belajar") {
+    return (
+      <svg width={21} height={21} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M4.5 6.4c0-.9.7-1.6 1.6-1.6h3.2c1.5 0 2.7 1 2.7 2.4v11.6c0-1.1-1.1-1.9-2.4-1.9H6.1c-.9 0-1.6-.7-1.6-1.6V6.4Zm15 0c0-.9-.7-1.6-1.6-1.6h-3.2c-1.5 0-2.7 1-2.7 2.4v11.6c0-1.1 1.1-1.9 2.4-1.9h3.5c.9 0 1.6-.7 1.6-1.6V6.4Z"
+          stroke="currentColor"
+          strokeWidth={1.9}
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+  if (kind === "pustaka") {
+    return (
+      <svg width={21} height={21} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M6.8 4.8h10.4a1.6 1.6 0 0 1 1.6 1.6v13.2l-6.8-3.8-6.8 3.8V6.4a1.6 1.6 0 0 1 1.6-1.6Z"
+          stroke="currentColor"
+          strokeWidth={1.9}
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
   return (
-    <header className="top">
-      <Link className="brand-row" href="/">
-        <Image src="/brand/logo-bps.png" alt="Badan Pusat Statistik" width={30} height={30} priority unoptimized />
-        <span className="brand-word">PINTAR-STAT</span>
-      </Link>
-      <nav className="top-menu" aria-label="Menu utama">
-        {NAV_ITEMS.map((item) => {
-          const active = item.key === "beranda";
-          return (
-            <Link key={item.key} className="nav-item" href={item.href} aria-current={active ? "page" : undefined}>
-              <span className="nav-item-ic">
-                <Image
-                  src={`/icons/nav-${item.key}${active ? "-active" : ""}.svg`}
-                  alt=""
-                  width={20}
-                  height={20}
-                  unoptimized
-                />
-              </span>
-              {item.label}
-            </Link>
-          );
-        })}
-      </nav>
-      <Link className="who" href={SAYA_HREF} aria-label={`Saya: ${fullName}`}>
-        <span className="avatar" aria-hidden="true">
-          {initialsOf(fullName)}
-        </span>
-        <span className="who-text">
-          <strong>{fullName}</strong>
-          <span>
-            {title ? (
-              <>
-                <Image src={emblemFor(title)} alt="" width={16} height={16} unoptimized />
-                {title}
-              </>
-            ) : (
-              shortOpdName(opdName)
-            )}
+    <svg width={21} height={21} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M5 19.2V12.5m7 6.7V5.5m7 13.7V9.4"
+        stroke="currentColor"
+        strokeWidth={2.2}
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+// Horizontal top navbar on desktop; brand on left, 4 agent areas in center, period bell and Saya avatar on right.
+export function Navbar({
+  fullName,
+  opdName,
+  title,
+  monthName,
+  daysLeft,
+}: {
+  fullName: string;
+  opdName: string;
+  title: string | null;
+  monthName: string;
+  daysLeft: number;
+}) {
+  const [infoOpen, setInfoOpen] = useState(false);
+
+  return (
+    <header className="topbar" aria-label="Navigasi utama">
+      <div className="topbar-inner">
+        <Link className="topbar-brand" href="/" aria-label="PINTAR-STAT BPS Kabupaten Solok Selatan">
+          <span className="topbar-brand-tile" aria-hidden="true">
+            <Image src="/brand/logo-bps.png" alt="" width={28} height={28} priority unoptimized />
           </span>
-        </span>
-      </Link>
+          <span className="topbar-brand-name">PINTAR-STAT</span>
+        </Link>
+
+        <nav className="topbar-nav" aria-label="Menu utama">
+          {NAV_ITEMS.map((item) => {
+            const active = item.key === "beranda";
+            return (
+              <Link
+                key={item.key}
+                className="topbar-link"
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="topbar-actions">
+          <div className="topbar-bell-wrap">
+            <button
+              type="button"
+              className="topbar-bell"
+              aria-expanded={infoOpen}
+              aria-label={`Periode peringkat ${monthName}, sisa ${daysLeft} hari`}
+              title={`Sisa ${daysLeft} hari di bulan ${monthName}`}
+              onClick={() => setInfoOpen((prev) => !prev)}
+            >
+              <svg width={20} height={20} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 4.2a5.2 5.2 0 0 0-5.2 5.2v3.2l-1.5 2.4c-.3.5 0 1.2.7 1.2h12c.7 0 1-.7.7-1.2l-1.5-2.4V9.4A5.2 5.2 0 0 0 12 4.2Z"
+                  fill="currentColor"
+                />
+                <path
+                  d="M10.1 18.4a2 2 0 0 0 3.8 0"
+                  stroke="currentColor"
+                  strokeWidth={1.9}
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span className="topbar-dot" aria-hidden="true" />
+            </button>
+
+            {infoOpen ? (
+              <div className="topbar-popover" role="status">
+                <strong>Periode {monthName}</strong>
+                <p>
+                  Sisa {daysLeft} hari sebelum peringkat bulanan diarsipkan.
+                  {title ? ` Gelarmu saat ini: ${title}.` : ""}
+                </p>
+              </div>
+            ) : null}
+          </div>
+
+          <Link
+            className="topbar-avatar"
+            href={SAYA_HREF}
+            aria-label={`Saya: ${fullName}`}
+            title={`${fullName} (${title ?? shortOpdName(opdName)})`}
+          >
+            <span aria-hidden="true">{initialsOf(fullName)}</span>
+            {title ? (
+              <span className="topbar-avatar-badge" aria-hidden="true">
+                <Image src={emblemFor(title)} alt="" width={13} height={13} unoptimized />
+              </span>
+            ) : null}
+          </Link>
+        </div>
+      </div>
     </header>
   );
 }

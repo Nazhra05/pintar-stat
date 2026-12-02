@@ -1,0 +1,648 @@
+<Rive version="1" kind="fragment">
+    <Artboard defaultStateMachineId="0:7" viewModelId="0:40" viewModelInstanceId="0:41" styleId="0:5" width="560" height="680" clip="true" name="Pandu" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+        <!-- ZERO Artboard Fill -> 100% Transparent Background -->
+
+        <!-- ==================== STATE MACHINE (ViewModel Data Binding, zero legacy inputs) ==================== -->
+        <StateMachine name="PanduMachine" id="0:7">
+            <!-- Layer 1: Mood (Idle <-> Engaged <-> Celebrate) -->
+            <StateMachineLayer name="Mood" id="0:8">
+                <AnyState x="280" y="-140" id="0:9"/>
+                <ExitState x="520" y="-140" id="0:10"/>
+                <EntryState x="40" y="40" id="0:11">
+                    <StateTransition stateToId="0:12"/>
+                </EntryState>
+
+                <!-- Idle -->
+                <AnimationState x="200" y="40" animationId="0:60" id="0:12">
+                    <StateTransition stateToId="0:14" duration="220" enableEarlyExit="true">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyBoolean>
+                                    <DataBindContext sourcePathIds="0:40-0:46" propertyKey="634"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:13" duration="220" enableEarlyExit="true">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyBoolean>
+                                    <DataBindContext sourcePathIds="0:40-0:45" propertyKey="634"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+
+                <!-- Engaged (hovering Langkah cards, CTA, or Pandu) -->
+                <AnimationState x="420" y="40" animationId="0:61" id="0:13">
+                    <StateTransition stateToId="0:14" duration="180" enableEarlyExit="true">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyBoolean>
+                                    <DataBindContext sourcePathIds="0:40-0:46" propertyKey="634"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:12" duration="280" enableEarlyExit="true">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyBoolean>
+                                    <DataBindContext sourcePathIds="0:40-0:45" propertyKey="634"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="false"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+
+                <!-- Celebrate (course-done) -->
+                <AnimationState x="420" y="200" animationId="0:62" id="0:14">
+                    <StateTransition stateToId="0:12" duration="280" enableEarlyExit="true">
+                        <TransitionViewModelCondition opValue="equal">
+                            <TransitionPropertyViewModelComparator>
+                                <BindablePropertyBoolean>
+                                    <DataBindContext sourcePathIds="0:40-0:46" propertyKey="634"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="false"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+            </StateMachineLayer>
+
+            <!-- Layer 2: Independent Natural Blink -->
+            <StateMachineLayer name="Blink" id="0:15">
+                <AnyState x="260" y="-120" id="0:16"/>
+                <ExitState x="460" y="-120" id="0:17"/>
+                <EntryState x="40" y="40" id="0:18">
+                    <StateTransition stateToId="0:19"/>
+                </EntryState>
+                <AnimationState x="200" y="40" animationId="0:63" id="0:19"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <!-- ==================== SCENE HIERARCHY (Front-to-Back Draw Order) ==================== -->
+
+        <!-- 1. Floating Sparkles (strictly Navy #1B2A4A + Tangerine #F7941D) -->
+        <Node x="280" y="290" opacity="0.72" scaleX="0.92" scaleY="0.92" name="Sparkles" id="0:250">
+            <Shape x="-165" y="-160" name="StarGold">
+                <Star width="28" height="28" points="4" innerRadius="0.34" cornerRadius="2.5" name="Path"/>
+                <Fill name="F"><SolidColor colorValue="FFF7941D" name="C"/></Fill>
+            </Shape>
+            <Shape x="172" y="-118" name="StarMint">
+                <Star width="22" height="22" points="4" innerRadius="0.34" cornerRadius="2" name="Path"/>
+                <Fill name="F"><SolidColor colorValue="FF1B2A4A" name="C"/></Fill>
+            </Shape>
+            <Shape x="-188" y="64" name="StarLilac">
+                <Star width="18" height="18" points="4" innerRadius="0.36" cornerRadius="2" name="Path"/>
+                <Fill name="F"><SolidColor colorValue="FFF7941D" name="C"/></Fill>
+            </Shape>
+            <Shape x="164" y="132" name="DotGold">
+                <Ellipse width="10" height="10" name="Path"/>
+                <Fill name="F"><SolidColor colorValue="FF1B2A4A" name="C"/></Fill>
+            </Shape>
+            <Shape x="-126" y="-212" name="DotSky">
+                <Ellipse width="9" height="9" name="Path"/>
+                <Fill name="F"><SolidColor colorValue="FFF7941D" name="C"/></Fill>
+            </Shape>
+        </Node>
+
+        <!-- 2. Front Floating Data Card: Navy Card + Tangerine/Sand Bar Chart (Top-Left) -->
+        <Node x="86" y="158" rotation="-0.11" scaleX="0.9" scaleY="0.9" name="Card_Bar" id="0:210">
+            <Shape x="20" y="5" name="Bar3">
+                <Rectangle width="11" height="32" cornerRadiusTL="3" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FFF7941D" name="C"/></Fill>
+            </Shape>
+            <Shape x="2" y="10" name="Bar2">
+                <Rectangle width="11" height="22" cornerRadiusTL="3" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FFEBDDB9" name="C"/></Fill>
+            </Shape>
+            <Shape x="-16" y="15" name="Bar1">
+                <Rectangle width="11" height="12" cornerRadiusTL="3" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FFF7941D" name="C"/></Fill>
+            </Shape>
+            <Shape x="-14" y="-17" name="BarTitle">
+                <Rectangle width="28" height="4.5" cornerRadiusTL="2" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FFEBDDB9" name="C"/></Fill>
+            </Shape>
+            <Shape x="0" y="0" name="BarSheet">
+                <Rectangle width="84" height="68" cornerRadiusTL="14" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FF1B2A4A" name="C"/></Fill>
+                <Stroke thickness="2.4" join="round" name="S">
+                    <SolidColor colorValue="FFF7941D" name="C"/>
+                </Stroke>
+            </Shape>
+        </Node>
+
+        <!-- 3. Front Floating Data Card: Navy Card + Tangerine Trend Line (Lower-Right) -->
+        <Node x="472" y="388" rotation="0.1" scaleX="0.88" scaleY="0.88" name="Card_Trend" id="0:220">
+            <Shape x="18" y="-11" name="TrendDot">
+                <Ellipse width="9" height="9" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FFEBDDB9" name="C"/></Fill>
+            </Shape>
+            <Shape x="0" y="2" name="TrendLine">
+                <PointsPath isClosed="false" isClockwise="true" name="Path">
+                    <StraightVertex x="-24" y="14"/>
+                    <StraightVertex x="-9" y="2"/>
+                    <StraightVertex x="4" y="8"/>
+                    <StraightVertex x="18" y="-13"/>
+                </PointsPath>
+                <Stroke thickness="3.5" cap="round" join="round" name="S">
+                    <SolidColor colorValue="FFF7941D" name="C"/>
+                </Stroke>
+            </Shape>
+            <Shape x="0" y="0" name="TrendSheet">
+                <Rectangle width="82" height="64" cornerRadiusTL="14" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FF1B2A4A" name="C"/></Fill>
+                <Stroke thickness="2.4" join="round" name="S">
+                    <SolidColor colorValue="FFF7941D" name="C"/>
+                </Stroke>
+            </Shape>
+        </Node>
+
+        <!-- 4. OFFICIAL PANDU CHARACTER RIG (13 Pre-Segmented Official BPS Solok Selatan Parts!) -->
+        <Node x="280" y="426" name="Char_Pandu_Root" id="0:110">
+            <Node x="0" y="0" scaleX="0.49" scaleY="0.49" name="Char_RigScale" id="0:111">
+                <Node x="0" y="0" name="Char_Pelvis" id="0:112">
+
+                    <!-- TORSO + HEAD + ARMS (Parented at waist (0, -32)) -->
+                    <Node x="0" y="-32" rotation="0" name="Torso_Pivot" id="0:115">
+                        <!-- HEAD + SKIN-MATCHED BLINK EYELIDS (Parented at neck (0, -330)) -->
+                        <Node x="0" y="-330" rotation="0" name="Head_Pivot" id="0:120">
+                            <!-- Left Eyelid (viewer's left eye, lash BEFORE skin!) -->
+                            <Node x="-43" y="-102" opacity="0" scaleY="0.05" name="Eyelid_L" id="0:121">
+                                <Shape x="0" y="34" name="LidL_Lash">
+                                    <PointsPath isClosed="false" isClockwise="true" name="Path">
+                                        <StraightVertex x="-19" y="-3"/>
+                                        <CubicMirroredVertex x="0" y="5" rotation="0" distance="10"/>
+                                        <StraightVertex x="19" y="-3"/>
+                                    </PointsPath>
+                                    <Stroke thickness="4.5" cap="round" name="S"><SolidColor colorValue="FF3A2418" name="C"/></Stroke>
+                                </Shape>
+                                <Shape x="0" y="25" name="LidL_Skin">
+                                    <Ellipse width="54" height="52" originX="0.5" originY="0.5" name="Path"/>
+                                    <Fill name="F"><SolidColor colorValue="FFF8C8A4" name="C"/></Fill>
+                                </Shape>
+                            </Node>
+                            <!-- Right Eyelid (viewer's right eye, lash BEFORE skin!) -->
+                            <Node x="36" y="-108" opacity="0" scaleY="0.05" name="Eyelid_R" id="0:123">
+                                <Shape x="0" y="34" name="LidR_Lash">
+                                    <PointsPath isClosed="false" isClockwise="true" name="Path">
+                                        <StraightVertex x="-18" y="-3"/>
+                                        <CubicMirroredVertex x="0" y="5" rotation="0" distance="10"/>
+                                        <StraightVertex x="18" y="-3"/>
+                                    </PointsPath>
+                                    <Stroke thickness="4.5" cap="round" name="S"><SolidColor colorValue="FF3A2418" name="C"/></Stroke>
+                                </Shape>
+                                <Shape x="0" y="25" name="LidR_Skin">
+                                    <Ellipse width="52" height="52" originX="0.5" originY="0.5" name="Path"/>
+                                    <Fill name="F"><SolidColor colorValue="FFF8C8A4" name="C"/></Fill>
+                                </Shape>
+                            </Node>
+                            <!-- Official Head Artwork -->
+                            <Image x="-5.5" y="-140.5" assetId="0:21" name="Img_Head"/>
+                        </Node>
+
+                        <!-- BLACK BPS VEST TORSO (Renders IN FRONT OF Arms to hide shoulder joints seamlessly) -->
+                        <Image x="1.5" y="-168.5" assetId="0:22" name="Img_Torso"/>
+
+                        <!-- VIEWER'S LEFT ARM (Character's Right Arm — gestures toward Langkah cards on the left!) -->
+                        <Node x="-100" y="-250" rotation="-0.18" name="ArmL_Shoulder" id="0:130">
+                            <Node x="-70" y="78" rotation="0.32" name="ArmL_Elbow" id="0:131">
+                                <Image x="-57.0" y="67.5" assetId="0:25" name="Img_ArmL_Lower"/>
+                            </Node>
+                            <Image x="-31.5" y="32.5" assetId="0:24" name="Img_ArmL_Upper"/>
+                        </Node>
+
+                        <!-- VIEWER'S RIGHT ARM (Character's Left Arm) -->
+                        <Node x="103" y="-250" rotation="0.48" name="ArmR_Shoulder" id="0:135">
+                            <Node x="70" y="78" rotation="0.08" name="ArmR_Elbow" id="0:136">
+                                <Image x="57.5" y="67.5" assetId="0:27" name="Img_ArmR_Lower"/>
+                            </Node>
+                            <Image x="32.5" y="31.0" assetId="0:26" name="Img_ArmR_Upper"/>
+                        </Node>
+                    </Node>
+
+                    <!-- PELVIS BRIDGE -->
+                    <Image x="2.0" y="20.5" assetId="0:23" name="Img_Pelvis"/>
+
+                    <!-- VIEWER'S LEFT LEG -->
+                    <Node x="-51" y="25" rotation="0" name="LegL_Hip" id="0:140">
+                        <Node x="-13" y="177" rotation="0" name="LegL_Knee" id="0:141">
+                            <Image x="-6.0" y="70.0" assetId="0:29" name="Img_LegL_Lower"/>
+                            <Node x="-10" y="180" rotation="0" name="LegL_Ankle" id="0:142">
+                                <Image x="-33.5" y="38.0" assetId="0:30" name="Img_ShoeL"/>
+                            </Node>
+                        </Node>
+                        <Image x="-0.5" y="89.5" assetId="0:28" name="Img_LegL_Upper"/>
+                    </Node>
+
+                    <!-- VIEWER'S RIGHT LEG -->
+                    <Node x="60" y="25" rotation="0" name="LegR_Hip" id="0:145">
+                        <Image x="2.5" y="89.5" assetId="0:31" name="Img_LegR_Upper"/>
+                        <Node x="12" y="177" rotation="0" name="LegR_Knee" id="0:146">
+                            <Image x="8.0" y="69.5" assetId="0:32" name="Img_LegR_Lower"/>
+                            <Node x="12" y="180" rotation="0" name="LegR_Ankle" id="0:147">
+                                <Image x="32.5" y="37.5" assetId="0:33" name="Img_ShoeR"/>
+                            </Node>
+                        </Node>
+                    </Node>
+                </Node>
+            </Node>
+        </Node>
+
+        <!-- 5. Back Floating Data Card: Navy Card + Tangerine/Sand Pie Pill -->
+        <Node x="96" y="468" rotation="0.09" scaleX="0.86" scaleY="0.86" name="Card_Pie" id="0:230">
+            <Shape x="14" y="5" name="PieLine2">
+                <Rectangle width="22" height="4.5" cornerRadiusTL="2" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FFEBDDB9" name="C"/></Fill>
+            </Shape>
+            <Shape x="16" y="-6" name="PieLine1">
+                <Rectangle width="26" height="5" cornerRadiusTL="2" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FFF7941D" name="C"/></Fill>
+            </Shape>
+            <Shape x="-16" y="0" name="PieWedge">
+                <PointsPath isClosed="true" isClockwise="true" name="Path">
+                    <StraightVertex x="0" y="0"/>
+                    <StraightVertex x="0" y="-14"/>
+                    <StraightVertex x="13" y="-6"/>
+                </PointsPath>
+                <Fill name="F"><SolidColor colorValue="FFEBDDB9" name="C"/></Fill>
+            </Shape>
+            <Shape x="-16" y="0" name="PieCircle">
+                <Ellipse width="28" height="28" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FFF7941D" name="C"/></Fill>
+            </Shape>
+            <Shape x="0" y="0" name="PieSheet">
+                <Rectangle width="84" height="54" cornerRadiusTL="14" name="P"/>
+                <Fill name="F"><SolidColor colorValue="FF1B2A4A" name="C"/></Fill>
+                <Stroke thickness="2.4" join="round" name="S">
+                    <SolidColor colorValue="FFF7941D" name="C"/>
+                </Stroke>
+            </Shape>
+        </Node>
+
+        <!-- 6. Delicate Orbit Rings Behind Pandu (Navy + Tangerine on flat Sand canvas) -->
+        <Node x="280" y="420" opacity="0.34" name="OrbitRings" id="0:240">
+            <Shape x="0" y="-12" rotation="-0.08" name="OrbitRingTop">
+                <Ellipse width="390" height="92" name="P"/>
+                <Stroke thickness="1.8" name="S">
+                    <SolidColor colorValue="FF1B2A4A" name="C"/>
+                </Stroke>
+            </Shape>
+            <Shape x="0" y="96" rotation="0.05" name="OrbitRingMid">
+                <Ellipse width="310" height="70" name="P"/>
+                <Stroke thickness="1.8" name="S">
+                    <SolidColor colorValue="FFF7941D" name="C"/>
+                </Stroke>
+            </Shape>
+        </Node>
+
+        <!-- 7. Flat Ground Shadow (no gradient) -->
+        <Shape x="280" y="638" scaleX="1" scaleY="1" opacity="0.16" name="GroundShadow" id="0:260">
+            <Ellipse width="196" height="22" name="P"/>
+            <Fill name="F"><SolidColor colorValue="FF1B2A4A" name="C"/></Fill>
+        </Shape>
+
+        <!-- ==================== ANIMATIONS ==================== -->
+
+        <!-- 0:60 IDLE (180 frames = 3s smooth breathing, inviting left gesture toward Langkah cards, floating charts) -->
+        <LinearAnimation duration="180" fps="60" loopValue="loop" name="Idle" id="0:60">
+            <KeyedObject objectId="0:110">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="428" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="418" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="428" frame="180" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:115">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="-0.018" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.022" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.018" frame="180" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:120">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="-0.03" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.04" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.03" frame="180" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- Viewer's left arm gently welcoming toward the Langkah cards -->
+            <KeyedObject objectId="0:130">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="-0.22" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.08" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.22" frame="180" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:131">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0.28" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.42" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.28" frame="180" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- Viewer's right arm relaxed sway -->
+            <KeyedObject objectId="0:135">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0.52" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.44" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.52" frame="180" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:136">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0.06" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.14" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.06" frame="180" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- Grounded relaxed stance -->
+            <KeyedObject objectId="0:140">
+                <KeyedProperty propertyKey="15"><KeyFrameDouble value="0.02" frame="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:141">
+                <KeyedProperty propertyKey="15"><KeyFrameDouble value="0" frame="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:145">
+                <KeyedProperty propertyKey="15"><KeyFrameDouble value="-0.02" frame="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:146">
+                <KeyedProperty propertyKey="15"><KeyFrameDouble value="0" frame="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <!-- Floating data cards gentle bob -->
+            <KeyedObject objectId="0:210">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="162" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="146" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="162" frame="180" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:220">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="384" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="402" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="384" frame="180" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:230">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="472" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="456" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="472" frame="180" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:240">
+                <KeyedProperty propertyKey="18"><KeyFrameDouble value="0.24" frame="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:250">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0.45" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.72" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="180" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="16"><KeyFrameDouble value="0.88" frame="0" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty propertyKey="17"><KeyFrameDouble value="0.88" frame="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:260">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble value="1.0" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.92" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.0" frame="180" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- 0:61 ENGAGED (72 frames = 1.2s playful levitating perk, enthusiastic arm pointing left toward cards, glowing charts & sparkles) -->
+        <LinearAnimation duration="72" fps="60" loopValue="loop" name="Engaged" id="0:61">
+            <KeyedObject objectId="0:110">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="410" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="386" frame="34" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="410" frame="72" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:115">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="-0.05" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.02" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.05" frame="72" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:120">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="-0.1" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.02" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.1" frame="72" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- Viewer's left arm raised enthusiastically pointing toward Langkah cards -->
+            <KeyedObject objectId="0:130">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0.45" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.68" frame="34" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="72" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:131">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0.32" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.16" frame="34" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.32" frame="72" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- Viewer's right arm opens out cheerfully -->
+            <KeyedObject objectId="0:135">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="-0.16" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.38" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.16" frame="72" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:136">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="-0.22" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.35" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.22" frame="72" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- Playful buoyant leg pose (nodding to mascot-orbit-levitate!) -->
+            <KeyedObject objectId="0:140">
+                <KeyedProperty propertyKey="15"><KeyFrameDouble value="0.08" frame="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:141">
+                <KeyedProperty propertyKey="15"><KeyFrameDouble value="0.06" frame="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:145">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="-0.28" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.42" frame="34" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.28" frame="72" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:146">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0.65" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.92" frame="34" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.65" frame="72" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- Cards energize & lift -->
+            <KeyedObject objectId="0:210">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="142" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="124" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="142" frame="72" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="16"><KeyFrameDouble value="0.96" frame="0" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty propertyKey="17"><KeyFrameDouble value="0.96" frame="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:220">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="380" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="362" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="380" frame="72" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="16"><KeyFrameDouble value="0.94" frame="0" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty propertyKey="17"><KeyFrameDouble value="0.94" frame="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:230">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="450" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="430" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="450" frame="72" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:240">
+                <KeyedProperty propertyKey="18"><KeyFrameDouble value="0.58" frame="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:250">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0.88" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.88" frame="72" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble value="1.02" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.12" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.02" frame="72" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="1.02" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.12" frame="36" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.02" frame="72" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:260">
+                <KeyedProperty propertyKey="16">
+                    <KeyFrameDouble value="0.84" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.7" frame="34" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.84" frame="72" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- 0:62 CELEBRATE (66 frames = 1.1s victory levitation + both arms up) -->
+        <LinearAnimation duration="66" fps="60" loopValue="loop" name="Celebrate" id="0:62">
+            <KeyedObject objectId="0:110">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble value="404" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.22" y1="1" x2="0.36" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="368" frame="30" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="404" frame="66" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:130">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="0.92" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1.15" frame="33" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.92" frame="66" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:135">
+                <KeyedProperty propertyKey="15">
+                    <KeyFrameDouble value="-0.92" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-1.15" frame="33" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.92" frame="66" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:145">
+                <KeyedProperty propertyKey="15"><KeyFrameDouble value="-0.55" frame="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:146">
+                <KeyedProperty propertyKey="15"><KeyFrameDouble value="1.25" frame="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:240">
+                <KeyedProperty propertyKey="18"><KeyFrameDouble value="0.72" frame="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:250">
+                <KeyedProperty propertyKey="18"><KeyFrameDouble value="1" frame="0" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty propertyKey="16"><KeyFrameDouble value="1.15" frame="0" interpolationType="hold"/></KeyedProperty>
+                <KeyedProperty propertyKey="17"><KeyFrameDouble value="1.15" frame="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:260">
+                <KeyedProperty propertyKey="16"><KeyFrameDouble value="0.64" frame="0" interpolationType="hold"/></KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+
+        <!-- 0:63 BLINK LOOP (210 frames = 3.5s, natural crisp skin-matched blink on official Pandu eyes) -->
+        <LinearAnimation duration="210" fps="60" loopValue="loop" name="BlinkLoop" id="0:63">
+            <KeyedObject objectId="0:121">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="1" frame="150" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="162" interpolationType="hold"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="0.05" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="155" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.05" frame="161" interpolationType="hold"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:123">
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="1" frame="150" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="162" interpolationType="hold"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="17">
+                    <KeyFrameDouble value="0.05" frame="150" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="155" interpolationType="cubic"><CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="0.05" frame="161" interpolationType="hold"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+
+    <!-- ==================== VIEW MODEL (Modern Rive Data Binding) ==================== -->
+    <ViewModel defaultInstanceId="0:41" name="PanduState" id="0:40">
+        <ViewModelPropertyBoolean name="isEngaged" id="0:45"/>
+        <ViewModelPropertyBoolean name="isCelebrate" id="0:46"/>
+        <ViewModelInstance exports="true" name="Default" id="0:41">
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:45"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:46"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <!-- ==================== OFFICIAL PANDU IMAGE ASSETS ==================== -->
+    <ImageAsset file="assets/biru_head.png" name="biru_head" id="0:21"/>
+    <ImageAsset file="assets/biru_torso.png" name="biru_torso" id="0:22"/>
+    <ImageAsset file="assets/biru_pelvis.png" name="biru_pelvis" id="0:23"/>
+    <ImageAsset file="assets/biru_armL_upper.png" name="biru_armL_upper" id="0:24"/>
+    <ImageAsset file="assets/biru_armL_lower.png" name="biru_armL_lower" id="0:25"/>
+    <ImageAsset file="assets/biru_armR_upper.png" name="biru_armR_upper" id="0:26"/>
+    <ImageAsset file="assets/biru_armR_lower.png" name="biru_armR_lower" id="0:27"/>
+    <ImageAsset file="assets/biru_legL_upper.png" name="biru_legL_upper" id="0:28"/>
+    <ImageAsset file="assets/biru_legL_lower.png" name="biru_legL_lower" id="0:29"/>
+    <ImageAsset file="assets/biru_shoeL.png" name="biru_shoeL" id="0:30"/>
+    <ImageAsset file="assets/biru_legR_upper.png" name="biru_legR_upper" id="0:31"/>
+    <ImageAsset file="assets/biru_legR_lower.png" name="biru_legR_lower" id="0:32"/>
+    <ImageAsset file="assets/biru_shoeR.png" name="biru_shoeR" id="0:33"/>
+</Rive>
