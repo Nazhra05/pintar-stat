@@ -1,22 +1,18 @@
 import Link from "next/link";
 import "./dashboard.css";
-import { ArrowUpRight } from "@/components/home/dv-icons";
+import { ArrowUpRight, CheckIcon, LockIcon } from "@/components/home/dv-icons";
 import { JourneyScroller } from "@/components/home/journey-scroller";
+import { hasLangkahArt, LangkahArt } from "@/components/home/langkah-art";
+import { Tally } from "@/components/home/tally";
 import { targetTitleForKelas, titleInfoFor } from "@/components/shell/title-pill";
 import type { LearnerPath, PathStepStatus } from "@/domain/learning/learner-path";
 
 type Step = { position: number; name: string; status: PathStepStatus };
 
-const STEP_SUBTITLE: Record<PathStepStatus, string> = {
-  done: "Sudah selesai",
-  current: "Buka materi langkah ini",
-  upcoming: "Langkah berikutnya",
-};
-
 const STEP_ARIA_STATUS: Record<PathStepStatus, string> = {
   done: "Selesai",
   current: "Sekarang",
-  upcoming: "Nanti",
+  upcoming: "Belum terbuka",
 };
 
 function stepHref(kelas: number, step: number): string {
@@ -41,20 +37,10 @@ export function Dashboard({ path }: { path: LearnerPath }) {
         aria-label={course ? `Langkah di ${course.name}` : "Daftar Kelas"}
       >
         <div className="hero-col">
+          {course ? <span className="hero-kelas-badge">Kelas {course.position}</span> : null}
+
           <h1 className="hero-title">
-            {course ? (
-              <>
-                <span className="hero-title-main">{course.name}</span>
-                <span className="hero-title-highlight">
-                  {steps.length} Langkah di Kelas {course.position}
-                </span>
-              </>
-            ) : (
-              <>
-                <span className="hero-title-main">Semua Kelas</span>
-                <span className="hero-title-highlight">Sudah Selesai</span>
-              </>
-            )}
+            {course ? course.name : "Semua Kelas Sudah Selesai"}
           </h1>
 
           <p className="hero-desc">
@@ -66,7 +52,7 @@ export function Dashboard({ path }: { path: LearnerPath }) {
           {course ? (
             <div
               className="hero-progress"
-              aria-label={`Progres ${done} dari ${steps.length} langkah selesai`}
+              aria-label={`Progres ${done} dari ${steps.length} Langkah selesai`}
             >
               <div className="hero-seg-track" aria-hidden="true">
                 {steps.map((step) => (
@@ -74,7 +60,7 @@ export function Dashboard({ path }: { path: LearnerPath }) {
                 ))}
               </div>
               <span className="hero-progress-text">
-                {done} dari {steps.length} langkah selesai
+                {done} dari {steps.length} Langkah selesai
               </span>
             </div>
           ) : null}
@@ -107,32 +93,62 @@ export function Dashboard({ path }: { path: LearnerPath }) {
               <div className="step-grid">
                 {steps.map((step) => {
                   const tone = (step.position - 1) % 4;
+                  const cardBody = (
+                    <>
+                      <div className="step-card-head">
+                        <span
+                          className={`step-pill is-${step.status}${step.status === "current" ? ` tone-${tone}` : ""}`}
+                        >
+                          {step.status === "done" ? <CheckIcon size={13} width={2.8} /> : null}
+                          {step.status === "upcoming" ? <LockIcon size={12} width={2.2} /> : null}
+                          <span>Langkah {formatStepNumber(step.position)}</span>
+                        </span>
+
+                        <span className="step-card-art" aria-hidden="true">
+                          {hasLangkahArt(course.position, step.position) ? (
+                            <LangkahArt step={step.position} />
+                          ) : (
+                            <Tally count={step.position} className="step-art-tally" />
+                          )}
+                        </span>
+                      </div>
+
+                      <div className="step-card-foot">
+                        {step.status === "current" ? (
+                          <span className="step-active-tag">
+                            <span>{done > 0 ? "Lanjutkan" : "Mulai sekarang"}</span>
+                            <ArrowUpRight size={13} width={2.4} />
+                          </span>
+                        ) : null}
+                        <h2 className="step-card-title">{step.name}</h2>
+                        {step.status === "done" ? (
+                          <p className="step-card-sub">Sudah selesai</p>
+                        ) : null}
+                        {step.status === "upcoming" ? (
+                          <p className="step-card-sub">Belum terbuka</p>
+                        ) : null}
+                      </div>
+                    </>
+                  );
+
                   return (
                     <div
                       key={step.position}
                       className={`dv-pt step-slot is-${step.status}${step.status === "current" ? " is-focus" : ""}`}
                     >
-                      <Link
-                        className={`step-card is-${step.status}`}
-                        href={stepHref(course.position, step.position)}
-                        aria-label={`Langkah ${step.position}: ${step.name} (${STEP_ARIA_STATUS[step.status]})`}
-                      >
-                        <div className="step-card-top">
-                          <span className={`step-pill tone-${tone}`}>
-                            Langkah {formatStepNumber(step.position)}
-                          </span>
-                        </div>
-
-                        <div className="step-card-foot">
-                          {step.status === "current" ? (
-                            <span className="step-active-tag">
-                              {done > 0 ? "Lanjutkan" : "Mulai sekarang"}
-                            </span>
-                          ) : null}
-                          <h2 className="step-card-title">{step.name}</h2>
-                          <p className="step-card-sub">{STEP_SUBTITLE[step.status]}</p>
-                        </div>
-                      </Link>
+                      {step.status === "upcoming" ? (
+                        <article className={`step-card is-upcoming tone-${tone}`}>
+                          {cardBody}
+                        </article>
+                      ) : (
+                        <Link
+                          className={`step-card is-${step.status} tone-${tone}`}
+                          href={stepHref(course.position, step.position)}
+                          aria-label={`Langkah ${step.position}: ${step.name} (${STEP_ARIA_STATUS[step.status]})`}
+                        >
+                          {cardBody}
+                        </Link>
+                      )}
                     </div>
                   );
                 })}
@@ -140,7 +156,10 @@ export function Dashboard({ path }: { path: LearnerPath }) {
             </JourneyScroller>
           ) : (
             <div className="step-empty">
-              <span className="step-pill tone-0">Selesai</span>
+              <span className="step-pill is-done">
+                <CheckIcon size={13} width={2.8} />
+                <span>Selesai</span>
+              </span>
               <h2 className="step-card-title">Semua Kelas tuntas</h2>
               <p className="step-card-sub">
                 Kamu sudah menyelesaikan seluruh materi yang tersedia saat ini.
