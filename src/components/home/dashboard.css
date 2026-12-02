@@ -36,8 +36,8 @@
 .hero-kelas-badge {
   display: inline-flex;
   align-items: center;
-  height: 28px;
-  padding: 0 12px;
+  min-height: 28px;
+  padding: 7px 14px;
   border-radius: 9px;
   background: var(--ink);
   color: var(--white);
@@ -125,7 +125,7 @@
   justify-content: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 18px;
+  padding: 12px 20px;
   border-radius: var(--r-sm);
   font-family: var(--font-body);
   font-size: 14px;
@@ -366,7 +366,7 @@
   justify-content: center;
   gap: 2px;
   min-width: 54px;
-  padding: 6px 8px 5px;
+  padding: 6px 10px 5px;
   border-radius: max(6px, calc(var(--card-radius) - var(--card-pad)));
   border: 1.5px solid transparent;
   color: var(--ink);
@@ -425,8 +425,8 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  height: 27px;
-  padding: 0 11px;
+  min-height: 28px;
+  padding: 6px 12px;
   border-radius: var(--r-pill);
   font-family: var(--font-display);
   font-size: 12.5px;
@@ -728,5 +728,33 @@
 
   .step-card-title {
     font-size: 19px;
+  }
+}
+
+/* Progressive enhancement: G2 continuous squircle corners with ~1.5x optical radius compensation */
+@supports (corner-shape: squircle) {
+  .stage-panel,
+  .hero-kelas-badge,
+  .hero-seg,
+  .hero-btn,
+  .step-card,
+  .step-badge,
+  .step-pill,
+  .step-empty {
+    corner-shape: squircle;
+  }
+
+  .hero-kelas-badge {
+    border-radius: 13px;
+  }
+
+  .step-card {
+    --card-radius: 36px;
+  }
+
+  @media (max-width: 760px) {
+    .stage-panel {
+      border-radius: 33px;
+    }
   }
 }

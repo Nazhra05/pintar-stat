@@ -424,6 +424,26 @@ body {
   }
 }
 
+/* Progressive enhancement: G2 continuous squircle corners with ~1.5x optical radius compensation */
+@supports (corner-shape: squircle) {
+  :root {
+    --r-sm: 15px;
+    --r-md: 21px;
+    --r-lg: 27px;
+    --r-xl: 45px;
+  }
+
+  .topbar-inner,
+  .topbar-brand-tile,
+  .topbar-link,
+  .topbar-bell,
+  .topbar-popover,
+  .topbar-avatar,
+  .tab-indicator {
+    corner-shape: squircle;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .screen *,
   .screen *::before,
