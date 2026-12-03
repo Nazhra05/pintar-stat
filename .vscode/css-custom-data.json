@@ -1,0 +1,23 @@
+{
+  "version": 1.1,
+  "properties": [
+    {
+      "name": "corner-shape",
+      "description": "CSS Borders and Box Decorations Module Level 4 property defining corner curvature shape (progressive enhancement for G2 squircles).",
+      "values": [
+        { "name": "round" },
+        { "name": "squircle" },
+        { "name": "scoop" },
+        { "name": "bevel" },
+        { "name": "notch" },
+        { "name": "square" }
+      ],
+      "references": [
+        {
+          "name": "CSS Borders and Box Decorations Module Level 4",
+          "url": "https://drafts.csswg.org/css-borders-4/#corner-shaping"
+        }
+      ]
+    }
+  ]
+}
