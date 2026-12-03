@@ -1,27 +1,49 @@
 import { describe, expect, it } from "vitest";
-import { FACTS, checkPlacement, type FactId, type Source } from "@/domain/learning/langkah-1";
+import {
+  CASES,
+  GSBPM_PHASES,
+  checkCases,
+  evaluateRecommendation,
+  type Bucket,
+  type CaseId,
+} from "@/domain/learning/langkah-1";
 
-const right = Object.fromEntries(FACTS.map((f) => [f.id, f.source])) as Record<FactId, Source>;
+const right = Object.fromEntries(CASES.map((c) => [c.id, c.expected])) as Record<CaseId, Bucket>;
 
-describe("checkPlacement", () => {
-  it("every fact under the office that counts it: complete, nothing wrong", () => {
-    expect(checkPlacement(right)).toEqual({ complete: true, wrong: [] });
+describe("checkCases", () => {
+  it("every case matched to its counting office(s): complete, nothing wrong", () => {
+    expect(checkCases(right)).toEqual({ complete: true, wrong: [] });
   });
 
-  it("a fact under the other office is wrong", () => {
-    const placed = { ...right, "kapan-dinkes": "dukcapil" as const };
-    expect(checkPlacement(placed)).toEqual({ complete: false, wrong: ["kapan-dinkes"] });
+  it("a mismatched case is reported in wrong and not complete", () => {
+    const answers = { ...right, "lintas-tahun": "dinkes" as const };
+    expect(checkCases(answers)).toEqual({ complete: false, wrong: ["lintas-tahun"] });
   });
 
-  it("a fact not placed yet is neither complete nor wrong", () => {
-    const placed: Partial<Record<FactId, Source>> = { ...right };
-    delete placed["apa-dukcapil"];
-    expect(checkPlacement(placed)).toEqual({ complete: false, wrong: [] });
+  it("an unanswered case is neither complete nor wrong", () => {
+    const answers: Partial<Record<CaseId, Bucket>> = { ...right };
+    delete answers["belum-akta"];
+    expect(checkCases(answers)).toEqual({ complete: false, wrong: [] });
   });
 
-  it("each office gets one fact for what, when, and where it counts", () => {
-    for (const source of ["dinkes", "dukcapil"] as const) {
-      expect(FACTS.filter((f) => f.source === source).map((f) => f.aspect).sort()).toEqual(["apa", "dimana", "kapan"]);
-    }
+  it("covers all three answer categories across the three cases", () => {
+    expect(CASES).toHaveLength(3);
+    expect(CASES.map((c) => c.expected).sort()).toEqual(["both", "dinkes", "dukcapil"]);
+  });
+});
+
+describe("evaluateRecommendation", () => {
+  it("fits the posyandu & newborn service allocation need only with 412", () => {
+    expect(evaluateRecommendation("412")).toEqual({ fitsNeed: true, key: "412" });
+    expect(evaluateRecommendation("389")).toEqual({ fitsNeed: false, key: "389" });
+    expect(evaluateRecommendation("both")).toEqual({ fitsNeed: false, key: "both" });
+  });
+});
+
+describe("GSBPM_PHASES", () => {
+  it("lists all 8 official GSBPM phases starting with Identifikasi Kebutuhan", () => {
+    expect(GSBPM_PHASES).toHaveLength(8);
+    expect(GSBPM_PHASES[0]).toBe("Identifikasi Kebutuhan");
+    expect(GSBPM_PHASES[7]).toBe("Evaluasi");
   });
 });

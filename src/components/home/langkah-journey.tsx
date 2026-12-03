@@ -1,8 +1,10 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { JourneyScroller } from "@/components/home/journey-scroller";
 import { hasLangkahArt, LangkahArt } from "@/components/home/langkah-art";
 import { Tally } from "@/components/home/tally";
+import { emblemFor } from "@/components/shell/title-pill";
 import type { PathStepStatus } from "@/domain/learning/learner-path";
 
 type Step = { position: number; name: string; status: PathStepStatus };
@@ -12,41 +14,65 @@ const v = (vars: Record<string, string | number>) => vars as CSSProperties;
 
 const STATUS_WORD: Record<PathStepStatus, string> = { done: "Selesai", current: "Sekarang", upcoming: "Nanti" };
 
-function Flag() {
-  return (
-    <svg viewBox="0 0 24 24" width={24} height={24} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5.5 21V4" />
-      <path d="M5.5 4.5h12.8l-2.6 4.3 2.6 4.3H5.5" fill="currentColor" fillOpacity={0.18} />
-    </svg>
-  );
-}
-
 function StartMark() {
   return (
-    <svg viewBox="0 0 24 24" width={22} height={22} fill="currentColor" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width={20} height={20} fill="currentColor" aria-hidden="true">
       <path d="M8.2 5.6c0-.8.9-1.3 1.6-.9l9.3 5.9c.7.4.7 1.4 0 1.8l-9.3 5.9c-.7.4-1.6-.1-1.6-.9V5.6Z" />
     </svg>
   );
 }
 
-// All stops of a Kelas on one horizontal strip, three in view: start, each Langkah, finish. It opens with the Langkah
-// in progress in the centre; the route behind the stops is solid up to it and dashed after it.
-export function LangkahJourney({ kelas, steps }: { kelas: number; steps: Step[] }) {
+// Gentle alternating vertical rhythm so the journey reads as a playful winding trail.
+function offsetFor(index: number, total: number): number {
+  if (index === 0 || index === total - 1) return 0;
+  return index % 2 === 1 ? -14 : 14;
+}
+
+// All stops of a Kelas on one winding horizontal trail: start, each Langkah card-token, and the target Title emblem.
+export function LangkahJourney({ kelas, title, steps }: { kelas: number; title?: string; steps: Step[] }) {
   const stops: Stop[] = [{ kind: "start" }, ...steps.map((step) => ({ kind: "step" as const, step })), { kind: "finish" }];
   const finished = steps.every((s) => s.status === "done");
   const focus = finished ? stops.length - 1 : steps.findIndex((s) => s.status === "current") + 1;
-  // Kelas 0 Langkah 1 has its own scene; the other Langkah point at their place on the Kelas page
+
   const href = (step: number) =>
     kelas === 0 && step === 1 ? "/belajar/kelas-0/langkah-1" : `/belajar/kelas-${kelas}#langkah-${step}`;
 
+  const total = stops.length;
+  const coords = stops.map((_, k) => ({
+    x: total > 1 ? (1000 * k) / (total - 1) : 0,
+    y: 60 + offsetFor(k, total),
+  }));
+
+  const segments = coords.slice(0, -1).map((a, k) => {
+    const b = coords[k + 1];
+    const midX = (a.x + b.x) / 2;
+    return {
+      d: `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} C ${midX.toFixed(1)} ${a.y.toFixed(1)}, ${midX.toFixed(1)} ${b.y.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`,
+      walked: k < focus,
+    };
+  });
+
   return (
     <JourneyScroller>
-      <ol className="dv-track" style={v({ "--stops": stops.length, "--focus": focus })}>
-        <li className="dv-route is-walked" aria-hidden="true" />
-        <li className="dv-route" aria-hidden="true" />
+      <ol className="dv-track" style={v({ "--stops": total, "--focus": focus })}>
+        <li className="dv-route-layer" aria-hidden="true">
+          <svg className="dv-route-svg" viewBox="0 0 1000 120" preserveAspectRatio="none">
+            {segments.map((seg, i) => (
+              <path
+                key={i}
+                d={seg.d}
+                className={seg.walked ? "dv-seg is-walked" : "dv-seg is-ahead"}
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
+          </svg>
+        </li>
+
         {stops.map((stop, k) => {
-          const style = v({ "--i": k });
+          const offset = offsetFor(k, total);
+          const style = v({ "--i": k, "--y": `${offset}px` });
           const focusClass = k === focus ? " is-focus" : "";
+
           if (stop.kind === "start") {
             return (
               <li key="start" className={`dv-pt dv-pt--mark is-done${focusClass}`} style={style}>
@@ -57,16 +83,22 @@ export function LangkahJourney({ kelas, steps }: { kelas: number; steps: Step[] 
               </li>
             );
           }
+
           if (stop.kind === "finish") {
             return (
-              <li key="finish" className={`dv-pt dv-pt--mark${finished ? " is-done" : ""}${focusClass}`} style={style}>
-                <span className="dv-pt-dot">
-                  <Flag />
+              <li key="finish" className={`dv-pt dv-pt--finish${finished ? " is-done" : ""}${focusClass}`} style={style}>
+                <span className="dv-finish-stage">
+                  {title ? (
+                    <Image src={emblemFor(title)} alt="" width={46} height={46} unoptimized />
+                  ) : (
+                    <StartMark />
+                  )}
                 </span>
-                <span className="dv-pt-label">Kelas {kelas} selesai</span>
+                <span className="dv-pt-label">{title ? `Gelar ${title}` : `Kelas ${kelas} selesai`}</span>
               </li>
             );
           }
+
           const s = stop.step;
           return (
             <li key={s.position} className={`dv-pt is-${s.status}${focusClass}`} style={style}>
