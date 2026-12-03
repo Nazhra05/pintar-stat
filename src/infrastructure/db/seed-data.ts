@@ -1,4 +1,4 @@
-import { count, eq } from "drizzle-orm";
+import { and, count, eq, gt, inArray } from "drizzle-orm";
 import type { Database } from "@/infrastructure/db/client";
 import {
   courses,
@@ -20,22 +20,21 @@ export const DEV_USER = {
 
 const COURSE_0 = {
   position: 0,
-  name: "Kenapa Data Perlu Diurus",
+  name: "Pengenalan GSBPM & Ekosistem",
   title: "Melek Data",
   steps: [
-    "Satu angka, dua versi",
-    "Kamu juga produsen statistik",
-    "Dari mana angkamu datang?",
-    "Kalau tiap OPD punya angkanya sendiri",
-    "Ternyata ada urutannya",
-    "Kalau satu langkah dilewati",
-    "Pekerjaan saya ada di mana?",
+    "Kenapa Data Tidak Bisa Langsung Jadi?",
+    "Siapa Bermain di Panggung Data?",
+    "Dua Jalur: Kompromin vs Survei",
+    "Paruh Awal Peta: Sebelum Data Dikumpulkan (Fase 1-4)",
+    "Paruh Akhir Peta: Dari Angka Mentah ke Siklus Baru (Fase 5-8)",
+    "Pekerjaan Saya Ada di Fase Mana?",
   ],
 } as const;
 
 // Provisional dummy data (D-23). `done` = number of steps the fictional agent completed.
 const OPD_SEED: { slug: string; name: string; agents: { name: string; done: number }[] }[] = [
-  { slug: "disdik-solsel", name: "Dinas Pendidikan Kabupaten Solok Selatan", agents: [{ name: "Agen Delta", done: 7 }, { name: "Agen Echo", done: 5 }] },
+  { slug: "disdik-solsel", name: "Dinas Pendidikan Kabupaten Solok Selatan", agents: [{ name: "Agen Delta", done: 6 }, { name: "Agen Echo", done: 5 }] },
   { slug: "dinkes-solsel", name: "Dinas Kesehatan Kabupaten Solok Selatan", agents: [{ name: "Agen Foxtrot", done: 6 }, { name: "Agen Golf", done: 4 }, { name: "Agen Hotel", done: 5 }] },
   { slug: "bappeda-solsel", name: "Badan Perencanaan Pembangunan Daerah Kabupaten Solok Selatan", agents: [{ name: "Agen India", done: 5 }, { name: "Agen Juliet", done: 4 }] },
   { slug: "pupr-solsel", name: "Dinas Pekerjaan Umum dan Penataan Ruang Kabupaten Solok Selatan", agents: [{ name: "Agen Kilo", done: 4 }, { name: "Agen Lima", done: 4 }] },
@@ -81,6 +80,17 @@ export async function seedCoreData(db: Database) {
         set: { name, updatedAt: new Date() },
       });
   }
+
+  const staleSteps = await db
+    .select({ id: courseSteps.id })
+    .from(courseSteps)
+    .where(and(eq(courseSteps.courseId, course.id), gt(courseSteps.position, COURSE_0.steps.length)));
+  if (staleSteps.length > 0) {
+    const staleIds = staleSteps.map((s) => s.id);
+    await db.delete(stepCompletions).where(inArray(stepCompletions.stepId, staleIds));
+    await db.delete(courseSteps).where(inArray(courseSteps.id, staleIds));
+  }
+
   const stepIds = await stepIdsInOrder(db);
 
   const now = new Date();

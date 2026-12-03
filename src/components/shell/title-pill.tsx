@@ -3,7 +3,7 @@ const ORDERED_TITLES = [
   {
     title: "Melek Data",
     file: "title-0-melek-data",
-    description: "Paham alasan data perlu dikelola rapi sebelum dipakai mengambil keputusan.",
+    description: "Paham alur 8 fase GSBPM, peran OPD di ekosistem data, dan letak tugas harianmu.",
   },
   {
     title: "Penerjemah Kebutuhan",
