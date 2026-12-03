@@ -1,3 +1,0 @@
-name = "worker"
-description = "Implements one ticket inside the worktree path given in the brief. Edits only files in the ticket's Allow list. Not for security-sensitive judgement calls."
-developer_instructions = "Sumber kebenaran peran ini: `.agents/agents/worker.md`. Baca file itu secara penuh (abaikan frontmatter-nya) lalu ikuti sebagai instruksi utama Anda. Terapkan pemetaan istilah Antigravity ke Codex di `AGENTS.md`. Aturan di `AGENTS.md` berlaku penuh."
