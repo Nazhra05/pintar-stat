@@ -3,26 +3,24 @@
 Updated: 2026-12-03, `main` clean (working tree committed). Single requirement reference: `PRD.md` v5.2 (`D-21`, `D-22`, `D-31`).
 
 ## Current state (verified 2026-12-03)
-- **Curriculum & pedagogy locked (`D-31`):** Brilliant-style interactive visual learning adapted for OPD sectoral statistics (`docs/curriculum-blueprint.md`): 4 to 6 micro-screens per Langkah (2 to 3 minutes, max 2 short sentences/screen), Pandu as a compact inline avatar beside 1-sentence micro-feedback (no mandatory VO), takeaway card saved to Pustaka, built on 5 reusable visual primitives (`Interactive Pipeline`, `Live Rule Toggle`, `Spot & Fix Artifact`, `Role / Bucket Mapper`, `Before / After Compare`).
-- **9-Kelas GSBPM blueprint (`D-31`, `FR-02`, `FR-03`):** 9 Kelas (Kelas 0 + Fase 1 to 8) with adaptive Langkah counts (3 to 6), institutional ecosystem stage in Kelas 0, Kompromin-first lens (`modul-03` Table 2), and recurring governance layer (Quality Gate, metadata/documentation trail, Walidata/BPS coordination) to bridge EPSS Level 3 to Level 4.
-- **Kelas 0 outline & Langkah 1 approved:** 6-Langkah outline in `docs/curriculum-blueprint.md` section 4. Langkah 1 ("Kenapa Data Tidak Bisa Langsung Jadi?", active posyandu dataset, 5 micro-screens on `Interactive Pipeline`) approved by owner in `docs/content/kelas-0/langkah-1.md`. Earlier `docs/content/course-0/cerita-1.md` and the 3D `langkah-1` prototype (`src/app/belajar/kelas-0/langkah-1/`, `src/components/langkah/`, `src/domain/learning/langkah-1.ts`) are superseded (snapshotted in git before replacement).
-- **Beranda (`U-16` to `U-21`, `U-11` In progress):** Stormlikes redesign with G2 squircles (`corner-shape: squircle`), `UI-08` optical spacing, `UI-04` single-cue cards, odd-count centered last card, 7-Langkah provisional seed (`D-23`, to be updated to 6 Langkah when Kelas 0 is rebuilt). Pandu Rive stage and 2 bottom widgets remain hidden (`U-16`).
-- **Git & worktrees:** All prior untracked/modified workspace files (superseded 3D `langkah-1` prototype, VO clips/notebook, `public/beranda/`, `references/Dashboard_Ref/`, `.codex/`) snapshotted on `main` alongside `D-31` docs. Kept worktrees: `_wt/preview-beranda-kertas` (`10c04c0`), `_wt/U-10-app` (`t/U-10`, removed in `U-12`).
-- **Last verified:** `U-21` passed `npm run type-check` and `npm run lint` (`23889ca`); docs verified em-dash free on 2026-12-03. `npm test`, `npm run test:e2e`, `npm run build`, and browser visual checks remain deferred during Beranda iterations (`D-26`).
+- **Beranda aligned to `D-31` (`U-22`, `9d475c8`):** `seed-data.ts` updated to Kelas 0 ("Pengenalan GSBPM & Ekosistem", 6 Langkah, pruning stale step 7 safely), `Melek Data` hero copy refreshed in `title-pill.tsx`, and `langkah-art.tsx` updated with 6 matching inked animated SVG icons (`D-28`). Stormlikes layout (`U-16` to `U-21`, `U-11` In progress) kept intact.
+- **Kelas 0 Langkah 1 built (`L-01`, `FR-03` Partial, `8bacd33`):** `/belajar/kelas-0/langkah-1` rebuilt on reusable `InteractivePipeline` + `PanduFeedback` (`src/components/learning/`), deterministic 24-permutation workflow simulator (`src/domain/learning/langkah-1.ts`), and idempotent DB completion (`completeCourseStep` + Server Action `actions.ts`, unlocking Langkah 2 on Beranda). Superseded 3D code (`src/components/langkah/`, unused `Inter` font) removed.
+- **Pedagogy & copy rules refined from owner review (`docs/curriculum-blueprint.md`):** avoid passive single-button click-next theater; require active `Susun -> Coba Proses -> Lihat Akibat -> Perbaiki` loops with explicit `Tugas OPD` context, official SDI/GSBPM stage terms plus 3-to-4-word operational sub-labels, and zero coding/puzzle jargon. Owner reviewed Langkah 1 as acceptable for now; minor tweaks deferred alongside future development.
+- **Last verified (2026-12-03):** `npm run db:seed` (`steps: 6`), `npm run type-check`, `npm run lint`, `npm test` (11 files, 75 tests), and `npm run build` all exited 0.
+- **Worktrees:** `_wt/preview-beranda-kertas` (`10c04c0`), `_wt/U-10-app` (`t/U-10`, removed in `U-12`).
 
 ## Workflow & pitfalls
-- **Direct Execution (`D-29`, `D-30`):** preferred for sequential/iterative work on `main`; use `guard.sh --snapshot`/`--baseline` when modifying app code.
+- **Direct Execution (`D-29`, `D-30`):** preferred for sequential/iterative work on `main`. On Windows, run heavy npm commands (`type-check`, `lint`, `test`, `build`) sequentially rather than in parallel to avoid CPU/IO stalls.
 - **Windows `bash`:** invoke workflow shell scripts via `& "C:\Program Files\Git\bin\bash.exe" tools/<script>.sh ...`.
-- **Owner UI rules:** screen terms `Kelas` and `Langkah`; no middot (`·`) in UI text; no redundant `"OPD-mu"` label; no post-edit browser checks during Beranda iterations.
+- **Owner UI rules:** screen terms `Kelas` and `Langkah`; no middot (`·`) in UI text; no em dashes in docs; no redundant `"OPD-mu"` label; no post-edit browser checks during Beranda iterations.
 
 ## Next step (start here)
-1. **Option A (Learning build):** Build the first reusable primitive (`Interactive Pipeline`) + Kelas 0 Langkah 1 (`docs/content/kelas-0/langkah-1.md`), replacing the superseded 3D `langkah-1` prototype and updating `seed-data.ts` to the 6-Langkah Kelas 0 outline.
-2. **Option B (Curriculum depth):** Author screen-by-screen storyboards for Kelas 0 Langkah 2 to 6 (`docs/content/kelas-0/langkah-2.md` to `langkah-6.md`) before building.
-3. **Beranda closure:** Get owner review of `U-20` + `U-21` on `localhost` in Edge; once accepted, close `U-11` and run `U-12` cleanup.
+1. **Continue Kelas 0 (`D-31`):** draft storyboard and build **Kelas 0 Langkah 2** ("Siapa Bermain di Panggung Data?", `Role Mapper` primitive), OR draft storyboards for Langkah 2 to 6 (`docs/content/kelas-0/langkah-2.md` to `langkah-6.md`) before building.
+2. **Wire navigation & Beranda closure:** build `/belajar/kelas-0` or route Langkah 2+ from Beranda when ready; close `U-11` and run `U-12` cleanup once Beranda look is locked.
 
 ## Waiting for the owner
-- Next session choice (build Langkah 1 vs draft Langkah 2 to 6 storyboards), `P-07` build order, and parked test/certificate/prizes design (`PRD.md` section 7).
-- Confirm whether superseded VO files (`public/pandu/vo/`, `references/VO/`, `tools/vo/`) and 3D `langkah-1` assets (`public/langkah/desk-scene.glb`) should be deleted when Langkah 1 is replaced.
+- Confirm whether superseded VO/3D asset folders (`public/pandu/vo/`, `references/VO/`, `tools/vo/`, `public/langkah/desk-scene.glb`) should be deleted.
+- Next session choice (build Langkah 2 vs draft Langkah 2 to 6 storyboards), `P-07` build order, and parked test/certificate/prizes design (`PRD.md` section 7).
 
-## Not checked in a browser
-- Beranda at `23889ca` (`U-16` to `U-21`): both viewports and all 4 seed states.
+## Not checked in a browser by agent
+- Beranda (`U-16` to `U-21` + 6-Langkah update) and `/belajar/kelas-0/langkah-1` (owner tested Langkah 1 manually on localhost; agent has not run Playwright/Edge screenshots).

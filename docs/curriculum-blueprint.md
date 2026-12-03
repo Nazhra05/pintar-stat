@@ -11,6 +11,8 @@ Busy OPD staff cannot sustain text-heavy narrative simulations that demand readi
 - **Micro-bite rhythm:** 4 to 6 micro-screens per Langkah, targeting 2 to 3 minutes end to end.
 - **Anti-reading ceiling:** at most 2 short sentences per screen (about 25 to 30 words max). The interactive visual artifact occupies roughly 60% of the viewport; text only invites an action or locks in the takeaway after manipulation.
 - **Manipulate first, name later:** learners click, toggle, sort, or repair a simplified data artifact first and see immediate visual consequences before the official statistical term appears.
+- **Active solve loop (no click-next theater):** every screen requires a real decision or arrangement (`Susun -> Coba Proses -> Lihat Akibat -> Perbaiki`) with honest visual consequences; never let a single passive demo button advance the screen.
+- **Explicit OPD task context and official terms:** keep the concrete statistical object visible (`Tugas OPD: ...`), pair official SDI/GSBPM stage names with 3-to-4-word operational sub-labels, and avoid coding/puzzle jargon (`blok`, `mesin`, `posisi aman`).
 - **Zero grading pressure:** free retries with immediate, localized micro-feedback near the manipulated object; no timers, no point penalties (`FR-03`).
 - **Pandu as compact inline guide:** Pandu appears as a small inline avatar beside the 1-sentence micro-feedback (lightweight, no mandatory VO), preserving interactive canvas space on mobile (`390x844`).
 - **Four-beat anatomy per Langkah:**
@@ -62,7 +64,7 @@ From Langkah 1 onward, learners directly experience GSBPM as a working map rathe
 
 | Langkah | Working Title (Indonesian) | Core Mental Model | Primary Primitive | Status |
 |---|---|---|---|---|
-| **Langkah 1** | **Kenapa Data Tidak Bisa Langsung Jadi?** | Skipping process stages breaks output downstream; the safe 4-stage flow expands into the 8-phase **GSBPM** map. | Interactive Pipeline (4 stages -> 8 GSBPM phases) | Storyboard approved (`docs/content/kelas-0/langkah-1.md`) |
+| **Langkah 1** | **Kenapa Data Tidak Bisa Langsung Jadi?** | Skipping process stages breaks output downstream; the safe 4-stage SDI flow expands into the 8-phase **GSBPM** map. | Interactive Pipeline (4 SDI stages -> 8 GSBPM phases) | Built (`src/app/belajar/kelas-0/langkah-1/`, `docs/content/kelas-0/langkah-1.md`) |
 | **Langkah 2** | **Siapa Bermain di Panggung Data?** | OPD is **Produsen Data** (Statistik Sektoral), working with **Walidata** (Diskominfo) and **Pembina Data** (BPS / Statistik Dasar), plus raw Data vs Statistik. | Role Mapper (3-actor stage + quick Data vs Statistik toggle) | Planned |
 | **Langkah 3** | **Dua Jalur: Kompromin vs Survei** | Most OPD work is **Kompromin** (administrative records), not field surveys; GSBPM flexes so survey-only blocks dim for Kompromin. | Live Rule Toggle (Kompromin vs Survei on process map) | Planned |
 | **Langkah 4** | **Paruh Awal Peta: Sebelum Data Dikumpulkan (Fase 1-4)** | Cause-and-effect sequence across *Identifikasi Kebutuhan, Perancangan, Pembangunan, Pengumpulan*. | Interactive Pipeline (Fase 1 to 4 order & break test) | Planned |
