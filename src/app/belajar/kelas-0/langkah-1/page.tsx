@@ -1,13 +1,10 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import type { Metadata } from "next";
-import { DeskScene } from "@/components/langkah/desk-scene";
+import { Kelas0Langkah1 } from "@/components/learning/kelas-0-langkah-1";
 
 export const metadata: Metadata = {
-  title: "Langkah 1: Satu angka, dua versi | PINTAR-STAT",
+  title: "Langkah 1: Kenapa Data Tidak Bisa Langsung Jadi? | PINTAR-STAT",
 };
 
 export default function Langkah1Page() {
-  const hasVo = existsSync(join(process.cwd(), "public", "pandu", "vo", "beat1-gsbpm.mp3"));
-  return <DeskScene hasVo={hasVo} />;
+  return <Kelas0Langkah1 />;
 }

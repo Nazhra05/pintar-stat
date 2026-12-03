@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Inter, Poppins } from "next/font/google";
+import { Anton, Poppins } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
@@ -14,13 +14,6 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "600"],
   variable: "--font-poppins",
-  display: "swap",
-});
-
-// Kept for the 3D desk scene HUD in /belajar/kelas-0/langkah-1.
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
   display: "swap",
 });
 
@@ -47,7 +40,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${anton.variable} ${poppins.variable} ${inter.variable}`}>
+    <html lang="id" className={`${anton.variable} ${poppins.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );

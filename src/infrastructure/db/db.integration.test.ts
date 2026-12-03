@@ -2,7 +2,7 @@ import "dotenv/config";
 import { eq, inArray, sql } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 import { closeDb, db } from "@/infrastructure/db/client";
-import { getLearnerProgress } from "@/infrastructure/db/learner-progress";
+import { completeCourseStep, getLearnerProgress } from "@/infrastructure/db/learner-progress";
 import { getOpdRankThisMonth } from "@/infrastructure/db/opd-rank";
 import { DEV_USER, seedCoreData, seedDevProgress } from "@/infrastructure/db/seed-data";
 import {
@@ -41,7 +41,7 @@ describe("account and learning data foundation", () => {
     const first = await seedCoreData(db);
     const second = await seedCoreData(db);
     expect(second).toEqual(first);
-    expect(first).toMatchObject({ opds: 10, courses: 1, steps: 7 });
+    expect(first).toMatchObject({ opds: 10, courses: 1, steps: 6 });
     const [opd] = await db.select().from(opds).where(eq(opds.slug, "diskominfo-solsel"));
     const [rahmi] = await db.select().from(users).where(eq(users.email, DEV_USER.email));
     expect(rahmi.fullName).toBe("Rahmi");
@@ -70,12 +70,12 @@ describe("account and learning data foundation", () => {
       (await getLearnerProgress(db, id)).course?.steps.map((s) => s.status);
 
     await seedDevProgress(db, "new");
-    expect(await statuses()).toEqual(["current", ...Array(6).fill("upcoming")]);
+    expect(await statuses()).toEqual(["current", ...Array(5).fill("upcoming")]);
 
     await seedDevProgress(db, "step-3");
     const step3 = await getLearnerProgress(db, id);
     expect(step3.course?.steps.map((s) => s.status)).toEqual([
-      "done", "done", "current", ...Array(4).fill("upcoming"),
+      "done", "done", "current", ...Array(3).fill("upcoming"),
     ]);
 
     await seedDevProgress(db, "returning");
@@ -88,6 +88,20 @@ describe("account and learning data foundation", () => {
     const done = await getLearnerProgress(db, id);
     expect(done.title).toBe("Melek Data");
     expect(done.course).toBeNull();
+  });
+
+  it("completeCourseStep marks a Langkah complete idempotently and unlocks the next Langkah", async () => {
+    await seedCoreData(db);
+    await seedDevProgress(db, "new");
+    const id = await rahmiId();
+
+    await completeCourseStep(db, id, 0, 1);
+    await completeCourseStep(db, id, 0, 1);
+
+    const progress = await getLearnerProgress(db, id);
+    expect(progress.course?.steps.map((s) => s.status)).toEqual([
+      "done", "current", ...Array(4).fill("upcoming"),
+    ]);
   });
 
   it("ranks Diskominfo 7 of 10 at state new, ignores last month, breaks ties by name", async () => {

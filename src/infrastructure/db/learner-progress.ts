@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import type { Database } from "@/infrastructure/db/client";
 import { buildLearnerPath, type CourseInput } from "@/domain/learning/learner-path";
 import { courses, courseSteps, stepCompletions } from "@/infrastructure/db/schema";
@@ -34,4 +34,27 @@ export async function getLearnerProgress(db: Database, userId: string) {
     .where(eq(stepCompletions.userId, userId));
 
   return buildLearnerPath([...byCourse.values()], completions);
+}
+
+export async function completeCourseStep(
+  db: Database,
+  userId: string,
+  coursePosition: number,
+  stepPosition: number,
+) {
+  const [step] = await db
+    .select({ id: courseSteps.id })
+    .from(courseSteps)
+    .innerJoin(courses, eq(courseSteps.courseId, courses.id))
+    .where(and(eq(courses.position, coursePosition), eq(courseSteps.position, stepPosition)))
+    .limit(1);
+
+  if (!step) {
+    throw new Error(`Course step not found: Kelas ${coursePosition}, Langkah ${stepPosition}`);
+  }
+
+  await db
+    .insert(stepCompletions)
+    .values({ userId, stepId: step.id, completedAt: new Date() })
+    .onConflictDoNothing({ target: [stepCompletions.userId, stepCompletions.stepId] });
 }
