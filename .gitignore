@@ -20,3 +20,6 @@ test-results/
 
 # EPSS pages and evidence: contain personal names and internal links (owner decision, 2026-11-27)
 references/EPSS/
+
+# Large browser screenshots from first-time-user-review runs (keep Markdown reports in git)
+reports/*/screenshots/
