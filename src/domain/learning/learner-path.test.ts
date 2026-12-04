@@ -43,7 +43,7 @@ describe("buildLearnerPath", () => {
     expect(path.lastCompletedAt).toEqual(day2);
   });
 
-  it("course done with no next course: title set, course null", () => {
+  it("course done with no next course: title set, course null, completedCourse preserved for replay", () => {
     const path = buildLearnerPath([course0], [
       { stepId: "a", completedAt: day1 },
       { stepId: "b", completedAt: day1 },
@@ -51,6 +51,8 @@ describe("buildLearnerPath", () => {
     ]);
     expect(path.title).toBe("Melek Data");
     expect(path.course).toBeNull();
+    expect(path.completedCourse?.position).toBe(0);
+    expect(path.completedCourse?.steps.map((s) => s.status)).toEqual(["done", "done", "done"]);
     expect(path.lastCompletedAt).toEqual(day2);
   });
 

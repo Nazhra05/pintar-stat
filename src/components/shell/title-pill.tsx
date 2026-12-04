@@ -3,7 +3,8 @@ const ORDERED_TITLES = [
   {
     title: "Melek Data",
     file: "title-0-melek-data",
-    description: "Paham alur 8 fase GSBPM, peran OPD di ekosistem data, dan letak tugas harianmu.",
+    description:
+      "Kenali 8 tahap kerja data (GSBPM), peran OPD bersama Diskominfo dan BPS, serta cara mengelola data rutin tanpa kerja ganda.",
   },
   {
     title: "Penerjemah Kebutuhan",

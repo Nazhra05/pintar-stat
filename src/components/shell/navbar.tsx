@@ -131,7 +131,6 @@ export function Navbar({
                   strokeLinecap="round"
                 />
               </svg>
-              <span className="topbar-dot" aria-hidden="true" />
             </button>
 
             {infoOpen ? (

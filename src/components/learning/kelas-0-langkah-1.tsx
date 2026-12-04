@@ -1,7 +1,6 @@
 "use client";
 
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { completeKelas0Langkah1 } from "@/app/belajar/kelas-0/langkah-1/actions";
@@ -13,12 +12,14 @@ import {
   PipelineToolbox,
   type MachineSlotView,
 } from "@/components/learning/interactive-pipeline";
+import { LessonTopbar } from "@/components/learning/lesson-topbar";
 import { PanduFeedback } from "@/components/learning/pandu-feedback";
 import {
   DIRTY_PACKETS,
   evaluateDiagnosisTap,
   evaluateMission1,
   evaluateMission2,
+  GSBPM_EVALUATION_BRIDGE,
   GSBPM_EXPANSION,
   MISMATCHED_PACKETS,
   MISSION_1_OPTIONS,
@@ -28,6 +29,7 @@ import {
   simulateFullPipeline,
   TAKEAWAY_CARD,
   TASK_CONTEXT,
+  TASK_CONTEXT_S3,
   type GsbpmPhaseChip,
   type Mission1OptionId,
   type Mission1Result,
@@ -41,20 +43,6 @@ import "./lesson.css";
 const TOTAL_SCREENS = 5;
 const STAGE_MAP = new Map(PIPELINE_STAGES.map((s) => [s.id, s]));
 const M1_LABELS = new Map(MISSION_1_OPTIONS.map((o) => [o.id, o.label]));
-
-function BackArrowIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path
-        d="M10.5 3.5L5.5 8l5 4.5"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 export function Kelas0Langkah1() {
   const router = useRouter();
@@ -90,7 +78,7 @@ export function Kelas0Langkah1() {
   const [m4Feedback, setM4Feedback] = useState<string | null>(null);
 
   // Screen 5: 4 SDI stages -> 8 GSBPM phases & completion
-  const [selectedPhase, setSelectedPhase] = useState<GsbpmPhaseChip | null>(null);
+  const [selectedPhase, setSelectedPhase] = useState<GsbpmPhaseChip>(GSBPM_EXPANSION[0].phases[0]);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [isSaving, startSaving] = useTransition();
 
@@ -325,14 +313,14 @@ export function Kelas0Langkah1() {
   }
 
   // ---------- Screen 5 completion ----------
-  function handleCompleteLesson() {
+  function handleCompleteLesson(destination: string) {
     setSaveError(null);
     startSaving(async () => {
       try {
         await completeKelas0Langkah1();
-        router.push("/");
+        router.push(destination);
       } catch {
-        setSaveError("Gagal menyimpan progres. Coba klik tombol selesai sekali lagi.");
+        setSaveError("Gagal menyimpan progres. Coba klik tombol sekali lagi.");
       }
     });
   }
@@ -342,38 +330,13 @@ export function Kelas0Langkah1() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="screen lesson-screen">
-        <header className="lesson-topbar">
-          <div className="lesson-topbar-inner">
-            <Link href="/" className="lesson-back-btn">
-              <BackArrowIcon />
-              <span>Beranda</span>
-            </Link>
-
-            <nav className="lesson-progress" aria-label="Progres layar Langkah 1">
-              {Array.from({ length: TOTAL_SCREENS }, (_, i) => {
-                const n = i + 1;
-                const isDone = n < screen;
-                const isCurrent = n === screen;
-                const canJump = n <= furthestScreen && n !== screen;
-                return (
-                  <button
-                    key={n}
-                    type="button"
-                    className={`lesson-seg${isDone ? " is-done" : ""}${isCurrent ? " is-current" : ""}`}
-                    disabled={!canJump}
-                    aria-label={`Layar ${n} dari ${TOTAL_SCREENS}`}
-                    aria-current={isCurrent ? "step" : undefined}
-                    onClick={() => canJump && goToScreen(n)}
-                  />
-                );
-              })}
-            </nav>
-
-            <span className="lesson-counter" aria-live="polite">
-              {screen} / {TOTAL_SCREENS}
-            </span>
-          </div>
-        </header>
+        <LessonTopbar
+          stepNumber={1}
+          screen={screen}
+          totalScreens={TOTAL_SCREENS}
+          furthestScreen={furthestScreen}
+          onGoToScreen={goToScreen}
+        />
 
         <main className="lesson-main">
           <section className="lesson-stage" aria-label="Langkah 1: Kenapa Data Tidak Bisa Langsung Jadi?">
@@ -388,9 +351,9 @@ export function Kelas0Langkah1() {
                   transition={{ duration: 0.22 }}
                 >
                   <p className="lesson-prompt">
-                    Pimpinan meminta jumlah <strong>Posyandu aktif</strong> di 3 kecamatan, tetapi
-                    tiap kecamatan menghitung dengan definisi berbeda. Pilih tahap sebelum{" "}
-                    <strong>Pengumpulan Data</strong>, lalu klik <strong>Coba Proses</strong>.
+                    Halo, saya Pandu. Tiap kecamatan menghitung <strong>Posyandu aktif</strong>{" "}
+                    dengan patokan berbeda. Pilih tahap sebelum <strong>Pengumpulan Data</strong>,
+                    lalu klik <strong>Coba Proses</strong>.
                   </p>
 
                   <div className="lesson-canvas">
@@ -552,15 +515,16 @@ export function Kelas0Langkah1() {
                   transition={{ duration: 0.22 }}
                 >
                   <p className="lesson-prompt">
-                    Sekarang susun sendiri keempat tahap penyelenggaraan data dari awal hingga
-                    laporan siap dikirim, lalu klik <strong>Uji Alur Kerja</strong>.
+                    Kasus baru: susun sendiri keempat tahap kerja data untuk laporan{" "}
+                    <strong>ruang kelas SD rusak berat</strong>, lalu klik{" "}
+                    <strong>Uji Alur Kerja</strong>.
                   </p>
 
                   <div className="lesson-canvas">
                     {m3Result ? (
                       <DataPacketTray
-                        heading="Hasil Laporan Posyandu Aktif"
-                        taskContext={TASK_CONTEXT}
+                        heading="Hasil Laporan Ruang Kelas SD"
+                        taskContext={TASK_CONTEXT_S3}
                         packets={m3Result.packets}
                         outputTone={m3Result.passed ? "success" : "error"}
                         totalValue={m3Result.totalLabel}
@@ -570,7 +534,7 @@ export function Kelas0Langkah1() {
                             : m3Result.outputKind === "empty-report"
                               ? "Laporan kosong"
                               : m3Result.outputKind === "mismatched"
-                                ? "Definisi berbeda"
+                                ? "Patokan kerusakan berbeda"
                                 : "Kesalahan lolos ke laporan"
                         }
                         callouts={m3Result.callouts}
@@ -578,9 +542,9 @@ export function Kelas0Langkah1() {
                       />
                     ) : (
                       <div className="machine-target-banner">
-                        <span className="target-label">Target Laporan</span>
+                        <span className="target-label">Tugas OPD Baru</span>
                         <strong>
-                          35 Posyandu aktif (definisi seragam, tanpa duplikat dan salah ketik)
+                          24 ruang kelas SD rusak berat (kriteria seragam, tanpa duplikat dan salah ketik)
                         </strong>
                       </div>
                     )}
@@ -705,13 +669,20 @@ export function Kelas0Langkah1() {
                   transition={{ duration: 0.22 }}
                 >
                   <p className="lesson-prompt">
-                    Keempat tahap penyelenggaraan Satu Data Indonesia (SDI) tadi dirinci secara
-                    internasional menjadi <strong>8 fase baku bernama GSBPM</strong>. Di Langkah
-                    berikutnya, kita kenali siapa saja aktornya dan bagaimana peta ini dipakai di OPD.
+                    Keempat tahap Satu Data Indonesia (SDI) dirinci secara internasional menjadi{" "}
+                    <strong>8 fase baku bernama GSBPM</strong> (Generic Statistical Business Process
+                    Model), ditutup Fase 8 sebagai siklus balik ke Perencanaan tahun berikutnya.
                   </p>
 
                   <div className="lesson-canvas">
-                    <div className="gsbpm-grid" aria-label="Pemetaan 4 tahap SDI ke 8 fase GSBPM">
+                    <div className="gsbpm-preview" aria-live="polite">
+                      <strong>
+                        Fase {selectedPhase.number} ({selectedPhase.name}):
+                      </strong>{" "}
+                      {selectedPhase.preview}
+                    </div>
+
+                    <div className="gsbpm-grid" aria-label="Pemetaan 4 tahap SDI ke Fase 1 sampai 7 GSBPM">
                       {GSBPM_EXPANSION.map((group, gIdx) => (
                         <motion.div
                           key={group.stageId}
@@ -726,18 +697,14 @@ export function Kelas0Langkah1() {
                           </div>
                           <div className="gsbpm-phases">
                             {group.phases.map((phase) => {
-                              const isSelected = selectedPhase?.number === phase.number;
+                              const isSelected = selectedPhase.number === phase.number;
                               return (
                                 <button
                                   key={phase.number}
                                   type="button"
                                   className={`gsbpm-chip${isSelected ? " is-selected" : ""}`}
                                   aria-pressed={isSelected}
-                                  onClick={() =>
-                                    setSelectedPhase((prev) =>
-                                      prev?.number === phase.number ? null : phase,
-                                    )
-                                  }
+                                  onClick={() => setSelectedPhase(phase)}
                                 >
                                   <span className="gsbpm-chip-num">{phase.number}</span>
                                   <span className="gsbpm-chip-name">{phase.name}</span>
@@ -749,17 +716,17 @@ export function Kelas0Langkah1() {
                       ))}
                     </div>
 
-                    <div className="gsbpm-preview" aria-live="polite">
-                      {selectedPhase ? (
-                        <>
-                          <strong>
-                            Fase {selectedPhase.number} ({selectedPhase.name}):
-                          </strong>{" "}
-                          {selectedPhase.preview}
-                        </>
-                      ) : (
-                        <span>Ketuk salah satu fase di atas untuk melihat ringkasan singkatnya.</span>
-                      )}
+                    <div className="gsbpm-eval-bridge" aria-label="Jembatan Evaluasi Siklus GSBPM">
+                      <span className="gsbpm-eval-tag">Penutup Siklus → Perencanaan Tahun Depan</span>
+                      <button
+                        type="button"
+                        className={`gsbpm-chip${selectedPhase.number === GSBPM_EVALUATION_BRIDGE.number ? " is-selected" : ""}`}
+                        aria-pressed={selectedPhase.number === GSBPM_EVALUATION_BRIDGE.number}
+                        onClick={() => setSelectedPhase(GSBPM_EVALUATION_BRIDGE)}
+                      >
+                        <span className="gsbpm-chip-num">{GSBPM_EVALUATION_BRIDGE.number}</span>
+                        <span className="gsbpm-chip-name">{GSBPM_EVALUATION_BRIDGE.name}</span>
+                      </button>
                     </div>
 
                     <div className="takeaway-card">
@@ -776,11 +743,13 @@ export function Kelas0Langkah1() {
                     tone={saveError ? "alert" : "success"}
                     message={
                       saveError ??
-                      "Langkah 1 tuntas! Kartu ringkasan peta SDI ke GSBPM ini siap kamu buka lagi kapan saja di Pustaka."
+                      "Langkah 1 tuntas! Lanjut ke Langkah 2 untuk mengenal siapa saja aktor di panggung Satu Data."
                     }
-                    actionLabel={isSaving ? "Menyimpan..." : "Selesai Langkah 1"}
+                    actionLabel={isSaving ? "Menyimpan..." : "Lanjut Langkah 2"}
                     actionDisabled={isSaving}
-                    onAction={handleCompleteLesson}
+                    onAction={() => handleCompleteLesson("/belajar/kelas-0/langkah-2")}
+                    secondaryActionLabel="Ke Beranda"
+                    onSecondaryAction={() => handleCompleteLesson("/")}
                   />
                 </motion.div>
               ) : null}

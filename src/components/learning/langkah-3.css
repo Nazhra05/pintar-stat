@@ -1,0 +1,879 @@
+/* Kelas 0, Langkah 3 ("Dua Jalur: Kompromin vs Survei") bespoke styles */
+
+.dt-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- Context Strip ---------- */
+.dt-context-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--ink-16);
+  background: var(--bg-card-muted);
+}
+
+.dt-context-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--white);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.dt-context-text {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* ---------- Screen 1 & 2: Tactile Path Cards ---------- */
+.dt-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dt-path-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 13px 15px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.14s var(--ease-out),
+    box-shadow 0.14s var(--ease-out),
+    background-color 0.14s var(--ease),
+    border-color 0.14s var(--ease);
+}
+
+.dt-path-card:hover {
+  background: #fffef0;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.dt-path-card:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.dt-path-card.is-selected {
+  background: var(--accent-yellow);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.dt-path-card.is-success {
+  background: var(--accent-lime);
+}
+
+.dt-path-card.is-error {
+  border-color: #b91c1c;
+  background: #fef2f2;
+  color: #991b1b;
+  box-shadow: 0 3px 0 #b91c1c;
+}
+
+.dt-path-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-panel);
+  color: var(--ink);
+}
+
+.dt-path-card.is-selected .dt-path-icon,
+.dt-path-card.is-success .dt-path-icon {
+  background: var(--bg-card);
+}
+
+.dt-path-card.is-error .dt-path-icon {
+  border-color: #b91c1c;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.dt-path-label {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* ---------- Screen 1: Animated SVG Resource Meter ---------- */
+.dt-meter-card,
+.dt-preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-card-muted);
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.dt-meter-card.is-good,
+.dt-preview-card.is-good {
+  background: #eefbe0;
+}
+
+.dt-meter-card.is-danger,
+.dt-preview-card.is-danger {
+  border-color: #b91c1c;
+  background: #fef2f2;
+}
+
+.dt-meter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dt-panel-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.dt-panel-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.dt-track-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dt-track-badge.is-kompromin {
+  background: var(--accent-lime);
+}
+
+.dt-track-badge.is-survei {
+  background: var(--accent-sky);
+  color: var(--white);
+}
+
+.dt-track-badge.is-alert {
+  border-color: #b91c1c;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.dt-meter-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.dt-meter-row {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr) 86px;
+  align-items: center;
+  gap: 10px;
+}
+
+.dt-meter-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dt-meter-svg {
+  width: 100%;
+  height: 18px;
+  display: block;
+}
+
+.dt-meter-tag {
+  text-align: center;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--ink-16);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+}
+
+.dt-meter-tag.is-good {
+  border-color: var(--ink);
+  background: var(--accent-lime);
+  color: var(--ink);
+}
+
+.dt-meter-tag.is-danger {
+  border-color: #b91c1c;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ---------- Screen 2: Result Preview Panel ---------- */
+.dt-preview-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dt-preview-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--ink-16);
+  background: var(--bg-card);
+}
+
+.dt-preview-row.is-missing {
+  border-style: dashed;
+  border-color: #b91c1c;
+  background: #fff5f5;
+}
+
+.dt-preview-key {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.dt-preview-val {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dt-preview-val.is-missing {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 9px;
+  border-radius: var(--r-sm);
+  background: #fee2e2;
+  color: #991b1b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+}
+
+/* ---------- Screen 3: Animated SVG Dual-Track Circuit Pruner ---------- */
+.dt-circuit-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-card-muted);
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.dt-circuit-shell.is-passed {
+  background: #eefbe0;
+}
+
+.dt-circuit-shell.is-fault {
+  border-color: #b91c1c;
+  background: #fff7f7;
+}
+
+.dt-circuit-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dt-switch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dt-switch-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 76px;
+  padding: 11px 12px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.14s var(--ease-out),
+    box-shadow 0.14s var(--ease-out),
+    background-color 0.14s var(--ease),
+    opacity 0.16s var(--ease);
+}
+
+.dt-switch-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.dt-switch-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.dt-switch-btn.is-off {
+  background: var(--bg-panel);
+  border-style: dashed;
+  box-shadow: none;
+  opacity: 0.78;
+}
+
+.dt-switch-btn.is-off:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.dt-switch-btn.is-pass {
+  background: var(--accent-lime);
+  border-style: solid;
+}
+
+.dt-switch-btn.is-fault {
+  border-style: solid;
+  border-color: #b91c1c;
+  background: #fee2e2;
+  color: #991b1b;
+  box-shadow: 0 3px 0 #b91c1c;
+  opacity: 1;
+}
+
+.dt-switch-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.dt-switch-num {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.dt-switch-btn.is-off .dt-switch-num {
+  background: var(--ink-24);
+  color: var(--ink);
+}
+
+.dt-switch-btn.is-fault .dt-switch-num {
+  background: #b91c1c;
+  color: var(--white);
+}
+
+.dt-toggle-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 40px;
+  height: 22px;
+  padding: 2px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-card);
+  transition: background-color 0.16s var(--ease);
+}
+
+.dt-toggle-track.is-on {
+  background: var(--accent-yellow);
+}
+
+.dt-switch-btn.is-pass .dt-toggle-track.is-on {
+  background: var(--bg-card);
+}
+
+.dt-toggle-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--ink);
+  display: block;
+}
+
+.dt-switch-label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.dt-switch-hint {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink-secondary);
+}
+
+/* ---------- Screen 4: Plan Audit Card ---------- */
+.dt-plan-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-card-muted);
+  transition: background-color 0.2s var(--ease);
+}
+
+.dt-plan-sheet.is-fixed {
+  background: #eefbe0;
+}
+
+.dt-plan-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.dt-plan-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dt-plan-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dt-plan-row {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.14s var(--ease-out),
+    box-shadow 0.14s var(--ease-out),
+    background-color 0.14s var(--ease);
+}
+
+.dt-plan-row:hover:not(:disabled) {
+  background: #fffef0;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.dt-plan-row:disabled {
+  cursor: default;
+}
+
+.dt-plan-row.is-fit {
+  background: var(--bg-panel);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.dt-plan-row.is-repaired {
+  background: var(--accent-lime);
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.dt-plan-prefix {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+}
+
+.dt-plan-row.is-repaired .dt-plan-prefix {
+  color: var(--ink);
+}
+
+.dt-plan-value {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.dt-plan-text {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.dt-plan-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dt-plan-status.is-fit {
+  background: var(--bg-card);
+  color: var(--ink);
+}
+
+.dt-plan-status.is-repaired {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* ---------- Screen 5: Rapid Triage Desk ---------- */
+.dt-triage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dt-triage-pips {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dt-triage-pip {
+  width: 22px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--ink-16);
+  border: 1.5px solid transparent;
+  transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+
+.dt-triage-pip.is-current {
+  background: var(--accent-yellow);
+  border-color: var(--ink);
+}
+
+.dt-triage-pip.is-done {
+  background: var(--ink);
+}
+
+.dt-triage-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  background: #fffdf2;
+  text-align: center;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.dt-triage-card.is-solved {
+  background: #eefbe0;
+}
+
+.dt-triage-card.is-bounce {
+  border-color: #b91c1c;
+  background: #fef2f2;
+  box-shadow: 0 3px 0 #b91c1c;
+}
+
+.dt-triage-kicker {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-secondary);
+}
+
+.dt-triage-title {
+  margin: 0;
+  font-size: clamp(15px, 1.6vw, 17px);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.dt-rail-svg {
+  width: 100%;
+  max-width: 440px;
+  height: 52px;
+  margin: -6px auto;
+  display: block;
+}
+
+.dt-track-switches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dt-track-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition:
+    transform 0.14s var(--ease-out),
+    box-shadow 0.14s var(--ease-out),
+    background-color 0.14s var(--ease);
+}
+
+.dt-track-btn:hover:not(:disabled) {
+  background: var(--accent-yellow);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--ink);
+}
+
+.dt-track-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.dt-track-btn:disabled {
+  cursor: default;
+}
+
+.dt-track-btn.is-success {
+  background: var(--accent-lime);
+}
+
+.dt-track-btn.is-error {
+  border-color: #b91c1c;
+  background: #fef2f2;
+  color: #991b1b;
+  box-shadow: 0 3px 0 #b91c1c;
+}
+
+.dt-track-btn-name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.dt-track-check {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* ---------- Screen 6: Comparison Toggle ---------- */
+.dt-compare-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 6px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-panel);
+}
+
+.dt-compare-tab {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+.dt-compare-tab:hover:not(.is-active) {
+  color: var(--ink);
+  background: var(--bg-card);
+}
+
+.dt-compare-tab.is-active {
+  border-color: var(--ink);
+  background: var(--accent-lime);
+  color: var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.dt-compare-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px 16px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-card-muted);
+}
+
+.dt-compare-panel.is-survei {
+  background: #f0f9ff;
+}
+
+.dt-compare-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.dt-compare-fullname {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dt-compare-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dt-compare-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--ink-16);
+  background: var(--bg-card);
+}
+
+.dt-compare-aspect {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.dt-compare-value {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* ---------- Responsive (Mobile 390x844) ---------- */
+@media (max-width: 720px) {
+  .dt-choice-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dt-switch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dt-meter-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+  }
+
+  .dt-meter-svg {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .dt-preview-row,
+  .dt-compare-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .dt-plan-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+  }
+
+  .dt-plan-prefix {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Progressive enhancement: G2 continuous squircle corners */
+@supports (corner-shape: squircle) {
+  .dt-context-strip,
+  .dt-path-card,
+  .dt-path-icon,
+  .dt-meter-card,
+  .dt-preview-card,
+  .dt-preview-row,
+  .dt-circuit-shell,
+  .dt-switch-btn,
+  .dt-plan-sheet,
+  .dt-plan-row,
+  .dt-triage-card,
+  .dt-track-btn,
+  .dt-compare-toggle,
+  .dt-compare-tab,
+  .dt-compare-panel,
+  .dt-compare-row {
+    corner-shape: squircle;
+  }
+}

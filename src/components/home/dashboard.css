@@ -33,6 +33,22 @@
   min-width: 0;
 }
 
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-inst-tag {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
 .hero-kelas-badge {
   display: inline-flex;
   align-items: center;
@@ -99,8 +115,8 @@
 }
 
 .hero-seg.is-current {
-  background: var(--accent-lime);
-  box-shadow: inset 0 0 0 1px var(--ink);
+  background: var(--bg-card);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
 }
 
 .hero-progress-text {
@@ -360,7 +376,14 @@
   border: 1.5px dashed var(--ink-24);
   box-shadow: none;
   color: var(--ink-secondary);
-  cursor: default;
+  cursor: pointer;
+}
+
+.step-card.is-upcoming:hover,
+.step-card.is-upcoming:focus-visible {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--ink);
+  transform: translateY(-2px);
 }
 
 /* Stacked squared Langkah / nn badge (concentric radius = card-radius - card-pad per UI-07) */
@@ -386,6 +409,12 @@
   letter-spacing: 0.045em;
   line-height: 1;
   text-transform: uppercase;
+}
+
+.step-badge-done-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
 }
 
 .step-badge-num {
@@ -706,6 +735,14 @@
     font-size: 36px;
   }
 
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-btn {
+    width: 100%;
+  }
+
   .dv-vscroll {
     max-height: none;
     overflow-y: visible;
@@ -754,7 +791,23 @@
     corner-shape: squircle;
   }
 
-  .hero-kelas-badge {
+  .hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-inst-tag {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.hero-kelas-badge {
     border-radius: 13px;
   }
 

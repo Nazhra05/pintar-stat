@@ -1,6 +1,6 @@
 # Curriculum and Pedagogy Blueprint: PINTAR-STAT
 
-Last updated: 2026-12-03. Authority: `D-31`, `PRD.md` v5.2 (`FR-02`, `FR-03`, `FR-08`, `FR-11`).
+Last updated: 2026-12-04. Authority: `D-31`, `PRD.md` v5.2 (`FR-02`, `FR-03`, `FR-08`, `FR-11`).
 Official curriculum sources: `docs/kurikulum/README.md` (`ringkasan-pembelajaran-pss.md`, `modul-01` through `modul-05`). The KAM (`kam-pembinaan-statistik-sektoral.md`) is background only (`D-08`).
 
 ## 1. Pedagogical Model: Brilliant-Style Interactive Visual Learning (PINTAR-STAT Adaptation)
@@ -9,7 +9,8 @@ Busy OPD staff cannot sustain text-heavy narrative simulations that demand readi
 
 ### Core rules for every Langkah
 - **Micro-bite rhythm:** 4 to 6 micro-screens per Langkah, targeting 2 to 3 minutes end to end.
-- **Anti-reading ceiling:** at most 2 short sentences per screen (about 25 to 30 words max). The interactive visual artifact occupies roughly 60% of the viewport; text only invites an action or locks in the takeaway after manipulation.
+- **Anti-reading ceiling & low cognitive load:** at most 1 to 2 short sentences per screen (about 20 to 25 words max). When a concept needs more than one decision, split it across additional lightweight micro-screens (up to 6 to 7 screens) instead of packing dense text onto one screen.
+- **No spoiler clues in copy:** option labels, cards, and stage nodes must stay neutral and realistic (never leak the answer in subtitles or hints before the learner tests an action). Keep explanations light and contextual after manipulation.
 - **Manipulate first, name later:** learners click, toggle, sort, or repair a simplified data artifact first and see immediate visual consequences before the official statistical term appears.
 - **Active solve loop (no click-next theater):** every screen requires a real decision or arrangement (`Susun -> Coba Proses -> Lihat Akibat -> Perbaiki`) with honest visual consequences; never let a single passive demo button advance the screen.
 - **Explicit OPD task context and official terms:** keep the concrete statistical object visible (`Tugas OPD: ...`), pair official SDI/GSBPM stage names with 3-to-4-word operational sub-labels, and avoid coding/puzzle jargon (`blok`, `mesin`, `posisi aman`).
@@ -65,8 +66,8 @@ From Langkah 1 onward, learners directly experience GSBPM as a working map rathe
 | Langkah | Working Title (Indonesian) | Core Mental Model | Primary Primitive | Status |
 |---|---|---|---|---|
 | **Langkah 1** | **Kenapa Data Tidak Bisa Langsung Jadi?** | Skipping process stages breaks output downstream; the safe 4-stage SDI flow expands into the 8-phase **GSBPM** map. | Interactive Pipeline (4 SDI stages -> 8 GSBPM phases) | Built (`src/app/belajar/kelas-0/langkah-1/`, `docs/content/kelas-0/langkah-1.md`) |
-| **Langkah 2** | **Siapa Bermain di Panggung Data?** | OPD is **Produsen Data** (Statistik Sektoral), working with **Walidata** (Diskominfo) and **Pembina Data** (BPS / Statistik Dasar), plus raw Data vs Statistik. | Role Mapper (3-actor stage + quick Data vs Statistik toggle) | Planned |
-| **Langkah 3** | **Dua Jalur: Kompromin vs Survei** | Most OPD work is **Kompromin** (administrative records), not field surveys; GSBPM flexes so survey-only blocks dim for Kompromin. | Live Rule Toggle (Kompromin vs Survei on process map) | Planned |
-| **Langkah 4** | **Paruh Awal Peta: Sebelum Data Dikumpulkan (Fase 1-4)** | Cause-and-effect sequence across *Identifikasi Kebutuhan, Perancangan, Pembangunan, Pengumpulan*. | Interactive Pipeline (Fase 1 to 4 order & break test) | Planned |
-| **Langkah 5** | **Paruh Akhir Peta: Dari Angka Mentah ke Siklus Baru (Fase 5-8)** | Sequence across *Proses, Analisis, Diseminasi, Evaluasi*, showing why cutting Fase 8 repeats last year's errors. | Interactive Pipeline loop (Fase 5 to 8 -> Fase 1) | Planned |
-| **Langkah 6** | **Pekerjaan Saya Ada di Fase Mana?** | Map real daily OPD desk tasks and problems onto all 8 GSBPM phases to leave with a permanent Pustaka compass. | Bucket Mapper (full 8-phase map -> Pustaka reference card) | Planned |
+| **Langkah 2** | **Siapa Bermain di Panggung Data?** | OPD is **Produsen Data** (Statistik Sektoral), working with **Walidata** (Diskominfo) and **Pembina Data** (BPS / Statistik Dasar), plus raw Data vs Statistik. | Role Mapper (3-actor stage + meeting desk & 3-bucket classifier) | Built (`src/app/belajar/kelas-0/langkah-2/`, `docs/content/kelas-0/langkah-2.md`) |
+| **Langkah 3** | **Dua Jalur: Kompromin vs Survei** | Most OPD work is **Kompromin** (administrative records), not field surveys; GSBPM flexes so survey-only blocks dim for Kompromin. | Dual-Track Switchboard, Module Pruner & Single-Card Triage | Built (`src/app/belajar/kelas-0/langkah-3/`, `docs/content/kelas-0/langkah-3.md`) |
+| **Langkah 4** | **Paruh Awal Peta: Sebelum Data Dikumpulkan (Fase 1-4)** | Cause-and-effect sequence across *Identifikasi Kebutuhan, Perancangan, Pembangunan, Pengumpulan*. | Domino Causal Rail, Proposal X-Ray & Spot-and-Fix Spreadsheet | Built (`src/app/belajar/kelas-0/langkah-4/`, `docs/content/kelas-0/langkah-4.md`) |
+| **Langkah 5** | **Paruh Akhir Peta: Dari Angka Mentah ke Siklus Baru (Fase 5-8)** | Sequence across *Proses, Analisis, Diseminasi, Evaluasi*, showing why cutting Fase 8 repeats last year's errors. | Live Table/Chart Lab, Privacy Lab, Output Tester & Rive Cycle Engine | Built (`src/app/belajar/kelas-0/langkah-5/`, `docs/content/kelas-0/langkah-5.md`) |
+| **Langkah 6** | **Pekerjaan Saya Ada di Fase Mana?** | Map real daily OPD desk tasks and problems onto all 8 GSBPM phases to leave with a permanent Pustaka compass. | Progressive-Narrowing 8-Phase GSBPM Compass + Melek Data Milestone | Built (`src/app/belajar/kelas-0/langkah-6/`, `docs/content/kelas-0/langkah-6.md`) |

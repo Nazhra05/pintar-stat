@@ -55,6 +55,9 @@ export const SHUFFLED_STAGE_IDS: readonly PipelineStageId[] = [
 export const TASK_CONTEXT =
   "Hitung jumlah Posyandu aktif di 3 kecamatan untuk laporan pimpinan";
 
+export const TASK_CONTEXT_S3 =
+  "Hitung jumlah ruang kelas SD rusak berat di 3 kecamatan untuk usulan anggaran";
+
 export type PacketShape = "circle" | "square" | "triangle" | "check";
 
 export type DataPacket = {
@@ -73,34 +76,67 @@ export type ReportCallout = {
 };
 
 export const MISMATCHED_PACKETS: readonly DataPacket[] = [
-  { area: "Kec. A", value: 14, shape: "circle", tag: "Hitung yg buka & tutup" },
-  { area: "Kec. B", value: 9, shape: "square", tag: "Hanya yg buka bulan ini" },
-  { area: "Kec. C", value: 12, shape: "triangle", tag: "Tanpa catatan kriteria" },
+  { area: "Sangir", value: 18, shape: "circle", tag: "Hitung yang buka & tutup" },
+  { area: "Sungai Pagu", value: 9, shape: "square", tag: "Hanya yang buka bulan ini" },
+  { area: "Pauh Duo", value: 15, shape: "triangle", tag: "Tanpa catatan kriteria" },
 ] as const;
 
 export const DIRTY_PACKETS: readonly DataPacket[] = [
-  { area: "Kec. A", value: 13, shape: "check", tag: "Definisi sama: buka rutin", bug: "Melati 2x" },
-  { area: "Kec. B", value: 11, shape: "check", tag: "Definisi sama: buka rutin" },
-  { area: "Kec. C", value: 120, shape: "check", tag: "Definisi sama: buka rutin", bug: "Salah ketik" },
+  { area: "Sangir", value: 13, shape: "check", tag: "Definisi sama: buka rutin", bug: "Melati 2x" },
+  { area: "Sungai Pagu", value: 11, shape: "check", tag: "Definisi sama: buka rutin" },
+  { area: "Pauh Duo", value: 120, shape: "check", tag: "Definisi sama: buka rutin", bug: "Salah ketik" },
 ] as const;
 
 export const VERIFIED_PACKETS: readonly DataPacket[] = [
-  { area: "Kec. A", value: 12, shape: "check", tag: "Definisi sama: buka rutin" },
-  { area: "Kec. B", value: 11, shape: "check", tag: "Definisi sama: buka rutin" },
-  { area: "Kec. C", value: 12, shape: "check", tag: "Definisi sama: buka rutin" },
+  { area: "Sangir", value: 12, shape: "check", tag: "Definisi sama: buka rutin" },
+  { area: "Sungai Pagu", value: 11, shape: "check", tag: "Definisi sama: buka rutin" },
+  { area: "Pauh Duo", value: 12, shape: "check", tag: "Definisi sama: buka rutin" },
 ] as const;
 
 export const REPORT_CALLOUTS: readonly ReportCallout[] = [
   {
     id: "duplicate",
-    label: "Posyandu Melati (Kec. A)",
+    label: "Posyandu Melati (Sangir)",
     detail: "Tercatat dua kali pada rekap kecamatan",
     badge: "Duplikat 2x",
   },
   {
     id: "typo",
-    label: "Kec. C tertulis 120",
+    label: "Pauh Duo tertulis 120",
     detail: "Seharusnya 12 Posyandu aktif",
+    badge: "Salah ketik",
+  },
+] as const;
+
+export const S3_MISMATCHED_PACKETS: readonly DataPacket[] = [
+  { area: "Sangir", value: 14, shape: "circle", tag: "Campur rusak ringan & berat" },
+  { area: "Sungai Pagu", value: 7, shape: "square", tag: "Hanya atap roboh" },
+  { area: "Pauh Duo", value: 11, shape: "triangle", tag: "Tanpa patokan kerusakan" },
+] as const;
+
+export const S3_DIRTY_PACKETS: readonly DataPacket[] = [
+  { area: "Sangir", value: 10, shape: "check", tag: "Kriteria sama: rusak berat", bug: "SDN 04 2x" },
+  { area: "Sungai Pagu", value: 7, shape: "check", tag: "Kriteria sama: rusak berat" },
+  { area: "Pauh Duo", value: 80, shape: "check", tag: "Kriteria sama: rusak berat", bug: "Salah ketik" },
+] as const;
+
+export const S3_VERIFIED_PACKETS: readonly DataPacket[] = [
+  { area: "Sangir", value: 9, shape: "check", tag: "Kriteria sama: rusak berat" },
+  { area: "Sungai Pagu", value: 7, shape: "check", tag: "Kriteria sama: rusak berat" },
+  { area: "Pauh Duo", value: 8, shape: "check", tag: "Kriteria sama: rusak berat" },
+] as const;
+
+export const S3_REPORT_CALLOUTS: readonly ReportCallout[] = [
+  {
+    id: "s3-duplicate",
+    label: "SDN 04 Sangir",
+    detail: "Tercatat ganda dalam rekap kecamatan",
+    badge: "Duplikat 2x",
+  },
+  {
+    id: "s3-typo",
+    label: "Pauh Duo tertulis 80",
+    detail: "Seharusnya 8 ruang kelas rusak berat",
     badge: "Salah ketik",
   },
 ] as const;
@@ -129,7 +165,7 @@ export const MISSION_1_OPTIONS: readonly Mission1Option[] = [
   {
     id: "langsung-jumlahkan",
     label: "Langsung Jumlahkan",
-    hint: "Totalkan 14 + 9 + 12 apa adanya",
+    hint: "Totalkan 18 + 9 + 15 apa adanya",
   },
 ] as const;
 
@@ -146,10 +182,10 @@ export function evaluateMission1(choice: Mission1OptionId): Mission1Result {
     return {
       passed: true,
       outputKind: "aligned",
-      totalLabel: "Seragam",
+      totalLabel: "35",
       packets: VERIFIED_PACKETS,
       feedback:
-        "Tepat. Lewat Perencanaan Data di awal, definisi Posyandu aktif disepakati dulu sehingga angka ketiga kecamatan setara.",
+        "Tepat. Lewat Perencanaan Data di awal, definisi Posyandu aktif disepakati dulu sehingga angka ketiga kecamatan setara (35, bukan 42).",
     };
   }
 
@@ -167,10 +203,10 @@ export function evaluateMission1(choice: Mission1OptionId): Mission1Result {
   return {
     passed: false,
     outputKind: "mismatched",
-    totalLabel: "?",
+    totalLabel: "42?",
     packets: MISMATCHED_PACKETS,
     feedback:
-      "Angka dengan definisi berbeda tidak sah dijumlahkan karena ketiganya menghitung hal yang tidak sama.",
+      "Menjumlahkan 18 + 9 + 15 menghasilkan 42 yang keliru karena ketiganya menghitung hal berbeda (angka sebenarnya 35).",
   };
 }
 
@@ -255,10 +291,10 @@ export function simulateFullPipeline(sequence: readonly PipelineStageId[]): Pipe
       outputKind: "mismatched",
       totalLabel: "?",
       failedStageId: "pengumpulan",
-      packets: MISMATCHED_PACKETS,
+      packets: S3_MISMATCHED_PACKETS,
       callouts: [],
       feedback:
-        "Angka masuk dengan definisi berbeda-beda karena Pengumpulan Data berjalan sebelum Perencanaan Data.",
+        "Angka ruang kelas masuk dengan patokan kerusakan berbeda karena Pengumpulan Data berjalan sebelum Perencanaan Data.",
     };
   }
 
@@ -266,10 +302,10 @@ export function simulateFullPipeline(sequence: readonly PipelineStageId[]): Pipe
     return {
       passed: false,
       outputKind: "dirty-report",
-      totalLabel: "144?",
+      totalLabel: "97?",
       failedStageId: "pemeriksaan",
-      packets: DIRTY_PACKETS,
-      callouts: REPORT_CALLOUTS,
+      packets: S3_DIRTY_PACKETS,
+      callouts: S3_REPORT_CALLOUTS,
       feedback:
         "Pemeriksaan Data tidak bisa menyaring kesalahan karena berjalan sebelum data dikumpulkan, sehingga duplikat dan salah ketik tetap lolos.",
     };
@@ -279,24 +315,24 @@ export function simulateFullPipeline(sequence: readonly PipelineStageId[]): Pipe
     return {
       passed: false,
       outputKind: "dirty-report",
-      totalLabel: "144?",
+      totalLabel: "97?",
       failedStageId: "penyebarluasan",
-      packets: DIRTY_PACKETS,
-      callouts: REPORT_CALLOUTS,
+      packets: S3_DIRTY_PACKETS,
+      callouts: S3_REPORT_CALLOUTS,
       feedback:
-        "Laporan berisi duplikat dan salah ketik telanjur dikirim karena Penyebarluasan Data berjalan sebelum Pemeriksaan Data.",
+        "Laporan berisi duplikat SDN 04 dan salah ketik 80 telanjur dikirim karena Penyebarluasan Data berjalan sebelum Pemeriksaan Data.",
     };
   }
 
   return {
     passed: true,
     outputKind: "verified",
-    totalLabel: "35",
+    totalLabel: "24",
     failedStageId: null,
-    packets: VERIFIED_PACKETS,
+    packets: S3_VERIFIED_PACKETS,
     callouts: [],
     feedback:
-      "Alur kerja ini menjaga satu angka tetap konsisten dari penyepakatan definisi di awal hingga laporan akurat di tangan pimpinan.",
+      "Tepat! Alur kerja yang utuh menjaga usulan anggaran tetap akurat (24 ruang rusak berat) dari definisi hingga laporan resmi.",
   };
 }
 
@@ -316,7 +352,7 @@ export const SCREEN_4_SYMPTOMS: readonly DiagnosisSymptom[] = [
   {
     id: "duplicate-jump",
     symptom:
-      "Rekap data balita dari 3 puskesmas sudah terkumpul, tetapi ada 2 desa tercatat ganda dan totalnya melonjak tajam.",
+      "Rekap data balita dari 3 puskesmas sudah masuk ke dinas, tetapi 2 nagari tercatat ganda dan totalnya melonjak tajam.",
     brokenTag: "Ada duplikat & lonjakan",
     healedTag: "Tersaring & wajar",
     expectedStage: "pemeriksaan",
@@ -328,14 +364,14 @@ export const SCREEN_4_SYMPTOMS: readonly DiagnosisSymptom[] = [
   {
     id: "mismatch-rules",
     symptom:
-      "Dua bidang menghimpun data sekolah dengan batasan berbeda karena definisinya belum disepakati di awal.",
-    brokenTag: "Definisi belum seragam",
+      "Dua bidang melaporkan jumlah sekolah aktif berbeda jauh karena satu ikut menghitung madrasah sementara yang lain tidak.",
+    brokenTag: "Patokan hitung berbeda",
     healedTag: "Definisi seragam",
     expectedStage: "perencanaan",
     correctFeedback:
-      "Tepat. Kesepakatan definisi dan batasan data ditetapkan sejak tahap Perencanaan Data.",
+      "Tepat. Kesepakatan definisi dan cakupan data ditetapkan sejak tahap Perencanaan Data.",
     wrongHint:
-      "Masalahnya muncul sebelum pengumpulan karena batasan hitungnya belum disepakati. Coba pilih tahap paling awal.",
+      "Masalahnya muncul sebelum pengumpulan karena cakupan objek yang dihitung belum disepakati. Coba pilih tahap paling awal.",
   },
 ] as const;
 
@@ -392,23 +428,26 @@ export const GSBPM_EXPANSION: readonly GsbpmStageGroup[] = [
   },
   {
     stageId: "pemeriksaan",
-    stageLabel: "Pemeriksaan Data",
+    stageLabel: "Olah OPD & Pemeriksaan",
     phases: [
-      { number: 5, name: "Proses", preview: "Bersihkan duplikat, edit, dan gabungkan" },
-      { number: 6, name: "Analisis", preview: "Cek kewajaran dan jaga kerahasiaan" },
+      { number: 5, name: "Proses", preview: "OPD bersihkan duplikat, edit, dan gabungkan" },
+      { number: 6, name: "Analisis", preview: "OPD cek kewajaran sebelum diperiksa Walidata" },
     ],
   },
   {
     stageId: "penyebarluasan",
     stageLabel: "Penyebarluasan Data",
-    phases: [
-      { number: 7, name: "Diseminasi", preview: "Rilis data rapi bersama metadata" },
-      { number: 8, name: "Evaluasi", preview: "Tinjau proses untuk siklus berikutnya" },
-    ],
+    phases: [{ number: 7, name: "Diseminasi", preview: "Rilis data rapi bersama metadata" }],
   },
 ] as const;
 
+export const GSBPM_EVALUATION_BRIDGE: GsbpmPhaseChip = {
+  number: 8,
+  name: "Evaluasi",
+  preview: "Tinjau seluruh siklus untuk umpan balik Perencanaan tahun berikutnya",
+};
+
 export const TAKEAWAY_CARD = {
-  title: "Peta 4 Tahap SDI -> 8 Fase GSBPM",
-  rule: "Jangan langsung mengumpulkan atau menyebarluaskan angka. Pastikan alur data utuh dari perencanaan, pengumpulan, pemeriksaan, hingga penyebarluasan.",
+  title: "Peta 4 Tahap SDI → 8 Fase GSBPM",
+  rule: "Alur data berjalan utuh dari perencanaan, pengumpulan, olah OPD & pemeriksaan, penyebarluasan, lalu ditutup evaluasi untuk siklus tahun berikutnya.",
 } as const;

@@ -25,8 +25,8 @@ const COURSE_0 = {
   steps: [
     "Kenapa Data Tidak Bisa Langsung Jadi?",
     "Siapa Bermain di Panggung Data?",
-    "Dua Jalur: Kompromin vs Survei",
-    "Paruh Awal Peta: Sebelum Data Dikumpulkan (Fase 1-4)",
+    "Dua Jalur Data: Rekap Rutin (Kompromin) vs Survei",
+    "Paruh Awal Peta: Persiapan hingga Pengumpulan (Fase 1-4)",
     "Paruh Akhir Peta: Dari Angka Mentah ke Siklus Baru (Fase 5-8)",
     "Pekerjaan Saya Ada di Fase Mana?",
   ],

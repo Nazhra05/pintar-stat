@@ -3,6 +3,7 @@ import {
   evaluateDiagnosisTap,
   evaluateMission1,
   evaluateMission2,
+  GSBPM_EVALUATION_BRIDGE,
   GSBPM_EXPANSION,
   MISSION_1_OPTIONS,
   PIPELINE_STAGES,
@@ -12,6 +13,7 @@ import {
   simulateFullPipeline,
   TAKEAWAY_CARD,
   TASK_CONTEXT,
+  TASK_CONTEXT_S3,
   type PipelineStageId,
 } from "@/domain/learning/langkah-1";
 
@@ -47,13 +49,14 @@ describe("Kelas 0 Langkah 1: SDI -> GSBPM workflow simulator", () => {
       const forceSum = evaluateMission1("langsung-jumlahkan");
       expect(forceSum.passed).toBe(false);
       expect(forceSum.outputKind).toBe("mismatched");
-      expect(forceSum.totalLabel).toBe("?");
+      expect(forceSum.totalLabel).toBe("42?");
     });
 
     it("passes with aligned packets only when Perencanaan Data precedes Pengumpulan Data", () => {
       const aligned = evaluateMission1("perencanaan");
       expect(aligned.passed).toBe(true);
       expect(aligned.outputKind).toBe("aligned");
+      expect(aligned.totalLabel).toBe("35");
       expect(aligned.packets.every((p) => p.shape === "check")).toBe(true);
       expect(aligned.feedback).toContain("Perencanaan Data");
     });
@@ -80,7 +83,8 @@ describe("Kelas 0 Langkah 1: SDI -> GSBPM workflow simulator", () => {
   });
 
   describe("Screen 3: simulateFullPipeline (all 24 permutations simulated honestly)", () => {
-    it("succeeds only for Perencanaan -> Pengumpulan -> Pemeriksaan -> Penyebarluasan", () => {
+    it("succeeds only for Perencanaan -> Pengumpulan -> Pemeriksaan -> Penyebarluasan on a fresh school-room case", () => {
+      expect(TASK_CONTEXT_S3).toContain("ruang kelas");
       const ok = simulateFullPipeline([
         "perencanaan",
         "pengumpulan",
@@ -89,7 +93,7 @@ describe("Kelas 0 Langkah 1: SDI -> GSBPM workflow simulator", () => {
       ]);
       expect(ok.passed).toBe(true);
       expect(ok.outputKind).toBe("verified");
-      expect(ok.totalLabel).toBe("35");
+      expect(ok.totalLabel).toBe("24");
       expect(ok.failedStageId).toBeNull();
     });
 
@@ -127,7 +131,7 @@ describe("Kelas 0 Langkah 1: SDI -> GSBPM workflow simulator", () => {
       ]);
       expect(res.passed).toBe(false);
       expect(res.outputKind).toBe("dirty-report");
-      expect(res.totalLabel).toBe("144?");
+      expect(res.totalLabel).toBe("97?");
       expect(res.failedStageId).toBe("pemeriksaan");
     });
 
@@ -140,7 +144,7 @@ describe("Kelas 0 Langkah 1: SDI -> GSBPM workflow simulator", () => {
       ]);
       expect(res.passed).toBe(false);
       expect(res.outputKind).toBe("dirty-report");
-      expect(res.totalLabel).toBe("144?");
+      expect(res.totalLabel).toBe("97?");
       expect(res.failedStageId).toBe("penyebarluasan");
     });
 
@@ -175,15 +179,15 @@ describe("Kelas 0 Langkah 1: SDI -> GSBPM workflow simulator", () => {
       });
     });
 
-    it("expands the 4 SDI stages into all 8 GSBPM phases with concise previews", () => {
+    it("expands the 4 SDI stages into GSBPM Phases 1-7 plus Phase 8 cycle bridge", () => {
       expect(GSBPM_EXPANSION.map((g) => g.stageId)).toEqual(SAFE_PIPELINE_ORDER);
       const phases = GSBPM_EXPANSION.flatMap((g) => g.phases);
-      expect(phases.map((p) => p.number)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
-      for (const phase of phases) {
-        expect(phase.preview.split(/\s+/).length).toBeLessThanOrEqual(7);
-      }
+      expect(phases.map((p) => p.number)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+      expect(GSBPM_EVALUATION_BRIDGE.number).toBe(8);
+      expect(GSBPM_EVALUATION_BRIDGE.name).toBe("Evaluasi");
       expect(TAKEAWAY_CARD.title).toContain("SDI");
       expect(TAKEAWAY_CARD.title).toContain("GSBPM");
+      expect(TAKEAWAY_CARD.title).not.toContain("->");
     });
   });
 });

@@ -17,6 +17,12 @@ export type LearnerPath = {
     title?: string;
     steps: { position: number; name: string; status: PathStepStatus }[];
   } | null;
+  completedCourse?: {
+    position: number;
+    name: string;
+    title: string;
+    steps: { position: number; name: string; status: PathStepStatus }[];
+  } | null;
   lastCompletedAt: Date | null;
 };
 
@@ -48,10 +54,27 @@ export function buildLearnerPath(
     };
   }
 
+  const lastFinished = finished.length > 0 ? finished[finished.length - 1] : null;
+  const completedCourse =
+    !course && lastFinished
+      ? {
+          position: lastFinished.position,
+          name: lastFinished.name,
+          title: lastFinished.title,
+          steps: [...lastFinished.steps]
+            .sort((a, b) => a.position - b.position)
+            .map((s) => ({
+              position: s.position,
+              name: s.name,
+              status: "done" as const,
+            })),
+        }
+      : null;
+
   const lastCompletedAt = completions.reduce<Date | null>(
     (latest, c) => (latest === null || c.completedAt > latest ? c.completedAt : latest),
     null,
   );
 
-  return { title, course, lastCompletedAt };
+  return { title, course, completedCourse, lastCompletedAt };
 }

@@ -19,6 +19,8 @@ type PanduFeedbackProps = {
   actionLabel?: string;
   actionDisabled?: boolean;
   onAction?: () => void;
+  secondaryActionLabel?: string;
+  onSecondaryAction?: () => void;
 };
 
 /**
@@ -31,6 +33,8 @@ export function PanduFeedback({
   actionLabel,
   actionDisabled = false,
   onAction,
+  secondaryActionLabel,
+  onSecondaryAction,
 }: PanduFeedbackProps) {
   return (
     <motion.div
@@ -51,14 +55,26 @@ export function PanduFeedback({
       </div>
 
       {actionLabel && onAction ? (
-        <button
-          type="button"
-          className="lesson-cta"
-          disabled={actionDisabled}
-          onClick={onAction}
-        >
-          {actionLabel}
-        </button>
+        <div className="pandu-actions">
+          {secondaryActionLabel && onSecondaryAction ? (
+            <button
+              type="button"
+              className="lesson-cta-secondary"
+              disabled={actionDisabled}
+              onClick={onSecondaryAction}
+            >
+              {secondaryActionLabel}
+            </button>
+          ) : null}
+          <button
+            type="button"
+            className="lesson-cta"
+            disabled={actionDisabled}
+            onClick={onAction}
+          >
+            {actionLabel}
+          </button>
+        </div>
       ) : null}
     </motion.div>
   );

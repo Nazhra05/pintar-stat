@@ -51,6 +51,12 @@ export const CheckIcon = ({ size = 14, width = 2.6 }: P) => (
   </Icon>
 );
 
+export const ArrowRight = ({ size = 16, width = 2.2 }: P) => (
+  <Icon size={size} width={width}>
+    <path d="M5 12h14m-5.5-5.5L19 12l-5.5 5.5" />
+  </Icon>
+);
+
 export const ArrowUpRight = ({ size = 16, width = 2.2 }: P) => (
   <Icon size={size} width={width}>
     <path d="M7.2 16.8 16.6 7.4M9 7.2h7.8V15" />
