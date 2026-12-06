@@ -25,9 +25,10 @@
   border-radius: var(--r-pill);
   background: var(--ink);
   color: var(--white);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   flex-shrink: 0;
 }
 
@@ -453,6 +454,10 @@
   color: var(--ink-secondary);
 }
 
+.dt-switch-btn.is-pass .dt-switch-hint {
+  color: var(--ink);
+}
+
 /* ---------- Screen 4: Plan Audit Card ---------- */
 .dt-plan-sheet {
   display: flex;
@@ -683,7 +688,7 @@
 }
 
 .dt-track-btn:hover:not(:disabled) {
-  background: var(--accent-yellow);
+  background: #fffef0;
   transform: translateY(-2px);
   box-shadow: 0 5px 0 var(--ink);
 }
@@ -725,42 +730,18 @@
   color: var(--white);
 }
 
-/* ---------- Screen 6: Comparison Toggle ---------- */
-.dt-compare-toggle {
+/* ---------- Screen 6: Side-by-Side Comparison Grid ---------- */
+.dt-compare-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  padding: 6px;
-  border-radius: var(--r-md);
-  border: 1.5px solid var(--ink);
-  background: var(--bg-panel);
+  gap: 12px;
+  align-items: stretch;
 }
 
-.dt-compare-tab {
-  min-height: 44px;
-  padding: 8px 14px;
-  border-radius: var(--r-sm);
-  border: 1.5px solid transparent;
-  background: transparent;
-  color: var(--ink-secondary);
-  font-family: var(--font-display);
-  font-size: 17px;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease);
-}
-
-.dt-compare-tab:hover:not(.is-active) {
-  color: var(--ink);
-  background: var(--bg-card);
-}
-
-.dt-compare-tab.is-active {
-  border-color: var(--ink);
-  background: var(--accent-lime);
-  color: var(--ink);
-  box-shadow: 0 2px 0 var(--ink);
+@media (max-width: 760px) {
+  .dt-compare-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .dt-compare-panel {
@@ -797,26 +778,27 @@
 }
 
 .dt-compare-row {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 11px;
   border-radius: var(--r-sm);
   border: 1.5px solid var(--ink-16);
   background: var(--bg-card);
 }
 
 .dt-compare-aspect {
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
   color: var(--ink-secondary);
 }
 
 .dt-compare-value {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.38;
   color: var(--ink);
 }
 
@@ -870,8 +852,6 @@
   .dt-plan-row,
   .dt-triage-card,
   .dt-track-btn,
-  .dt-compare-toggle,
-  .dt-compare-tab,
   .dt-compare-panel,
   .dt-compare-row {
     corner-shape: squircle;

@@ -58,6 +58,13 @@ export const TASK_CONTEXT =
 export const TASK_CONTEXT_S3 =
   "Hitung jumlah ruang kelas SD rusak berat di 3 kecamatan untuk usulan anggaran";
 
+export const S3_STAGE_HINTS: Record<PipelineStageId, string> = {
+  perencanaan: "Sepakati kriteria ruang rusak berat",
+  pengumpulan: "Himpun kondisi kelas dari tiap SD",
+  pemeriksaan: "Saring sekolah ganda & angka janggal",
+  penyebarluasan: "Kirim rekap resmi usulan anggaran",
+};
+
 export type PacketShape = "circle" | "square" | "triangle" | "check";
 
 export type DataPacket = {
@@ -206,7 +213,7 @@ export function evaluateMission1(choice: Mission1OptionId): Mission1Result {
     totalLabel: "42?",
     packets: MISMATCHED_PACKETS,
     feedback:
-      "Menjumlahkan 18 + 9 + 15 menghasilkan 42 yang keliru karena ketiganya menghitung hal berbeda (angka sebenarnya 35).",
+      "Menjumlahkan 18 + 9 + 15 menghasilkan 42 yang keliru karena ketiganya menghitung Posyandu aktif dengan patokan berbeda.",
   };
 }
 
@@ -353,25 +360,25 @@ export const SCREEN_4_SYMPTOMS: readonly DiagnosisSymptom[] = [
     id: "duplicate-jump",
     symptom:
       "Rekap data balita dari 3 puskesmas sudah masuk ke dinas, tetapi 2 nagari tercatat ganda dan totalnya melonjak tajam.",
-    brokenTag: "Ada duplikat & lonjakan",
+    brokenTag: "Perlu diagnosis",
     healedTag: "Tersaring & wajar",
     expectedStage: "pemeriksaan",
     correctFeedback:
       "Tepat. Data ganda dan lonjakan tidak wajar seharusnya tertangkap pada tahap Pemeriksaan Data.",
     wrongHint:
-      "Datanya sudah dihimpun, tetapi belum dicek kebersihannya sebelum dilaporkan. Coba pilih tahap pengecekan data.",
+      "Datanya sudah dihimpun, tetapi belum disaring dari kesalahan sebelum dilaporkan.",
   },
   {
     id: "mismatch-rules",
     symptom:
       "Dua bidang melaporkan jumlah sekolah aktif berbeda jauh karena satu ikut menghitung madrasah sementara yang lain tidak.",
-    brokenTag: "Patokan hitung berbeda",
+    brokenTag: "Perlu diagnosis",
     healedTag: "Definisi seragam",
     expectedStage: "perencanaan",
     correctFeedback:
       "Tepat. Kesepakatan definisi dan cakupan data ditetapkan sejak tahap Perencanaan Data.",
     wrongHint:
-      "Masalahnya muncul sebelum pengumpulan karena cakupan objek yang dihitung belum disepakati. Coba pilih tahap paling awal.",
+      "Masalahnya muncul sebelum pengumpulan karena cakupan objek yang dihitung belum disepakati.",
   },
 ] as const;
 
@@ -408,6 +415,7 @@ export type GsbpmPhaseChip = {
 export type GsbpmStageGroup = {
   stageId: PipelineStageId;
   stageLabel: string;
+  bridgeNote?: string;
   phases: readonly GsbpmPhaseChip[];
 };
 
@@ -429,6 +437,8 @@ export const GSBPM_EXPANSION: readonly GsbpmStageGroup[] = [
   {
     stageId: "pemeriksaan",
     stageLabel: "Olah OPD & Pemeriksaan",
+    bridgeNote:
+      "OPD mengolah & memvalidasi internal (Fase 5-6), lalu Walidata (Diskominfo) melakukan Pemeriksaan Data prinsip SDI sebelum rilis.",
     phases: [
       { number: 5, name: "Proses", preview: "OPD bersihkan duplikat, edit, dan gabungkan" },
       { number: 6, name: "Analisis", preview: "OPD cek kewajaran sebelum diperiksa Walidata" },

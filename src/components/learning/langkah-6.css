@@ -233,7 +233,7 @@
 }
 
 .half-zone-btn:hover:not(:disabled) {
-  background: var(--accent-yellow);
+  background: #fffef0;
   transform: translateY(-2px);
   box-shadow: 0 5px 0 var(--ink);
 }
@@ -342,7 +342,7 @@
 }
 
 .compass-dial-grid--full {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .compass-tile {
@@ -369,7 +369,7 @@
 }
 
 .compass-tile:hover:not(:disabled) {
-  background: var(--accent-yellow);
+  background: #fffef0;
   transform: translateY(-2px);
   box-shadow: 0 5px 0 var(--ink);
 }
@@ -425,21 +425,38 @@
 
 .compass-tile-name {
   min-width: 0;
-  word-break: break-word;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
-/* ---------- 5. Screen 6: Interactive Kompas Pustaka ---------- */
+/* ---------- 5. Screen 7: Interactive Kompas Pustaka ---------- */
 .pustaka-compass-shell {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .pustaka-compass-top {
   display: grid;
-  grid-template-columns: 196px minmax(0, 1fr);
-  gap: 16px;
+  grid-template-columns: 248px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "ring sdi"
+    "drawer sdi";
+  gap: 10px 14px;
   align-items: start;
+}
+
+.pustaka-compass-top > .compass-ring-card {
+  grid-area: ring;
+}
+
+.pustaka-compass-top > .pustaka-sdi-col {
+  grid-area: sdi;
+}
+
+.pustaka-compass-top > .pustaka-example-drawer {
+  grid-area: drawer;
 }
 
 .pustaka-sdi-grid {
@@ -451,8 +468,8 @@
 .pustaka-sdi-group {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding: 10px 12px;
+  gap: 5px;
+  padding: 8px 10px;
   border-radius: var(--r-md);
   border: 1.5px solid var(--ink);
   background: var(--bg-card-muted);
@@ -498,8 +515,8 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  min-height: 44px;
-  padding: 7px 10px;
+  min-height: 36px;
+  padding: 5px 9px;
   border-radius: var(--r-sm);
   border: 1.5px solid var(--ink-16);
   background: var(--bg-card);
@@ -507,10 +524,22 @@
   font-family: var(--font-body);
   font-size: 12.5px;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.2;
   text-align: left;
   cursor: pointer;
   transition: background-color 0.14s var(--ease), border-color 0.14s var(--ease);
+}
+
+.pustaka-phase-btn.is-personal {
+  border-color: var(--ink);
+  background: #eefbe0;
+}
+
+.pustaka-sdi-note {
+  margin: 2px 0 0;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ink-secondary);
 }
 
 .pustaka-phase-btn:hover {
@@ -545,8 +574,8 @@
 .pustaka-example-drawer {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 12px 15px;
+  gap: 4px;
+  padding: 9px 13px;
   border-radius: var(--r-md);
   border: 1.5px solid var(--ink);
   background: var(--bg-panel);
@@ -590,16 +619,49 @@
   color: var(--ink-secondary);
 }
 
-/* ---------- 6. Kelas 0 Tuntas Milestone Card (Clean Emblem per D-24) ---------- */
+/* ---------- 6. Compact Finale Row (Melek Data + Takeaway Side-by-Side on Desktop) ---------- */
+.lesson-slide--finale {
+  gap: 10px;
+}
+
+.lesson-canvas--finale {
+  gap: 12px;
+  padding: 14px 18px;
+}
+
+.finale-cards-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
 .melek-milestone-card {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 11px 16px;
+  gap: 12px;
+  padding: 10px 14px;
   border-radius: var(--r-md);
   border: 1.5px solid var(--ink);
   box-shadow: 0 3px 0 var(--ink);
   background: #fffde6;
+}
+
+.melek-milestone-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.melek-personal-tag {
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink);
+  background: var(--accent-lime);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .melek-milestone-emblem {
@@ -658,6 +720,14 @@
 
   .pustaka-compass-top {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "ring"
+      "drawer"
+      "sdi";
+  }
+
+  .finale-cards-row {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -699,16 +769,20 @@
   }
 
   .compass-tile {
-    min-height: 54px;
-    padding: 9px 10px;
-    gap: 8px;
-    font-size: 12.5px;
+    min-height: 50px;
+    padding: 8px 9px;
+    gap: 6px;
+    font-size: 12px;
   }
 
   .compass-tile-num {
-    width: 24px;
-    height: 24px;
-    font-size: 12px;
+    width: 22px;
+    height: 22px;
+    font-size: 11.5px;
+  }
+
+  .self-map-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .melek-milestone-card {

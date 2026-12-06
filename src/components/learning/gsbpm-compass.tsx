@@ -397,21 +397,30 @@ export function PhaseDialGrid({
   );
 }
 
-// ---------- 5. Screen 6 Interactive Kompas Pustaka (8 Phases Grouped by 4 SDI Stages) ----------
+// ---------- 5. Screen 7 Interactive Kompas Pustaka (8 Phases Grouped by 4 SDI Stages) ----------
 
 type KompasPustakaProps = {
   selectedPhase: GsbpmPhaseInfo | null;
+  personalPhases?: readonly GsbpmPhaseNumber[];
   onSelectPhase: (phase: GsbpmPhaseInfo) => void;
 };
 
-export function KompasPustaka({ selectedPhase, onSelectPhase }: KompasPustakaProps) {
+export function KompasPustaka({
+  selectedPhase,
+  personalPhases = [],
+  onSelectPhase,
+}: KompasPustakaProps) {
+  const highlightedNumbers = Array.from(
+    new Set([...personalPhases, ...(selectedPhase ? [selectedPhase.number] : [])]),
+  );
+
   return (
     <div className="pustaka-compass-shell">
       <div className="pustaka-compass-top">
         <CompassRingIndicator
           activeHalf="all"
           highlightedPhase={selectedPhase?.number ?? null}
-          solvedPhases={selectedPhase ? [selectedPhase.number] : []}
+          solvedPhases={highlightedNumbers}
           caption={
             selectedPhase
               ? `Fase ${selectedPhase.number}: ${selectedPhase.name}`
@@ -424,6 +433,24 @@ export function KompasPustaka({ selectedPhase, onSelectPhase }: KompasPustakaPro
           }}
         />
 
+        <div className="pustaka-example-drawer" aria-live="polite">
+          {selectedPhase ? (
+            <>
+              <div className="pustaka-example-head">
+                <span className="pustaka-example-badge">
+                  Fase {selectedPhase.number}: {selectedPhase.name}
+                </span>
+                <span className="pustaka-example-stage">{selectedPhase.sdiStageLabel}</span>
+              </div>
+              <p className="pustaka-example-text">{selectedPhase.opdExample}</p>
+            </>
+          ) : (
+            <p className="pustaka-example-placeholder">
+              Ketuk salah satu dari 8 fase di bawah untuk melihat contoh kerja harian OPD.
+            </p>
+          )}
+        </div>
+
         <div className="pustaka-sdi-col">
           <div className="pustaka-sdi-grid" aria-label="Kompas Pustaka Fase 1 sampai 7 dalam 4 Tahap SDI">
             {PUSTAKA_SDI_GROUPS.map((group) => (
@@ -435,11 +462,14 @@ export function KompasPustaka({ selectedPhase, onSelectPhase }: KompasPustakaPro
                 <div className="pustaka-sdi-phases">
                   {group.phases.map((phase) => {
                     const isSelected = selectedPhase?.number === phase.number;
+                    const isPersonal = personalPhases.includes(phase.number);
                     return (
                       <button
                         key={phase.number}
                         type="button"
-                        className={`pustaka-phase-btn${isSelected ? " is-selected" : ""}`}
+                        className={`pustaka-phase-btn${isSelected ? " is-selected" : ""}${
+                          isPersonal && !isSelected ? " is-personal" : ""
+                        }`}
                         aria-pressed={isSelected}
                         onClick={() => onSelectPhase(phase)}
                       >
@@ -449,6 +479,9 @@ export function KompasPustaka({ selectedPhase, onSelectPhase }: KompasPustakaPro
                     );
                   })}
                 </div>
+                {group.bridgeNote ? (
+                  <p className="pustaka-sdi-note">{group.bridgeNote}</p>
+                ) : null}
               </div>
             ))}
           </div>
@@ -467,31 +500,17 @@ export function KompasPustaka({ selectedPhase, onSelectPhase }: KompasPustakaPro
           </div>
         </div>
       </div>
-
-      <div className="pustaka-example-drawer" aria-live="polite">
-        {selectedPhase ? (
-          <>
-            <div className="pustaka-example-head">
-              <span className="pustaka-example-badge">
-                Fase {selectedPhase.number}: {selectedPhase.name}
-              </span>
-              <span className="pustaka-example-stage">{selectedPhase.sdiStageLabel}</span>
-            </div>
-            <p className="pustaka-example-text">{selectedPhase.opdExample}</p>
-          </>
-        ) : (
-          <p className="pustaka-example-placeholder">
-            Ketuk salah satu dari 8 fase di atas untuk melihat contoh kerja harian OPD.
-          </p>
-        )}
-      </div>
     </div>
   );
 }
 
 // ---------- 6. Compact Kelas 0 Tuntas Milestone Card (Melek Data, Clean Emblem per D-24) ----------
 
-export function MelekDataMilestoneCard() {
+export function MelekDataMilestoneCard({
+  personalPhases = [],
+}: {
+  personalPhases?: readonly GsbpmPhaseNumber[];
+}) {
   return (
     <motion.div
       className="melek-milestone-card"
@@ -504,12 +523,19 @@ export function MelekDataMilestoneCard() {
       <img
         src={MELEK_DATA_MILESTONE.emblemSrc}
         alt="Emblem gelar Melek Data"
-        width={56}
-        height={56}
+        width={48}
+        height={48}
         className="melek-milestone-emblem"
       />
       <div className="melek-milestone-body">
-        <span className="melek-milestone-kicker">{MELEK_DATA_MILESTONE.kicker}</span>
+        <div className="melek-milestone-top">
+          <span className="melek-milestone-kicker">{MELEK_DATA_MILESTONE.kicker}</span>
+          {personalPhases.length > 0 ? (
+            <span className="melek-personal-tag">
+              Kerja rutinmu: Fase {personalPhases.join(", ")}
+            </span>
+          ) : null}
+        </div>
         <h2 className="melek-milestone-title">{MELEK_DATA_MILESTONE.title}</h2>
         <p className="melek-milestone-summary">{MELEK_DATA_MILESTONE.summary}</p>
       </div>

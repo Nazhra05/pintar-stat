@@ -78,7 +78,7 @@ export function Kelas0Langkah4() {
   const [s4FeedbackNonce, setS4FeedbackNonce] = useState(0);
 
   // Screen 5: Fase 4 Pengumpulan collector briefing lab
-  const [s5Briefed, setS5Briefed] = useState(false);
+  const [s5Briefed, setS5Briefed] = useState<boolean | null>(null);
   const [s5BriefResult, setS5BriefResult] = useState<BriefingResult | null>(null);
   const [s5BriefNonce, setS5BriefNonce] = useState(0);
 
@@ -194,6 +194,7 @@ export function Kelas0Langkah4() {
   }
 
   function handleRunBriefing() {
+    if (s5Briefed === null) return;
     setS5BriefResult(evaluateBriefingChoice(s5Briefed));
     setS5BriefNonce((n) => n + 1);
   }
@@ -303,7 +304,8 @@ export function Kelas0Langkah4() {
                 >
                   <p className="lesson-prompt">
                     Data ruang kelas sebenarnya sudah rutin tercatat di sistem
-                    pendidikan. Bagian mana yang harus diperiksa lebih dulu?
+                    pendidikan. Bagian mana pada usulan Rp 45 juta ini yang perlu
+                    ditinjau lebih dulu?
                   </p>
 
                   <div className="lesson-canvas">

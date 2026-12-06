@@ -72,8 +72,7 @@ export function Kelas0Langkah3() {
   const [s5Eval, setS5Eval] = useState<TriageEvaluation | null>(null);
   const [s5WrongNonce, setS5WrongNonce] = useState(0);
 
-  // Screen 6: Comparison toggle & save completion
-  const [compareTrack, setCompareTrack] = useState<TrackId>("kompromin");
+  // Screen 6: Comparison board & save completion
   const [saveError, setSaveError] = useState<string | null>(null);
   const [isSaving, startSaving] = useTransition();
 
@@ -403,15 +402,12 @@ export function Kelas0Langkah3() {
                   transition={{ duration: 0.22 }}
                 >
                   <p className="lesson-prompt">
-                    Bandingkan jalur <strong>Kompromin</strong> dan <strong>Survei</strong> berikut
-                    sebelum menyimpan ringkasan ke Pustaka.
+                    Bandingkan jalur <strong>Kompromin</strong> dan <strong>Survei</strong> secara
+                    berdampingan. Ringkasan ini otomatis tersimpan ke Pustaka.
                   </p>
 
                   <div className="lesson-canvas">
-                    <TrackComparisonBoard
-                      activeTrack={compareTrack}
-                      onSelectTrack={setCompareTrack}
-                    />
+                    <TrackComparisonBoard />
 
                     <div className="takeaway-card">
                       <div className="takeaway-head">

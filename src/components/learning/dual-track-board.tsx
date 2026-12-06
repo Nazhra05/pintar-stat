@@ -126,6 +126,14 @@ function CheckGlyph() {
   );
 }
 
+function PlayGlyph() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+      <path d="M3 2.2L11.5 7L3 11.8V2.2Z" />
+    </svg>
+  );
+}
+
 // ---------- Screen 1: Resource Meter + Path Cards ----------
 
 type ResourcePathLabProps = {
@@ -259,16 +267,19 @@ export function ResourcePathLab({
         </div>
       </motion.div>
 
-      <div className="pl-run-bar">
-        <button
-          type="button"
-          className="run-btn"
-          disabled={!selected}
-          onClick={onRun}
-        >
-          Coba Jalur
-        </button>
-      </div>
+      {!result?.passed ? (
+        <div className="pl-run-bar">
+          <button
+            type="button"
+            className="run-btn"
+            disabled={!selected}
+            onClick={onRun}
+          >
+            <PlayGlyph />
+            <span>Coba Jalur</span>
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -373,16 +384,19 @@ export function ResultPreviewLab({
         </div>
       </motion.div>
 
-      <div className="pl-run-bar">
-        <button
-          type="button"
-          className="run-btn"
-          disabled={!selected}
-          onClick={onRun}
-        >
-          Coba Jalur
-        </button>
-      </div>
+      {!result?.passed ? (
+        <div className="pl-run-bar">
+          <button
+            type="button"
+            className="run-btn"
+            disabled={!selected}
+            onClick={onRun}
+          >
+            <PlayGlyph />
+            <span>Coba Jalur</span>
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -471,30 +485,30 @@ export function KomprominCircuitBoard({
 
           {/* Input terminal */}
           <rect
-            x="10"
-            y="24"
-            width="72"
-            height="32"
+            x="6"
+            y="22"
+            width="80"
+            height="36"
             rx="10"
             fill="var(--ink)"
           />
           <text
             x="46"
-            y="44"
+            y="45"
             textAnchor="middle"
             fill="var(--white)"
-            fontSize="11"
-            fontWeight="600"
+            fontSize="13"
+            fontWeight="700"
           >
             Catatan
           </text>
 
           {/* Output terminal */}
           <rect
-            x="558"
-            y="24"
-            width="72"
-            height="32"
+            x="554"
+            y="22"
+            width="80"
+            height="36"
             rx="10"
             fill={circuitPassed ? "var(--accent-lime)" : "var(--bg-card)"}
             stroke="var(--ink)"
@@ -502,11 +516,11 @@ export function KomprominCircuitBoard({
           />
           <text
             x="594"
-            y="44"
+            y="45"
             textAnchor="middle"
             fill="var(--ink)"
-            fontSize="11"
-            fontWeight="600"
+            fontSize="13"
+            fontWeight="700"
           >
             Tabel
           </text>
@@ -548,7 +562,7 @@ export function KomprominCircuitBoard({
                 <circle
                   cx={cx}
                   cy="40"
-                  r="16"
+                  r="17"
                   fill={nodeFill}
                   stroke={nodeStroke}
                   strokeWidth={isFault ? "2.4" : "1.8"}
@@ -559,7 +573,7 @@ export function KomprominCircuitBoard({
                   y="45"
                   textAnchor="middle"
                   fill={isFault ? "#991b1b" : "var(--ink)"}
-                  fontSize="13"
+                  fontSize="14.5"
                   fontWeight="700"
                 >
                   {activity.code}
@@ -568,10 +582,10 @@ export function KomprominCircuitBoard({
                 {/* Status caption below bypass */}
                 <text
                   x={cx}
-                  y="90"
+                  y="92"
                   textAnchor="middle"
                   fill={isFault ? "#b91c1c" : "var(--ink-secondary)"}
-                  fontSize="11"
+                  fontSize="12.5"
                   fontWeight="700"
                 >
                   {isOn ? "ON" : "OFF"}
@@ -614,16 +628,19 @@ export function KomprominCircuitBoard({
         </div>
       </motion.div>
 
-      <div className="pl-run-bar">
-        <button type="button" className="run-btn" onClick={onTest}>
-          Uji Jalur
-        </button>
-        {!allOn && !circuitPassed ? (
-          <button type="button" className="reset-btn" onClick={onReset}>
-            Nyalakan Semua
+      {!circuitPassed ? (
+        <div className="pl-run-bar">
+          <button type="button" className="run-btn" onClick={onTest}>
+            <PlayGlyph />
+            <span>Uji Jalur</span>
           </button>
-        ) : null}
-      </div>
+          {!allOn ? (
+            <button type="button" className="reset-btn" onClick={onReset}>
+              Nyalakan Semua
+            </button>
+          ) : null}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -843,66 +860,33 @@ export function RapidTriageDesk({
   );
 }
 
-// ---------- Screen 6: Live Comparison Switch ----------
+// ---------- Screen 6: Side-by-Side Comparison Board ----------
 
-type TrackComparisonBoardProps = {
-  activeTrack: TrackId;
-  onSelectTrack: (track: TrackId) => void;
-};
-
-export function TrackComparisonBoard({
-  activeTrack,
-  onSelectTrack,
-}: TrackComparisonBoardProps) {
-  const comparison = TRACK_COMPARISONS[activeTrack];
-
+export function TrackComparisonBoard() {
   return (
-    <div className="dt-stack">
-      <div className="dt-compare-toggle" role="tablist" aria-label="Perbandingan Kompromin dan Survei">
-        {(["kompromin", "survei"] as const).map((trackId) => {
-          const isActive = activeTrack === trackId;
-          return (
-            <button
-              key={trackId}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              className={`dt-compare-tab${isActive ? " is-active" : ""}`}
-              onClick={() => onSelectTrack(trackId)}
-            >
-              {TRACK_COMPARISONS[trackId].label}
-            </button>
-          );
-        })}
-      </div>
+    <div className="dt-compare-grid" aria-label="Perbandingan Kompromin dan Survei">
+      {(["kompromin", "survei"] as const).map((trackId) => {
+        const comparison = TRACK_COMPARISONS[trackId];
+        return (
+          <div key={comparison.id} className={`dt-compare-panel is-${comparison.id}`}>
+            <div className="dt-compare-head">
+              <span className={`dt-track-badge is-${comparison.id}`}>
+                {comparison.label}
+              </span>
+              <span className="dt-compare-fullname">{comparison.fullName}</span>
+            </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={comparison.id}
-          className={`dt-compare-panel is-${comparison.id}`}
-          role="tabpanel"
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.18 }}
-        >
-          <div className="dt-compare-head">
-            <span className={`dt-track-badge is-${comparison.id}`}>
-              {comparison.label}
-            </span>
-            <span className="dt-compare-fullname">{comparison.fullName}</span>
+            <div className="dt-compare-rows">
+              {comparison.rows.map((row) => (
+                <div key={row.aspect} className="dt-compare-row">
+                  <span className="dt-compare-aspect">{row.aspect}</span>
+                  <span className="dt-compare-value">{row.value}</span>
+                </div>
+              ))}
+            </div>
           </div>
-
-          <div className="dt-compare-rows">
-            {comparison.rows.map((row) => (
-              <div key={row.aspect} className="dt-compare-row">
-                <span className="dt-compare-aspect">{row.aspect}</span>
-                <span className="dt-compare-value">{row.value}</span>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-      </AnimatePresence>
+        );
+      })}
     </div>
   );
 }

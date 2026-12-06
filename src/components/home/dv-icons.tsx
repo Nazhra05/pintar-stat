@@ -62,3 +62,10 @@ export const ArrowUpRight = ({ size = 16, width = 2.2 }: P) => (
     <path d="M7.2 16.8 16.6 7.4M9 7.2h7.8V15" />
   </Icon>
 );
+
+export const LockIcon = ({ size = 11, width = 2.4 }: P) => (
+  <Icon size={size} width={width}>
+    <rect x="5" y="11" width="14" height="9" rx="2.5" />
+    <path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3" />
+  </Icon>
+);

@@ -376,14 +376,7 @@
   border: 1.5px dashed var(--ink-24);
   box-shadow: none;
   color: var(--ink-secondary);
-  cursor: pointer;
-}
-
-.step-card.is-upcoming:hover,
-.step-card.is-upcoming:focus-visible {
-  background: rgba(255, 255, 255, 0.85);
-  border-color: var(--ink);
-  transform: translateY(-2px);
+  cursor: default;
 }
 
 /* Stacked squared Langkah / nn badge (concentric radius = card-radius - card-pad per UI-07) */
@@ -791,23 +784,7 @@
     corner-shape: squircle;
   }
 
-  .hero-meta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.hero-inst-tag {
-  font-family: var(--font-body);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink-secondary);
-}
-
-.hero-kelas-badge {
+  .hero-kelas-badge {
     border-radius: 13px;
   }
 

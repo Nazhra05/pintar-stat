@@ -1,6 +1,6 @@
 import Link from "next/link";
 import "./dashboard.css";
-import { ArrowRight, CheckIcon } from "@/components/home/dv-icons";
+import { ArrowRight, CheckIcon, LockIcon } from "@/components/home/dv-icons";
 import { JourneyScroller } from "@/components/home/journey-scroller";
 import { hasLangkahArt, LangkahArt } from "@/components/home/langkah-art";
 import { Tally } from "@/components/home/tally";
@@ -63,7 +63,7 @@ export function Dashboard({ path }: { path: LearnerPath }) {
             {course
               ? target.description
               : isAllComplete
-                ? `Seluruh 6 Langkah Kelas ${displayCourse?.position ?? 0} sudah tuntas. Kamu tetap bisa membuka ulang tiap Langkah di samping kapan saja.`
+                ? `Seluruh 6 Langkah Kelas ${displayCourse?.position ?? 0} sudah tuntas. Kamu tetap bisa membuka ulang tiap Langkah di daftar ini kapan saja.`
                 : "Semua Kelas yang tersedia sudah kamu selesaikan. Kelas berikutnya sedang disiapkan."}
           </p>
 
@@ -142,6 +142,11 @@ export function Dashboard({ path }: { path: LearnerPath }) {
                                 <CheckIcon size={10} width={3} />
                                 <span>Selesai</span>
                               </span>
+                            ) : step.status === "upcoming" ? (
+                              <span className="step-badge-done-row">
+                                <LockIcon size={10} width={2.4} />
+                                <span>Terkunci</span>
+                              </span>
                             ) : (
                               "Langkah"
                             )}
@@ -158,13 +163,22 @@ export function Dashboard({ path }: { path: LearnerPath }) {
                       key={step.position}
                       className={`dv-pt step-slot is-${step.status}${step.status === "current" ? " is-focus" : ""}`}
                     >
-                      <Link
-                        className={`step-card is-${step.status} tone-${tone}`}
-                        href={stepHref(displayCourse.position, step.position)}
-                        aria-label={ariaLabel}
-                      >
-                        {cardBody}
-                      </Link>
+                      {step.status === "upcoming" ? (
+                        <article
+                          className={`step-card is-upcoming tone-${tone}`}
+                          aria-label={ariaLabel}
+                        >
+                          {cardBody}
+                        </article>
+                      ) : (
+                        <Link
+                          className={`step-card is-${step.status} tone-${tone}`}
+                          href={stepHref(displayCourse.position, step.position)}
+                          aria-label={ariaLabel}
+                        >
+                          {cardBody}
+                        </Link>
+                      )}
                     </div>
                   );
                 })}

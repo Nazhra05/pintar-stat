@@ -25,6 +25,14 @@ import {
   type TableDefectId,
 } from "@/domain/learning/langkah-5";
 
+function PlayIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+      <path d="M3 2.2L11.5 7L3 11.8V2.2Z" />
+    </svg>
+  );
+}
+
 /* ==========================================================================
    SCREEN 1: Split Live 5-Row Mini Table + Live Animated SVG Bar Chart
    ========================================================================== */
@@ -53,7 +61,7 @@ export function TableChartCleanerLab({
       <div className="l5-lab-header">
         <span className="l5-lab-title">Jumlah Posyandu Aktif</span>
         <span
-          className={`l5-status-pill${chart.isBalanced ? " is-ok" : ""}`}
+          className={`l5-status-pill${chart.isBalanced ? " is-ok" : " is-warn"}`}
         >
           {statusLabel}
         </span>
@@ -669,7 +677,11 @@ export function CycleEngineLab({
             TAHUN 2 (SIKLUS BARU)
           </text>
           <text x="42" y="180" className="l5-svg-node-name">
-            Fase 1 &amp; 2: Kebutuhan &amp; Rancangan
+            {isSuccessLoop
+              ? "Fase 1 & 2: Kebutuhan & Rancangan"
+              : isErrorLoop
+                ? "Prosedur Tahun 1 berulang"
+                : "Menunggu tindak lanjut Tahun 1"}
           </text>
 
           {/* Caption on arc */}
@@ -683,8 +695,8 @@ export function CycleEngineLab({
             {isSuccessLoop
               ? "Umpan balik perbaikan masuk Tahun 2"
               : isErrorLoop
-                ? "Fase 8 dilewati: kendala lama terulang"
-                : "Jembatan Evaluasi ke Tahun 2"}
+                ? "Fase 8 terputus: kendala lama terulang"
+                : "Arah tindak lanjut Tahun 1 → Tahun 2?"}
           </text>
         </svg>
       </div>
@@ -725,16 +737,19 @@ export function CycleEngineLab({
         })}
       </div>
 
-      <div className="pl-run-bar">
-        <button
-          type="button"
-          className="run-btn"
-          disabled={!selectedDecision}
-          onClick={onRunCycle}
-        >
-          Putar ke Tahun 2
-        </button>
-      </div>
+      {!lastResult?.correct ? (
+        <div className="pl-run-bar">
+          <button
+            type="button"
+            className="run-btn"
+            disabled={!selectedDecision}
+            onClick={onRunCycle}
+          >
+            <PlayIcon />
+            <span>Putar ke Tahun 2</span>
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -279,11 +279,11 @@ export function RoleBucketBoard({
             <span className="rm-deck-label">{deckLabel}</span>
             <span className="rm-deck-tip">
               {selectedItemId
-                ? "Sekarang ketuk stasiun tujuan di atas"
+                ? "Sekarang ketuk peran tujuan di atas"
                 : "Ketuk kartu lalu pilih tujuannya, atau seret langsung"}
             </span>
           </div>
-          <div className="rm-deck-cards">
+          <div className={`rm-deck-cards${items.length === 4 ? " is-grid-2x2" : ""}`}>
             {unplacedItems.map((item) => {
               const isSelected = selectedItemId === item.id;
               return (

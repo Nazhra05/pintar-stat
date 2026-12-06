@@ -52,6 +52,10 @@
   white-space: nowrap;
 }
 
+.lesson-step-short {
+  display: none;
+}
+
 .lesson-prev-btn {
   display: inline-flex;
   align-items: center;
@@ -164,6 +168,31 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.lesson-prompt-with-guide {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pandu-guide-chip {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-card);
+  overflow: hidden;
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.pandu-guide-chip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 14%;
+  display: block;
 }
 
 .lesson-prompt {
@@ -395,6 +424,20 @@
   color: var(--ink);
 }
 
+.pkt-glyph-warn {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fee2e2;
+  border: 1.5px solid #b91c1c;
+  color: #991b1b;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
 .pkt-val {
   font-family: var(--font-display);
   font-size: 26px;
@@ -606,7 +649,8 @@ button.pl-slot:hover {
 .pl-target-label {
   flex: 1;
   min-width: 0;
-  overflow-wrap: break-word;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
 .pl-target-copy {
@@ -668,7 +712,7 @@ button.pl-slot:hover .pl-slot-remove {
 }
 
 .pl-token:hover:not(:disabled) {
-  background: var(--accent-yellow);
+  background: #fffef0;
   transform: translateY(-2px);
   box-shadow: 0 5px 0 var(--ink);
 }
@@ -680,6 +724,17 @@ button.pl-slot:hover .pl-slot-remove {
 
 .pl-token.is-selected {
   background: var(--accent-yellow);
+}
+
+.pl-token.is-error {
+  border-color: #b91c1c;
+  background: #fef2f2;
+  color: #991b1b;
+  box-shadow: 0 3px 0 #b91c1c;
+}
+
+.pl-token.is-error .pl-token-hint {
+  color: #991b1b;
 }
 
 .pl-token:disabled {
@@ -810,6 +865,12 @@ button.pl-slot:hover .pl-slot-remove {
   font-weight: 600;
 }
 
+.symptom-status.is-pending {
+  background: #fef3c7;
+  border: 1.5px solid #b45309;
+  color: #92400e;
+}
+
 .symptom-status.is-healed {
   background: var(--accent-lime);
   border: 1.5px solid var(--ink);
@@ -850,7 +911,7 @@ button.pl-slot:hover .pl-slot-remove {
 }
 
 .pl-target-btn:hover:not(:disabled) {
-  background: var(--accent-yellow);
+  background: #fffef0;
   transform: translateY(-2px);
   box-shadow: 0 5px 0 var(--ink);
 }
@@ -926,6 +987,13 @@ button.pl-slot:hover .pl-slot-remove {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.gsbpm-stage-note {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--ink-secondary);
 }
 
 .gsbpm-chip {
@@ -1297,13 +1365,14 @@ button.pl-slot:hover .pl-slot-remove {
 }
 
 .doc-preview-lines {
+  list-style: disc;
   margin: 0;
   padding-left: 16px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
   font-size: 12px;
-  line-height: 1.35;
+  line-height: 1.38;
   color: var(--ink-secondary);
 }
 
@@ -1595,6 +1664,18 @@ button.pl-slot:hover .pl-slot-remove {
   gap: 10px;
 }
 
+.rm-deck-cards.is-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .rm-deck-cards.is-grid-2x2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .rm-card {
   flex: 1 1 220px;
   display: flex;
@@ -1843,9 +1924,18 @@ button.pl-slot:hover .pl-slot-remove {
     padding: 6px 10px;
   }
 
-  .lesson-step-tag,
+  .lesson-step-full,
   .lesson-prev-label {
     display: none;
+  }
+
+  .lesson-step-short {
+    display: inline;
+  }
+
+  .lesson-step-tag {
+    padding: 3px 8px;
+    font-size: 11.5px;
   }
 
   .lesson-prev-btn {
@@ -1966,12 +2056,34 @@ button.pl-slot:hover .pl-slot-remove {
 }
 
 .eco-principle-pill {
-  padding: 2px 9px;
+  padding: 4px 10px;
   border-radius: var(--r-pill);
   border: 1.5px solid var(--ink);
   background: var(--bg-card);
+  font-family: var(--font-body);
   font-size: 11.5px;
   font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.14s var(--ease);
+}
+
+.eco-principle-pill:hover {
+  background: #fffef0;
+}
+
+.eco-principle-pill.is-active {
+  background: var(--accent-lime);
+}
+
+.eco-principle-gloss {
+  margin: 4px 0 0;
+  padding: 7px 10px;
+  border-radius: var(--r-sm);
+  border: 1.5px dashed var(--ink-24);
+  background: var(--bg-card);
+  font-size: 12px;
+  line-height: 1.4;
   color: var(--ink);
 }
 
@@ -1988,13 +2100,11 @@ button.pl-slot:hover .pl-slot-remove {
 
 @media (max-width: 760px) {
   .rm-mobile-active {
-    position: sticky;
-    top: 66px;
-    z-index: 15;
+    position: static;
     display: flex;
     flex-direction: column;
     gap: 2px;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border-radius: var(--r-md);
     border: 2px solid var(--ink);
     box-shadow: 0 3px 0 var(--ink);

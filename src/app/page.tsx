@@ -31,7 +31,7 @@ export default async function HomePage() {
           <Dashboard path={progress} />
         </main>
       </div>
-      <BottomBar fullName={account.fullName} />
+      <BottomBar fullName={account.fullName} title={progress.title} />
     </div>
   );
 }

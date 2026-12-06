@@ -24,6 +24,7 @@ import {
   MISMATCHED_PACKETS,
   MISSION_1_OPTIONS,
   PIPELINE_STAGES,
+  S3_STAGE_HINTS,
   SCREEN_4_SYMPTOMS,
   SHUFFLED_STAGE_IDS,
   simulateFullPipeline,
@@ -282,7 +283,7 @@ export function Kelas0Langkah1() {
 
   const m3Toolbox = SHUFFLED_STAGE_IDS.filter((id) => !m3Slots.includes(id)).map((id) => {
     const stage = STAGE_MAP.get(id)!;
-    return { id, label: stage.label, hint: stage.actionHint };
+    return { id, label: stage.label, hint: S3_STAGE_HINTS[id] };
   });
 
   // ---------- Screen 4 handlers ----------
@@ -350,11 +351,17 @@ export function Kelas0Langkah1() {
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.22 }}
                 >
-                  <p className="lesson-prompt">
-                    Halo, saya Pandu. Tiap kecamatan menghitung <strong>Posyandu aktif</strong>{" "}
-                    dengan patokan berbeda. Pilih tahap sebelum <strong>Pengumpulan Data</strong>,
-                    lalu klik <strong>Coba Proses</strong>.
-                  </p>
+                  <div className="lesson-prompt-with-guide">
+                    <span className="pandu-guide-chip" aria-hidden="true">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src="/pandu/pointing.webp" alt="" width={40} height={40} />
+                    </span>
+                    <p className="lesson-prompt">
+                      Halo, saya Pandu. Tiap kecamatan menghitung <strong>Posyandu aktif</strong>{" "}
+                      dengan patokan berbeda. Pilih tahap sebelum <strong>Pengumpulan Data</strong>,
+                      lalu klik <strong>Coba Proses</strong>.
+                    </p>
+                  </div>
 
                   <div className="lesson-canvas">
                     <DataPacketTray
@@ -391,7 +398,8 @@ export function Kelas0Langkah1() {
                         <PipelineToolbox
                           items={MISSION_1_OPTIONS.map((o) => ({
                             ...o,
-                            selected: m1Choice === o.id,
+                            selected: m1Choice === o.id && (!m1Result || m1Result.passed),
+                            error: Boolean(m1Result && !m1Result.passed && m1Choice === o.id),
                           }))}
                           disabled={isRunning}
                           onPick={handlePickM1}
@@ -414,7 +422,7 @@ export function Kelas0Langkah1() {
                       <PanduFeedback
                         key={`m1-${m1RunKey}`}
                         mood={m1Result.passed ? "pointing" : "thinking"}
-                        tone={m1Result.passed ? "success" : "insight"}
+                        tone={m1Result.passed ? "success" : "alert"}
                         message={m1Result.feedback}
                         actionLabel={m1Result.passed ? "Lanjut" : undefined}
                         onAction={m1Result.passed ? () => goToScreen(2) : undefined}
@@ -451,7 +459,7 @@ export function Kelas0Langkah1() {
                       totalCaption={
                         m2Result
                           ? m2Result.passed
-                            ? "Laporan valid (35)"
+                            ? "Laporan valid"
                             : "Terkirim dengan kesalahan"
                           : "Belum diperiksa"
                       }
@@ -621,7 +629,7 @@ export function Kelas0Langkah1() {
                         <span className="symptom-kicker">
                           Kasus {m4Index + 1} dari {SCREEN_4_SYMPTOMS.length}
                         </span>
-                        <span className={`symptom-status${m4Solved ? " is-healed" : ""}`}>
+                        <span className={`symptom-status${m4Solved ? " is-healed" : " is-pending"}`}>
                           {m4Solved ? currentSymptom.healedTag : currentSymptom.brokenTag}
                         </span>
                       </div>
@@ -669,9 +677,10 @@ export function Kelas0Langkah1() {
                   transition={{ duration: 0.22 }}
                 >
                   <p className="lesson-prompt">
-                    Keempat tahap Satu Data Indonesia (SDI) dirinci secara internasional menjadi{" "}
+                    Keempat tahap Satu Data Indonesia (SDI) selaras dengan standar internasional{" "}
                     <strong>8 fase baku bernama GSBPM</strong> (Generic Statistical Business Process
                     Model), ditutup Fase 8 sebagai siklus balik ke Perencanaan tahun berikutnya.
+                    Ketuk tiap fase untuk membaca perannya.
                   </p>
 
                   <div className="lesson-canvas">
@@ -712,6 +721,9 @@ export function Kelas0Langkah1() {
                               );
                             })}
                           </div>
+                          {group.bridgeNote ? (
+                            <p className="gsbpm-stage-note">{group.bridgeNote}</p>
+                          ) : null}
                         </motion.div>
                       ))}
                     </div>

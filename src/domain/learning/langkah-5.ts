@@ -25,7 +25,7 @@ export const DOWNSTREAM_PHASES: readonly DownstreamPhase[] = [
     number: 5,
     name: "Proses",
     railLabel: "5. Proses",
-    actionChip: "Sunting Duplikat dan Outlier",
+    actionChip: "Sunting Duplikat & Angka Janggal (Outlier)",
     actionDetail:
       "Integrasikan data mentah, hapus baris ganda, perbaiki angka salah ketik, lalu susun agregat sebelum dianalisis.",
   },
@@ -34,7 +34,7 @@ export const DOWNSTREAM_PHASES: readonly DownstreamPhase[] = [
     number: 6,
     name: "Analisis",
     railLabel: "6. Analisis",
-    actionChip: "Penyahihan dan Perlindungan Privasi",
+    actionChip: "Validasi Output & Perlindungan Privasi",
     actionDetail:
       "Periksa kewajaran tabulasi, interpretasikan hasil secara objektif, dan lindungi sel kecil (disclosure control) agar privasi warga tetap aman.",
   },
@@ -420,17 +420,16 @@ export const SCREEN_3_FILES: readonly ReleaseFileCard[] = [
   {
     id: "berkas-a",
     title: "Berkas A",
-    subtitle: "PDF Scan Tabel",
+    subtitle: "Rekap_Posyandu_Final.pdf (2,4 MB)",
     formatLabel: "PDF",
-    description: "Hasil pindai tabel cetak tanpa catatan konsep atau sumber.",
+    description: "Dokumen tabel resmi siap cetak dari laporan bulanan dinas.",
   },
   {
     id: "berkas-b",
     title: "Berkas B",
-    subtitle: "CSV Terbuka + Kartu Metadata",
+    subtitle: "Rekap_Posyandu_2026.csv (180 KB)",
     formatLabel: "CSV",
-    description:
-      "Tabel terbuka siap olah disertai definisi variabel, sumber, dan jadwal rilis.",
+    description: "Berkas tabel terbuka bersama lampiran kartu keterangan data.",
   },
 ];
 
@@ -496,18 +495,18 @@ export const SCREEN_4_CONTEXT =
 export const SCREEN_4_CYCLE_OPTIONS: readonly CycleDecisionOption[] = [
   {
     id: "skip",
-    label: "Lewati Evaluasi",
-    hint: "Langsung ulang prosedur Tahun 1 di Tahun 2",
+    label: "Langsung Jalankan Jadwal Tahun 2",
+    hint: "Pakai ulang prosedur Tahun 1 agar proses lebih cepat",
   },
   {
     id: "archive",
-    label: "Catat di Arsip Saja",
-    hint: "Simpan kendala tanpa ubah rancangan Tahun 2",
+    label: "Simpan di Arsip Internal",
+    hint: "Catat kendala tanpa mengubah rancangan Tahun 2",
   },
   {
     id: "route-y2",
-    label: "Bawa ke Tahun 2 (Fase 1 & 2)",
-    hint: "Jadikan masukan untuk perbaikan kebutuhan & jadwal",
+    label: "Bawa ke Perencanaan Tahun 2",
+    hint: "Jadikan masukan untuk perbaikan kebutuhan & rancangan",
   },
 ];
 

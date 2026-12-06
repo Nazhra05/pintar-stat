@@ -194,9 +194,9 @@ describe("Kelas 0 Langkah 3 domain logic", () => {
       }
     });
 
-    it("provides 3 crisp comparison rows for both Kompromin and Survei", () => {
-      expect(TRACK_COMPARISONS.kompromin.rows).toHaveLength(3);
-      expect(TRACK_COMPARISONS.survei.rows).toHaveLength(3);
+    it("provides 4 crisp comparison rows (including Standar & Rekomendasi) for both Kompromin and Survei", () => {
+      expect(TRACK_COMPARISONS.kompromin.rows).toHaveLength(4);
+      expect(TRACK_COMPARISONS.survei.rows).toHaveLength(4);
       expect(TAKEAWAY_CARD.title).toBe("Dua Jalur: Kompromin vs Survei");
       expect(TAKEAWAY_CARD.rule).toContain("dummy table");
     });

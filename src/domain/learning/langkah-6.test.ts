@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   evaluateFullCompassCase,
   evaluateHalfDialChallenge,
+  evaluateHalfDialHalf,
   evaluateScreen1Half,
   evaluateScreen1Phase,
   FULL_COMPASS_CASES,
@@ -35,8 +36,8 @@ const OFFICIAL_PHASE_NAMES: Record<GsbpmPhaseNumber, string> = {
 };
 
 describe("Kelas 0 Langkah 6 domain model", () => {
-  it("defines 6 screens and all 8 official Indonesian GSBPM phases split into 2 halves", () => {
-    expect(TOTAL_SCREENS).toBe(6);
+  it("defines 7 screens and all 8 official Indonesian GSBPM phases split into 2 halves", () => {
+    expect(TOTAL_SCREENS).toBe(7);
     expect(GSBPM_PHASES).toHaveLength(8);
 
     for (const phase of GSBPM_PHASES) {
@@ -88,6 +89,13 @@ describe("Kelas 0 Langkah 6 domain model", () => {
   });
 
   describe("Screens 2-4: focused 4-phase half-dial challenges", () => {
+    it("evaluates two-step half selection accurately for Meja Kerja 1 and Meja Kerja 3", () => {
+      expect(evaluateHalfDialHalf("meja-1", "awal").correct).toBe(true);
+      expect(evaluateHalfDialHalf("meja-1", "akhir").correct).toBe(false);
+      expect(evaluateHalfDialHalf("meja-3", "akhir").correct).toBe(true);
+      expect(evaluateHalfDialHalf("meja-3", "awal").correct).toBe(false);
+    });
+
     it("maps Meja Kerja 1 (Screen 2) to Fase 1: Identifikasi Kebutuhan in Paruh Awal", () => {
       const challenge = getHalfDialChallenge("meja-1");
       expect(challenge.screenNumber).toBe(2);
@@ -189,11 +197,13 @@ describe("Kelas 0 Langkah 6 domain model", () => {
     });
   });
 
-  describe("Screen 5b: personal OPD routine self-mapping", () => {
-    it("maps selected everyday OPD tasks onto their distinct GSBPM phases", () => {
-      expect(OPD_ROUTINE_OPTIONS).toHaveLength(4);
-      expect(getMappedPhasesForRoutines(["rekap-bulanan", "cek-excel"])).toEqual([4, 5]);
-      expect(getMappedPhasesForRoutines(["kirim-walidata", "catatan-tahunan"])).toEqual([7, 8]);
+  describe("Screen 6: personal OPD routine self-mapping (upstream & downstream)", () => {
+    it("maps 6 everyday OPD tasks spanning upstream and downstream GSBPM phases", () => {
+      expect(OPD_ROUTINE_OPTIONS).toHaveLength(6);
+      expect(getMappedPhasesForRoutines(["cek-tersedia", "sepakati-definisi"])).toEqual([1, 2]);
+      expect(getMappedPhasesForRoutines(["rekap-bulanan", "cek-excel", "cek-privasi", "kirim-walidata"])).toEqual([
+        4, 5, 6, 7,
+      ]);
     });
   });
 

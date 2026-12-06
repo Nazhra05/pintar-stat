@@ -163,7 +163,7 @@ export const ACTOR_DUTIES: readonly ActorDuty[] = [
   {
     id: "bina-rekomendasi",
     label: "Telaah Rancangan & Beri Rekomendasi",
-    detail: "Berikan persetujuan teknis kegiatan statistik serta pendampingan standar",
+    detail: "Berikan rekomendasi kelayakan metodologi kegiatan statistik serta pendampingan standar",
     expectedActor: "pembina",
   },
 ] as const;
@@ -198,7 +198,7 @@ export function simulateActorRoles(assignments: ActorRoleAssignments): ActorRole
     return {
       passed: true,
       wrongActors: [],
-      bottleneckNote: "Produsen Data -> Walidata -> Portal SDI, dibina oleh Pembina Data",
+      bottleneckNote: "Produsen Data → Walidata → Portal SDI, dibina oleh Pembina Data",
       feedback:
         "Tepat. OPD sebagai Produsen Data menghasilkan data dan metadata, Diskominfo sebagai Walidata memeriksa dan merilis ke Portal SDI, dan BPS sebagai Pembina Data menjaga standar serta rekomendasi.",
     };
@@ -270,7 +270,7 @@ export const OFFICE_CASES: readonly OfficeCase[] = [
     department: "Dinas PUPR",
     situation:
       "Tabel kondisi jalan kabupaten beserta catatan definisinya sudah rampung di dinas. Siapa yang memeriksa kelayakannya sebelum resmi tayang ke publik?",
-    pendingTag: "Siap verifikasi portal",
+    pendingTag: "Menunggu rujukan",
     resolvedTag: "Ditangani Walidata (Diskominfo)",
     expectedActor: "walidata",
     correctFeedback:
@@ -288,7 +288,7 @@ export const OFFICE_CASES: readonly OfficeCase[] = [
     department: "Dinas Kesehatan",
     situation:
       "Laporan bulanan kunjungan ibu hamil dari seluruh puskesmas masuk setiap tanggal 5 dan perlu direkap serta didokumentasikan definisinya.",
-    pendingTag: "Perlu pengolahan OPD",
+    pendingTag: "Menunggu rujukan",
     resolvedTag: "Ditangani Produsen Data (OPD)",
     expectedActor: "produsen",
     correctFeedback:
@@ -471,7 +471,7 @@ export const ECOSYSTEM_ACTOR_CARDS: readonly EcosystemActorCard[] = [
     institution: "BPS",
     scopeBadge: "Statistik Dasar & Pembinaan",
     summary:
-      "Menyelenggarakan Statistik Dasar, memberikan rekomendasi kegiatan statistik (ROMANTIK), dan membina penerapan standar serta metadata.",
+      "Menyelenggarakan Statistik Dasar, memberikan rekomendasi kelayakan metodologi kegiatan statistik (ROMANTIK), dan membina penerapan standar serta metadata.",
     forumTouchpoint: "Menjadi rujukan teknis metodologi dan standar data di Forum SDI.",
   },
 ] as const;
@@ -481,6 +481,30 @@ export const SDI_FOUR_PRINCIPLES = [
   "Metadata",
   "Interoperabilitas",
   "Kode Referensi",
+] as const;
+
+export type SdiPrincipleDetail = {
+  name: (typeof SDI_FOUR_PRINCIPLES)[number];
+  gloss: string;
+};
+
+export const SDI_PRINCIPLE_DETAILS: readonly SdiPrincipleDetail[] = [
+  {
+    name: "Standar Data",
+    gloss: "Kesepakatan konsep, definisi, klasifikasi, dan satuan agar angka seragam.",
+  },
+  {
+    name: "Metadata",
+    gloss: "Catatan sumber, cara hitung, dan periode agar data mudah dipahami pengguna.",
+  },
+  {
+    name: "Interoperabilitas",
+    gloss: "Format terbuka siap olah mesin (misalnya CSV) agar mudah dipakai lintas sistem.",
+  },
+  {
+    name: "Kode Referensi",
+    gloss: "Kode baku wilayah atau kategori (misalnya kode kecamatan/nagari) agar mudah digabung.",
+  },
 ] as const;
 
 export const FORUM_SDI_NOTE =

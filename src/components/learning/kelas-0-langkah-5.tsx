@@ -44,6 +44,18 @@ import "./langkah-5.css";
 
 const TOTAL_SCREENS = 6;
 
+function Step5ContextStrip({ text }: { text: string }) {
+  const match = text.match(/^([^:]+):\s*(.+)$/);
+  const badge = match ? match[1] : "Tugas OPD";
+  const body = match ? match[2] : text;
+  return (
+    <div className="l5-context-strip">
+      <span className="task-context-badge">{badge}</span>
+      <span className="l5-context-text">{body}</span>
+    </div>
+  );
+}
+
 export function Kelas0Langkah5() {
   const router = useRouter();
   const [screen, setScreen] = useState(1);
@@ -222,9 +234,7 @@ export function Kelas0Langkah5() {
                   </p>
 
                   <div className="lesson-canvas">
-                    <div className="l5-context-strip">
-                      <span className="l5-context-text">{SCREEN_1_CONTEXT}</span>
-                    </div>
+                    <Step5ContextStrip text={SCREEN_1_CONTEXT} />
 
                     <TableChartCleanerLab
                       fixedDefectIds={s1FixedIds}
@@ -272,9 +282,7 @@ export function Kelas0Langkah5() {
                   </p>
 
                   <div className="lesson-canvas">
-                    <div className="l5-context-strip">
-                      <span className="l5-context-text">{SCREEN_2_CONTEXT}</span>
-                    </div>
+                    <Step5ContextStrip text={SCREEN_2_CONTEXT} />
 
                     <PrivacyDisclosureLab
                       result={s2Result}
@@ -328,9 +336,7 @@ export function Kelas0Langkah5() {
                   </p>
 
                   <div className="lesson-canvas">
-                    <div className="l5-context-strip">
-                      <span className="l5-context-text">{SCREEN_3_CONTEXT}</span>
-                    </div>
+                    <Step5ContextStrip text={SCREEN_3_CONTEXT} />
 
                     <ReleaseTesterLab
                       completedTests={s3Tests}
@@ -374,9 +380,7 @@ export function Kelas0Langkah5() {
                   </p>
 
                   <div className="lesson-canvas">
-                    <div className="l5-context-strip">
-                      <span className="l5-context-text">{SCREEN_4_CONTEXT}</span>
-                    </div>
+                    <Step5ContextStrip text={SCREEN_4_CONTEXT} />
 
                     <CycleEngineLab
                       selectedDecision={s4Decision}

@@ -32,6 +32,26 @@ function CheckIcon() {
   );
 }
 
+function PlayIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+      <path d="M3 2.2L11.5 7L3 11.8V2.2Z" />
+    </svg>
+  );
+}
+
+function ContextStrip({ text }: { text: string }) {
+  const match = text.match(/^([^:]+):\s*(.+)$/);
+  const badge = match ? match[1] : "Tugas OPD";
+  const body = match ? match[2] : text;
+  return (
+    <div className="l4-context-strip">
+      <span className="task-context-badge">{badge}</span>
+      <span className="l4-context-text">{body}</span>
+    </div>
+  );
+}
+
 /* ---------- Shared 4-Node Horizontal Domino Rail ---------- */
 
 const NODE_X = [100, 300, 500, 700] as const;
@@ -171,13 +191,11 @@ export function IncomingPreviewMonitor({
 }: IncomingPreviewMonitorProps) {
   return (
     <div className={`l4-preview-panel${repaired ? " is-repaired" : ""}`}>
-      <div className="l4-context-strip">
-        <span className="l4-context-text">{context}</span>
-      </div>
+      <ContextStrip text={context} />
 
       <div className="l4-preview-head">
         <span className="l4-preview-title">Pratinjau Isian Masuk</span>
-        <span className={`l4-status-pill${repaired ? " is-ok" : ""}`}>
+        <span className={`l4-status-pill${repaired ? " is-ok" : " is-warn"}`}>
           {repaired ? "Format Terstandar" : "Format Beragam"}
         </span>
       </div>
@@ -243,9 +261,7 @@ export function ProposalAuditCard({
 }: ProposalAuditCardProps) {
   return (
     <div className="l4-proposal-wrap">
-      <div className="l4-context-strip">
-        <span className="l4-context-text">{context}</span>
-      </div>
+      <ContextStrip text={context} />
 
       <div className={`l4-proposal-card${solved ? " is-solved" : ""}`}>
         <div className="l4-proposal-head">
@@ -331,9 +347,7 @@ export function DesignDeskSimulator({
 
   return (
     <div className="l4-desk-wrap">
-      <div className="l4-context-strip">
-        <span className="l4-context-text">{context}</span>
-      </div>
+      <ContextStrip text={context} />
 
       <div className="l4-desk-board">
         <div className="l4-switches-col" role="group" aria-label="Pengaturan meja rancangan">
@@ -349,7 +363,9 @@ export function DesignDeskSimulator({
             <span className="l4-switch-meta">
               <span className="l4-switch-title">Definisi Variabel</span>
               <span className="l4-switch-state">
-                {state.definisiVariabel ? "Ditetapkan baku" : "Belum baku"}
+                {state.definisiVariabel
+                  ? "Tetapkan definisi & satuan baku"
+                  : "Ikuti kebiasaan tiap kecamatan"}
               </span>
             </span>
             <span className="l4-toggle-track" aria-hidden="true">
@@ -367,10 +383,12 @@ export function DesignDeskSimulator({
             <span className="l4-switch-meta">
               <span className="l4-switch-title">Rekomendasi BPS (ROMANTIK)</span>
               <span className="l4-switch-sub">
-                Rekomendasi Kegiatan Statistik sebelum pengumpulan
+                Rekomendasi Kegiatan Statistik untuk kegiatan baru
               </span>
               <span className="l4-switch-state">
-                {state.rekomendasiBps ? "Ajukan" : "Lewati"}
+                {state.rekomendasiBps
+                  ? "Ajukan sebelum pengumpulan"
+                  : "Minta catatan BPS setelah data masuk"}
               </span>
             </span>
             <span className="l4-toggle-track" aria-hidden="true">
@@ -440,11 +458,14 @@ export function DesignDeskSimulator({
         </div>
       </div>
 
-      <div className="l4-desk-actions">
-        <button type="button" className="run-btn" onClick={onRunSimulation}>
-          Jalankan Simulasi
-        </button>
-      </div>
+      {!result?.passed ? (
+        <div className="pl-run-bar">
+          <button type="button" className="run-btn" onClick={onRunSimulation}>
+            <PlayIcon />
+            <span>Jalankan Simulasi</span>
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -475,9 +496,7 @@ export function MiniSpreadsheetLab({
 
   return (
     <div className="l4-sheet-wrap">
-      <div className="l4-context-strip">
-        <span className="l4-context-text">{context}</span>
-      </div>
+      <ContextStrip text={context} />
 
       <div className={`l4-sheet-frame${allFixed ? " is-ready" : ""}`}>
         <div className="l4-sheet-toolbar">
@@ -492,7 +511,7 @@ export function MiniSpreadsheetLab({
                 Fase 3: Pembangunan
               </motion.span>
             ) : null}
-            <span className={`l4-status-pill${allFixed ? " is-ok" : ""}`}>
+            <span className={`l4-status-pill${allFixed ? " is-ok" : " is-warn"}`}>
               {sheetStatusLabel}
             </span>
           </div>
@@ -625,7 +644,7 @@ export function MiniSpreadsheetLab({
 
 type CollectorBriefingLabProps = {
   context: string;
-  briefed: boolean;
+  briefed: boolean | null;
   rows: readonly BriefingRow[];
   result: BriefingResult | null;
   onToggleBriefing: (next: boolean) => void;
@@ -642,14 +661,12 @@ export function CollectorBriefingLab({
 }: CollectorBriefingLabProps) {
   return (
     <div className="l4-briefing-wrap">
-      <div className="l4-context-strip">
-        <span className="l4-context-text">{context}</span>
-      </div>
+      <ContextStrip text={context} />
 
       <div className="l4-briefing-card">
         <div className="l4-preview-head">
           <span className="l4-preview-title">Catatan Petugas Lapangan (Fase 4)</span>
-          <span className={`l4-status-pill${result?.passed ? " is-ok" : ""}`}>
+          <span className={`l4-status-pill${result?.passed ? " is-ok" : " is-warn"}`}>
             {result ? result.statusLabel : "Belum diuji"}
           </span>
         </div>
@@ -670,25 +687,41 @@ export function CollectorBriefingLab({
           <div className="l4-briefing-toggle" role="group" aria-label="Pilih langkah pembekalan petugas">
             <button
               type="button"
-              className={`l4-brief-opt${!briefed ? " is-selected" : ""}`}
-              aria-pressed={!briefed}
+              className={`l4-brief-opt${briefed === false ? " is-selected" : ""}${
+                result && !result.passed && briefed === false ? " is-wrong" : ""
+              }`}
+              aria-pressed={briefed === false}
+              disabled={Boolean(result?.passed)}
               onClick={() => onToggleBriefing(false)}
             >
-              Langsung kumpulkan tanpa pembekalan
+              Kirim surat edaran &amp; formulir ke grup WA kecamatan
             </button>
             <button
               type="button"
-              className={`l4-brief-opt${briefed ? " is-selected is-lime" : ""}`}
-              aria-pressed={briefed}
+              className={`l4-brief-opt${briefed === true ? " is-selected" : ""}${
+                result?.passed && briefed === true ? " is-lime" : ""
+              }`}
+              aria-pressed={briefed === true}
+              disabled={Boolean(result?.passed)}
               onClick={() => onToggleBriefing(true)}
             >
-              Samakan persepsi petugas dulu (Pelatihan)
+              Adakan briefing contoh kasus rusak berat (Pelatihan)
             </button>
           </div>
 
-          <button type="button" className="run-btn" onClick={onRun}>
-            Uji Pengumpulan
-          </button>
+          {!result?.passed ? (
+            <div className="pl-run-bar">
+              <button
+                type="button"
+                className="run-btn"
+                disabled={briefed === null}
+                onClick={onRun}
+              >
+                <PlayIcon />
+                <span>Uji Pengumpulan</span>
+              </button>
+            </div>
+          ) : null}
         </div>
       </div>
     </div>
@@ -707,7 +740,7 @@ export function RootCauseCaseCard({ item, solved }: RootCauseCaseCardProps) {
     <div className={`l4-case-card${solved ? " is-solved" : ""}`}>
       <div className="l4-case-head">
         <span className="l4-case-kicker">{item.kicker}</span>
-        <span className={`l4-status-pill${solved ? " is-ok" : ""}`}>
+        <span className={`l4-status-pill${solved ? " is-ok" : " is-warn"}`}>
           {solved ? "Akar Masalah Ditemukan" : "Perlu Diagnosis"}
         </span>
       </div>

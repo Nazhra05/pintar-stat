@@ -17,7 +17,7 @@ export const UPSTREAM_PHASES: readonly UpstreamPhase[] = [
     name: "Identifikasi Kebutuhan",
     railLabel: "Identifikasi Kebutuhan",
     shortCue: "Cek kebutuhan & data ada",
-    deliverableChip: "KAK dan Cek Data Tersedia",
+    deliverableChip: "Kerangka Acuan (KAK) & Cek Data",
     deliverableDetail:
       "Pastikan kebutuhan data benar-benar ada dan cek ketersediaan data di sistem yang sudah berjalan sebelum memulai kegiatan baru.",
   },
@@ -26,10 +26,10 @@ export const UPSTREAM_PHASES: readonly UpstreamPhase[] = [
     number: 2,
     name: "Perancangan",
     railLabel: "Perancangan",
-    shortCue: "Definisi & ROMANTIK",
-    deliverableChip: "Definisi Variabel dan ROMANTIK",
+    shortCue: "Definisi & rekomendasi BPS",
+    deliverableChip: "Definisi Variabel & ROMANTIK",
     deliverableDetail:
-      "Tetapkan konsep, definisi, satuan, serta standar data, lalu ajukan Rekomendasi Kegiatan Statistik ke BPS melalui ROMANTIK.",
+      "Tetapkan konsep, definisi, satuan, dan metadata; ajukan Rekomendasi Kegiatan Statistik (ROMANTIK) ke BPS sebelum survei atau kegiatan statistik baru.",
   },
   {
     id: "fase-3",
@@ -157,7 +157,7 @@ export const SCREEN_2_PROPOSAL_SECTIONS: readonly ProposalSection[] = [
   {
     id: "cek-data",
     label: "Cek Data Tersedia",
-    initialValue: "Belum diperiksa",
+    initialValue: "Belum dikonfirmasi",
     revealedValue: "Ditemukan di Dapodik dan BPS",
     revealedNote: "Hindari survei ganda",
   },
@@ -235,7 +235,7 @@ export function evaluateDesignDesk(state: DesignDeskState): DesignDeskResult {
       gateLabel: "Lolos Gerbang Walidata dan BPS",
       namedPhaseId: "fase-2",
       feedback:
-        "Tepat! Di Fase 2 (Perancangan), definisi variabel baku dan ROMANTIK (Rekomendasi Kegiatan Statistik BPS) membuka jalan ke pembangunan instrumen.",
+        "Tepat! Di Fase 2 (Perancangan), definisi variabel baku dan pengajuan ROMANTIK (Rekomendasi Kegiatan Statistik BPS) sebelum pengumpulan membuka jalan ke pembangunan instrumen.",
     };
   }
 
@@ -246,7 +246,7 @@ export function evaluateDesignDesk(state: DesignDeskState): DesignDeskResult {
       gateLabel: "Tertahan di Gerbang BPS",
       namedPhaseId: null,
       feedback:
-        "Definisi variabel sudah baku, tetapi melewatkan ROMANTIK (Rekomendasi Kegiatan Statistik BPS) membuat kegiatan berisiko duplikasi dan tidak terstandar.",
+        "Definisi variabel sudah baku, tetapi meminta catatan BPS setelah data masuk sudah terlambat. Ajukan ROMANTIK (Rekomendasi Kegiatan Statistik BPS) sebelum pengumpulan dimulai.",
     };
   }
 
@@ -257,7 +257,7 @@ export function evaluateDesignDesk(state: DesignDeskState): DesignDeskResult {
       gateLabel: "Tertahan di Gerbang Walidata",
       namedPhaseId: null,
       feedback:
-        "Rekomendasi BPS sudah diajukan, tetapi definisi variabel yang belum baku akan memicu perbedaan tafsir antar kecamatan.",
+        "Rekomendasi BPS sudah diajukan sebelum pengumpulan, tetapi membiarkan definisi ikut kebiasaan kecamatan akan memicu perbedaan tafsir.",
     };
   }
 
@@ -267,7 +267,7 @@ export function evaluateDesignDesk(state: DesignDeskState): DesignDeskResult {
     gateLabel: "Ditolak Walidata dan BPS",
     namedPhaseId: null,
     feedback:
-      "Kedua keputusan masih mati sehingga variabel rawan multitafsir dan kegiatan belum mendapat ROMANTIK (Rekomendasi Kegiatan Statistik BPS).",
+      "Rancangan masih berisiko: definisi mengikuti kebiasaan lokal dan pengajuan ROMANTIK (Rekomendasi Kegiatan Statistik BPS) baru direncanakan setelah data masuk.",
   };
 }
 
@@ -445,7 +445,7 @@ export function evaluateBriefingChoice(briefed: boolean): BriefingResult {
     rows: SCREEN_5_UNBRIEFED_ROWS,
     namedPhaseId: null,
     feedback:
-      "Tanpa pembekalan di awal pengumpulan, petugas menafsirkan kriteria rusak berat secara berbeda meski formulirnya sudah rapi.",
+      "Hanya mengirim surat edaran lewat grup WA tanpa briefing tetap membuat petugas menafsirkan kriteria rusak berat secara berbeda meski formulirnya sudah rapi.",
   };
 }
 
@@ -465,7 +465,7 @@ export const SCREEN_5_CASES: readonly RootCauseCase[] = [
     id: "kasus-1",
     kicker: "Kasus 1 dari 2",
     symptom:
-      "Petugas lapangan berbeda cara menafsirkan pertanyaan saat pengumpulan berjalan.",
+      "Kuesioner dan pedoman sudah baku, tetapi petugas langsung turun tanpa briefing sehingga berbeda cara menafsirkan pertanyaan saat pengumpulan berjalan.",
     correctPhaseId: "fase-4",
     correctFeedback:
       "Tepat! Pelatihan untuk menyamakan persepsi petugas merupakan bagian dari Fase 4 (Pengumpulan).",

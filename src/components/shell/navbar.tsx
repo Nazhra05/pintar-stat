@@ -120,15 +120,28 @@ export function Navbar({
               onClick={() => setInfoOpen((prev) => !prev)}
             >
               <svg width={20} height={20} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M12 4.2a5.2 5.2 0 0 0-5.2 5.2v3.2l-1.5 2.4c-.3.5 0 1.2.7 1.2h12c.7 0 1-.7.7-1.2l-1.5-2.4V9.4A5.2 5.2 0 0 0 12 4.2Z"
-                  fill="currentColor"
+                <rect
+                  x="3.5"
+                  y="5"
+                  width="17"
+                  height="15.5"
+                  rx="3"
+                  stroke="currentColor"
+                  strokeWidth={1.9}
                 />
                 <path
-                  d="M10.1 18.4a2 2 0 0 0 3.8 0"
+                  d="M8 3.2v3.2M16 3.2v3.2M3.5 9.8h17"
                   stroke="currentColor"
                   strokeWidth={1.9}
                   strokeLinecap="round"
+                />
+                <circle cx="15.5" cy="15.2" r="3.2" fill="var(--bg-card)" stroke="currentColor" strokeWidth={1.7} />
+                <path
+                  d="M15.5 13.8v1.5l1 .7"
+                  stroke="currentColor"
+                  strokeWidth={1.6}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
               </svg>
             </button>

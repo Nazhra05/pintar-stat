@@ -41,7 +41,14 @@ function PlaySvg() {
   );
 }
 
-function PacketShapeGlyph({ shape }: { shape: PacketShape }) {
+function PacketShapeGlyph({ shape, hasBug = false }: { shape: PacketShape; hasBug?: boolean }) {
+  if (hasBug) {
+    return (
+      <span className="pkt-glyph-warn" aria-hidden="true">
+        !
+      </span>
+    );
+  }
   if (shape === "circle") {
     return (
       <svg className="pkt-glyph is-circle" viewBox="0 0 18 18" aria-hidden="true">
@@ -197,6 +204,7 @@ type ToolboxItem = {
   label: string;
   hint?: string;
   selected?: boolean;
+  error?: boolean;
 };
 
 type ToolboxProps = {
@@ -217,7 +225,7 @@ export function PipelineToolbox({ items, disabled = false, onPick }: ToolboxProp
         <button
           key={item.id}
           type="button"
-          className={`pl-token${item.selected ? " is-selected" : ""}`}
+          className={`pl-token${item.selected ? " is-selected" : ""}${item.error ? " is-error" : ""}`}
           disabled={disabled}
           draggable={!disabled}
           onDragStart={(e) => handleDragStart(e, item.id)}
@@ -332,7 +340,7 @@ export function DataPacketTray({
             >
               <div className="pkt-top">
                 <span className="pkt-area">{pkt.area}</span>
-                <PacketShapeGlyph shape={pkt.shape} />
+                <PacketShapeGlyph shape={pkt.shape} hasBug={Boolean(pkt.bug)} />
               </div>
               <div className="pkt-val">{pkt.value}</div>
               <div className="pkt-tag-row">
@@ -369,6 +377,7 @@ type TargetTrackProps = {
   wrongId: PipelineStageId | null;
   wrongNonce: number;
   disabled: boolean;
+  showHints?: boolean;
   onSelect: (stageId: PipelineStageId) => void;
 };
 
@@ -381,6 +390,7 @@ export function PipelineTargetTrack({
   wrongId,
   wrongNonce,
   disabled,
+  showHints = false,
   onSelect,
 }: TargetTrackProps) {
   return (
@@ -410,7 +420,7 @@ export function PipelineTargetTrack({
             </span>
             <span className="pl-target-copy">
               <span className="pl-target-label">{stage.label}</span>
-              <span className="pl-target-hint">{stage.actionHint}</span>
+              {showHints ? <span className="pl-target-hint">{stage.actionHint}</span> : null}
             </span>
           </motion.button>
         );

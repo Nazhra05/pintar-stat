@@ -4,7 +4,7 @@ const ORDERED_TITLES = [
     title: "Melek Data",
     file: "title-0-melek-data",
     description:
-      "Kenali 8 tahap kerja data (GSBPM), peran OPD bersama Diskominfo dan BPS, serta cara mengelola data rutin tanpa kerja ganda.",
+      "Kenali 8 tahap kerja statistik sektoral (GSBPM), peran OPD bersama Diskominfo dan BPS dalam Satu Data Indonesia (SDI), serta cara mengelola data rutin tanpa kerja ganda.",
   },
   {
     title: "Penerjemah Kebutuhan",

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 
 function BackArrowIcon() {
   return (
@@ -35,6 +36,10 @@ export function LessonTopbar({
   furthestScreen,
   onGoToScreen,
 }: LessonTopbarProps) {
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [screen]);
+
   return (
     <header className="lesson-topbar">
       <div className="lesson-topbar-inner">
@@ -43,7 +48,12 @@ export function LessonTopbar({
             <BackArrowIcon />
             <span>Beranda</span>
           </Link>
-          <span className="lesson-step-tag">Langkah {stepNumber}</span>
+          <span className="lesson-step-tag" aria-label={`Langkah ${stepNumber}`}>
+            <span className="lesson-step-full">Langkah {stepNumber}</span>
+            <span className="lesson-step-short" aria-hidden="true">
+              L{stepNumber}
+            </span>
+          </span>
         </div>
 
         <nav

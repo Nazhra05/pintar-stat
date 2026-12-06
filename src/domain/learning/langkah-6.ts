@@ -27,10 +27,11 @@ export type SdiPustakaGroup = {
   stageId: SdiStageId;
   stageOrder: 1 | 2 | 3 | 4;
   stageLabel: string;
+  bridgeNote?: string;
   phases: readonly GsbpmPhaseInfo[];
 };
 
-export const TOTAL_SCREENS = 6 as const;
+export const TOTAL_SCREENS = 7 as const;
 
 export const GSBPM_PHASES: readonly GsbpmPhaseInfo[] = [
   {
@@ -312,6 +313,34 @@ export function getHalfDialChallenge(id: HalfDialChallengeId): HalfDialChallenge
   return challenge;
 }
 
+export function evaluateHalfDialHalf(
+  challengeId: HalfDialChallengeId,
+  selectedHalf: GsbpmHalfId,
+): HalfEvaluation {
+  const challenge = getHalfDialChallenge(challengeId);
+  if (selectedHalf === challenge.half) {
+    return {
+      correct: true,
+      selectedHalf,
+      expectedHalf: challenge.half,
+      feedback:
+        challenge.half === "awal"
+          ? "Tepat! Kegiatan persiapan sebelum angka mentah diolah berada di Paruh Awal (Fase 1-4)."
+          : "Tepat! Kegiatan pada tabel hasil atau setelah pengumpulan berada di Paruh Akhir (Fase 5-8).",
+    };
+  }
+
+  return {
+    correct: false,
+    selectedHalf,
+    expectedHalf: challenge.half,
+    feedback:
+      challenge.half === "awal"
+        ? "Kegiatan ini dilakukan sebelum data diolah, jadi posisinya masih di Paruh Awal (Fase 1-4)."
+        : "Data sudah terkumpul dan berwujud tabel hasil, jadi posisinya berada di Paruh Akhir (Fase 5-8).",
+  };
+}
+
 export function evaluateHalfDialChallenge(
   challengeId: HalfDialChallengeId,
   selectedPhase: GsbpmPhaseNumber,
@@ -420,13 +449,15 @@ export function evaluateFullCompassCase(
   };
 }
 
-// ---------- Screen 5b: Personal OPD Routine Self-Mapping ----------
+// ---------- Screen 6: Personal OPD Routine Self-Mapping ----------
 
 export type OpdRoutineId =
+  | "cek-tersedia"
+  | "sepakati-definisi"
   | "rekap-bulanan"
   | "cek-excel"
-  | "kirim-walidata"
-  | "catatan-tahunan";
+  | "cek-privasi"
+  | "kirim-walidata";
 
 export type OpdRoutineOption = {
   id: OpdRoutineId;
@@ -436,8 +467,18 @@ export type OpdRoutineOption = {
 
 export const OPD_ROUTINE_OPTIONS: readonly OpdRoutineOption[] = [
   {
+    id: "cek-tersedia",
+    label: "Cek data yang sudah tersedia di BPS atau dinas lain",
+    phaseNumber: 1,
+  },
+  {
+    id: "sepakati-definisi",
+    label: "Susun definisi variabel & format tabel bersama bidang",
+    phaseNumber: 2,
+  },
+  {
     id: "rekap-bulanan",
-    label: "Himpun laporan rutin dari puskesmas atau nagari",
+    label: "Himpun laporan rutin dari puskesmas, sekolah, atau nagari",
     phaseNumber: 4,
   },
   {
@@ -446,14 +487,14 @@ export const OPD_ROUTINE_OPTIONS: readonly OpdRoutineOption[] = [
     phaseNumber: 5,
   },
   {
-    id: "kirim-walidata",
-    label: "Serahkan tabel akhir & metadata ke Diskominfo",
-    phaseNumber: 7,
+    id: "cek-privasi",
+    label: "Periksa kewajaran tabel & samarkan sel kecil",
+    phaseNumber: 6,
   },
   {
-    id: "catatan-tahunan",
-    label: "Catat kendala rilis untuk perbaikan tahun depan",
-    phaseNumber: 8,
+    id: "kirim-walidata",
+    label: "Serahkan tabel akhir & kartu metadata ke Diskominfo",
+    phaseNumber: 7,
   },
 ] as const;
 
@@ -489,6 +530,7 @@ export const PUSTAKA_SDI_GROUPS: readonly SdiPustakaGroup[] = [
     stageId: "pemeriksaan",
     stageOrder: 3,
     stageLabel: "Olah OPD & Pemeriksaan",
+    bridgeNote: "OPD olah & validasi (Fase 5-6), lalu Walidata periksa prinsip SDI.",
     phases: GSBPM_PHASES.filter((p) => p.sdiStageId === "pemeriksaan"),
   },
   {
@@ -517,10 +559,12 @@ export const TAKEAWAY_CARD = {
 export const SCREEN_PROMPTS = {
   screen1Half: "Tentukan dulu paruh fase yang tepat untuk tugas meja kerja ini.",
   screen1Phase: "Sekarang pilih fase GSBPM yang tepat di Paruh Akhir.",
+  screen2Half: "Tentukan paruh fase dulu untuk tugas meja kerja ini.",
   screen2: "Pilih fase GSBPM di Paruh Awal untuk tugas meja kerja ini.",
   screen3: "Pilih fase GSBPM di Paruh Awal untuk tugas meja kerja ini.",
+  screen4Half: "Tentukan paruh fase dulu untuk tugas meja kerja ini.",
   screen4: "Pilih fase GSBPM di Paruh Akhir untuk tugas meja kerja ini.",
   screen5: "Gunakan Kompas 8 Fase untuk menempatkan setiap tugas meja kerja ini.",
-  screen5Self: "Ketuk minimal 2 pekerjaan rutin di mejamu untuk melihat posisinya di Kompas GSBPM.",
-  screen6: "Ketuk tiap fase pada Kompas Pustaka untuk melihat contoh kerja harian OPD.",
+  screen6Self: "Ketuk minimal 2 pekerjaan rutin di mejamu untuk menyalakan Kompas GSBPM.",
+  screen7: "Ketuk tiap fase pada Kompas Pustaka untuk melihat contoh kerja harian OPD.",
 } as const;

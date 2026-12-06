@@ -274,7 +274,6 @@ export function evaluateKomprominCircuit(state: CircuitState): CircuitEvaluation
   }
 
   const labelMap = new Map(CIRCUIT_ACTIVITIES.map((a) => [a.id, a.label]));
-  const extraLabels = extraSurveyIds.map((id) => labelMap.get(id) ?? id);
   const missingLabels = missingCoreIds.map((id) => labelMap.get(id) ?? id);
   const misconfiguredIds = [...extraSurveyIds, ...missingCoreIds];
 
@@ -301,7 +300,7 @@ export function evaluateKomprominCircuit(state: CircuitState): CircuitEvaluation
       misconfiguredIds,
       mood: "stop",
       tone: "alert",
-      feedback: `${formatIndonesianList(missingLabels)} tetap wajib aktif untuk Kompromin, sedangkan ${formatIndonesianList(extraLabels)} perlu dimatikan.`,
+      feedback: `${formatIndonesianList(missingLabels)} tetap wajib aktif untuk Kompromin agar mutu rekap terjaga. Karena Kompromin merekap catatan yang sudah ada, matikan ${extraSurveyIds.length} aktivitas yang hanya dipakai untuk menarik sampel.`,
     };
   }
 
@@ -326,7 +325,7 @@ export function evaluateKomprominCircuit(state: CircuitState): CircuitEvaluation
     misconfiguredIds,
     mood: "thinking",
     tone: "alert",
-    feedback: `Kompromin tidak menarik sampel, sehingga ${formatIndonesianList(extraLabels)} masih menimbulkan pekerjaan berlebih.`,
+    feedback: `Kompromin merekap catatan yang sudah tersedia tanpa menarik sampel, sehingga masih ada ${extraSurveyIds.length} aktivitas sampling yang perlu dimatikan.`,
   };
 }
 
@@ -513,6 +512,10 @@ export const TRACK_COMPARISONS: Record<TrackId, TrackComparison> = {
         aspect: "Tahap Sampel & Penimbang",
         value: "Tidak digunakan karena merekap catatan yang tersedia",
       },
+      {
+        aspect: "Standar & Rekomendasi",
+        value: "Wajib lengkapi Standar Data & Metadata; koordinasikan dengan BPS/Walidata saat menyusun kegiatan baru",
+      },
     ],
   },
   survei: {
@@ -531,6 +534,10 @@ export const TRACK_COMPARISONS: Record<TrackId, TrackComparison> = {
       {
         aspect: "Tahap Sampel & Penimbang",
         value: "Digunakan pada survei sampel (kerangka sampel, pemilihan sampel, dan penimbang)",
+      },
+      {
+        aspect: "Standar & Rekomendasi",
+        value: "Wajib ajukan Rekomendasi Kegiatan Statistik (ROMANTIK) ke BPS sebelum pengumpulan, plus Standar Data & Metadata",
       },
     ],
   },

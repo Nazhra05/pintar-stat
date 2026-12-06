@@ -24,7 +24,7 @@ import {
   evaluateStatisticBuckets,
   FORUM_SDI_NOTE,
   OFFICE_CASES,
-  SDI_FOUR_PRINCIPLES,
+  SDI_PRINCIPLE_DETAILS,
   SHUFFLED_DUTY_IDS,
   simulateActorRoles,
   STATISTIC_BUCKETS,
@@ -115,6 +115,7 @@ export function Kelas0Langkah2() {
 
   // Screen 5: Interactive Ecosystem Map & Completion
   const [selectedActorId, setSelectedActorId] = useState<ActorId>("produsen");
+  const [selectedPrinciple, setSelectedPrinciple] = useState(SDI_PRINCIPLE_DETAILS[0]);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [isSaving, startSaving] = useTransition();
 
@@ -436,7 +437,7 @@ export function Kelas0Langkah2() {
                       <PanduFeedback
                         key={`s1-fb-${s1RunKey}`}
                         mood={s1Result.passed ? "pointing" : "thinking"}
-                        tone={s1Result.passed ? "success" : "insight"}
+                        tone={s1Result.passed ? "success" : "alert"}
                         message={s1Result.feedback}
                         actionLabel={s1Result.passed ? "Lanjut" : undefined}
                         onAction={s1Result.passed ? () => goToScreen(2) : undefined}
@@ -568,7 +569,7 @@ export function Kelas0Langkah2() {
                             Situasi {s3Index + 1} dari {OFFICE_CASES.length}
                           </span>
                         </div>
-                        <span className={`symptom-status${s3Solved ? " is-healed" : ""}`}>
+                        <span className={`symptom-status${s3Solved ? " is-healed" : " is-pending"}`}>
                           {s3Solved ? currentCase.resolvedTag : currentCase.pendingTag}
                         </span>
                       </div>
@@ -744,14 +745,26 @@ export function Kelas0Langkah2() {
                       <p className="eco-detail-forum">
                         <strong>Koordinasi:</strong> {activeActorCard.forumTouchpoint}
                       </p>
-                      <div className="eco-sdi-principles" aria-label="4 Prinsip Satu Data Indonesia">
-                        <span className="eco-sdi-label">4 Prinsip SDI:</span>
-                        {SDI_FOUR_PRINCIPLES.map((principle) => (
-                          <span key={principle} className="eco-principle-pill">
-                            {principle}
-                          </span>
-                        ))}
+                      <div className="eco-sdi-principles" role="group" aria-label="4 Prinsip Satu Data Indonesia">
+                        <span className="eco-sdi-label">4 Prinsip SDI (ketuk untuk arti singkat):</span>
+                        {SDI_PRINCIPLE_DETAILS.map((principle) => {
+                          const isActive = selectedPrinciple.name === principle.name;
+                          return (
+                            <button
+                              key={principle.name}
+                              type="button"
+                              className={`eco-principle-pill${isActive ? " is-active" : ""}`}
+                              aria-pressed={isActive}
+                              onClick={() => setSelectedPrinciple(principle)}
+                            >
+                              {principle.name}
+                            </button>
+                          );
+                        })}
                       </div>
+                      <p className="eco-principle-gloss" aria-live="polite">
+                        <strong>{selectedPrinciple.name}:</strong> {selectedPrinciple.gloss}
+                      </p>
                       <p className="eco-forum-note">{FORUM_SDI_NOTE}</p>
                     </div>
 

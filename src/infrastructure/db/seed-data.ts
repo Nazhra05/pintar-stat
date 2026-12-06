@@ -20,12 +20,12 @@ export const DEV_USER = {
 
 const COURSE_0 = {
   position: 0,
-  name: "Pengenalan GSBPM & Ekosistem",
+  name: "Alur Kerja Data OPD & Satu Data",
   title: "Melek Data",
   steps: [
     "Kenapa Data Tidak Bisa Langsung Jadi?",
     "Siapa Bermain di Panggung Data?",
-    "Dua Jalur Data: Rekap Rutin (Kompromin) vs Survei",
+    "Dua Jalur Data: Rekap Rutin vs Survei",
     "Paruh Awal Peta: Persiapan hingga Pengumpulan (Fase 1-4)",
     "Paruh Akhir Peta: Dari Angka Mentah ke Siklus Baru (Fase 5-8)",
     "Pekerjaan Saya Ada di Fase Mana?",
