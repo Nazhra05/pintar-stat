@@ -3,6 +3,7 @@
 Updated: 2026-12-06. Single requirement reference: `PRD.md` v5.2 (`D-21`, `D-22`, `D-31`).
 
 ## Current state (verified 2026-12-06)
+- **Autonomous Research & Learning Design Program completed (`research/`):** ran an independent, phase-gated 11-phase research agent (`PHASE_00` through `PHASE_10`, Gemini 4 Neon) with zero reliance on existing app specs (`72` files, `854 KB`, `79/79` verified sources, `38/38` EPSS indicators, `18` decisions `DEC-001`..`DEC-018`, `0` em dashes). Key outputs: traceable 5-module EPSS `KNOWLEDGE_BASE/` (`9` files, `18/18` retrieval checks), GSBPM v5.1/v5.2 *Kompromin*-vs-*Survei* mapping, unbiased pedagogical & ASN Corpu review (`33` sources), LNA & `15` misconceptions, standalone Bahasa Indonesia educational suite (`13` files, `255 KB`, `MOD-00`..`06`, `JA-01`..`08`, `6` OPD cases, `Tier 1-4` assessments), technology-agnostic digital translation specs (`IP-01`..`08`), and consolidated handoff in `research/FINAL_DELIVERABLES/README.md`.
 - **Rive cleanup & Beranda lock completed:** removed superseded Rive artifacts (`public/learning/`, `public/rive/`, `tools/rive/`) and unused `@rive-app/react-canvas` from `package.json`/`package-lock.json`, and re-locked `upcoming` Beranda cards (`<article>`, `cursor: default`, subtle `Terkunci` + padlock badge).
 - **Round 2 `first-time-user-review` executed and archived:** ran all 5 isolated black-box personas sequentially via Vercel `agent-browser` v0.43.0 + Microsoft Edge (`280` screenshots, gitignored via `reports/**/screenshots/`) with `KNOWN_WIP_CONSTRAINTS` and DB reset between personas. All 5 reports and `execution-summary.md` live in `reports/first-time-user-review/round-2/` (**0 Critical** across all 5 personas, down from 3 Critical in Round 1).
 - **Round 2 Major and related Minor findings remediated across Beranda & Kelas 0 (Langkah 1 to 6):**
@@ -18,8 +19,9 @@ Updated: 2026-12-06. Single requirement reference: `PRD.md` v5.2 (`D-21`, `D-22`
 - **Owner UI rules:** screen terms `Kelas` and `Langkah`; zero middots (`·`) in UI text; zero em dashes in docs; zero `"OPD-mu"`.
 
 ## Next step (start here)
-1. **Next feature track (`P-07`):** agree build order and implement `/pustaka` (saved Takeaway Cards from Kelas 0), `/belajar`, `/peringkat`, and `/saya` so global navigation and post-completion links are live.
-2. **Optional Round 3 / E2E restoration (`U-12`):** restore Playwright E2E suite for Beranda + Kelas 0 and clean up old worktree `_wt/preview-beranda-kertas` once no longer needed.
+1. **Align app learning UX with `research/` findings (discussion before code):** decide whether and how to adapt Beranda and lesson flows toward the research recommendations (`MOD-00` role/diagnostic triage, `4`-stage *Kompromin*-first spine, always-open offline `JA-01`..`08` Job Aids, splitting `PHASE_08` modules into `2-3` minute jargon-free novice steps with just-in-time definitions, and removing leaderboard/streak anti-patterns where applicable). See `research/FINAL_DELIVERABLES/02_APPLICATION_DEVELOPMENT_RECOMMENDATIONS.md`.
+2. **Next feature track (`P-07`):** agree build order and implement `/pustaka` (saved Takeaway Cards / Job Aids), `/belajar`, `/peringkat`, and `/saya` once alignment with `research/` is decided.
+3. **Optional Round 3 / E2E restoration (`U-12`):** restore Playwright E2E suite for Beranda + Kelas 0 and clean up old worktree `_wt/preview-beranda-kertas` once no longer needed.
 
 ## Browser verification status
 - Visually checked in Edge (`1440x900` & `390x844`) after Round 2 fixes: Beranda desktop, Langkah 1 S1 desktop (Pandu avatar), Langkah 2 S2 mobile (scroll reset + non-occluding banner), Langkah 4 S1 & S4 mobile (zero clipping), Langkah 5 S4 desktop (neutral idle diagram), Langkah 6 S5 desktop & mobile (zero mid-word wrap), Langkah 6 S6 desktop (`Meja Kerja Saya`), Langkah 6 S7 finale desktop (100% above fold) & mobile.
