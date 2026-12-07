@@ -54,7 +54,7 @@ export const MODULE_DISPLAY_MAP: Readonly<Record<ModuleId, ModuleDisplayCopy>> =
     shortTitle: "Perencanaan & Standar Data",
     pillLabel: "TAHAP 1",
     accent: "lime",
-    durationLabel: "20 menit",
+    durationLabel: "±12 menit",
     summary:
       "Menyusun daftar data, memeriksa rujukan INDAH, 5 komponen standar data, metadata awal, dan aturan ROMANTIK.",
   },
@@ -63,7 +63,7 @@ export const MODULE_DISPLAY_MAP: Readonly<Record<ModuleId, ModuleDisplayCopy>> =
     shortTitle: "Menyiapkan Tabel Rapi & Kelengkapan Data",
     pillLabel: "TAHAP 2",
     accent: "yellow",
-    durationLabel: "15 menit",
+    durationLabel: "±10 menit",
     summary:
       "Membakukan tabel siap olah tanpa gabungan sel serta memeriksa kelengkapan laporan dari setiap unit.",
   },
@@ -72,7 +72,7 @@ export const MODULE_DISPLAY_MAP: Readonly<Record<ModuleId, ModuleDisplayCopy>> =
     shortTitle: "Pemeriksaan Kewajaran & Privasi Data",
     pillLabel: "TAHAP 3",
     accent: "sky",
-    durationLabel: "25 menit",
+    durationLabel: "±10 menit",
     summary:
       "Menyeragamkan kode referensi, mengecek kewajaran angka, mencatat revisi, dan menjaga privasi data warga.",
   },

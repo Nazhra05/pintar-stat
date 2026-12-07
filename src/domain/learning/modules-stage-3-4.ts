@@ -18,7 +18,7 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
       unitId: "MOD-03-U1",
       unitNumber: 1,
       title: "Hapus Data Ganda & Seragamkan Kode Wilayah Antar-Bidang",
-      estMinutes: 10,
+      estMinutes: 2,
       sdiSubtask: "Pemeriksaan Data: Kunci Identitas Tunggal & Kode Referensi Baku",
       activeRail: "quality",
       epssCodes: ["1.4.1", "3.3.1"],
@@ -34,39 +34,29 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
         beforeItems: [
           {
             label: "Gabung Nama",
-            value: "'M. Yusuf' dan 'Muhamad Yusuf' dihitung sebagai dua penerima",
-            issueNote: "Menggabung memakai ejaan nama membuat warga yang sama terhitung ganda.",
+            value: "'M. Yusuf' dan 'Muhamad Yusuf' dihitung dua kali",
+            issueNote: "Mencocokkan ejaan nama membuat warga yang sama tercatat ganda.",
           },
           {
-            label: "Nama Kecamatan",
-            value: "Bidang A tulis 'Kec. Sungai Pagu', Bidang B tulis 'SPG'",
-            issueNote: "Singkatan buatan sendiri membuat data dua bidang gagal menyambung.",
-          },
-          {
-            label: "Kode Puskesmas",
-            value: "Pakai nomor urut lokal 'PKM-01' di luar daftar kesehatan resmi",
-            issueNote: "Tidak cocok saat digabungkan dengan laporan dinas kesehatan.",
+            label: "Kode Wilayah & PKM",
+            value: "Singkatan lokal 'SPG' dan 'PKM-01' di luar daftar resmi",
+            issueNote: "Gagal menyambung dengan laporan dinas dan peta kabupaten.",
           },
         ],
         afterItems: [
           {
             label: "Kunci Unik",
-            value: "Gabung pakai ID identitas resmi + periode lalu hapus duplikat",
+            value: "Gabung pakai ID resmi + periode lalu hapus duplikat",
             benefitNote: "Satu warga hanya terhitung satu kali per periode layanan.",
           },
           {
-            label: "Kode Wilayah",
-            value: "Gunakan kode Kemendagri-Wilkerstat resmi (misal 131102)",
-            benefitNote: "Semua bidang di satu dinas memakai kode kecamatan yang identik.",
-          },
-          {
-            label: "Kode Fasyankes",
-            value: "Rujuk kode fasilitas resmi Kementerian Kesehatan",
-            benefitNote: "Data puskesmas dan rumah sakit langsung nyambung lintas OPD.",
+            label: "Kode Resmi",
+            value: "Pakai kode Kemendagri-Wilkerstat dan Fasyankes Kemenkes",
+            benefitNote: "Seluruh bidang di dinas memakai kode yang persis sama.",
           },
         ],
         panduNote:
-          "Samakan kunci identitas dan kode wilayah antar-bidang dulu sebelum menjumlah angka.",
+          "Samakan kunci identitas dan kode referensi antar-bidang dulu sebelum menjumlah angka.",
       },
       coachReference: {
         epssIndicators: ["1.4.1", "3.3.1"],
@@ -76,7 +66,7 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
       masalahNyata: {
         headline: "Nama Warga Terhitung Ganda & Kode Kecamatan Beda Antar-Bidang",
         narrative:
-          "Saat dua bidang dalam satu dinas menggabungkan daftar penerima bantuan sosial dan layanan kesehatan, warga bernama 'M. Yusuf' dan 'Muhamad Yusuf' terhitung dua kali karena dicocokkan menurut ejaan nama. Di saat yang sama, satu bidang menulis 'Kec. Sungai Pagu' sementara bidang lain memakai singkatan buatan 'SPG', sehingga rekap lintas bidang gagal menyambung ke peta dan portal.",
+          "Saat menggabungkan daftar bansos Solok Selatan, nama 'M. Yusuf' dan 'Muhamad Yusuf' terhitung ganda, sementara singkatan 'SPG' gagal tersambung dengan 'Kec. Sungai Pagu'.",
       },
       contohTerpandu: {
         title: "Tiga Aturan Gabung Tabel & Penyeragaman Kode di Dinas",
@@ -87,9 +77,8 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
         stateCHint:
           "Verifikasi keseragaman kunci gabung plus periode serta kepatuhan kode wilayah nasional dan kode fasilitas kesehatan sebelum uji kewajaran.",
         keyPoints: [
-          "Hapus Duplikat dengan Kunci Unik + Periode: Gabungkan data lintas bidang memakai identitas tunggal resmi (di ruang pengolahan internal), NPSN sekolah, atau ID fasilitas kesehatan plus periode bulan atau tahun, lalu hapus baris ganda sebelum dijumlahkan.",
-          "Satu Kode Wilayah untuk Seluruh Bidang: Semua unit dalam satu dinas wajib memakai satu kode referensi yang seragam, yakni jembatan Kode Wilayah Kemendagri dan Wilkerstat BPS (sig.bps.go.id), bukan singkatan buatan tiap bidang.",
-          "Kode Resmi Fasilitas Kesehatan: Untuk puskesmas, klinik, dan rumah sakit, pakai standar kode Fasyankes sesuai Kepmenkes No. HK.01.07/MENKES/223/2022 agar laporan kesehatan selalu konsisten.",
+          "Gabungkan data lintas bidang memakai kunci identitas tunggal plus periode lalu hapus baris ganda.",
+          "Gunakan satu kode wilayah Kemendagri-Wilkerstat (sig.bps.go.id) dan kode Fasyankes Kepmenkes HK.01.07/MENKES/223/2022.",
         ],
       },
       terapanLab: {
@@ -126,25 +115,25 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
                 text: "'M. Yusuf' dan 'Muhamad Yusuf' muncul sebagai dua penerima pada bulan yang sama",
                 correctBucketId: "dedup-kunci",
                 wrongHint:
-                  "Dua ejaan nama untuk warga yang sama harus disatukan memakai kunci identitas resmi plus periode, bukan kode wilayah.",
+                  "Pikirkan akarnya: dua ejaan nama orang yang sama butuh penanda identitas tunggal dan waktu layanan.",
               },
               {
                 id: "item-2",
                 text: "Bidang A menulis 'Kec. Sungai Pagu', sedangkan Bidang B menulis singkatan 'SPG'",
                 correctBucketId: "kode-wilayah",
                 wrongHint:
-                  "Perbedaan ejaan dan singkatan kecamatan dibereskan dengan memetakan seluruh kolom ke Kode Wilayah Kemendagri-Wilkerstat.",
+                  "Lihat letak masalahnya: perbedaan nama dan singkatan kecamatan harus disamakan ke daftar resmi Kemendagri-Wilkerstat.",
               },
               {
                 id: "item-3",
                 text: "Puskesmas Muara Labuh diberi kode lokal 'PKM-01' yang berbeda dengan daftar Dinas Kesehatan",
                 correctBucketId: "kode-fasyankes",
                 wrongHint:
-                  "Kode lokal fasilitas kesehatan harus diganti ke kode Fasyankes resmi Kepmenkes agar selaras lintas dinas.",
+                  "Cek objeknya: nomor lokal puskesmas harus diganti ke standar nasional fasilitas kesehatan dari Kementerian Kesehatan.",
               },
             ],
             solvedFeedback:
-              "Tepat: kunci gabung unik plus periode mencegah hitung ganda, sedangkan pemetaan ke Kemendagri-Wilkerstat dan kode Fasyankes resmi menyatukan seluruh bidang dalam satu OPD.",
+              "Tepat: kunci gabung unik plus periode mencegah hitung ganda, sedangkan pemetaan ke Kemendagri-Wilkerstat dan kode fasilitas resmi menyatukan seluruh bidang.",
           },
         },
       },
@@ -152,8 +141,8 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
         jobAidCode: "JA-04",
         title: "Seragamkan Kunci Gabung & Kode Referensi Lintas Bidang",
         checklistSteps: [
-          "Jalankan penghapusan duplikat berbasis kunci identitas unik plus periode pada ruang kerja internal tertutup.",
-          "Petakan seluruh kolom kecamatan dan desa ke Kode Wilayah Kemendagri-Wilkerstat (sig.bps.go.id) atau kode Fasyankes Kepmenkes HK.01.07/MENKES/223/2022.",
+          "Hapus duplikat memakai kunci identitas unik plus periode pada ruang kerja internal tertutup.",
+          "Petakan kolom kecamatan ke Kemendagri-Wilkerstat (sig.bps.go.id) dan puskesmas ke Fasyankes HK.01.07/MENKES/223/2022.",
         ],
         archiveNameTemplate: "[NamaOPD]_03_Kode_Referensi_Seragam",
       },
@@ -162,7 +151,7 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
       unitId: "MOD-03-U2",
       unitNumber: 2,
       title: "Uji Kewajaran Angka, Catat Jeda Seri, & SOP Revisi Terbuka",
-      estMinutes: 10,
+      estMinutes: 3,
       sdiSubtask: "Pemeriksaan Kualitas: Uji Kewajaran (Gate 3), Konsistensi Seri, & SOP Revisi Data",
       activeRail: "both",
       epssCodes: ["2.2.1", "2.5.1", "2.5.2", "3.3.1", "3.3.2"],
@@ -174,7 +163,7 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
         kind: "live-rule-toggle",
         title: "Lihat Efek Penahanan Outlier & Ralat Terbuka di Portal",
         prompt:
-          "Nyalakan dua aturan pemeriksaan pasca-olahan pada kasus salah ketik umur balita 99 bulan dan susulan 45 guru honorer.",
+          "Nyalakan dua aturan pemeriksaan pada kasus salah ketik umur balita 99 bulan dan susulan 45 guru honorer.",
         rules: [
           {
             id: "tahan-outlier",
@@ -195,7 +184,7 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Ralat diam-diam merusak jejak",
             status: "bermasalah",
             consequence:
-              "Umur 99 bulan lolos ke publik dan angka portal ditimpa tanpa jejak sehingga file unduhan Bappeda berbeda dengan angka portal.",
+              "Umur 99 bulan lolos ke publik dan angka portal ditimpa tanpa jejak sehingga file unduhan Bappeda berbeda.",
           },
           {
             activeRuleIds: ["tahan-outlier"],
@@ -204,7 +193,7 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Outlier aman, revisi masih tertutup",
             status: "perlu-perbaikan",
             consequence:
-              "Kesalahan ketik 99 bulan tertahan sebelum rilis, namun perbaikan angka susulan tanpa catatan versi tetap membuat pengguna bingung.",
+              "Kesalahan ketik 99 bulan tertahan, namun perbaikan susulan tanpa catatan versi tetap membingungkan pengguna.",
           },
           {
             activeRuleIds: ["revisi-terbuka"],
@@ -213,7 +202,7 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Revisi rapi, outlier masih lolos",
             status: "perlu-perbaikan",
             consequence:
-              "Pengguna mengetahui tanggal pembaruan versi, tetapi angka mustahil seperti 99 bulan masih berisiko lolos jika tidak ditahan sejak awal.",
+              "Pengguna tahu tanggal pembaruan versi, tetapi angka mustahil seperti 99 bulan tetap lolos bila tidak ditahan.",
           },
           {
             activeRuleIds: ["tahan-outlier", "revisi-terbuka"],
@@ -222,11 +211,11 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Siap rilis & dapat diaudit",
             status: "rapi",
             consequence:
-              "Outlier dikonfirmasi langsung ke sumber, jeda seri dijelaskan dalam 3 baris, dan setiap koreksi tercatat terbuka pada versi v1.1.",
+              "Outlier dikonfirmasi ke sumber, jeda seri dijelaskan singkat, dan setiap koreksi tercatat terbuka di versi v1.1.",
           },
         ],
         fallbackConsequence:
-          "Gabungkan penahanan angka janggal sebelum tayang dan pengumuman revisi terbuka setiap kali ada perbaikan pasca-rilis.",
+          "Gabungkan penahanan angka janggal sebelum tayang dan pengumuman revisi terbuka setiap kali ada perbaikan.",
       },
       coachReference: {
         epssIndicators: ["2.2.1", "2.5.1", "2.5.2", "3.3.1", "3.3.2"],
@@ -236,7 +225,7 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
       masalahNyata: {
         headline: "Angka Umur Balita 99 Bulan Lolos & Ralat Diam-Diam di Portal",
         narrative:
-          "Pada tabel penerima bantuan gizi, sel umur balita tercatat 99 bulan karena salah ketik dari 19 bulan dan terlanjur tayang ke publik. Sebulan kemudian, staf mengganti angka di portal secara diam-diam tanpa catatan revisi, sehingga angka laporan tahunan dinas berbeda dengan versi unduhan lama di Bappeda. Sementara itu, selisih data anggota kelompok tani dengan hasil survei BPS dibiarkan tanpa penjelasan cakupan.",
+          "Salah ketik umur balita 99 bulan terlanjur tayang, lalu staf mengganti angkanya diam-diam tanpa catatan revisi. Akibatnya, laporan tahunan dinas berbeda dengan arsip Bappeda.",
       },
       contohTerpandu: {
         title: "Tiga Pengaman Pasca-Olahan: Uji Kewajaran, Jeda Seri, & Revisi Terbuka",
@@ -247,15 +236,14 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
         stateCHint:
           "Pastikan setiap rilis koreksi memakai versi berkas baru, tanggal ralat, dan catatan jeda seri bila definisi tahun ini berubah.",
         keyPoints: [
-          "Uji Kewajaran (Gate 3): Periksa rentang masuk akal seluruh kolom (misal umur balita 0-59 bulan, persentase 0-100%). Angka mustahil seperti 99 bulan wajib ditahan dan dikonfirmasi ke Puskesmas atau unit pengirim, bukan ditebak asal.",
-          "Penjelasan Selisih Sumber & Jeda Seri (break in series): Selisih angka register dinas (misal anggota kelompok tani) dengan survei BPS tidak berarti data dinas salah, namun perbedaan cakupannya wajib ditulis jelas. Bila definisi tahun ini berubah, sertakan catatan kaki break in series.",
-          "SOP Revisi Data 1 Halaman: Mengubah angka tayang secara diam-diam merusak kepercayaan pengguna. Wajib terapkan SOP Revisi Data tertulis yang mencatat tanggal revisi, versi baru, bagian yang berubah, dan alasan teknisnya.",
+          "Uji Kewajaran (Gate 3): tahan angka mustahil seperti umur balita 99 bulan untuk konfirmasi ke pengirim.",
+          "Catat jeda seri (break in series) dan jalankan SOP Revisi Data 1 halaman setiap ada perbaikan pasca-rilis.",
         ],
       },
       terapanLab: {
         title: "Pilih Prosedur Ralat Angka yang Sudah Terlanjur Tayang",
         instruction:
-          "Dua minggu setelah tabel guru honorer tayang di Portal Satu Data, Dinas Pendidikan menemukan 45 guru swasta terlambat masuk. Kepala Subbag meminta staf menimpa file portal diam-diam agar kesalahan tidak diketahui Bappeda. Pilih penilaian paling tepat:",
+          "Dua minggu setelah tabel guru honorer tayang di portal, 45 guru swasta terlambat masuk dan Kepala Subbag meminta menimpa file diam-diam. Pilih penilaian tepat:",
         embed: {
           kind: "quick-check",
           question:
@@ -306,9 +294,8 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
         jobAidCode: "JA-05",
         title: "Jalankan Uji Kewajaran, Catatan Seri, & SOP Revisi 1 Halaman",
         checklistSteps: [
-          "Uji rentang wajar seluruh kolom numerik (Gate 3) dan tahan nilai janggal untuk dikonfirmasi ulang ke unit pengirim.",
-          "Tulis catatan kaki 3 baris bila terjadi jeda seri (break in series) atau perbedaan cakupan dengan data sumber lain.",
-          "Lampirkan catatan 1-halaman SOP Revisi Data setiap kali terjadi ralat angka setelah tabel terbit.",
+          "Uji rentang wajar kolom numerik (Gate 3) dan tahan nilai janggal untuk dikonfirmasi ulang.",
+          "Sertakan catatan jeda seri (break in series) dan SOP Revisi Data setiap terjadi ralat pasca-rilis.",
         ],
         archiveNameTemplate: "[NamaOPD]_03_Gate3_LogRevisi",
       },
@@ -317,7 +304,7 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
       unitId: "MOD-03-U3",
       unitNumber: 3,
       title: "Lindungi Privasi Warga: Hapus Pengenal & Tekan Sel Kecil",
-      estMinutes: 12,
+      estMinutes: 2,
       sdiSubtask: "Perlindungan Privasi: Hapus SIM-NIK & Kontrol Sel Kecil n <= 2",
       activeRail: "quality",
       epssCodes: ["3.3.2", "4.1.4", "5.3.2"],
@@ -331,40 +318,30 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
         afterLabel: "Contoh Aman",
         beforeItems: [
           {
-            label: "Kolom Identitas",
-            value: "Sheet publik memuat kode SIM-NIK-0003 dan alamat RT/RW warga",
-            issueNote: "Identitas warga tetap bisa dilacak meski kolom nama sudah dihapus.",
-          },
-          {
-            label: "Sel Kecil Desa",
-            value: "Nagari Lubuk Gadang: 1 penderita penyakit langka (n = 1)",
-            issueNote: "Satu-satunya warga dengan kondisi tersebut langsung dikenali tetangga.",
+            label: "Identitas & Sel Kecil",
+            value: "Ada kode SIM-NIK-0003 dan sel 1 warga sakit langka (n = 1)",
+            issueNote: "Warga langsung dikenali tetangga meski kolom nama sudah dihapus.",
           },
           {
             label: "Paket Unduhan",
-            value: "Data mentah individu dan tabel agregat ditaruh di tautan yang sama",
-            issueNote: "Siapa pun yang membuka tautan publik bisa mengunduh rincian pribadi.",
+            value: "Data mentah individu dan agregat ditaruh di tautan publik yang sama",
+            issueNote: "Siapa pun bisa mengunduh rincian pribadi warga.",
           },
         ],
         afterItems: [
           {
-            label: "Hapus Pengenal",
-            value: "Hapus Nama, NIK/SIM-NIK, KK, dan alamat sebelum jadi berkas publik",
-            benefitNote: "File terbuka hanya berisi angka ringkasan yang bersih.",
-          },
-          {
-            label: "Tekan Sel n <= 2",
-            value: "Gabungkan sel n = 1 atau n = 2 ke tingkat Kecamatan atau beri tanda tekan",
-            benefitNote: "Melindungi warga pada kasus sensitif dari tebakan tidak langsung.",
+            label: "Hapus & Tekan Sel",
+            value: "Hapus Nama/SIM-NIK dan gabungkan sel n <= 2 ke Kecamatan",
+            benefitNote: "Melindungi identitas warga pada kasus sensitif.",
           },
           {
             label: "Pisah 3 Akses",
-            value: "Pisahkan Terbuka (portal), Terbatas (ber-PKS), dan Tertutup (internal)",
-            benefitNote: "Kerja sama lintas dinas tetap jalan dengan izin dan catatan akses.",
+            value: "Pisahkan paket Terbuka (portal), Terbatas (ber-PKS), dan Tertutup",
+            benefitNote: "Rilis publik aman sekaligus kerja sama lintas dinas tetap jalan.",
           },
         ],
         panduNote:
-          "Menghapus kolom nama saja belum aman jika masih ada nomor identitas atau sel desa yang hanya berisi 1 sampai 2 orang.",
+          "Menghapus kolom nama belum cukup aman jika masih ada nomor identitas atau sel desa bernilai n <= 2.",
       },
       coachReference: {
         epssIndicators: ["3.3.2", "4.1.4", "5.3.2"],
@@ -374,7 +351,7 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
       masalahNyata: {
         headline: "Tabel Desa Tanpa Nama Masih Membocorkan Identitas Pasien",
         narrative:
-          "Dengan alasan keterbukaan informasi, sebuah tabel Excel publik memuat kode identitas SIM-NIK dan rincian Desa beserta Jenis Penyakit Langka yang bernilai sel n = 1. Meski kolom nama sudah dihapus pada draf kedua, warga desa tetap langsung mengenali siapa satu-satunya warga dengan kondisi tersebut di nagarinya.",
+          "Meski kolom nama dihapus, tabel publik tetap memuat kode SIM-NIK dan sel n = 1 penyakit langka di satu nagari. Warga desa langsung mengenali siapa penderitanya.",
       },
       contohTerpandu: {
         title: "Tiga Lapis Perlindungan Privasi Sebelum Berkas Rilis",
@@ -385,15 +362,14 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
         stateCHint:
           "Verifikasi bahwa berkas Terbuka bebas pengenal langsung maupun risiko sel kecil n <= 2 beserta sel pasangannya.",
         keyPoints: [
-          "Lapis 1 Hapus Pengenal Langsung (SIM-NIK & Identitas): Berkas Terbuka dilarang keras memuat Nama Lengkap, NIK atau SIM-NIK, Nomor KK, Alamat RT/RW, atau koordinat rumah warga.",
-          "Lapis 2 Tekan Sel Kecil (n <= 2) & Gabungkan Wilayah: Bila rincian tingkat desa memiliki n = 1 atau n = 2 pada data sensitif (penyakit langka, kekerasan anak, disabilitas berat, kemiskinan ekstrem), naikkan ringkasan ke tingkat Kecamatan atau sembunyikan sel sensitif beserta sel pasangannya.",
-          "Lapis 3 Pisahkan Tiga Tingkat Akses: Terbuka (tabel ringkasan bersih untuk Portal Satu Data), Terbatas (data rinci tanpa nama dengan perjanjian kerja sama dan catatan akses), dan Tertutup (data ber-NIK mentah hanya untuk operasional internal resmi).",
+          "Hapus Nama, SIM-NIK, KK, dan alamat dari seluruh salinan rilis Terbuka.",
+          "Gabungkan atau tekan sel kecil n <= 2 pada data sensitif serta pisahkan tiga tingkat akses.",
         ],
       },
       terapanLab: {
         title: "Lab Pembersihan Tabel & Kontrol Privasi",
         instruction:
-          "Klik setiap sel bermasalah pada kedua lembar tabel dan panel rincian variabel di bawah ini, lalu pilih alasan pelanggaran yang tepat hingga pratinjau CSV bersih lolos aturan privasi.",
+          "Klik setiap sel bermasalah pada kedua lembar tabel dan panel rincian variabel di bawah ini hingga pratinjau CSV bersih lolos aturan privasi.",
         embed: {
           kind: "defect-spotter",
         },
@@ -402,9 +378,8 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
         jobAidCode: "JA-06",
         title: "Terapkan Daftar Periksa Privasi & Label Tingkat Akses",
         checklistSteps: [
-          "Hapus total kolom identitas langsung (Nama, SIM-NIK/NIK, Alamat) dari salinan rilis Terbuka.",
-          "Periksa setiap sel tabel desa: gabungkan ke Kecamatan atau tekan sel bernilai n <= 2 pada variabel sensitif.",
-          "Beri label akses resmi (Terbuka, Terbatas, atau Tertutup) sebelum berkas dibagikan atau diarsipkan.",
+          "Hapus total pengenal langsung (Nama, SIM-NIK/NIK, Alamat) dan tekan sel desa bernilai n <= 2.",
+          "Beri label akses resmi (Terbuka, Terbatas, atau Tertutup) sebelum berkas dibagikan.",
         ],
         archiveNameTemplate: "[NamaOPD]_03_Uji_Privasi_64",
       },
@@ -413,7 +388,7 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
       unitId: "MOD-03-U4",
       unitNumber: 4,
       title: "Audit Kasus Lintas Dinas: Penertiban Privasi & Kesepakatan Data",
-      estMinutes: 12,
+      estMinutes: 3,
       sdiSubtask: "Audit Kasus Lintas OPD: Penyelarasan Kunci Data & Perlindungan Privasi",
       activeRail: "both",
       epssCodes: ["1.4.1", "3.3.2", "4.1.4", "4.3.2", "5.3.2"],
@@ -425,7 +400,7 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
         kind: "live-rule-toggle",
         title: "Uji Dampak Penertiban Kebocoran & Kesepakatan Kunci Lintas Dinas",
         prompt:
-          "Nyalakan langkah perbaikan pada kasus gagal padan 38% data kemiskinan Dinsos-Dinkes-Dukcapil dan terlanjur tayangnya SIM-NIK di web.",
+          "Nyalakan langkah perbaikan pada kasus gagal padan 38% data kemiskinan Dinsos-Dinkes-Dukcapil dan tayangnya SIM-NIK di web.",
         rules: [
           {
             id: "tarik-berkas-publik",
@@ -446,7 +421,7 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Pelanggaran privasi & kunci beda",
             status: "bermasalah",
             consequence:
-              "Alamat dan SIM-NIK warga terbuka untuk umum, sementara Dinsos dan Dinkes tetap gagal mencocokkan 38% daftar penerima bantuan.",
+              "Alamat dan SIM-NIK terbuka untuk umum, sementara Dinsos dan Dinkes gagal mencocokkan 38% daftar penerima.",
           },
           {
             activeRuleIds: ["tarik-berkas-publik"],
@@ -455,7 +430,7 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Privasi aman, padan data masih macet",
             status: "perlu-perbaikan",
             consequence:
-              "Berkas sensitif sudah ditarik dari publik, namun Dinsos dan Dinkes belum sepakat memakai kunci identitas dan kode wilayah yang sama.",
+              "Berkas sensitif sudah ditarik dari publik, namun Dinsos dan Dinkes belum sepakat memakai kunci identitas yang sama.",
           },
           {
             activeRuleIds: ["sepakati-kunci-forum"],
@@ -464,7 +439,7 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Padan lancar, web publik masih berisiko",
             status: "perlu-perbaikan",
             consequence:
-              "Integrasi lintas OPD mulai berjalan mulus, namun daftar penerima ber-SIM-NIK di situs terbuka harus segera diturunkan.",
+              "Integrasi lintas OPD mulai lancar, tetapi daftar penerima ber-SIM-NIK di situs terbuka harus segera diturunkan.",
           },
           {
             activeRuleIds: ["tarik-berkas-publik", "sepakati-kunci-forum"],
@@ -473,11 +448,11 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Privasi terjaga & integrasi tuntas",
             status: "rapi",
             consequence:
-              "Situs publik hanya memuat agregat lolos kontrol sel n <= 2, sedangkan pertukaran mikro lintas dinas berjalan resmi berdasar Berita Acara dan log akses.",
+              "Situs publik hanya memuat agregat lolos uji sel n <= 2, sementara pertukaran mikro berjalan resmi lewat Berita Acara.",
           },
         ],
         fallbackConsequence:
-          "Tarik seketika berkas publik yang memuat identitas warga, lalu kunci standar pertukaran data internal melalui Forum Satu Data.",
+          "Tarik seketika berkas publik yang memuat identitas warga, lalu kunci standar pertukaran data internal lewat Forum Satu Data.",
       },
       coachReference: {
         epssIndicators: ["1.4.1", "3.3.2", "4.1.4", "4.3.2", "5.3.2"],
@@ -487,25 +462,25 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
       masalahNyata: {
         headline: "Integrasi Kemiskinan Ekstrem Macet 38% & Bocornya SIM-NIK Publik",
         narrative:
-          "Penggabungan data penerima bansos Dinsos (memakai ID lokal KSM-2025), Dinkes (nomor kartu JKN), dan Dukcapil gagal memadankan 38% nama warga karena tidak memakai kunci identitas yang sama. Di saat yang sama, seorang staf mengunggah daftar penerima ber-SIM-NIK dan alamat rumah ke web publik dengan label Data Terbuka.",
+          "Penggabungan data Dinsos, Dinkes, dan Dukcapil gagal memadankan 38% penerima karena kunci identitas berbeda, sementara salinan ber-SIM-NIK dan alamat rumah malah terunggah ke web terbuka.",
       },
       contohTerpandu: {
         title: "Penertiban Darurat Privasi & Kesepakatan Forum Satu Data",
         stateAHint:
-          "Coba nyalakan kedua langkah pada simulasi di atas untuk melihat pemisahan paket publik dari pertukaran terbatas lintas dinas.",
+          "Nyalakan kedua langkah pada simulasi di atas untuk melihat pemisahan paket publik dari pertukaran terbatas lintas dinas.",
         stateBHint:
-          "Bedakan paket Terbuka (agregat lolos uji sel kecil) dari paket Terbatas yang mensyaratkan perjanjian kerja sama dan catatan akses.",
+          "Bedakan paket Terbuka (agregat lolos uji sel kecil) dari paket Terbatas yang mensyaratkan perjanjian kerja sama.",
         stateCHint:
           "Susun diagnosis audit mandiri penuh tanpa petunjuk awal pada meja studi kasus di bawah ini.",
         keyPoints: [
-          "Tindakan Darurat Kebocoran: Turunkan (take down) seketika berkas publik yang memuat kode identitas warga, nama ibu kandung, atau alamat rumah, lalu ganti dengan agregat kecamatan.",
-          "Kunci Gabung Seragam & Berita Acara Forum Satu Data: Seluruh OPD wajib menyepakati satu kunci pertukaran internal dan Kode Wilayah Kemendagri melalui Berita Acara atau PKS Forum Satu Data lengkap dengan prinsip minimasi data dan log akses, bukan saling menyalahkan antar-dinas.",
+          "Turunkan seketika berkas publik yang memuat identitas warga lalu ganti dengan agregat kecamatan.",
+          "Sepakati satu kunci gabung internal dan Kode Wilayah Kemendagri lewat Berita Acara Forum Satu Data.",
         ],
       },
       terapanLab: {
         title: "Meja Audit Mandiri Kasus Dinsos-Dukcapil",
         instruction:
-          "Pilih seluruh masalah tata kelola dan privasi pada berkas penggabungan Dinsos-Dukcapil, lalu susun langkah koreksi dan kesepakatan Forum Satu Data yang tepat.",
+          "Pilih masalah tata kelola dan privasi pada berkas Dinsos-Dukcapil, lalu susun langkah koreksi dan kesepakatan Forum Satu Data.",
         embed: {
           kind: "case-workbench",
           caseId: "CASE-05",
@@ -515,8 +490,8 @@ export const MOD_03_DEFINITION: InteractiveModuleDefinition = {
         jobAidCode: "JA-06",
         title: "Pisahkan Paket Rilis Terbuka dari Berkas Terbatas Ber-PKS",
         checklistSteps: [
-          "Pastikan seluruh tabel penerima bantuan yang diunggah ke web terbuka hanya berupa agregat lolos uji sel n <= 2.",
-          "Ajukan draf Berita Acara atau PKS Berbagi Pakai Data Terbatas ke Forum Satu Data bila memerlukan pertukaran data rinci lintas OPD.",
+          "Pastikan tabel penerima bantuan di web terbuka hanya berupa agregat lolos uji sel n <= 2.",
+          "Ajukan draf Berita Acara Berbagi Pakai Data Terbatas ke Forum Satu Data untuk pertukaran rinci lintas OPD.",
         ],
         archiveNameTemplate: "[NamaOPD]_03_Audit_Privasi_LintasOPD",
       },

@@ -141,6 +141,8 @@ export interface FocusHeaderProps {
   currentStep: number;
   totalSteps: number;
   stepLabel?: string;
+  compactStepLabel?: string;
+  isCompleted?: boolean;
   sdiStage?: SDIStageTag;
   sdiRail?: SdiRailMode;
   rightSlot?: ReactNode;
@@ -153,6 +155,8 @@ export function FocusHeader({
   currentStep,
   totalSteps,
   stepLabel,
+  compactStepLabel,
+  isCompleted = false,
   sdiStage,
   sdiRail = "both",
   rightSlot,
@@ -160,6 +164,7 @@ export function FocusHeader({
   const safeTotal = Math.max(1, totalSteps);
   const clampedStep = Math.min(Math.max(1, currentStep), safeTotal);
   const displayLabel = stepLabel ?? `Langkah ${clampedStep} dari ${safeTotal}`;
+  const mobileLabel = compactStepLabel ?? `Langkah ${clampedStep}/${safeTotal}`;
 
   return (
     <header className="ps-focus-bar" aria-label="Bilah fokus pembelajaran">
@@ -170,19 +175,23 @@ export function FocusHeader({
         </Link>
 
         <div className="ps-focus-center">
-          <span className="ps-focus-step-label">{displayLabel}</span>
+          <span className="ps-focus-step-label">
+            <span className="ps-focus-step-full">{displayLabel}</span>
+            <span className="ps-focus-step-compact">{mobileLabel}</span>
+          </span>
           <div
             className="ps-focus-track"
             role="progressbar"
             aria-label={displayLabel}
             aria-valuemin={1}
             aria-valuemax={safeTotal}
-            aria-valuenow={clampedStep}
+            aria-valuenow={isCompleted ? safeTotal : clampedStep}
           >
             {Array.from({ length: safeTotal }, (_, index) => {
               const stepNum = index + 1;
-              const segState =
-                stepNum < clampedStep
+              const segState = isCompleted
+                ? "ps-focus-seg--done"
+                : stepNum < clampedStep
                   ? "ps-focus-seg--done"
                   : stepNum === clampedStep
                     ? "ps-focus-seg--current"

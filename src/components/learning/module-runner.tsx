@@ -470,13 +470,22 @@ export function ModuleRunner({
         >
           {embed.options.map((opt, idx) => {
             const isSelected = chosenOptionId === opt.id;
+            const isWrongChecked = isChecked && isSelected && !opt.isCorrect;
+            const isCorrectChecked = isChecked && isSelected && opt.isCorrect;
+            const stateClass = isWrongChecked
+              ? " is-wrong"
+              : isCorrectChecked
+                ? " is-correct"
+                : isSelected
+                  ? " is-selected"
+                  : "";
             return (
               <button
                 key={opt.id}
                 type="button"
                 role="radio"
                 aria-checked={isSelected}
-                className={`ps-option-tile ps-player-option${isSelected ? " is-selected" : ""}`}
+                className={`ps-option-tile ps-player-option${stateClass}`}
                 onClick={() => {
                   setSelectedQuickOptions((prev) => ({
                     ...prev,
@@ -553,6 +562,10 @@ export function ModuleRunner({
         currentStep={isModuleComplete ? 4 : activeBeat + 1}
         totalSteps={4}
         stepLabel={isModuleComplete ? "Topik Selesai" : beatInfo.stepText}
+        compactStepLabel={
+          isModuleComplete ? "Selesai" : `Langkah ${activeBeat + 1}/4`
+        }
+        isCompleted={isModuleComplete}
         sdiStage={moduleDef.sdiStageTag}
         sdiRail={activeUnit.activeRail}
         rightSlot={unitSwitcherButton}
@@ -691,13 +704,6 @@ export function ModuleRunner({
                       {activeUnit.contohTerpandu.title}
                     </h1>
 
-                    <div className="ps-adapt-strip" role="note">
-                      <p className="ps-adapt-lead">
-                        {pathwayDisplay.adaptationNote}
-                      </p>
-                      <p className="ps-adapt-detail">{adaptiveHint}</p>
-                    </div>
-
                     {activeUnit.visualCue ? (
                       activeUnit.visualCue.kind === "before-after" ? (
                         <BeforeAfterCard
@@ -710,18 +716,27 @@ export function ModuleRunner({
                           spec={activeUnit.visualCue}
                         />
                       )
-                    ) : null}
+                    ) : (
+                      <>
+                        <div className="ps-adapt-strip" role="note">
+                          <p className="ps-adapt-lead">
+                            {pathwayDisplay.adaptationNote}
+                          </p>
+                          <p className="ps-adapt-detail">{adaptiveHint}</p>
+                        </div>
 
-                    <ol className="ps-keypoint-list">
-                      {activeUnit.contohTerpandu.keyPoints.map((point, idx) => (
-                        <li key={point} className="ps-keypoint-item">
-                          <span className="ps-keypoint-num" aria-hidden="true">
-                            {String(idx + 1).padStart(2, "0")}
-                          </span>
-                          <span className="ps-keypoint-text">{point}</span>
-                        </li>
-                      ))}
-                    </ol>
+                        <ol className="ps-keypoint-list">
+                          {activeUnit.contohTerpandu.keyPoints.map((point, idx) => (
+                            <li key={point} className="ps-keypoint-item">
+                              <span className="ps-keypoint-num" aria-hidden="true">
+                                {String(idx + 1).padStart(2, "0")}
+                              </span>
+                              <span className="ps-keypoint-text">{point}</span>
+                            </li>
+                          ))}
+                        </ol>
+                      </>
+                    )}
                   </div>
                 ) : null}
 
@@ -792,7 +807,7 @@ export function ModuleRunner({
                     <div className="ps-desk-tool-row">
                       <Link
                         className="ps-btn ps-btn--secondary ps-btn--sm"
-                        href="/alat-bantu"
+                        href={`/alat-bantu?alat=${activeUnit.aksiJa.jobAidCode}`}
                       >
                         <span>Buka {jobAidShortTitle} di Alat Kerja</span>
                         <span className="ps-btn-arrow" aria-hidden="true">

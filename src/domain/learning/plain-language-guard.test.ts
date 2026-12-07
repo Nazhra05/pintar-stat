@@ -255,10 +255,14 @@ describe("MOD-01 & MOD-02 plain-language & visual cue audit (L-09)", () => {
     assertCleanLearnerCopy(MOD_02_DEFINITION, "MOD_02_DEFINITION");
   });
 
-  it("attaches a valid visualCue and populated coachReference to all 8 units of MOD-01 and MOD-02", () => {
+  it("attaches a valid visualCue and populated coachReference to all 9 micro-bite units of MOD-01 (5) and MOD-02 (4)", () => {
+    expect(MOD_01_DEFINITION.units).toHaveLength(5);
+    expect(MOD_02_DEFINITION.units).toHaveLength(4);
+
     for (const mod of modules) {
-      expect(mod.units).toHaveLength(4);
       for (const unit of mod.units) {
+        expect(unit.estMinutes).toBeGreaterThanOrEqual(2);
+        expect(unit.estMinutes).toBeLessThanOrEqual(3);
         expect(unit.visualCue, `${unit.unitId} must have visualCue`).toBeDefined();
         if (unit.visualCue?.kind === "before-after") {
           expect(unit.visualCue.beforeItems.length).toBeGreaterThanOrEqual(2);
@@ -288,30 +292,44 @@ describe("MOD-01 & MOD-02 plain-language & visual cue audit (L-09)", () => {
     }
   });
 
-  it("upgrades MOD-01-U1 and MOD-02-U1 to interactive mini-role-sort and balances MOD-02-U2 quick-check options", () => {
-    const mod1u1 = MOD_01_DEFINITION.units.find((u) => u.unitId === "MOD-01-U1");
-    const mod2u1 = MOD_02_DEFINITION.units.find((u) => u.unitId === "MOD-02-U1");
-    const mod2u2 = MOD_02_DEFINITION.units.find((u) => u.unitId === "MOD-02-U2");
-
-    expect(mod1u1?.terapanLab.embed.kind).toBe("mini-role-sort");
-    if (mod1u1?.terapanLab.embed.kind === "mini-role-sort") {
-      expect(mod1u1.terapanLab.embed.sortSpec.items).toHaveLength(3);
-      expect(mod1u1.terapanLab.embed.sortSpec.buckets.length).toBeGreaterThanOrEqual(2);
+  it("wires MOD-01-U2 and MOD-02-U1 as non-spoiler mini-role-sort and balances MOD-01-U1 and MOD-02-U2 quick-check options", () => {
+    for (const unit of [
+      MOD_01_DEFINITION.units.find((u) => u.unitId === "MOD-01-U2"),
+      MOD_02_DEFINITION.units.find((u) => u.unitId === "MOD-02-U1"),
+    ]) {
+      expect(unit?.terapanLab.embed.kind, `${unit?.unitId} should be mini-role-sort`).toBe(
+        "mini-role-sort",
+      );
+      if (unit?.terapanLab.embed.kind === "mini-role-sort") {
+        const { buckets, items } = unit.terapanLab.embed.sortSpec;
+        expect(items).toHaveLength(3);
+        expect(buckets.length).toBeGreaterThanOrEqual(2);
+        for (const item of items) {
+          const targetBucket = buckets.find((b) => b.id === item.correctBucketId);
+          expect(targetBucket).toBeDefined();
+          if (targetBucket) {
+            expect(item.wrongHint.toLowerCase()).not.toContain(
+              targetBucket.label.toLowerCase(),
+            );
+          }
+        }
+      }
     }
 
-    expect(mod2u1?.terapanLab.embed.kind).toBe("mini-role-sort");
-    if (mod2u1?.terapanLab.embed.kind === "mini-role-sort") {
-      expect(mod2u1.terapanLab.embed.sortSpec.items).toHaveLength(3);
-      expect(mod2u1.terapanLab.embed.sortSpec.buckets.length).toBeGreaterThanOrEqual(2);
-    }
-
-    expect(mod2u2?.terapanLab.embed.kind).toBe("quick-check");
-    if (mod2u2?.terapanLab.embed.kind === "quick-check") {
-      const lengths = mod2u2.terapanLab.embed.options.map((opt) => opt.label.length);
-      const minLen = Math.min(...lengths);
-      const maxLen = Math.max(...lengths);
-      expect(mod2u2.terapanLab.embed.options).toHaveLength(3);
-      expect(maxLen / minLen).toBeLessThanOrEqual(1.5);
+    for (const unit of [
+      MOD_01_DEFINITION.units.find((u) => u.unitId === "MOD-01-U1"),
+      MOD_02_DEFINITION.units.find((u) => u.unitId === "MOD-02-U2"),
+    ]) {
+      expect(unit?.terapanLab.embed.kind, `${unit?.unitId} should be quick-check`).toBe(
+        "quick-check",
+      );
+      if (unit?.terapanLab.embed.kind === "quick-check") {
+        const lengths = unit.terapanLab.embed.options.map((opt) => opt.label.length);
+        const minLen = Math.min(...lengths);
+        const maxLen = Math.max(...lengths);
+        expect(unit.terapanLab.embed.options).toHaveLength(3);
+        expect(maxLen / minLen).toBeLessThanOrEqual(1.5);
+      }
     }
   });
 });
@@ -456,8 +474,20 @@ describe("MOD-03 & MOD-04 plain-language & visual cue audit (L-10)", () => {
         "mini-role-sort",
       );
       if (unit?.terapanLab.embed.kind === "mini-role-sort") {
-        expect(unit.terapanLab.embed.sortSpec.items).toHaveLength(3);
-        expect(unit.terapanLab.embed.sortSpec.buckets.length).toBeGreaterThanOrEqual(2);
+        const { buckets, items } = unit.terapanLab.embed.sortSpec;
+        expect(items).toHaveLength(3);
+        expect(buckets.length).toBeGreaterThanOrEqual(2);
+        if (unitId === "MOD-03-U1") {
+          for (const item of items) {
+            const targetBucket = buckets.find((b) => b.id === item.correctBucketId);
+            expect(targetBucket).toBeDefined();
+            if (targetBucket) {
+              expect(item.wrongHint.toLowerCase()).not.toContain(
+                targetBucket.label.toLowerCase(),
+              );
+            }
+          }
+        }
       }
     }
 

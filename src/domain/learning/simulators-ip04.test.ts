@@ -197,12 +197,12 @@ describe("MOD-01 and MOD-02 stage definitions (DEC-009, M-14, Merrill 4-beat)", 
     expect(getStage12Module("MOD-99")).toBeUndefined();
   });
 
-  it("packages 5-12 minute Merrill micro-sessions with zero Yamane/RSE math (DEC-009), zero middots, and valid FT+FP+FR", () => {
+  it("packages 2-4 minute Option B micro-bites with zero Yamane/RSE math (DEC-009), zero middots, and valid FT+FP+FR", () => {
     for (const mod of [MOD_01_DEFINITION, MOD_02_DEFINITION]) {
       expect(mod.units.length).toBeGreaterThanOrEqual(3);
       for (const unit of mod.units) {
-        expect(unit.estMinutes).toBeGreaterThanOrEqual(5);
-        expect(unit.estMinutes).toBeLessThanOrEqual(12);
+        expect(unit.estMinutes).toBeGreaterThanOrEqual(2);
+        expect(unit.estMinutes).toBeLessThanOrEqual(4);
 
         const serialized = JSON.stringify(unit);
         expect(serialized).not.toMatch(/yamane/i);

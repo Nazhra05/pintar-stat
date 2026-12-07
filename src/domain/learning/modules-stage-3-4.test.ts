@@ -71,7 +71,7 @@ function collectModuleText(mod: InteractiveModuleDefinition): string {
 }
 
 describe("MOD-03 (SDI Tahap 3 Pemeriksaan Kualitas & Privasi)", () => {
-  it("defines 4 Merrill 4-beat micro-sessions (5-12 min each) with authoritative EPSS & LO coverage", () => {
+  it("defines 4 micro-bite units (2-3 min each) with authoritative EPSS & LO coverage", () => {
     expect(MOD_03_DEFINITION.moduleId).toBe("MOD-03");
     expect(MOD_03_DEFINITION.sdiStageTag).toBe("Stage 3");
     expect(MOD_03_DEFINITION.estJp).toBe(1.25);
@@ -82,8 +82,8 @@ describe("MOD-03 (SDI Tahap 3 Pemeriksaan Kualitas & Privasi)", () => {
     expect(MOD_03_DEFINITION.units).toHaveLength(4);
 
     for (const unit of MOD_03_DEFINITION.units) {
-      expect(unit.estMinutes).toBeGreaterThanOrEqual(5);
-      expect(unit.estMinutes).toBeLessThanOrEqual(12);
+      expect(unit.estMinutes).toBeGreaterThanOrEqual(2);
+      expect(unit.estMinutes).toBeLessThanOrEqual(3);
       expect(unit.masalahNyata.narrative.length).toBeGreaterThan(40);
       expect(unit.contohTerpandu.keyPoints.length).toBeGreaterThanOrEqual(2);
       expect(unit.aksiJa.checklistSteps.length).toBeGreaterThanOrEqual(2);

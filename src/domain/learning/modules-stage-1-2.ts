@@ -118,153 +118,368 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
     {
       unitId: "MOD-01-U1",
       unitNumber: 1,
-      title: "Cek Data Lama, Kunci Standar Data, & Tulis Metadata Awal",
-      estMinutes: 10,
-      sdiSubtask: "Tahap Perencanaan: Daftar Data, Standar Data & Metadata Awal",
+      title: "Cek Data Lama Sebelum Mendata Ulang",
+      estMinutes: 2,
+      sdiSubtask: "Tahap Perencanaan: Cek Portal INDAH & Daftar Data",
       activeRail: "metadata",
-      epssCodes: ["1.1.1", "1.2.1", "3.1.1", "3.1.2", "4.3.2"],
+      epssCodes: ["1.1.1", "1.2.1"],
       glossaryTerms: [
         { termId: "GLOSS-15", term: "INDAH" },
-        { termId: "GLOSS-02", term: "Standar Data Statistik (SDS)" },
-        { termId: "GLOSS-03", term: "Metadata Statistik" },
       ],
       visualCue: {
         kind: "before-after",
-        title: "Rancangan Indikator Dinsos & PUPR: Asal Jalan vs Rapi",
+        title: "Rencana Kegiatan Baru: Langsung Survei vs Cek Data Lama",
         beforeLabel: "Contoh Bermasalah",
         afterLabel: "Contoh Rapi",
         beforeItems: [
           {
-            label: "Cek Data Ada",
-            value: "Langsung buat formulir baru tanpa cek portal INDAH",
-            issueNote: "Data dasar ternyata sudah tersedia sehingga kerja lapangan berulang.",
+            label: "Langkah Awal",
+            value: "Langsung buat kuesioner tanpa cek portal INDAH",
+            issueNote: "Data dasar ternyata sudah ada sehingga kerja lapangan berulang.",
           },
           {
-            label: "Kolom Satuan",
-            value: "Diisi kategori 'Baik / Sedang / Rusak'",
-            issueNote: "Kelompok kondisi tercampur ke satuan ukur, padahal satuan panjang adalah Kilometer.",
-          },
-          {
-            label: "Catatan Rumus",
-            value: "Dikejar akhir tahun setelah staf lama mutasi",
-            issueNote: "Pegawai pengganti bingung siapa penerima yang dihitung.",
+            label: "Daftar Data",
+            value: "Tiap bidang jalan sendiri tanpa menyepakati Daftar Data OPD",
+            issueNote: "Dua bidang di Solok Selatan mengumpulkan indikator yang sama.",
           },
         ],
         afterItems: [
           {
-            label: "Cek Data Ada",
-            value: "Periksa INDAH & Daftar Data Forum Satu Data lebih dulu",
+            label: "Langkah Awal",
+            value: "Periksa portal INDAH dan Daftar Data Satu Data dulu",
             benefitNote: "Hindari pendataan ulang untuk angka yang sudah dirilis.",
           },
           {
-            label: "5 Komponen SDS",
-            value: "Konsep, Definisi jelas, Klasifikasi kondisi, Ukuran Panjang, Satuan Km",
-            benefitNote: "Dua bidang berbeda langsung membaca angka dengan arti yang sama.",
-          },
-          {
-            label: "Draf Metadata",
-            value: "Siapkan ringkasan Kegiatan, Variabel, dan Indikator sejak awal",
-            benefitNote: "Asal-usul angka tetap utuh meski ada pergantian pegawai.",
+            label: "Daftar Data",
+            value: "Ajukan kegiatan baru hanya untuk indikator yang belum tersedia",
+            benefitNote: "Anggaran dan waktu petugas lapangan lebih hemat.",
           },
         ],
         panduNote:
-          "Kunci definisi, pisahkan satuan dari klasifikasi, dan tulis draf metadata sebelum formulir dibagikan.",
+          "Selalu cek portal INDAH dan Daftar Data Forum Satu Data sebelum menyusun kegiatan pengumpulan baru.",
       },
       coachReference: {
-        epssIndicators: ["1.1.1", "1.2.1", "3.1.1", "3.1.2", "4.3.2"],
+        epssIndicators: ["1.1.1", "1.2.1"],
         coachNote:
-          "Pembina mendampingi penyusunan Daftar Data Forum SDI (Okt T-1 s.d. Jan T), pengecekan INDAH (GSBPM 3.1.5), 5 komponen SDS PerBPS 4/2020 (usulan lintas instansi via KUC-USDS), dan draf MS-Keg (9), MS-Var (12), MS-Ind (14) PerBPS 5/2020 sejak tahap desain (cegah M-09).",
+          "Pembina mendampingi pengecekan INDAH (GSBPM 3.1.5) dan penyusunan Daftar Data Forum SDI (Okt T-1 s.d. Jan T) untuk mencegah duplikasi kegiatan.",
       },
       masalahNyata: {
-        headline: "Kebingungan Akhir Tahun Pak Dani di Dinas Sosial",
+        headline: "Dua Bidang di Dinas Sosial Mendata Indikator yang Sama",
         narrative:
-          "Menjelang laporan Desember, dua bidang di Dinas Sosial memakai definisi disabilitas yang berbeda (penghuni panti vs warga desa). Padahal data dasar sudah ada di portal INDAH dan catatan rumus belum pernah ditulis sehingga staf pengganti harus menebak ulang.",
+          "Dua bidang di Dinas Sosial Solok Selatan menyebar formulir kemiskinan yang mirip tanpa mengecek portal INDAH. Padahal data dasarnya sudah rilis resmi di portal daerah.",
       },
       contohTerpandu: {
-        title: "Tiga Langkah Wajib Sebelum Membuat Tabel Pengumpulan",
+        title: "Cek Ketersediaan Data Sebelum Membuka Kegiatan Baru",
         stateAHint:
-          "Bandingkan kolom Bermasalah dan Rapi pada kartu di atas, lalu cek apakah rancangan di unit kerja Anda sudah memisahkan Satuan dari Klasifikasi.",
+          "Bandingkan langkah awal pada kartu di atas agar tim OPD tidak mendata ulang angka yang sudah ada.",
         stateBHint:
-          "Pastikan pengecekan INDAH dilakukan lebih dulu sebelum merancang Standar Data dan draf metadata awal.",
+          "Periksa portal INDAH dan Daftar Data Satu Data sebelum menyusun jadwal pengumpulan.",
         stateCHint:
-          "Verifikasi lima unsur Standar Data serta ringkasan kegiatan, variabel, dan indikator sebelum lembar edaran dibuka.",
+          "Verifikasi status ketersediaan indikator di INDAH sebelum mengajukan kegiatan baru.",
         keyPoints: [
-          "Periksa katalog INDAH dan Daftar Data Satu Data terlebih dahulu agar OPD tidak mengumpul ulang data yang sudah ada.",
-          "Lengkapi lima komponen Standar Data: Konsep, Definisi objektif, Klasifikasi kategori, Ukuran besaran, dan Satuan ukur baku.",
-          "Tulis draf metadata kegiatan, variabel, dan indikator sejak awal agar catatan rumus tidak hilang saat pegawai mutasi.",
+          "Periksa portal INDAH dan Daftar Data Forum Satu Data lebih dulu agar tidak terjadi pendataan ganda.",
+          "Fokuskan pengumpulan baru hanya pada indikator yang belum tersedia atau perlu pembaruan periode.",
         ],
       },
       terapanLab: {
-        title: "Kelompokkan Tugas Perencanaan OPD",
+        title: "Keputusan Awal Perencanaan Data OPD",
         instruction:
-          "Pasangkan tiga tugas harian staf OPD berikut ke kelompok perencanaan yang tepat.",
+          "Pilih langkah pertama yang paling tepat sebelum tim OPD menyebar formulir baru ke nagari.",
         embed: {
-          kind: "mini-role-sort",
-          sortSpec: {
-            kind: "mini-role-sort",
-            title: "Pilah Tugas Tahap Perencanaan",
-            prompt: "Pilih kelompok yang paling tepat untuk tiap langkah kerja OPD berikut.",
-            buckets: [
-              {
-                id: "cek-indah",
-                label: "Cek Data di INDAH",
-                hint: "Pastikan data belum tersedia sebelum mendata ulang",
-              },
-              {
-                id: "standar-data",
-                label: "Kunci Standar Data",
-                hint: "Samakan definisi, klasifikasi, ukuran, dan satuan",
-              },
-              {
-                id: "metadata-awal",
-                label: "Catat Metadata Awal",
-                hint: "Dokumentasikan rumus, sumber, dan cara hitung",
-              },
-            ],
-            items: [
-              {
-                id: "u1-card-indah",
-                text: "Mengecek portal INDAH sebelum membuat survei kemiskinan baru di kecamatan",
-                correctBucketId: "cek-indah",
-                wrongHint:
-                  "Memeriksa ketersediaan data di portal sebelum membuat formulir baru termasuk langkah Cek Data di INDAH.",
-              },
-              {
-                id: "u1-card-sds",
-                text: "Memisahkan satuan 'Kilometer' dari kategori kondisi jalan 'Baik, Sedang, Rusak'",
-                correctBucketId: "standar-data",
-                wrongHint:
-                  "Menentukan satuan ukur dan klasifikasi kategori adalah bagian dari Kunci Standar Data.",
-              },
-              {
-                id: "u1-card-meta",
-                text: "Menulis rumus pembilang dan penyebut indikator agar tetap jelas meski staf mutasi",
-                correctBucketId: "metadata-awal",
-                wrongHint:
-                  "Mencatat rumus dan asal-usul indikator sejak awal termasuk Catat Metadata Awal.",
-              },
-            ],
-            solvedFeedback:
-              "Tepat. Urutan cek data tersedia, samakan Standar Data, lalu tulis metadata awal mencegah salah tafsir dan kerja ganda.",
+          kind: "quick-check",
+          question:
+            "Kepala bidang meminta data balita gizi kurang dikumpulkan ulang ke 39 nagari. Apa cek pertama sebelum membuat formulir?",
+          options: [
+            {
+              id: "opt-a",
+              label:
+                "Cek portal INDAH dan Daftar Data Satu Data apakah indikator serupa sudah tersedia.",
+              isCorrect: true,
+            },
+            {
+              id: "opt-b",
+              label:
+                "Langsung bagikan tautan formulir ke seluruh wali nagari agar target cepat selesai.",
+              isCorrect: false,
+            },
+            {
+              id: "opt-c",
+              label:
+                "Cetak kuesioner tahun lalu tanpa memeriksa kesesuaian definisi di katalog data.",
+              isCorrect: false,
+            },
+          ],
+          correctFeedback: {
+            correctness_state: "correct",
+            task_correction_ft:
+              "Tepat: memeriksa portal INDAH dan Daftar Data Satu Data memastikan OPD tidak membuang waktu mendata ulang indikator yang sudah ada.",
+            process_guidance_fp:
+              "Cari nama indikator di katalog INDAH atau Portal Satu Data daerah, lalu catat hasilnya sebelum merancang instrumen baru.",
+            self_regulation_fr:
+              "Sebelum rapat perencanaan berikutnya, sudahkah Anda menyiapkan tangkapan layar cek INDAH untuk daftar usulan data bidang?",
+            validator_flag: "NO_FS_PRAISE",
+          },
+          incorrectFeedback: {
+            correctness_state: "incorrect",
+            task_correction_ft:
+              "Belum tepat: langsung turun ke nagari atau memakai kuesioner lama berisiko menimbulkan kerja ganda dan definisi yang berbeda.",
+            process_guidance_fp:
+              "Lakukan pengecekan portal INDAH dan Daftar Data Satu Data terlebih dahulu sebelum menyusun jadwal pengumpulan.",
+            self_regulation_fr:
+              "Coba ingat kegiatan tahun lalu di bidang Anda: adakah angka yang ternyata sudah pernah dirilis OPD lain?",
+            validator_flag: "NO_FS_PRAISE",
           },
         },
       },
       aksiJa: {
-        jobAidCode: "JA-02",
-        title: "Kunci Standar Data & Draf Metadata Awal",
+        jobAidCode: "JA-01",
+        title: "Lakukan Cek Ketersediaan Data Sebelum Mengusul Kegiatan",
         checklistSteps: [
-          "Periksa ketersediaan indikator serupa di portal INDAH dan Portal Satu Data sebelum membuat kegiatan baru.",
-          "Isi lima komponen Standar Data untuk satu indikator utama di unit kerja Anda.",
-          "Catat draf ringkas metadata kegiatan, variabel, dan indikator sebelum pengumpulan dimulai.",
+          "Periksa katalog portal INDAH dan Daftar Data Satu Data untuk indikator yang diusulkan.",
+          "Simpan bukti pengecekan di folder perencanaan agar tidak terjadi pendataan ulang.",
         ],
-        archiveNameTemplate: "[NamaOPD]_01_Perencanaan_SDS_Metadata",
+        archiveNameTemplate: "[NamaOPD]_01_Cek_INDAH_DaftarData",
       },
     },
     {
       unitId: "MOD-01-U2",
       unitNumber: 2,
-      title: "Kapan Kegiatan OPD Wajib Ajukan ROMANTIK?",
-      estMinutes: 8,
+      title: "Kunci 5 Unsur Standar Data",
+      estMinutes: 3,
+      sdiSubtask: "Tahap Perencanaan: Standar Data Statistik",
+      activeRail: "metadata",
+      epssCodes: ["1.1.1", "1.2.1"],
+      glossaryTerms: [
+        { termId: "GLOSS-02", term: "Standar Data Statistik (SDS)" },
+      ],
+      visualCue: {
+        kind: "before-after",
+        title: "Rancangan Indikator Jalan PUPR: Tercampur vs Baku",
+        beforeLabel: "Contoh Bermasalah",
+        afterLabel: "Contoh Rapi",
+        beforeItems: [
+          {
+            label: "Kolom Satuan",
+            value: "Diisi kategori 'Baik / Sedang / Rusak'",
+            issueNote: "Kelompok kondisi tercampur ke satuan ukur, padahal satuannya Kilometer.",
+          },
+          {
+            label: "Definisi",
+            value: "Tidak ditulis sehingga dua seksi beda arti jalan mantap",
+            issueNote: "Angka antar-seksi tidak bisa dijumlahkan.",
+          },
+        ],
+        afterItems: [
+          {
+            label: "Satuan & Ukuran",
+            value: "Ukuran Panjang dan Satuan Kilometer (Km) terpisah jelas",
+            benefitNote: "Setiap angka langsung terbaca dengan unit ukur seragam.",
+          },
+          {
+            label: "Konsep & Klasifikasi",
+            value: "Definisi tertulis dan kategori Baik, Sedang, Rusak masuk Klasifikasi",
+            benefitNote: "Semua bidang membaca indikator dengan arti yang sama.",
+          },
+        ],
+        panduNote:
+          "Pisahkan Satuan ukur (seperti Kilometer atau Orang) dari Klasifikasi kategori (seperti Baik atau Rusak).",
+      },
+      coachReference: {
+        epssIndicators: ["1.1.1", "1.2.1"],
+        coachNote:
+          "Pembina mendampingi penyusunan 5 komponen SDS PerBPS 4/2020 (Konsep, Definisi, Klasifikasi, Ukuran, Satuan) serta usulan lintas instansi via KUC-USDS.",
+      },
+      masalahNyata: {
+        headline: "Kolom Satuan Jalan Diisi 'Baik dan Rusak'",
+        narrative:
+          "Saat Dinas PUPR Solok Selatan menyusun tabel jalan kabupaten, kolom Satuan diisi 'Baik/Sedang/Rusak' bukan 'Kilometer'. Akibatnya rekap panjang jalan tiap kecamatan keliru.",
+      },
+      contohTerpandu: {
+        title: "Pisahkan Satuan Ukur dari Klasifikasi Kategori",
+        stateAHint:
+          "Bandingkan kolom Bermasalah dan Rapi di atas untuk melihat beda Satuan ukur dan Klasifikasi kategori.",
+        stateBHint:
+          "Pastikan kelima unsur Standar Data terisi sebelum formulir pengumpulan dibuat.",
+        stateCHint:
+          "Verifikasi pemisahan Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan pada indikator prioritas OPD.",
+        keyPoints: [
+          "Lengkapi lima komponen Standar Data: Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan.",
+          "Jangan mencampur kategori kondisi ke dalam kolom Satuan ukur.",
+        ],
+      },
+      terapanLab: {
+        title: "Kelompokkan Unsur Standar Data OPD",
+        instruction:
+          "Pasangkan tiga isian rancangan indikator berikut ke unsur Standar Data yang tepat.",
+        embed: {
+          kind: "mini-role-sort",
+          sortSpec: {
+            kind: "mini-role-sort",
+            title: "Pilah Unsur Standar Data",
+            prompt: "Pilih kelompok unsur yang paling sesuai untuk tiap isian rancangan OPD berikut.",
+            buckets: [
+              {
+                id: "konsep-definisi",
+                label: "Konsep & Definisi",
+                hint: "Apa objeknya dan batas kriteria hitungannya",
+              },
+              {
+                id: "klasifikasi",
+                label: "Klasifikasi",
+                hint: "Pembagian kelompok atau kategori kondisi",
+              },
+              {
+                id: "ukuran-satuan",
+                label: "Ukuran & Satuan",
+                hint: "Besaran yang dihitung dan unit pengukurnya",
+              },
+            ],
+            items: [
+              {
+                id: "u2-card-konsep",
+                text: "Batas resmi siswa putus sekolah di luar mutasi madrasah",
+                correctBucketId: "konsep-definisi",
+                wrongHint:
+                  "Pikirkan lagi: bagian ini menetapkan batas arti objek agar dua bidang tidak beda tafsir.",
+              },
+              {
+                id: "u2-card-klas",
+                text: "Pengelompokan kondisi ruas jalan menjadi Baik, Sedang, dan Rusak",
+                correctBucketId: "klasifikasi",
+                wrongHint:
+                  "Cek fungsinya: deretan label mutu jalan ini membagi data ke dalam kelompok, bukan angka ukur.",
+              },
+              {
+                id: "u2-card-satuan",
+                text: "Besaran panjang ruas jalan yang dinyatakan dalam Kilometer",
+                correctBucketId: "ukuran-satuan",
+                wrongHint:
+                  "Lihat intinya: panjang dan Kilometer menyatakan cara menghitung jumlah beserta unit pengukurnya.",
+              },
+            ],
+            solvedFeedback:
+              "Tepat. Memisahkan batas arti objek, kategori kondisi, dan unit ukur membuat angka OPD seragam lintas bidang.",
+          },
+        },
+      },
+      aksiJa: {
+        jobAidCode: "JA-02",
+        title: "Lengkapi 5 Komponen Standar Data Indikator Utama",
+        checklistSteps: [
+          "Isi Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan untuk satu indikator prioritas OPD.",
+          "Pastikan kolom Satuan hanya berisi unit ukur (misal Orang, Kilometer, atau Persen).",
+        ],
+        archiveNameTemplate: "[NamaOPD]_01_Standar_Data_5Komponen",
+      },
+    },
+    {
+      unitId: "MOD-01-U3",
+      unitNumber: 3,
+      title: "Tulis Draf Metadata Anti-Mutasi",
+      estMinutes: 2,
+      sdiSubtask: "Tahap Perencanaan: Draf Metadata Awal",
+      activeRail: "metadata",
+      epssCodes: ["1.2.1", "4.3.2"],
+      glossaryTerms: [
+        { termId: "GLOSS-03", term: "Metadata Statistik" },
+        { termId: "GLOSS-08", term: "Walidata Pendukung" },
+      ],
+      visualCue: {
+        kind: "live-rule-toggle",
+        title: "Uji Ketahanan Catatan Data Saat Staf Mutasi",
+        prompt: "Nyalakan dua kebiasaan dokumentasi di bawah ini untuk melihat dampaknya saat pengelola data berganti.",
+        rules: [
+          { id: "catat-rumus", label: "Tulis rumus pembilang, penyebut, & cakupan sejak awal", defaultOn: false },
+          { id: "simpan-bersama", label: "Simpan draf metadata di folder bersama Walidata", defaultOn: false },
+        ],
+        states: [
+          {
+            activeRuleIds: [],
+            headline: "Pengetahuan Hilang Saat Pegawai Mutasi",
+            metricLabel: "Kesiapan Serah Terima",
+            metricValue: "Terhenti saat mutasi",
+            status: "bermasalah",
+            consequence:
+              "Pegawai pengganti harus menebak ulang definisi variabel dan asal angka menjelang pelaporan akhir tahun.",
+          },
+          {
+            activeRuleIds: ["catat-rumus"],
+            headline: "Rumus Tercatat, Tapi Berisiko Tersimpan Pribadi",
+            metricLabel: "Kesiapan Serah Terima",
+            metricValue: "Perlu arsip bersama",
+            status: "perlu-perbaikan",
+            consequence:
+              "Rumus sudah jelas di file pribadi, namun staf baru tetap kesulitan menemukannya bila tidak ditaruh di folder resmi OPD.",
+          },
+          {
+            activeRuleIds: ["simpan-bersama"],
+            headline: "Folder Ada, Tapi Isi Rumus Masih Kosong",
+            metricLabel: "Kesiapan Serah Terima",
+            metricValue: "Belum cukup jelas",
+            status: "perlu-perbaikan",
+            consequence:
+              "Tautan folder sudah tersedia, tetapi tanpa catatan pembilang dan penyebut angka tetap memicu beda tafsir.",
+          },
+          {
+            activeRuleIds: ["catat-rumus", "simpan-bersama"],
+            headline: "Draf Metadata Utuh & Aman Anti-Mutasi",
+            metricLabel: "Kesiapan Serah Terima",
+            metricValue: "Siap dilanjutkan kapan saja",
+            status: "rapi",
+            consequence:
+              "Siapa pun yang mengganti tugas langsung memahami cara hitung, sumber data, dan langkah pengolahannya.",
+          },
+        ],
+        fallbackConsequence:
+          "Catat rumus dan simpan draf metadata di folder bersama sejak awal kegiatan.",
+      },
+      coachReference: {
+        epssIndicators: ["1.2.1", "4.3.2"],
+        coachNote:
+          "Pembina mendorong penyusunan draf MS-Keg (9), MS-Var (12), MS-Ind (14) PerBPS 5/2020 sejak tahap desain untuk mencegah ketergantungan pada satu staf (M-09).",
+      },
+      masalahNyata: {
+        headline: "Pegawai Lama Mutasi, Rumus Angka Putus Sekolah Hilang",
+        narrative:
+          "Saat staf lama Dinas Pendidikan pindah tugas, pegawai pengganti bingung menghitung angka putus sekolah karena catatan rumus dan status siswa madrasah belum pernah ditulis.",
+      },
+      contohTerpandu: {
+        title: "Catat Rumus & Sumber Data Sejak Hari Pertama",
+        stateAHint:
+          "Uji dua sakelar di atas untuk melihat bagaimana draf metadata awal menjaga kesinambungan kerja OPD.",
+        stateBHint:
+          "Catat pembilang, penyebut, dan sumber variabel sebelum pengumpulan lapangan berjalan.",
+        stateCHint:
+          "Pastikan draf metadata kegiatan, variabel, dan indikator tersimpan di folder bersama OPD.",
+        keyPoints: [
+          "Tulis draf metadata kegiatan, variabel, dan indikator sejak awal agar catatan rumus tidak hilang saat pegawai mutasi.",
+          "Gunakan contoh kasus Dinas Pendidikan untuk melihat hubungan perencanaan metadata hingga rilis.",
+        ],
+      },
+      terapanLab: {
+        title: "Meja Kerja Kasus Dinas Pendidikan",
+        instruction:
+          "Klik Pin 1 hingga Pin 4 pada panel kanan untuk menelusuri alur perbaikan Dinas Pendidikan dari awal hingga rilis.",
+        embed: {
+          kind: "case-workbench",
+          caseId: "CASE-01",
+        },
+      },
+      aksiJa: {
+        jobAidCode: "JA-03",
+        title: "Tulis Draf Metadata di Folder Bersama OPD",
+        checklistSteps: [
+          "Catat rumus pembilang, penyebut, dan sumber variabel pada Lembar Kerja Metadata.",
+          "Simpan draf metadata di folder kerja bersama agar mudah diakses Walidata Pendukung.",
+        ],
+        archiveNameTemplate: "[NamaOPD]_01_Draf_Metadata_Awal",
+      },
+    },
+    {
+      unitId: "MOD-01-U4",
+      unitNumber: 4,
+      title: "Kapan Kegiatan OPD Wajib ROMANTIK?",
+      estMinutes: 3,
       sdiSubtask: "Tahap Perencanaan: Penentuan Jalur Rekomendasi Statistik",
       activeRail: "metadata",
       epssCodes: ["3.1.1", "4.3.2", "5.2.1"],
@@ -275,7 +490,7 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
       visualCue: {
         kind: "live-rule-toggle",
         title: "Coba Sakelar Aturan ROMANTIK",
-        prompt: "Ubah dua kondisi kegiatan OPD di bawah ini untuk melihat kewajiban hukum dan anjuran tata kelolanya.",
+        prompt: "Ubah dua kondisi kegiatan OPD di bawah ini untuk melihat kewajiban hukum dan jalur pendaftarannya.",
         rules: [
           { id: "survei-sampel", label: "Sebar kuesioner atau ambil sampel responden", defaultOn: false },
           { id: "data-strategis", label: "Jadi indikator utama daerah (RPJMD / LPPD)", defaultOn: true },
@@ -294,10 +509,10 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
             activeRuleIds: ["data-strategis"],
             headline: "Kompromin Strategis Daerah",
             metricLabel: "Jalur ROMANTIK",
-            metricValue: "Sangat Dianjurkan Sukarela",
+            metricValue: "Dianjurkan Sukarela",
             status: "rapi",
             consequence:
-              "Tidak kena wajib hukum survei, tetapi sangat dianjurkan daftar sukarela agar didampingi pembina dan aman sebagai bukti tata kelola.",
+              "Rekap administrasi indikator utama daerah sangat dianjurkan daftar sukarela agar didampingi pembina.",
           },
           {
             activeRuleIds: ["survei-sampel"],
@@ -306,7 +521,7 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Wajib Hukum Sebelum Turun",
             status: "bermasalah",
             consequence:
-              "Berdasarkan PP 51/1999 Ps. 26(2), kegiatan dengan kuesioner atau sampel wajib mengantongi rekomendasi BPS sebelum turun lapangan.",
+              "Kegiatan dengan kuesioner atau sampel wajib mengantongi rekomendasi BPS sebelum turun lapangan.",
           },
           {
             activeRuleIds: ["survei-sampel", "data-strategis"],
@@ -315,7 +530,7 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Wajib Hukum & Prioritas Pembinaan",
             status: "rapi",
             consequence:
-              "Wajib hukum diajukan ke BPS melalui portal ROMANTIK dan mendapat prioritas pendampingan metodologi sebelum pengumpulan dimulai.",
+              "Wajib diajukan ke BPS melalui portal ROMANTIK dan mendapat prioritas pendampingan metodologi.",
           },
         ],
         fallbackConsequence:
@@ -324,31 +539,30 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
       coachReference: {
         epssIndicators: ["3.1.1", "4.3.2", "5.2.1"],
         coachNote:
-          "Tekankan pembedaan DEC-012: kewajiban hukum ketat PP 51/1999 Ps. 26(2) berlaku untuk Survei (cegah M-04), sementara Kompromin strategis/unggulan EPSS (PP 18/2016) sangat dianjurkan daftar sukarela untuk bukti 5.2.1 (3,96% IPS).",
+          "Tekankan pembedaan DEC-012: kewajiban hukum ketat PP 51/1999 Ps. 26(2) berlaku untuk Survei (cegah M-04), sementara Kompromin strategis/unggulan EPSS sangat dianjurkan daftar sukarela untuk bukti 5.2.1.",
       },
       masalahNyata: {
         headline: "Salah Paham Soal Izin ROMANTIK di Meja OPD",
         narrative:
-          "Sebagian OPD mengira semua rekap harian wajib daftar ROMANTIK, sedangkan OPD lain menyebar kuesioner kepuasan warga tanpa rekomendasi BPS karena dianggap urusan internal. Kedua kekeliruan ini kerap membuat kegiatan ditolak saat pemeriksaan tata kelola.",
+          "Sebagian OPD mengira rekap harian wajib daftar ROMANTIK, sementara OPD lain menyebar kuesioner kepuasan warga tanpa rekomendasi BPS. Kekeliruan ini sering menahan kegiatan saat audit.",
       },
       contohTerpandu: {
-        title: "Bedakan Kewajiban Hukum Survei dan Jalur Sukarela Kompromin",
+        title: "Bedakan Kewajiban Survei dan Jalur Sukarela Kompromin",
         stateAHint:
-          "Uji sakelar di atas untuk membedakan kegiatan yang memakai kuesioner lapangan dengan rekap catatan administrasi kantor.",
+          "Uji sakelar di atas untuk membedakan kegiatan kuesioner lapangan dengan rekap catatan administrasi kantor.",
         stateBHint:
-          "Fokus pada perbedaan antara aturan hukum survei dan anjuran pendaftaran sukarela bagi data strategis daerah.",
+          "Fokus pada perbedaan aturan hukum survei dan anjuran daftar sukarela bagi data strategis daerah.",
         stateCHint:
           "Pastikan wilayah cakupan pengumpulan dan hasil cek INDAH sudah jelas sebelum mengirim pengajuan ke BPS.",
         keyPoints: [
-          "Survei yang memakai sampel atau kuesioner responden wajib hukum mengajukan rekomendasi ROMANTIK ke BPS sebelum turun lapangan (PP 51/1999 Ps. 26(2)).",
-          "Rekap administrasi rutin (Kompromin) tidak wajib hukum, tetapi data strategis daerah sangat dianjurkan daftar sukarela demi pendampingan metadata.",
-          "Cakupan satu kabupaten diajukan ke BPS Kabupaten, lintas kabupaten ke BPS Provinsi, dan lintas provinsi ke BPS Pusat.",
+          "Survei dengan sampel atau kuesioner wajib mengajukan rekomendasi ROMANTIK ke BPS sebelum turun lapangan.",
+          "Rekap administrasi rutin (Kompromin) untuk indikator utama daerah sangat dianjurkan mendaftar sukarela.",
         ],
       },
       terapanLab: {
         title: "Simulator Keputusan ROMANTIK",
         instruction:
-          "Ubah tiga sakelar kondisi kegiatan OPD di bawah ini untuk melihat penentuan hukum dan langkah pendampingan yang sesuai.",
+          "Ubah tiga sakelar kondisi kegiatan OPD di bawah ini untuk melihat penentuan hukum dan langkah pendampingan.",
         embed: {
           kind: "romantik-simulator",
           initialUsesSampling: false,
@@ -360,17 +574,17 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
         jobAidCode: "JA-01",
         title: "Tentukan Jalur ROMANTIK Kegiatan Unit Anda",
         checklistSteps: [
-          "Pastikan apakah kegiatan termasuk Survei (wajib hukum) atau Kompromin (dianjurkan daftar untuk indikator strategis daerah).",
-          "Simpan bukti pengecekan INDAH dan tanda daftar dari romantik.web.bps.go.id ke folder kerja OPD.",
+          "Tentukan apakah kegiatan termasuk Survei (wajib hukum) atau Kompromin (dianjurkan daftar untuk data strategis).",
+          "Simpan bukti pengecekan INDAH dan tanda daftar dari romantik.web.bps.go.id ke folder OPD.",
         ],
         archiveNameTemplate: "[NamaOPD]_01_Keputusan_ROMANTIK",
       },
     },
     {
-      unitId: "MOD-01-U3",
-      unitNumber: 3,
-      title: "Uji Templat Sebelum Disebar & Aturan Tahan Lampu Merah",
-      estMinutes: 10,
+      unitId: "MOD-01-U5",
+      unitNumber: 5,
+      title: "Uji Templat & Tahan Lampu Merah",
+      estMinutes: 2,
       sdiSubtask: "Tahap Perencanaan: Kesiapan Templat & Pemeriksaan Awal",
       activeRail: "quality",
       epssCodes: ["1.3.1", "1.4.1", "2.2.1", "3.1.3"],
@@ -380,74 +594,63 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
       ],
       visualCue: {
         kind: "before-after",
-        title: "Templat Pengumpulan Sekolah: Sebelum vs Siap Sebar",
+        title: "Templat Pengumpulan Sekolah: Cacat vs Siap Sebar",
         beforeLabel: "Contoh Bermasalah",
         afterLabel: "Contoh Rapi",
         beforeItems: [
           {
             label: "Baris Judul",
-            value: "Judul Excel digabung (merge) 2 baris dengan warna-warni",
-            issueNote: "Gagal dibaca otomatis saat file sekolah digabung di dinas.",
+            value: "Judul Excel digabung 2 baris tanpa kolom NPSN",
+            issueNote: "Gagal digabungkan otomatis dan sekolah mirip tertukar.",
           },
           {
-            label: "Pengenal Unit",
-            value: "Hanya nama sekolah diketik manual tanpa kolom NPSN",
-            issueNote: "Nama sekolah yang mirip sering tertukar atau ganda.",
-          },
-          {
-            label: "Persetujuan Awal",
-            value: "Langsung dikirim ke 20 sekolah meski banyak kolom belum jelas",
+            label: "Status Uji Awal",
+            value: "Langsung disebar ke 20 sekolah meski cacat di atas 5%",
             issueNote: "Kesalahan menyebar ke semua sekolah dan harus diulang.",
           },
         ],
         afterItems: [
           {
             label: "Baris Judul",
-            value: "Tepat 1 baris judul kolom datar tanpa sel digabung",
-            benefitNote: "Siap digabungkan langsung dari seluruh sekolah pelapor.",
+            value: "Tepat 1 baris judul datar dengan kolom kode NPSN resmi",
+            benefitNote: "File 20 sekolah langsung bisa digabungkan bersih.",
           },
           {
-            label: "Pengenal Unit",
-            value: "Kolom wajib NPSN dan kode wilayah resmi",
-            benefitNote: "Setiap sekolah punya kunci unik yang seragam.",
-          },
-          {
-            label: "Pemeriksaan Awal",
-            value: "Ditahan jika cacat di atas 5%, disetujui Walidata Pendukung dulu",
+            label: "Status Uji Awal",
+            value: "Ditahan bila Lampu Merah, disetujui Walidata Pendukung dulu",
             benefitNote: "Hanya templat bersih dan berizin yang masuk ke lapangan.",
           },
         ],
         panduNote:
-          "Jika pemeriksaan awal menyalakan Lampu Merah, tahan penyebaran templat dan perbaiki dulu bersama Walidata Pendukung.",
+          "Jika pemeriksaan awal menyalakan Lampu Merah, wajib tahan penyebaran templat dan perbaiki bersama Walidata Pendukung.",
       },
       coachReference: {
         epssIndicators: ["1.3.1", "1.4.1", "2.2.1", "3.1.3"],
         coachNote:
-          "Fokus pada karantina erratum M-14 (Modul 2 Kualitas Data Jan 2024 hal. 51 L505-507): teks Lampu Merah sempat salah cetak menyalin Lampu Hijau. Tegaskan aturan terkoreksi: Lampu Merah wajib TAHAN dan eskalasi ke Sign-off Person (Walidata Pendukung).",
+          "Fokus pada karantina erratum M-14 (Modul 2 Kualitas Data Jan 2024 hal. 51 L505-507): Lampu Merah wajib TAHAN dan eskalasi ke Sign-off Person (Walidata Pendukung).",
       },
       masalahNyata: {
         headline: "Templat Cacat Nyaris Disebar ke 20 Sekolah",
         narrative:
-          "Sesaat sebelum dikirim ke 20 sekolah, staf menemukan kolom NPSN belum ada dan judul Excel masih digabung dua baris. Saat mengecek buku pedoman cetak lama, ia sempat bingung karena ada baris salah cetak yang justru menyuruh lanjut walau statusnya Lampu Merah.",
+          "Sesaat sebelum dikirim ke 20 sekolah, staf menemukan kolom NPSN hilang dan judul Excel masih digabung. Buku pedoman cetak lama pun sempat salah tulis seolah Lampu Merah boleh lanjut.",
       },
       contohTerpandu: {
-        title: "Ciri Templat Siap Edar & Tindakan Tepat Saat Lampu Merah",
+        title: "Uji Templat Kecil & Aturan Tahan Saat Lampu Merah",
         stateAHint:
-          "Lihat perbedaan kolom templat pada kartu di atas, lalu uji batas kesalahan di simulator dengan menaikkan persentase di atas 5%.",
+          "Bandingkan kolom templat di atas lalu uji batas kesalahan di simulator.",
         stateBHint:
-          "Perhatikan pengaruh paraf persetujuan Walidata Pendukung terhadap status Lampu Hijau dan Lampu Kuning.",
+          "Perhatikan pengaruh paraf Walidata Pendukung terhadap status Lampu Hijau dan Kuning.",
         stateCHint:
-          "Pastikan langkah tahan-dan-eskalasi saat Lampu Merah sudah dipahami seluruh tim pengumpul data.",
+          "Pastikan langkah tahan-dan-eskalasi saat Lampu Merah dipahami seluruh tim.",
         keyPoints: [
-          "Templat pengumpulan harus datar: 1 baris judul kolom tunggal, punya kolom kode unit resmi, angka murni, satuan terpisah, dan status laporan unit.",
-          "Abaikan salah cetak pedoman lama: pada Lampu Merah, penyebaran templat wajib ditahan dan dieskalasi ke Sign-off Person (Walidata Pendukung) untuk perbaikan.",
-          "Lampu Hijau tercapai hanya bila kolom wajib lengkap 0% kosong, kode baku 100% valid, dan persetujuan Sign-off Person sudah tercatat.",
+          "Pastikan templat memiliki 1 baris judul kolom datar dan kolom kode unit resmi.",
+          "Pada Lampu Merah, penyebaran wajib ditahan untuk perbaikan bersama Walidata Pendukung.",
         ],
       },
       terapanLab: {
         title: "Uji Batas Pemeriksaan Awal Templat",
         instruction:
-          "Geser tingkat kekosongan kolom, kode tidak baku, dan status persetujuan Sign-off Person untuk menguji Lampu Hijau, Kuning, dan Merah.",
+          "Geser tingkat kekosongan kolom, kode tidak baku, dan persetujuan Sign-off Person untuk menguji Lampu Hijau, Kuning, dan Merah.",
         embed: {
           kind: "gate1-simulator",
           initialMissingRatePercent: 8,
@@ -457,108 +660,12 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
       },
       aksiJa: {
         jobAidCode: "JA-05",
-        title: "Lakukan Pemeriksaan Awal Sebelum Templat Diedarkan",
+        title: "Uji Templat & Catat Persetujuan Sebelum Edar",
         checklistSteps: [
-          "Pastikan templat hanya memiliki satu baris judul kolom dan sudah memuat kolom kode unit resmi.",
-          "Catat persetujuan Sign-off Person (Walidata Pendukung) sebelum berkas dikirim ke unit pelapor.",
+          "Pastikan templat memiliki satu baris judul datar dan kolom kode unit resmi.",
+          "Tahan pengiriman bila ada Lampu Merah dan catat persetujuan Walidata Pendukung.",
         ],
         archiveNameTemplate: "[NamaOPD]_01_Gate1_SignOff",
-      },
-    },
-    {
-      unitId: "MOD-01-U4",
-      unitNumber: 4,
-      title: "Contoh Nyata Dinas Pendidikan: Dari Rekap Grup ke Data Rapi",
-      estMinutes: 10,
-      sdiSubtask: "Tahap Perencanaan: Contoh Lengkap Kasus Dinas Pendidikan",
-      activeRail: "both",
-      epssCodes: ["1.1.1", "1.2.1", "1.3.1", "1.4.1", "2.2.1", "5.2.1"],
-      glossaryTerms: [
-        { termId: "GLOSS-08", term: "Walidata Pendukung" },
-        { termId: "GLOSS-04", term: "Interoperabilitas Data" },
-      ],
-      visualCue: {
-        kind: "before-after",
-        title: "Rekap Putus Sekolah 214 SD: Cara Lama vs Cara Rapi",
-        beforeLabel: "Rekap Lama",
-        afterLabel: "Sesudah Penataan",
-        beforeItems: [
-          {
-            label: "Definisi Siswa",
-            value: "Anak pindah ke Madrasah (MI) ikut tercatat putus sekolah",
-            issueNote: "Angka putus sekolah membengkak tidak sesuai kondisi nyata.",
-          },
-          {
-            label: "Kecamatan Terlambat",
-            value: "2 kecamatan gangguan sinyal langsung diisi angka 0",
-            issueNote: "Terbaca seolah nol anak putus sekolah padahal laporan belum masuk.",
-          },
-          {
-            label: "Privasi Lampiran",
-            value: "Nama siswa dan dusun dengan 1 kasus ikut dibuka ke publik",
-            issueNote: "Melanggar perlindungan data pribadi warga.",
-          },
-        ],
-        afterItems: [
-          {
-            label: "Definisi Siswa",
-            value: "Mutasi resmi ke MI dikecualikan dan direkonsiliasi bersama Kemenag",
-            benefitNote: "Definisi sama di semua 12 korwil kecamatan.",
-          },
-          {
-            label: "Kecamatan Terlambat",
-            value: "Ditandai status BELUM_LAPOR dengan nilai NA hingga berkas masuk",
-            benefitNote: "Tidak menyamarkan laporan tertunda sebagai nol.",
-          },
-          {
-            label: "Privasi Lampiran",
-            value: "Identitas dihapus dan sel kecil digabung ke tingkat Kecamatan",
-            benefitNote: "Aman dirilis di Portal Satu Data.",
-          },
-        ],
-        panduNote:
-          "Satu kasus utuh dari hulu ke hilir membuktikan perencanaan rapi mencegah kesalahan di akhir tahun.",
-      },
-      coachReference: {
-        epssIndicators: ["1.1.1", "1.2.1", "1.3.1", "1.4.1", "2.2.1", "5.2.1"],
-        coachNote:
-          "Worked Example State A (IP-02) Disdik: gunakan 4 pin untuk menunjukkan kausalitas Tahap 1 s.d. Tahap 4 (SDS, Gate 1 + M-14, GSBPM 4.4 anti false-zero, disclosure control 6.4, dan reviu tahunan Level 4 Domain 2).",
-      },
-      masalahNyata: {
-        headline: "Rekap 214 SD Sebelum Penataan Satu Data",
-        narrative:
-          "Sebelumnya rekap putus sekolah di Dinas Pendidikan dikirim lewat grup pesan sebagai Excel warna-warni dengan sel digabung. Tidak ada kesepakatan soal siswa yang pindah ke madrasah, dan dua kecamatan terpencil yang terlambat selalu dibiarkan bernilai nol.",
-      },
-      contohTerpandu: {
-        title: "Bedah Perubahan Tahap Demi Tahap pada Kasus Disdik",
-        stateAHint:
-          "Buka keempat pin pada meja kerja di langkah berikut secara berurutan agar hubungan antar tahap terlihat jelas.",
-        stateBHint:
-          "Perhatikan pin pertama dan kedua sebagai bekal utama sebelum masuk ke tahap pengumpulan data.",
-        stateCHint:
-          "Gunakan contoh Disdik ini sebagai pembanding cepat saat meninjau berkas rutin OPD Anda.",
-        keyPoints: [
-          "Pada tahap awal, Disdik mengunci definisi siswa putus sekolah agar tidak tercampur siswa pindah resmi ke madrasah dan mendaftar ROMANTIK.",
-          "Pada tahap pengumpulan dan rilis, sel digabung dihapus, kode NPSN dipakai, unit terlambat diberi status tertunda, dan identitas anak dilindungi.",
-        ],
-      },
-      terapanLab: {
-        title: "Meja Kerja Kasus Dinas Pendidikan",
-        instruction:
-          "Klik Pin 1 hingga Pin 4 pada panel sebelah kanan untuk membandingkan kondisi awal, perbaikan rapi, dan alasannya.",
-        embed: {
-          kind: "case-workbench",
-          caseId: "CASE-01",
-        },
-      },
-      aksiJa: {
-        jobAidCode: "JA-03",
-        title: "Cocokkan Berkas Unit Anda dengan Contoh Disdik",
-        checklistSteps: [
-          "Bandingkan draf Standar Data dan metadata variabel unit Anda dengan pola perbaikan di Pin 1.",
-          "Simpan paket arsip perencanaan Tahap 1 untuk dibawa saat pendampingan bersama pembina data.",
-        ],
-        archiveNameTemplate: "[NamaOPD]_01_Arsip_Tahap1_Lengkap",
       },
     },
   ],
@@ -580,7 +687,7 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
       unitId: "MOD-02-U1",
       unitNumber: 1,
       title: "Kesepakatan Jadwal Kirim & 5 Aturan Tabel Rapi",
-      estMinutes: 9,
+      estMinutes: 3,
       sdiSubtask: "Tahap Pengumpulan: Jadwal Unit Sumber & Tabel Rapi",
       activeRail: "quality",
       epssCodes: ["1.3.1", "2.3.1", "2.4.3", "3.2.1"],
@@ -596,49 +703,39 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
         beforeItems: [
           {
             label: "Bentuk File",
-            value: "Foto PDF miring dikirim via WhatsApp tanpa tenggat jelas",
-            issueNote: "Staf dinas harus mengetik ulang puluhan angka dan rawan salah ketik.",
+            value: "Foto PDF miring lewat grup chat tanpa tenggat jelas",
+            issueNote: "Staf dinas terpaksa mengetik ulang dan rawan salah ketik.",
           },
           {
             label: "Isi Sel Angka",
-            value: "Tertulis '142 anak' atau '98%' dengan judul merge 3 baris",
-            issueNote: "Rumus penjumlahan gagal berjalan dan tabel sulit diimpor.",
-          },
-          {
-            label: "Klaim Judul",
-            value: "Menyebut 'Seluruh UMKM Kabupaten' dari daftar pemohon izin saja",
-            issueNote: "Usaha mikro tanpa izin tidak tercatat sehingga judul menyesatkan.",
+            value: "Tertulis '142 anak' dengan judul digabung 3 baris",
+            issueNote: "Rumus gagal jalan dan judul mengklaim populasi di luar register.",
           },
         ],
         afterItems: [
           {
             label: "Kesepakatan Kirim",
-            value: "File XLSX atau CSV dikirim lewat jalur resmi sebelum tanggal batas",
-            benefitNote: "Data masuk serentak dalam format yang langsung bisa diolah.",
+            value: "File XLSX atau CSV lewat jalur resmi sebelum tanggal batas",
+            benefitNote: "Data masuk serentak dalam format siap olah.",
           },
           {
-            label: "5 Aturan Rapi",
-            value: "1 baris judul, tanpa merge, angka murni '142', satuan di kolom terpisah",
-            benefitNote: "Seluruh tabel 14 Puskesmas bisa digabungkan dalam hitungan detik.",
-          },
-          {
-            label: "Judul Jujur",
-            value: "Ditulis 'UMKM Terdaftar Pemohon Izin Usaha'",
-            benefitNote: "Pembaca langsung paham batas cakupan data layanan.",
+            label: "Tabel Rapi & Jujur",
+            value: "1 baris judul datar, angka murni '142', satuan terpisah",
+            benefitNote: "Seluruh tabel 14 Puskesmas langsung tergabung otomatis.",
           },
         ],
         panduNote:
-          "Sepakati format XLSX atau CSV sejak awal, terapkan lima aturan tabel rapi, dan beri judul sesuai cakupan data layanan.",
+          "Sepakati format XLSX atau CSV sebelum tanggal batas, terapkan tabel datar tanpa merge, dan sesuaikan judul dengan cakupan layanan.",
       },
       coachReference: {
         epssIndicators: ["1.3.1", "2.3.1", "2.4.3", "3.2.1"],
         coachNote:
-          "Gabungkan SLA penyedia data 2.3.1 (cut-off date, format XLSX/CSV, jalur resmi, panduan operator 4.2) dengan 5 hukum tabel rapi 1.3.1 (7,00% IPS) serta antisipasi bias cakupan register administrasi (M-05).",
+          "Gabungkan SLA penyedia data 2.3.1 (cut-off date, format XLSX/CSV, jalur resmi, panduan operator 4.2) dengan 5 hukum tabel rapi 1.3.1 serta antisipasi bias cakupan register administrasi (M-05).",
       },
       masalahNyata: {
         headline: "Rekap WhatsApp 14 Puskesmas di Dinas Kesehatan",
         narrative:
-          "Ibu Rina meminta data imunisasi dasar dari 14 Puskesmas lewat grup pesan. Tiga hari kemudian yang masuk adalah foto PDF miring, sel berisi tulisan '142 anak', dan judul tabel digabung tiga baris sehingga staf harus mengetik ulang satu per satu.",
+          "Tiga hari setelah permintaan imunisasi dikirim ke grup pesan, 14 Puskesmas Solok Selatan mengirim foto PDF miring dan sel bertuliskan '142 anak'. Staf dinas terpaksa mengetik ulang semuanya.",
       },
       contohTerpandu: {
         title: "Kesepakatan Penyedia Data & Lima Aturan Tabel Rapi",
@@ -649,9 +746,8 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
         stateCHint:
           "Tolak atau kembalikan berkas yang masih berupa foto PDF atau berisi sel digabung agar sumber data ikut tertib.",
         keyPoints: [
-          "Tetapkan kesepakatan kirim: tanggal batas setor, templat XLSX atau CSV baku, saluran resmi, serta panduan ringkas satu halaman bagi petugas pengisi.",
-          "Terapkan lima aturan tabel rapi: satu baris judul kolom, tanpa sel digabung, satu angka murni per sel terpisah dari satuan, tanpa subtotal di tengah tabel, serta kode unit dan tanggal baku.",
-          "Pastikan judul tabel dari buku izin atau register layanan menyebut cakupan pemohon layanan saja, bukan seluruh populasi kabupaten.",
+          "Tetapkan kesepakatan kirim: tanggal batas setor, templat XLSX atau CSV baku, saluran resmi, serta panduan ringkas bagi petugas pengisi.",
+          "Terapkan tabel rapi: satu baris judul kolom datar, angka murni terpisah dari satuan, tanpa subtotal sisipan, serta judul sesuai cakupan.",
         ],
       },
       terapanLab: {
@@ -687,21 +783,21 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
                 text: "Menetapkan batas kirim tiap tanggal 5 dalam bentuk file XLSX lewat tautan resmi dinas",
                 correctBucketId: "kesepakatan-kirim",
                 wrongHint:
-                  "Mengatur tanggal batas, format XLSX/CSV, dan saluran resmi termasuk Jadwal & Saluran Kirim.",
+                  "Perhatikan fokusnya: aturan ini mengunci kapan dan lewat jalur mana berkas wajib dikirim.",
               },
               {
                 id: "u2-card-tidy",
                 text: "Memisahkan angka '142' dari teks 'anak' dan menghapus baris subtotal di tengah tabel",
                 correctBucketId: "tabel-rapi",
                 wrongHint:
-                  "Membersihkan sel campuran teks-angka serta baris subtotal termasuk Struktur Tabel Rapi.",
+                  "Cek letak masalahnya: sel campuran dan baris sisipan merusak susunan kolom dan baris lembar kerja.",
               },
               {
                 id: "u2-card-bias",
                 text: "Mengubah judul daftar pemohon NIB menjadi 'UMKM Pemohon Izin Usaha', bukan seluruh UMKM daerah",
                 correctBucketId: "batas-cakupan",
                 wrongHint:
-                  "Menyesuaikan judul agar tidak mengklaim populasi di luar catatan layanan termasuk Batas Cakupan Data.",
+                  "Pikirkan lagi: masalah ini menyangkut kejujuran judul agar tidak melebihi kelompok yang benar-benar tercatat.",
               },
             ],
             solvedFeedback:
@@ -714,7 +810,7 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
         title: "Rapikan Templat Masuk & Kesepakatan Kirim Unit",
         checklistSteps: [
           "Kunci judul tabel satu baris tanpa sel digabung dan pisahkan angka dari teks satuan.",
-          "Siapkan panduan satu halaman berisi batas tanggal kirim dan saluran resmi bagi unit pelapor.",
+          "Bagikan panduan satu halaman berisi batas tanggal kirim dan saluran resmi bagi unit pelapor.",
         ],
         archiveNameTemplate: "[NamaOPD]_02_Templat_Rapi_SLA",
       },
@@ -723,7 +819,7 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
       unitId: "MOD-02-U2",
       unitNumber: 2,
       title: "Pisahkan Unit Belum Melapor (NA) dari Angka Nol Nyata",
-      estMinutes: 9,
+      estMinutes: 2,
       sdiSubtask: "Tahap Pengumpulan: Audit Kelengkapan Unit Pelapor",
       activeRail: "quality",
       epssCodes: ["2.2.1", "2.3.1", "3.2.1"],
@@ -734,7 +830,7 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
       visualCue: {
         kind: "live-rule-toggle",
         title: "Lihat Efek Mengisi 0 vs Menandai BELUM_LAPOR",
-        prompt: "Nyalakan aturan pemeriksaan kelengkapan pada rekap 10 Puskesmas (8 sudah lapor total 220 kasus, 2 belum kirim karena gangguan jaringan).",
+        prompt: "Nyalakan aturan kelengkapan pada rekap 10 Puskesmas (8 sudah lapor, 2 belum kirim karena gangguan jaringan).",
         rules: [
           { id: "status-belum-lapor", label: "Isi status BELUM_LAPOR dan nilai NA (bukan 0)", defaultOn: false },
           { id: "kejar-ambang", label: "Catat cakupan sementara & kejar unit tertunda", defaultOn: false },
@@ -747,7 +843,7 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "22 kasus (turun palsu 18%)",
             status: "bermasalah",
             consequence:
-              "Dua sel kosong terbaca sebagai angka 0 sehingga rata-rata turun palsu 18% dan dikira kasus benar-benar nihil.",
+              "Dua sel kosong terbaca sebagai angka 0 sehingga rata-rata kabupaten turun palsu 18%.",
           },
           {
             activeRuleIds: ["status-belum-lapor"],
@@ -756,7 +852,7 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "80% (Butuh Penagihan)",
             status: "perlu-perbaikan",
             consequence:
-              "Nilai NA menjaga rata-rata 8 unit tidak terdistorsi, namun karena belum 90%, total kabupaten wajib ditahan sementara.",
+              "Nilai NA menjaga rata-rata tetap jujur, namun kelengkapan di bawah 90% wajib ditagih dulu.",
           },
           {
             activeRuleIds: ["kejar-ambang"],
@@ -765,7 +861,7 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Masih bercampur nol palsu",
             status: "perlu-perbaikan",
             consequence:
-              "Meski unit dihubungi, sel 0 di lembar rekap tetap merusak hitungan bila belum diganti NA dengan status BELUM_LAPOR.",
+              "Sel 0 di lembar rekap tetap merusak hitungan bila belum diganti NA dengan status BELUM_LAPOR.",
           },
           {
             activeRuleIds: ["status-belum-lapor", "kejar-ambang"],
@@ -774,7 +870,7 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Terkendali (NA terpisah)",
             status: "rapi",
             consequence:
-              "Nol nyata tetap tercatat sebagai LENGKAP, unit tertunda berstatus BELUM_LAPOR dengan nilai NA, dan progres susulan terekam.",
+              "Nol nyata tetap tercatat sebagai LENGKAP, sedangkan unit tertunda berstatus BELUM_LAPOR dengan nilai NA.",
           },
         ],
         fallbackConsequence:
@@ -783,30 +879,30 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
       coachReference: {
         epssIndicators: ["2.2.1", "2.3.1", "3.2.1"],
         coachNote:
-          "Audit kelengkapan unit GSBPM 4.4 (status_laporan_unit: LENGKAP, BELUM_LAPOR dengan NA, TIDAK_BERLAKU) dan ambang Gate 2 (Hijau 100%, Kuning 90% s.d. <100%, Merah <90% atau unit besar absen) untuk cegah error non-respons (M-06) dan dukung bukti 3.2.1 (4,94% IPS).",
+          "Audit kelengkapan unit GSBPM 4.4 (status_laporan_unit: LENGKAP, BELUM_LAPOR dengan NA, TIDAK_BERLAKU) dan ambang Gate 2 untuk cegah error non-respons (M-06).",
       },
       masalahNyata: {
         headline: "Angka Turun Palsu 18% Karena Dua Puskesmas Belum Lapor",
         narrative:
-          "Saat dua Puskesmas sibuk audit internal dan terlambat mengirim laporan bulanan, sel kosongnya langsung dihitung sebagai angka 0 di Excel. Grafik kabupaten mendadak terlihat turun 18% padahal datanya hanya belum masuk.",
+          "Dua Puskesmas terlambat mengirim laporan karena gangguan jaringan, lalu sel kosongnya otomatis dihitung nol di Excel. Grafik kabupaten langsung terlihat turun 18% padahal berkasnya belum masuk.",
       },
       contohTerpandu: {
         title: "Tiga Status Laporan Unit & Batas Kelengkapan Sebelum Rilis",
         stateAHint:
-          "Coba nyalakan sakelar di atas untuk melihat bagaimana sel kosong yang diubah menjadi 0 menipu angka rata-rata.",
+          "Nyalakan sakelar di atas untuk melihat bagaimana sel kosong yang diubah menjadi 0 menipu angka rata-rata.",
         stateBHint:
           "Pastikan tabel selalu punya kolom status agar angka 0 terverifikasi tidak tertukar dengan unit yang terlambat.",
         stateCHint:
           "Jika kelengkapan di bawah 90% atau unit besar belum setor, tahan rilis angka resmi hingga susulan masuk.",
         keyPoints: [
-          "Gunakan tiga kode status laporan unit: LENGKAP (angka 0 berarti benar-benar nol kejadian), BELUM_LAPOR (nilai wajib NA, dilarang diisi 0), dan TIDAK_BERLAKU.",
-          "Bila laporan masuk baru mencapai 90% sampai di bawah 100%, tandai sebagai status perlu susulan dan kejar unit tertunda; di bawah 90%, tahan rilis resmi.",
+          "Gunakan tiga kode status laporan unit: LENGKAP (angka 0 berarti benar-benar nol kejadian), BELUM_LAPOR (nilai wajib NA), dan TIDAK_BERLAKU.",
+          "Tahan rilis resmi bila kelengkapan masih di bawah 90% atau unit kunci belum melapor.",
         ],
       },
       terapanLab: {
         title: "Cegah Jebakan Nol Palsu Saat Rekap Bulanan",
         instruction:
-          "Dari 10 kecamatan pada rekap bulanan kasus DBD, Kecamatan IX belum melapor karena gangguan internet sehingga total sementara 9 kecamatan adalah 270 kasus. Pilih langkah terbaik:",
+          "Dari 10 kecamatan pada rekap DBD, Kecamatan IX belum melapor karena gangguan internet sehingga 9 kecamatan berjumlah 270 kasus. Pilih langkah terbaik:",
         embed: {
           kind: "quick-check",
           question: "Apa langkah yang paling tepat sebelum mengekspor rekap bulanan tersebut?",
@@ -856,8 +952,8 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
         jobAidCode: "JA-05",
         title: "Pasang Kolom Status Kelengkapan Unit Sebelum Rekap",
         checklistSteps: [
-          "Tambahkan kolom status laporan unit pada tabel masuk sebelum data dijumlahkan.",
-          "Catat daftar unit yang berstatus belum melapor beserta bukti penagihan dan pengarahan petugas.",
+          "Tambahkan kolom status laporan unit dan isi NA bagi unit yang belum melapor.",
+          "Catat daftar unit tertunda beserta bukti penagihan sebelum angka dirilis.",
         ],
         archiveNameTemplate: "[NamaOPD]_02_Audit_Kelengkapan_Gate2",
       },
@@ -866,7 +962,7 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
       unitId: "MOD-02-U3",
       unitNumber: 3,
       title: "Lengkapi Perbaikan Draf Semester I Dinas Kesehatan",
-      estMinutes: 10,
+      estMinutes: 2,
       sdiSubtask: "Tahap Pengumpulan: Latihan Perbaikan Kasus Dinas Kesehatan",
       activeRail: "both",
       epssCodes: ["1.1.1", "1.4.1", "2.2.1", "2.3.1", "3.2.1"],
@@ -886,31 +982,21 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
             issueNote: "Tidak nyambung antar sistem dan menyamarkan laporan tertunda.",
           },
           {
-            label: "Privasi & Rilis",
-            value: "Ada nomor rujukan pasien, sel 1 balita per dusun, dan diunggah ke web dinas pribadi",
-            issueNote: "Identitas warga berisiko dikenali dan rilis melewati portal resmi.",
-          },
-          {
-            label: "Koreksi Rumus",
-            value: "Angka keliru ditimpa diam-diam tanpa catatan revisi",
-            issueNote: "Pengguna data bingung mengapa angka berubah tiba-tiba.",
+            label: "Privasi & Revisi",
+            value: "Ada identitas pasien, sel 1 balita, dan ralat tanpa catatan",
+            issueNote: "Identitas warga berisiko bocor dan perubahan angka tidak terlacak.",
           },
         ],
         afterItems: [
           {
             label: "Kode & Status",
-            value: "Kode resmi Fasyankes & Kemendagri, unit telat berstatus BELUM_LAPOR (NA)",
+            value: "Kode resmi Fasyankes & Kemendagri, unit telat berstatus NA",
             benefitNote: "Konsisten lintas instansi dan bebas angka nol palsu.",
           },
           {
-            label: "Privasi & Rilis",
-            value: "Kolom identitas dihapus, sel kecil digabung ke Kecamatan, rilis via Portal Satu Data",
-            benefitNote: "Data warga terlindungi dan terbit di gerbang resmi daerah.",
-          },
-          {
-            label: "Koreksi Rumus",
-            value: "Perbaikan dicatat lengkap di log revisi resmi",
-            benefitNote: "Jejak perbaikan transparan bagi Walidata dan publik.",
+            label: "Privasi & Revisi",
+            value: "Identitas dihapus, sel kecil digabung, koreksi masuk log revisi",
+            benefitNote: "Data warga terlindungi dan jejak perubahan terbuka di portal.",
           },
         ],
         panduNote:
@@ -924,7 +1010,7 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
       masalahNyata: {
         headline: "Draf 15 Puskesmas Sudah 30% Rapi, Tapi Masih Ada 5 Celah",
         narrative:
-          "Judul kolom berkas Dinas Kesehatan sudah rapi satu baris, namun masih tersisa lima masalah: klaim cakupan keliru, Puskesmas belum lapor diisi 0, kode buatan PKM-01, identitas pasien plus kasus langka 1 anak terbuka, dan perbaikan rumus dilakukan diam-diam.",
+          "Judul kolom berkas Dinas Kesehatan sudah datar, namun masih ada lima celah: klaim cakupan keliru, nol palsu, kode buatan PKM-01, identitas pasien terbuka, dan ralat diam-diam.",
       },
       contohTerpandu: {
         title: "Dari Pemeriksaan Terbantu ke Keputusan Mandiri",
@@ -935,8 +1021,8 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
         stateCHint:
           "Uji ketajaman pemeriksaan Anda dengan menyelesaikan seluruh lima celah tanpa membuka petunjuk terlebih dahulu.",
         keyPoints: [
-          "Tiga puluh persen struktur dasar berkas sudah benar, sehingga fokus Anda diarahkan langsung pada lima celah yang paling sering membuat data ditolak.",
-          "Periksa sekaligus kesesuaian kode unit resmi, status unit belum melapor, perlindungan identitas warga, dan keterbukaan catatan revisi.",
+          "Struktur dasar berkas sudah benar sehingga fokus Anda diarahkan langsung pada lima celah kualitas yang paling sering membuat data ditolak.",
+          "Periksa kode unit resmi, status belum melapor, perlindungan identitas warga, dan catatan revisi terbuka.",
         ],
       },
       terapanLab: {
@@ -952,8 +1038,8 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
         jobAidCode: "JA-05",
         title: "Uji Berkas Rutin Unit dengan Lima Poin Pemeriksaan",
         checklistSteps: [
-          "Pastikan berkas unit Anda tidak lagi memakai kode buatan sendiri atau angka nol untuk unit yang belum melapor.",
-          "Catat setiap perubahan perbaikan berkas dalam arsip kerja bersama Walidata Pendukung.",
+          "Pastikan berkas unit tidak lagi memakai kode buatan atau angka nol untuk unit belum melapor.",
+          "Catat setiap perbaikan berkas dalam arsip kerja bersama Walidata Pendukung.",
         ],
         archiveNameTemplate: "[NamaOPD]_02_Pelengkapan_Akuisisi",
       },
@@ -962,7 +1048,7 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
       unitId: "MOD-02-U4",
       unitNumber: 4,
       title: "Praktik Bersihkan Spreadsheet & Ekspor CSV Siap Portal",
-      estMinutes: 10,
+      estMinutes: 3,
       sdiSubtask: "Tahap Pengumpulan: Praktik Pembersihan Tabel & Ekspor CSV",
       activeRail: "quality",
       epssCodes: ["1.3.1", "1.4.1", "2.2.1", "2.5.1", "3.2.1"],
@@ -986,7 +1072,7 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "6 masalah aktif",
             status: "bermasalah",
             consequence:
-              "Kolom tidak bisa dibaca mesin karena sel digabung dan angka bercampur teks, ditambah risiko bocornya identitas pasien.",
+              "Kolom gagal dibaca mesin karena sel digabung dan angka bercampur teks, ditambah risiko bocornya identitas pasien.",
           },
           {
             activeRuleIds: ["rapikan-tabel"],
@@ -995,7 +1081,7 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Masih ada celah kode & privasi",
             status: "perlu-perbaikan",
             consequence:
-              "Kolom sudah terbaca rapi, namun kode PKM-01, nol palsu, dan identitas individu masih menghalangi rilis resmi.",
+              "Kolom sudah rapi, namun kode PKM-01, nol palsu, dan identitas individu masih menghalangi rilis resmi.",
           },
           {
             activeRuleIds: ["jaga-kode-privasi"],
@@ -1004,7 +1090,7 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Masih gagal impor kolom",
             status: "perlu-perbaikan",
             consequence:
-              "Isi sudah aman, tetapi judul digabung dan baris subtotal di tengah data tetap membuat proses impor portal gagal.",
+              "Isi sudah aman, tetapi judul digabung dan baris subtotal di tengah tabel tetap menggagalkan impor portal.",
           },
           {
             activeRuleIds: ["rapikan-tabel", "jaga-kode-privasi"],
@@ -1017,7 +1103,7 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
           },
         ],
         fallbackConsequence:
-          "Aktifkan perbaikan struktur tabel dan perlindungan kode serta privasi agar CSV siap diunggah.",
+          "Aktifkan perbaikan struktur tabel serta perlindungan kode dan privasi agar CSV siap diunggah.",
       },
       coachReference: {
         epssIndicators: ["1.3.1", "1.4.1", "2.2.1", "2.5.1", "3.2.1"],
@@ -1027,7 +1113,7 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
       masalahNyata: {
         headline: "Mengubah Excel Berantakan Menjadi CSV Siap Portal Satu Data",
         narrative:
-          "Dalam satu file kiriman lapangan dari Dinkes dan Distan, sering berkumpul beberapa masalah sekaligus: judul digabung, angka bercampur teks satuan, unit belum lapor ditulis 0, kode buatan sendiri, hingga rumus metadata yang tidak cocok.",
+          "File kiriman Dinkes dan Distan kerap mencampur judul gabungan, teks di kolom angka, kode buatan, dan sel ber-NIK. Sebelum diekspor menjadi CSV portal, keenam cacat itu harus ditandai.",
       },
       contohTerpandu: {
         title: "Enam Pola Cacat yang Paling Sering Muncul di Berkas OPD",
@@ -1045,7 +1131,7 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
       terapanLab: {
         title: "Lab Deteksi Cacat Tabel & Metadata OPD",
         instruction:
-          "Klik sel, judul gabungan, atau bidang metadata yang bermasalah pada kedua tab lalu pilih jenis pelanggaran yang paling tepat hingga enam temuan selesai.",
+          "Klik sel, judul gabungan, atau bidang metadata yang bermasalah pada kedua tab lalu pilih jenis pelanggaran hingga enam temuan selesai.",
         embed: {
           kind: "defect-spotter",
         },
@@ -1054,8 +1140,8 @@ export const MOD_02_DEFINITION: InteractiveModuleDefinition = {
         jobAidCode: "JA-04",
         title: "Gunakan Struktur CSV Bersih sebagai Templat Baku Unit",
         checklistSteps: [
-          "Unduh atau salin susunan kolom dari Pratinjau CSV Bersih untuk dipakai bidang atau UPTD pengirim.",
-          "Periksa setiap berkas masuk terhadap enam pola cacat di atas sebelum dikirim ke tahap pengolahan.",
+          "Salin susunan kolom dari Pratinjau CSV Bersih untuk dipakai bidang atau UPTD pengirim.",
+          "Periksa berkas masuk terhadap enam pola cacat sebelum dikirim ke tahap pengolahan.",
         ],
         archiveNameTemplate: "[NamaOPD]_02_CSV_Rapi_Siap_Olah",
       },
