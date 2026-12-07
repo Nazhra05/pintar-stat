@@ -218,13 +218,13 @@ export function calculateYamaneSampleSize(
     isHighMarginWarning
       ? {
           correctness_state: "partial",
-          task_correction_ft: `Perhitungan Yamane menghasilkan n0 = ${baseSampleSize} (n akhir = ${adjustedSampleSize} pada tingkat respons ${Math.round(
+          task_correction_ft: `Perhitungan Yamane menghasilkan n0 = ${baseSampleSize} (jumlah akhir = ${adjustedSampleSize} pada tingkat respons ${Math.round(
             responseRate * 100,
           )}%), namun batas kesalahan e = ${(marginOfError * 100).toFixed(
             1,
           )}% melampaui rentang lazim 5% sampai 10% pada selang kepercayaan 95%.`,
           process_guidance_fp:
-            "Uji kembali kompromi biaya dan presisi pada rancangan sampel di MS-Keg, pastikan kerangka sampel (List Frame) mutakhir, dan ajukan ke ROMANTIK sebelum pencacahan (5.2.1).",
+            "Uji kembali kompromi biaya dan ketelitian pada rancangan sampel di formulir Metadata Kegiatan, pastikan daftar populasi mutakhir, dan ajukan ke ROMANTIK sebelum pencacahan.",
           self_regulation_fr:
             "Apakah tingkat kesalahan di atas masih dapat diterima oleh pimpinan OPD untuk pengambilan keputusan kabupaten atau kecamatan?",
           validator_flag: "NO_FS_PRAISE",
@@ -237,9 +237,9 @@ export function calculateYamaneSampleSize(
             responseRate * 100,
           )}% dibutuhkan ${adjustedSampleSize} unit sampel.`,
           process_guidance_fp:
-            "Cantumkan ukuran sampel, kerangka daftar populasi, teknik sampling probabilistik (SRS/Systematic/PPS), dan nomor rekomendasi ROMANTIK pada MS-Keg sebelum pelatihan petugas (JA-01).",
+            "Cantumkan ukuran sampel, daftar populasi resmi, cara pemilihan acak terukur (SRS, Sistematis, atau PPS), dan nomor rekomendasi ROMANTIK pada Metadata Kegiatan sebelum pelatihan petugas.",
           self_regulation_fr:
-            "Periksa daftar populasi (List Frame) survei OPD Anda: apakah seluruh unit usaha atau responden masih aktif sehingga bebas dari coverage error?",
+            "Periksa daftar populasi survei OPD Anda: apakah seluruh unit usaha atau responden masih aktif sehingga tidak ada yang terlewat?",
           validator_flag: "NO_FS_PRAISE",
         },
   );
@@ -297,11 +297,11 @@ export function classifyRseReliability(
       ci95Upper,
       feedback: buildFeedback({
         correctness_state: "correct",
-        task_correction_ft: `Aman: RSE sebesar ${rsePercent}% berada pada batas <= 25% sehingga estimasi cukup andal untuk dipublikasikan bersama catatan SE dan selang kepercayaan 95% (2.2.1).`,
+        task_correction_ft: `Aman: RSE sebesar ${rsePercent}% berada pada batas <= 25% sehingga angka perkiraan cukup andal untuk diterbitkan bersama catatan SE dan selang kepercayaan 95%.`,
         process_guidance_fp:
-          "Sertakan nilai penimbang (weight), Standard Error, RSE, dan Confidence Interval 95% di metadata kegiatan MS-Keg pada INDAH dan Portal SDI (JA-03).",
+          "Sertakan nilai penimbang, Standard Error, RSE, dan selang kepercayaan 95% pada Metadata Kegiatan di portal INDAH dan Portal Satu Data.",
         self_regulation_fr:
-          "Apakah laporan survei OPD Anda selama ini sudah menampilkan ukuran presisi RSE dan batas bawah-atas selang kepercayaan 95%?",
+          "Apakah laporan survei OPD Anda selama ini sudah menampilkan ukuran ketelitian RSE dan batas bawah-atas selang kepercayaan 95%?",
         validator_flag: "NO_FS_PRAISE",
       }),
     };
@@ -319,11 +319,11 @@ export function classifyRseReliability(
       ci95Upper,
       feedback: buildFeedback({
         correctness_state: "partial",
-        task_correction_ft: `Hati-hati: RSE sebesar ${rsePercent}% berada di rentang 25% < RSE <= 50%, menandakan variasi sampel cukup lebar sehingga wajib diberi catatan peringatan keterbatasan presisi (2.2.1).`,
+        task_correction_ft: `Hati-hati: RSE sebesar ${rsePercent}% berada di rentang 25% < RSE <= 50%, menandakan variasi sampel cukup lebar sehingga wajib diberi catatan peringatan keterbatasan ketelitian.`,
         process_guidance_fp:
-          "Tambahkan tanda peringatan pada tabel publikasi, pertimbangkan penggabungan kategori atau wilayah lebih luas, dan periksa kembali rancangan penimbang serta Design Effect (Deff).",
+          "Tambahkan tanda peringatan pada tabel publikasi, pertimbangkan penggabungan kategori atau wilayah lebih luas, dan periksa kembali rancangan penimbang serta efek desain.",
         self_regulation_fr:
-          "Pada level kecamatan mana sampel survei Anda terlalu sedikit sehingga RSE menembus 25%?",
+          "Pada tingkat kecamatan mana jumlah responden survei Anda terlalu sedikit sehingga RSE menembus 25%?",
         validator_flag: "NO_FS_PRAISE",
       }),
     };
@@ -340,11 +340,11 @@ export function classifyRseReliability(
     ci95Upper,
     feedback: buildFeedback({
       correctness_state: "incorrect",
-      task_correction_ft: `Tidak Andal: RSE sebesar ${rsePercent}% melampaui 50%, sehingga angka estimasi tidak presisi dan berisiko menyesatkan bila dirilis pada level disagregasi ini (2.2.1).`,
+      task_correction_ft: `Tidak Andal: RSE sebesar ${rsePercent}% melampaui 50%, sehingga angka perkiraan tidak teliti dan berisiko menyesatkan bila diterbitkan pada rincian wilayah sekecil ini.`,
       process_guidance_fp:
-        "Tahan publikasi untuk rincian sel kecil tersebut, agregasikan ke tingkat kabupaten atau kelompok lebih besar, atau perbesar ukuran sampel pada siklus survei berikutnya.",
+        "Tahan publikasi untuk rincian sel kecil tersebut, gabungkan ke tingkat kabupaten atau kelompok lebih besar, atau perbesar jumlah sampel pada survei berikutnya.",
       self_regulation_fr:
-        "Pernahkah OPD Anda memaksakan penyajian angka sampai tingkat desa dari ukuran sampel kecil tanpa memeriksa nilai RSE terlebih dahulu?",
+        "Pernahkah OPD Anda memaksakan penyajian angka sampai tingkat nagari dari jumlah sampel kecil tanpa memeriksa nilai RSE terlebih dahulu?",
       validator_flag: "NO_FS_PRAISE",
     }),
   };
@@ -377,24 +377,24 @@ export function evaluateBigDataReadiness533(
       ? {
           correctness_state: "correct",
           task_correction_ft:
-            "Memenuhi 5 syarat kumulatif 5.3.3: kebijakan resmi, SOP metodologi, tim pengelola khusus, laporan penjaminan kualitas (QA), dan produk statistik publik beserta reviu berkala telah lengkap.",
+            "Memenuhi 5 syarat wajib data modern (Big Data): kebijakan resmi, SOP metodologi, tim pengelola khusus, laporan penjaminan kualitas (QA), dan produk statistik publik beserta reviu berkala telah lengkap.",
           process_guidance_fp:
-            "Unggah kelima berkas dukung berantai tersebut di SIMBATIK melalui daftar periksa JA-07 dan arsipkan bukti evaluasi bias representasi platform.",
+            "Unggah kelima berkas dukung berurutan tersebut ke aplikasi penilaian dan arsipkan bukti pemeriksaan bias representasi pengguna platform.",
           self_regulation_fr:
-            "Pastikan hasil reviu berkala tahunan mencantumkan tindak lanjut konkret agar klaim siap naik hingga Level 4 atau 5 saat verifikasi TPB.",
+            "Pastikan hasil reviu berkala tahunan mencantumkan tindak lanjut konkret agar klaim siap naik hingga Level 4 atau 5 saat verifikasi penilai.",
           validator_flag: "NO_FS_PRAISE",
         }
       : {
           correctness_state: metCount >= 2 ? "partial" : "incorrect",
-          task_correction_ft: `Baru terpenuhi ${metCount} dari 5 syarat kumulatif Big Data (5.3.3); kekurangan pada ${missingCriteria
+          task_correction_ft: `Baru terpenuhi ${metCount} dari 5 syarat wajib Big Data; kekurangan pada ${missingCriteria
             .map((item) => item.title)
             .join(
               ", ",
-            )} menahan skor maksimal di Level ${maxRealisticLevel} saat verifikasi TPB.`,
+            )} menahan nilai maksimal di Level ${maxRealisticLevel} saat verifikasi penilai.`,
           process_guidance_fp:
-            "Gunakan daftar periksa JA-07 untuk melengkapi seluruh 5 syarat kumulatif sebelum mengklaim Level 3 ke atas, atau fokuskan prioritas pembenahan pada 71% indikator inti Kompromin (Domain 1-3) terlebih dahulu.",
+            "Gunakan daftar periksa 5 syarat untuk melengkapi seluruh dokumen sebelum mengklaim Level 3 ke atas, atau fokuskan tenaga terlebih dahulu pada pembenahan indikator inti data rutin OPD.",
           self_regulation_fr:
-            "Jika instansi Anda memiliki dasbor media sosial atau sensor, dokumen SOP dan laporan QA mana yang belum disahkan secara resmi?",
+            "Jika instansi Anda memiliki dasbor media sosial atau sensor, dokumen SOP dan laporan uji bias mana yang belum disahkan secara resmi?",
           validator_flag: "NO_FS_PRAISE",
         },
   );

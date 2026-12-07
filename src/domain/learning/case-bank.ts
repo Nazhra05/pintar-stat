@@ -886,52 +886,52 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
   },
   {
     caseId: "CASE-05",
-    title: "Dinsos & Dukcapil: Integrasi Kemiskinan Ekstrem & Pelanggaran Privasi",
+    title: "Dinsos & Dukcapil: Penggabungan Data Kemiskinan Ekstrem & Kebocoran Privasi",
     shortLabel: "Dinsos-Dukcapil (Audit)",
     scaffoldingLevel: "independent_audit",
-    scaffoldingLabel: "State C: Audit Mandiri Lintas OPD",
+    scaffoldingLabel: "Audit Mandiri Lintas OPD",
     opdSector: "Dinsos_Dukcapil",
     opdName: "Dinas Sosial dan Dukcapil",
     workflowType: "Kompromin",
     epssCoverage: ["1.4.1", "2.4.2", "3.3.1", "3.3.2", "4.1.4", "4.3.2", "5.1.2", "5.3.2"],
     misconceptionsAddressed: ["M-02", "M-08", "M-10", "M-12"],
     situationSummary:
-      "Penggabungan data bansos Dinsos (ID lokal KSM-2025-001), JKN Dinkes, dan SIAK Dukcapil macet 38% karena beda kunci; ego sektoral terjadi karena belum lewat Forum SDI; serta seorang staf mengunggah daftar penerima ber-SIM-NIK dan nama ibu kandung ke situs web terbuka.",
+      "Penggabungan data bansos Dinsos (ID lokal KSM-2025-001), kepesertaan JKN Dinkes, dan SIAK Dukcapil macet 38% karena kunci gabung berbeda; kebuntuan koordinasi terjadi karena belum dibawa ke Forum Satu Data; serta seorang staf mengunggah daftar penerima ber-SIM-NIK dan nama ibu kandung ke situs web terbuka.",
     artifactPreview: {
       fileName: "Data_Terbuka_Kemiskinan_KabZ_Sintetik.xlsx",
       formatLabel: "Berkas Terunggah Publik (Berisiko Tinggi)",
       headers: ["ID Lokal", "Kode Identitas (Sintetik)", "Nama Ibu Kandung", "Alamat", "Status BPJS"],
       rows: [
-        ["KSM-2025-001", "SIM-NIK-0101 (Exposed)", "Ibu X (Disamarkan)", "Dusun I RT 01", "PBI Aktif"],
-        ["KSM-2025-002", "SIM-NIK-0102 (Exposed)", "Ibu Y (Disamarkan)", "Dusun II RT 04", "Non-PBI"],
+        ["KSM-2025-001", "SIM-NIK-0101 (Terbuka)", "Ibu X (Disamarkan)", "Dusun I RT 01", "PBI Aktif"],
+        ["KSM-2025-002", "SIM-NIK-0102 (Terbuka)", "Ibu Y (Disamarkan)", "Dusun II RT 04", "Non-PBI"],
       ],
       metadataNotes: [
-        "Rekonsiliasi nama manual gagal 38% karena variasi ejaan ('Muhamad' vs 'Muhammad').",
-        "Belum ada PKS atau Berita Acara Forum SDI terkait akses terbatas Dukcapil.",
+        "Pencocokan nama manual gagal 38% karena variasi ejaan ('Muhamad' vs 'Muhammad').",
+        "Belum ada Perjanjian Kerja Sama (PKS) atau Berita Acara Forum Satu Data terkait akses terbatas Dukcapil.",
       ],
     },
-    auditRoleLabel: "Walidata & Forum SDI (Bappeda + Diskominfo)",
+    auditRoleLabel: "Walidata & Forum Satu Data (Bappeda + Diskominfo)",
     auditPrompt:
-      "Identifikasi pelanggaran privasi darurat, cacat kode referensi integrasi, serta mekanisme penyelesaian ego sektoral Forum SDI.",
+      "Tandai pelanggaran privasi darurat, masalah kunci penggabungan data antar-OPD, serta jalur penyelesaian ego sektoral di Forum Satu Data.",
     auditEpssOptions: [
-      { code: "4.1.4", label: "4.1.4 & 6.4 Privasi: mengunggah kode identitas warga dan alamat ke web publik", isActualBreach: true },
-      { code: "5.3.2", label: "5.3.2 Klasifikasi Akses: mencampur data Closed/Restricted ke kanal Open", isActualBreach: true },
-      { code: "1.4.1", label: "1.4.1 Kode Referensi: Dinsos memakai KSM-2025 dan Dinkes memakai JKN sehingga gagal padan 38%", isActualBreach: true },
-      { code: "4.3.2", label: "4.3.2 Forum SDI: kebuntuan ego sektoral belum diselesaikan lewat Berita Acara/PKS Forum SDI", isActualBreach: true },
-      { code: "1.3.1", label: "1.3.1 Format Tabel Rapi saja tanpa masalah kerahasiaan (tidak tepat)", isActualBreach: false },
+      { code: "4.1.4", label: "Pelanggaran Privasi Darurat: mengunggah kode identitas warga, nama ibu kandung, dan alamat ke web publik", isActualBreach: true },
+      { code: "5.3.2", label: "Salah Klasifikasi Akses: mencampur data tertutup atau terbatas ke kanal terbuka untuk umum", isActualBreach: true },
+      { code: "1.4.1", label: "Kunci Gabung Tidak Seragam: Dinsos memakai KSM-2025 dan Dinkes memakai nomor JKN sehingga gagal padan 38%", isActualBreach: true },
+      { code: "4.3.2", label: "Koordinasi Forum Satu Data: kebuntuan antar-dinas belum diselesaikan lewat Berita Acara atau PKS resmi", isActualBreach: true },
+      { code: "1.3.1", label: "Sekadar soal kerapian format tabel tanpa masalah kerahasiaan data pribadi (tidak tepat)", isActualBreach: false },
     ],
     auditExpectedReturnSteps: [
-      "Tindakan darurat: turunkan (take down) berkas terbuka berisi identitas warga dari situs web seketika (4.1.4, UU 27/2022).",
-      "Pisahkan kanal: rilis agregat desil per kecamatan secara Open (lolos JA-06 tanpa sel n=1..2 sensitif), dan atur verifikasi by-name secara Restricted dengan log audit.",
-      "Seragamkan kunci gabung internal memakai kode identitas resmi dan Kode Wilayah Kemendagri (1.4.1).",
-      "Adakan rapat Forum SDI (Bappeda + Diskominfo) untuk menerbitkan Berita Acara/PKS berbagi pakai data terbatas dengan data minimization (4.3.2).",
+      "Tindakan darurat: turunkan (take down) berkas terbuka berisi identitas warga dari situs web seketika sesuai UU Perlindungan Data Pribadi.",
+      "Pisahkan kanal rilis: tayangkan rekap desil per kecamatan secara terbuka tanpa sel kecil sensitif, dan atur verifikasi daftar nama secara terbatas dengan catatan akses.",
+      "Seragamkan kunci penggabungan internal memakai identitas resmi kependudukan dan Kode Wilayah Kemendagri baku.",
+      "Adakan rapat Forum Satu Data bersama Bappeda dan Diskominfo untuk menerbitkan Berita Acara atau PKS berbagi pakai data terbatas.",
     ],
     auditFeedbackCorrect: {
       correctness_state: "correct",
       task_correction_ft:
-        "Tepat: perintah take down darurat (4.1.4/5.3.2), penyeragaman kunci integrasi (1.4.1), dan resolusi lewat PKS Forum SDI (4.3.2) seluruhnya tepat.",
+        "Tepat: perintah penurunan berkas darurat, pemisahan akses terbuka vs terbatas, penyeragaman kunci integrasi, dan penyelesaian lewat PKS Forum Satu Data seluruhnya tepat.",
       process_guidance_fp:
-        "Terapkan JA-06 untuk memisahkan paket Open (agregat teranonim) dari paket Restricted (ber-PKS dan log akses).",
+        "Gunakan daftar periksa privasi sebelum rilis untuk memisahkan paket terbuka (rekap wilayah aman) dari paket terbatas (ber-PKS dan tercatat log akses).",
       self_regulation_fr:
         "Periksa portal bantuan sosial di lingkungan kerja Anda saat ini: adakah daftar penerima beridentitas penuh yang masih dapat diunduh bebas?",
       validator_flag: "NO_FS_PRAISE",
@@ -939,19 +939,19 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
     auditFeedbackPartial: {
       correctness_state: "partial",
       task_correction_ft:
-        "Perlu dilengkapi: pastikan seluruh 4 pilar solusi tercakup (take down 4.1.4, pemisahan akses 5.3.2, kode induk 1.4.1, dan Forum SDI 4.3.2).",
+        "Perlu dilengkapi: pastikan seluruh 4 pilar solusi tercakup (penurunan berkas darurat, pemisahan akses terbuka-terbatas, kunci gabung seragam, dan kesepakatan Forum Satu Data).",
       process_guidance_fp:
-        "Lengkapi langkah klasifikasi akses dan PKS Forum SDI pada rancangan nota audit.",
+        "Lengkapi langkah klasifikasi akses serta PKS Forum Satu Data pada rancangan nota audit.",
       self_regulation_fr:
-        "Ingat kembali perbedaan antara transparansi agregat statistik dengan perlindungan data pribadi pada level individu.",
+        "Ingat kembali perbedaan antara keterbukaan rekap statistik wilayah dengan perlindungan data pribadi warga.",
       validator_flag: "NO_FS_PRAISE",
     },
     auditFeedbackIncorrect: {
       correctness_state: "incorrect",
       task_correction_ft:
-        "Belum tepat: mempublikasikan daftar penerima beridentitas pribadi merupakan pelanggaran berat 4.1.4 dan UU PDP, bukan sekadar isu tata letak 1.3.1.",
+        "Belum tepat: mempublikasikan daftar penerima beridentitas pribadi merupakan pelanggaran berat kerahasiaan dan UU PDP, bukan sekadar soal tata letak tabel.",
       process_guidance_fp:
-        "Prioritaskan penyaringan privasi JA-06 dan tata kelola berbagi pakai Forum SDI (4.3.2).",
+        "Prioritaskan penyaringan privasi dan jalur resmi berbagi pakai data di Forum Satu Data.",
       self_regulation_fr:
         "Tinjau ulang prinsip keterbukaan informasi publik versus pengecualian data pribadi warga.",
       validator_flag: "NO_FS_PRAISE",
@@ -959,98 +959,98 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
     caseSummaryFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Audit Dinsos-Dukcapil menegaskan pemisahan tegas data statistik Open dan data operasional Restricted ber-PKS Forum SDI.",
+        "Audit Dinsos-Dukcapil menegaskan pemisahan tegas data statistik terbuka untuk publik dan data operasional terbatas ber-PKS Forum Satu Data.",
       process_guidance_fp:
-        "Gunakan Forum SDI sebagai jalur resmi penyelarasan kunci referensi dan berbagi pakai data antar-OPD.",
+        "Gunakan Forum Satu Data sebagai jalur resmi penyelarasan kunci penggabungan dan berbagi pakai data antar-OPD.",
       self_regulation_fr:
-        "Pastikan setiap integrasi lintas dinas di tempat kerja Anda didahului kesepakatan variabel minimum dan klasifikasi akses.",
+        "Pastikan setiap penggabungan data lintas dinas di tempat kerja Anda didahului kesepakatan variabel minimal dan tingkat aksesnya.",
       validator_flag: "NO_FS_PRAISE",
     },
   },
   {
     caseId: "CASE-06",
-    title: "Diskominfo & TPI: Simulasi Penilaian SIMBATIK, Kurasi N-2, & Big Data",
+    title: "Diskominfo & TPI: Audit Paket Penilaian Mandiri, Kegiatan Tuntas, & Big Data",
     shortLabel: "Diskominfo/TPI (Audit)",
     scaffoldingLevel: "independent_audit",
-    scaffoldingLabel: "State C: Audit Mandiri TPI (SIMBATIK)",
+    scaffoldingLabel: "Audit Mandiri Tim Penilai Daerah",
     opdSector: "Diskominfo_TPI",
     opdName: "Diskominfo dan Tim Penilai Internal (TPI)",
     workflowType: "BigData",
     epssCoverage: ["2.2.1", "3.1.2", "4.2.1", "4.3.1", "4.3.2", "4.3.3", "4.3.4", "5.2.1", "5.3.1", "5.3.3"],
     misconceptionsAddressed: ["M-03", "M-12", "M-13"],
     situationSummary:
-      "Pemkab meraih IPS 2,18 tahun lalu dan ingin mengklaim Level 3-4 di SIMBATIK tahun ini, namun mengajukan kegiatan tahun berjalan t yang belum selesai, mengklaim 2.2.1 Level 4 tanpa rapat tahunan, mengklaim 4.2.1 Level 4 dengan 8 dari 12 staf telah mutasi, draf ROMANTIK tanpa surat terbit (5.2.1), dan dashboard scraping cabai internal tanpa kebijakan/QA (5.3.3).",
+      "Pemkab meraih IPS 2,18 tahun lalu dan ingin mengklaim Level 3 sampai Level 4 tahun ini, namun mengajukan survei tahun berjalan yang belum selesai, mengklaim keakuratan Level 4 tanpa berita acara rapat evaluasi tahunan, melampirkan sertifikat milik 8 dari 12 staf yang sudah pindah tugas, mengunggah draf ROMANTIK tanpa surat terbit, dan mengklaim Big Data dari dasbor pemantauan cabai internal tanpa kebijakan atau laporan uji kualitas.",
     artifactPreview: {
       fileName: "Draf_Eviden_Mandiri_SIMBATIK_TPI.json",
-      formatLabel: "Paket Klaim Pra-Penilaian TPB BPS",
-      headers: ["Klaim TPI", "Eviden Terlampir", "Kesenjangan Aturan", "Prediksi TPB"],
+      formatLabel: "Paket Klaim Pra-Penilaian Tim Penilai BPS",
+      headers: ["Klaim Tim Daerah", "Bukti Terlampir", "Celah Aturan", "Prediksi Nilai"],
       rows: [
-        ["Kegiatan 1: Survei Tahun t", "Masih berjalan bulan ini", "Melanggar batas selesai N-2 (PerBPS 3/2022)", "Ditolak"],
-        ["2.2.1 Akurasi = Level 4", "SOP + rapat umum tahun lalu", "Tidak ada BA reviu tahunan khusus", "Maks Level 3"],
-        ["4.2.1 SDM = Level 4", "Sertifikat t-3; 8/12 staf mutasi", "Tidak ada mitigasi mutasi & 0 JF Statistisi", "Level 1-2"],
-        ["5.2.1 ROMANTIK = Level 3", "Baru isi draf awal 2 tahun lalu", "Tanpa surat terbit, kode, & serah hasil", "Level 1-2"],
-        ["5.3.3 Big Data = Level 3", "Dashboard internal 1 staf IT", "Kurang SK, SOP, tim, QA, & diseminasi", "Level 1-2"],
+        ["Kegiatan 1: Survei Tahun Berjalan", "Masih pencacahan bulan ini", "Melanggar batas kegiatan tuntas 1-2 tahun lalu (PerBPS 3/2022)", "Ditolak"],
+        ["Keakuratan Data = Level 4", "SOP + foto rapat umum tahun lalu", "Tidak ada Berita Acara reviu tahunan khusus", "Maks Level 3"],
+        ["Kapasitas SDM = Level 4", "Sertifikat lama; 8 dari 12 staf mutasi", "Tanpa pelacakan mutasi & belum ada JF Statistisi", "Level 1 sampai 2"],
+        ["Izin ROMANTIK = Level 3", "Baru isi draf awal 2 tahun lalu", "Tanpa surat terbit, kode terpasang, & serah hasil", "Level 1 sampai 2"],
+        ["Big Data = Level 3", "Dasbor internal 1 tenaga IT", "Kurang SK, SOP, tim khusus, laporan uji bias, & rilis publik", "Level 1 sampai 2"],
       ],
       metadataNotes: [
-        "Aturan Domain 2: seluruh 10 indikator Domain 2 mewajibkan reviu dan evaluasi minimal 1 (satu) kali dalam setahun untuk Level 4.",
+        "Aturan Kualitas Data: seluruh indikator kualitas data mewajibkan reviu dan evaluasi formal minimal 1 (satu) kali dalam setahun untuk mencapai Level 4.",
       ],
     },
     auditRoleLabel: "Tim Penilai Internal (TPI) & Walidata Diskominfo",
     auditPrompt:
-      "Audit 5 klaim TPI di atas sebelum wawancara TPB BPS: tandai indikator yang turun skornya beserta langkah perbaikan cepat sebelum penutupan SIMBATIK.",
+      "Periksa 5 klaim tim daerah di atas sebelum wawancara penilai BPS: tandai poin yang rawan turun nilainya beserta langkah perbaikan cepat sebelum penutupan unggah.",
     auditEpssOptions: [
-      { code: "PerBPS 3/2022 (N-2)", label: "Kurasi N-2: kegiatan tahun berjalan t ditolak karena belum tuntas diseminasi", isActualBreach: true },
-      { code: "2.2.1", label: "2.2.1 Akurasi: klaim Level 4 gugur tanpa Berita Acara reviu minimal 1 (satu) kali dalam setahun", isActualBreach: true },
-      { code: "4.2.1", label: "4.2.1 SDM Statistik: sertifikat staf yang sudah mutasi (8/12) tidak sah sebagai kapasitas aktif", isActualBreach: true },
-      { code: "5.2.1", label: "5.2.1 ROMANTIK: Level 3 menuntut 3 bukti berantai (surat terbit, kode terpasang, dan serah hasil)", isActualBreach: true },
-      { code: "5.3.3", label: "5.3.3 Big Data: gagal memenuhi 5 syarat kumulatif (kebijakan, SOP, tim, QA, dan diseminasi)", isActualBreach: true },
-      { code: "6.4", label: "6.4 Kebocoran data mikro warga (tidak menjadi fokus klaim SIMBATIK ini)", isActualBreach: false },
+      { code: "PerBPS 3/2022 (N-2)", label: "Batas Waktu Kegiatan: survei tahun berjalan ditolak karena belum tuntas sampai publikasi", isActualBreach: true },
+      { code: "2.2.1", label: "Evaluasi Keakuratan: klaim Level 4 gugur tanpa Berita Acara reviu minimal 1 (satu) kali dalam setahun", isActualBreach: true },
+      { code: "4.2.1", label: "Kapasitas SDM Aktif: sertifikat milik 8 dari 12 staf yang sudah mutasi tidak sah sebagai kapasitas aktif", isActualBreach: true },
+      { code: "5.2.1", label: "Rantai Bukti ROMANTIK: Level 3 menuntut 3 bukti berurutan (surat terbit, kode terpasang, dan serah hasil ke BPS)", isActualBreach: true },
+      { code: "5.3.3", label: "Syarat Big Data: gagal memenuhi 5 syarat sekaligus (kebijakan, SOP, tim khusus, laporan QA, dan rilis publik)", isActualBreach: true },
+      { code: "6.4", label: "Kebocoran data mikro warga di tabel terbuka (bukan fokus temuan paket klaim ini)", isActualBreach: false },
     ],
     auditExpectedReturnSteps: [
-      "Ganti Kegiatan 1 dengan kegiatan tahun t-2 atau t-1 yang sudah tuntas 100% sampai diseminasi (PerBPS 3/2022).",
-      "Laksanakan rapat reviu akurasi formal dengan Berita Acara/Notulen/Daftar Hadir sebelum batas SIMBATIK atau turunkan klaim ke Level 3 (2.2.1).",
-      "Terapkan JA-01 Serah Terima Mutasi, ajukan ABK JF Statistisi, dan latih staf aktif (4.2.1).",
-      "Selesaikan alur ROMANTIK sampai surat terbit, cantumkan kode pada instrumen, dan unggah bukti serah hasil ke BPS (5.2.1).",
-      "Prioritaskan kekuatan 71% D1-D3 Kompromin terlebih dahulu atau lengkapi 5 syarat kumulatif Big Data sebelum klaim Level 3 (5.3.3).",
+      "Ganti Kegiatan 1 dengan kegiatan 1 sampai 2 tahun sebelumnya yang sudah tuntas 100% sampai publikasi sesuai PerBPS 3/2022.",
+      "Gelar rapat evaluasi keakuratan formal lengkap dengan Berita Acara, Notulen, dan Daftar Hadir sebelum batas unggah atau klaim jujur di Level 3.",
+      "Terapkan Kartu Serah Terima Mutasi staf, ajukan formasi JF Statistisi ke BKPSDM, dan latih pegawai aktif saat ini.",
+      "Selesaikan alur ROMANTIK sampai surat terbit, pasang nomor rekomendasi di instrumen, dan unggah bukti serah hasil ke BPS.",
+      "Prioritaskan pembenahan indikator inti data rutin OPD terlebih dahulu atau lengkapi seluruh 5 syarat Big Data sebelum mengklaim Level 3.",
     ],
     auditFeedbackCorrect: {
       correctness_state: "correct",
       task_correction_ft:
-        "Tepat: seluruh 5 celah penurunan skor oleh TPB (N-2, 2.2.1 tanpa reviu tahunan, 4.2.1 mutasi, 5.2.1 belum terbit, dan 5.3.3) berhasil diidentifikasi secara jujur.",
+        "Tepat: seluruh 5 celah penurunan nilai oleh penilai BPS (kegiatan belum tuntas, tanpa reviu tahunan, staf mutasi, surat ROMANTIK belum terbit, dan syarat Big Data belum lengkap) berhasil dikenali secara jujur.",
       process_guidance_fp:
-        "Jalankan uji 3-lapis pada JA-07 empat minggu sebelum penutupan SIMBATIK untuk menjaga kredibilitas klaim TPI saat wawancara TPB.",
+        "Jalankan pemeriksaan 3 lapis bukti empat minggu sebelum penutupan unggah untuk menjaga kredibilitas tim daerah saat wawancara penilai.",
       self_regulation_fr:
-        "Dari 5 klaim di atas, poin mana yang paling sering memicu selisih nilai TPI dan TPB pada evaluasi instansi Anda tahun lalu?",
+        "Dari 5 klaim di atas, poin mana yang paling sering memicu selisih nilai mandiri dengan hasil evaluasi resmi di daerah Anda tahun lalu?",
       validator_flag: "NO_FS_PRAISE",
     },
     auditFeedbackPartial: {
       correctness_state: "partial",
       task_correction_ft:
-        "Perlu dilengkapi: beberapa klaim bermasalah sudah tertangkap, namun pastikan seluruh 5 butir (N-2, 2.2.1, 4.2.1, 5.2.1, dan 5.3.3) masuk dalam nota perbaikan TPI.",
+        "Perlu dilengkapi: beberapa klaim bermasalah sudah tertangkap, namun pastikan seluruh 5 butir (kegiatan tuntas, evaluasi tahunan, SDM aktif, rantai ROMANTIK, dan 5 syarat Big Data) masuk dalam nota perbaikan.",
       process_guidance_fp:
-        "Gunakan matriks JA-07 untuk memeriksa aturan berlaku luas, bukti pelaksanaan 2 kegiatan N-2, dan reviu minimal 1 (satu) kali dalam setahun.",
+        "Gunakan daftar periksa 3 lapis untuk mengecek aturan lintas OPD, bukti pelaksanaan pada 2 kegiatan tuntas, serta reviu minimal 1 (satu) kali dalam setahun.",
       self_regulation_fr:
-        "Periksa ulang apakah ada sertifikat pegawai mutasi atau draf belum terbit yang masih dihitung sebagai eviden aktif.",
+        "Periksa ulang apakah ada sertifikat pegawai mutasi atau draf belum terbit yang masih dihitung sebagai bukti aktif.",
       validator_flag: "NO_FS_PRAISE",
     },
     auditFeedbackIncorrect: {
       correctness_state: "incorrect",
       task_correction_ft:
-        "Belum tepat: mengklaim Level 3-4 tanpa bukti berantai dan reviu tahunan akan diturunkan langsung oleh TPB (M-13).",
+        "Belum tepat: mengklaim Level 3 sampai Level 4 tanpa bukti berantai dan berita acara reviu tahunan akan langsung diturunkan oleh tim penilai BPS.",
       process_guidance_fp:
-        "Rujuk aturan kelayakan N-2 PerBPS 3/2022 dan matriks verifikasi 3-lapis pada JA-07.",
+        "Rujuk aturan kegiatan tuntas PerBPS 3/2022 dan matriks pemeriksaan 3 lapis bukti sebelum mengunci pengisian mandiri.",
       self_regulation_fr:
-        "Bandingkan berkas dukung yang Anda miliki hari ini dengan syarat minimal Level 3 dan Level 4 pada Domain 2 dan Domain 4.",
+        "Bandingkan berkas dukung yang Anda miliki hari ini dengan syarat minimal Level 3 dan Level 4 pada kualitas data serta kelembagaan.",
       validator_flag: "NO_FS_PRAISE",
     },
     caseSummaryFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Audit TPI menegaskan pentingnya kejujuran skor berbasis bukti nyata sebelum wawancara TPB BPS.",
+        "Audit tim penilai menegaskan pentingnya kejujuran nilai mandiri berbasis bukti nyata sebelum wawancara evaluasi BPS.",
       process_guidance_fp:
-        "Jadwalkan pra-audit JA-07 dan pastikan agenda reviu tahunan Domain 2 tercatat di kalender tahunan Pemda.",
+        "Jadwalkan pra-audit empat minggu sebelum batas unggah dan pastikan rapat reviu tahunan tercatat di kalender tahunan Pemda.",
       self_regulation_fr:
-        "Sudahkah daftar kegiatan N-2 yang paling lengkap dokumennya disiapkan oleh tim Anda sejak awal tahun?",
+        "Sudahkah daftar 2 kegiatan tuntas yang paling lengkap dokumennya disiapkan oleh tim Anda sejak awal tahun?",
       validator_flag: "NO_FS_PRAISE",
     },
   },

@@ -151,9 +151,9 @@ describe("simbatik-adjudicator (MOD-06 & IP-07)", () => {
     it("covers 4.3.2 Forum SDI, 4.3.4 verification returns, and M-13 honest self-scoring with valid FT+FP+FR", () => {
       expect(TPB_DEFENSE_CARDS.length).toBeGreaterThanOrEqual(3);
       const focuses = TPB_DEFENSE_CARDS.map((c) => c.epssFocus).join(" ");
-      expect(focuses).toMatch(/4\.3\.2/);
-      expect(focuses).toMatch(/4\.3\.4/);
-      expect(focuses).toMatch(/M-13/);
+      expect(focuses).toMatch(/Forum Satu Data/i);
+      expect(focuses).toMatch(/Nota Pengembalian Verifikasi/i);
+      expect(focuses).toMatch(/Kejujuran Nilai Mandiri/i);
 
       for (const card of TPB_DEFENSE_CARDS) {
         const strong = evaluateTpbDefenseAnswer(card.cardId, "opt-strong");

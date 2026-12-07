@@ -121,13 +121,13 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Kompromin", focus: "Production" },
     misconceptionTag: "M-01",
     linkedJobAid: "JA-02",
-    title: "Standar Data Statistik (SDS) Peternakan",
+    title: "Standar Data Statistik Peternakan",
     prompt:
-      "Staf Dinas Peternakan menyusun tabel Produksi Daging Sapi di Kabupaten A tetapi lupa menuliskan apakah angka mencakup berat karkas bersih atau berat hidup ternak, serta mencampur satuan kg dan ton antar-kecamatan. Komponen PerBPS 4/2020 mana yang dilanggar?",
+      "Staf Dinas Peternakan menyusun tabel Produksi Daging Sapi di kabupaten tetapi lupa menuliskan apakah angka mencakup berat karkas bersih atau berat hidup ternak, serta mencampur satuan kg dan ton antar-kecamatan. Komponen Standar Data (PerBPS 4/2020) mana yang dilanggar?",
     options: [
       {
         key: "A",
-        label: "Hanya komponen Klasifikasi dan Satuan karena definisi berat ternak sudah umum dipahami.",
+        label: "Hanya Klasifikasi dan Satuan karena pengertian berat ternak sudah umum dipahami.",
       },
       {
         key: "B",
@@ -135,20 +135,20 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
       },
       {
         key: "C",
-        label: "Hanya komponen Konsep karena tabel kompromin tidak memerlukan satuan seragam.",
+        label: "Hanya Konsep karena rekap catatan administrasi tidak membutuhkan satuan seragam.",
       },
     ],
     correctOptionKey: "B",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (B). Pelanggaran mencakup Definisi (karkas vs hidup), Ukuran (jumlah berat), dan Satuan (kg vs ton). Tanpa pembakuan 5 komponen SDS mengacu SDSN PerBPS 10/2023, angka tidak sah dijumlahkan lintas kecamatan (1.1.1).",
-      "Isi 5 kolom SDS di JA-02 dan periksa kesamaan definisi di INDAH sebelum meminta setoran data kecamatan.",
+      "Tepat. Pelanggaran mencakup Definisi (karkas vs hidup), Ukuran (jumlah berat), dan Satuan (kg vs ton). Tanpa membakukan 5 komponen Standar Data mengacu Standar Data Statistik Nasional (PerBPS 10/2023), angka tidak sah dijumlahkan lintas kecamatan.",
+      "Isi lengkap 5 kolom Standar Data dan samakan definisinya dengan kamus INDAH sebelum meminta setoran data dari kecamatan.",
       "Cek satu tabel unggulan di bidang Anda hari ini: apakah seluruh barisnya memakai definisi dan satuan yang persis sama?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Tanpa pembakuan 5 komponen SDS (konsep, definisi, klasifikasi, ukuran, satuan) sesuai PerBPS 4/2020, perbedaan berat karkas vs hidup dan campuran kg vs ton membuat total kabupaten tidak sah (1.1.1).",
-      "Buka JA-02 dan lengkapi 5 kolom SDS dengan menyandingkan definisi serta satuan resmi dari INDAH.",
+      "Belum tepat. Tanpa membakukan seluruh 5 komponen Standar Data (konsep, definisi, klasifikasi, ukuran, satuan) sesuai PerBPS 4/2020, perbedaan berat karkas vs hidup dan campuran kg vs ton membuat total kabupaten tidak sah.",
+      "Lengkapi 5 kolom Standar Data dengan menyandingkan definisi serta satuan resmi dari portal INDAH.",
       "Cek satu tabel unggulan di bidang Anda hari ini: apakah kolom Ukuran dan Satuan sudah seragam di seluruh kecamatan?",
     ),
   },
@@ -160,9 +160,9 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Survei", focus: "Governance" },
     misconceptionTag: "M-04",
     linkedJobAid: "JA-01",
-    title: "Cek INDAH dan Rekomendasi ROMANTIK",
+    title: "Cek Ketersediaan Data & Rekomendasi ROMANTIK",
     prompt:
-      "Sebuah OPD akan menjalankan survei sampel mandiri tingkat kabupaten memakai dana APBD murni tentang minat tenaga kerja lokal. Staf X ingin langsung mencetak kuesioner karena anggarannya kecil; Staf Y ingin mengecek INDAH dahulu lalu mendaftar ROMANTIK. Siapa yang benar secara regulasi?",
+      "Sebuah OPD akan menjalankan survei sampel mandiri tingkat kabupaten memakai dana APBD murni tentang minat tenaga kerja lokal. Staf X ingin langsung mencetak kuesioner karena anggarannya kecil; Staf Y ingin mengecek portal INDAH dahulu lalu mendaftar ke ROMANTIK. Siapa yang benar secara aturan?",
     options: [
       {
         key: "A",
@@ -174,20 +174,20 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
       },
       {
         key: "C",
-        label: "Staf Y, karena survei wajib cek duplikasi di INDAH (3.1.1) dan mengajukan rekomendasi ROMANTIK (PP 51/1999 Ps. 26(2), 5.2.1).",
+        label: "Staf Y, karena survei wajib cek duplikasi di INDAH dan mengajukan rekomendasi ROMANTIK (PP 51/1999 Ps. 26).",
       },
     ],
     correctOptionKey: "C",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (C, Staf Y). PP 51/1999 Ps. 26(2) mewajibkan setiap penyelenggara survei statistik sektoral meminta rekomendasi BPS (ROMANTIK) terlepas besar atau kecil anggaran APBD, dan GSBPM 1.5 (3.1.1) mewajibkan cek INDAH agar tidak duplikasi.",
-      "Jalankan langkah Paspor JA-01: periksa ketersediaan data SAKERNAS di INDAH sebelum mengajukan pendaftaran ROMANTIK.",
-      "Adakah rencana survei dinas Anda tahun ini yang datanya sebenarnya sudah dipublikasikan BPS setiap semester?",
+      "Tepat. PP 51/1999 Pasal 26 mewajibkan setiap penyelenggara survei statistik sektoral meminta rekomendasi BPS (ROMANTIK) terlepas besar atau kecil anggaran APBD, dan pemeriksaan di portal INDAH mencegah duplikasi dengan survei BPS.",
+      "Periksa dulu ketersediaan data ketenagakerjaan (SAKERNAS) di portal INDAH sebelum mengajukan pendaftaran ROMANTIK.",
+      "Adakah rencana survei dinas Anda tahun ini yang datanya sebenarnya sudah diterbitkan BPS setiap semester?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Besar kecilnya anggaran APBD tidak membebaskan kewajiban PP 51/1999 Ps. 26(2) untuk mendaftar ROMANTIK (5.2.1) dan mengecek duplikasi data di INDAH (3.1.1).",
-      "Ikuti alur JA-01: cek INDAH terlebih dahulu lalu ajukan ROMANTIK sebelum pengumpulan lapangan dimulai.",
+      "Belum tepat. Besar kecilnya anggaran APBD tidak membebaskan kewajiban PP 51/1999 Pasal 26 untuk mendaftar ke ROMANTIK dan mengecek ketersediaan data di portal INDAH.",
+      "Cek portal INDAH terlebih dahulu lalu ajukan rekomendasi ROMANTIK sebelum pengumpulan data lapangan dimulai.",
       "Periksa daftar kegiatan tahun berjalan di OPD Anda: kegiatan survei mana yang belum memiliki nomor rekomendasi ROMANTIK?",
     ),
   },
@@ -199,34 +199,34 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Kompromin", focus: "Production" },
     misconceptionTag: "M-07",
     linkedJobAid: "JA-04",
-    title: "Interoperabilitas Tabel Rapi XLSX",
+    title: "Tabel Rapi XLSX Siap Masuk Portal",
     prompt:
-      "Anda menerima rekap UPTD berformat XLSX berisi 3 baris judul yang digabung (merged cells), 1 kolom gabungan Desa / Kecamatan, serta baris Jumlah Sementara di baris 12 dan baris 27. Mengapa berkas ini ditolak mesin ingest Portal SDI (Permenkominfo 1/2023)?",
+      "Anda menerima rekap UPTD berformat XLSX berisi 3 baris judul yang digabung (merged cells), 1 kolom gabungan Nagari/Desa dan Kecamatan, serta baris Jumlah Sementara di baris 12 dan baris 27. Mengapa berkas ini ditolak mesin unggah Portal Satu Data (Permenkominfo 1/2023)?",
     options: [
       {
         key: "A",
-        label: "Melanggar interoperabilitas sintaktik dan struktural (1.3.1) karena sel digabung, kolom non-atomik, dan baris subtotal sisipan merusak pembacaan otomatis.",
+        label: "Melanggar kaidah tabel rapi karena sel digabung, dua informasi dicampur dalam satu kolom, dan baris subtotal sisipan merusak pembacaan otomatis.",
       },
       {
         key: "B",
-        label: "Hanya karena ekstensi XLSX harus diubah namanya menjadi PDF sebelum diunggah ke Portal SDI.",
+        label: "Hanya karena berkas XLSX wajib diubah namanya menjadi PDF sebelum diunggah ke Portal Satu Data.",
       },
       {
         key: "C",
-        label: "Karena mesin ingest Portal SDI melarang penggunaan baris header di baris pertama.",
+        label: "Karena mesin Portal Satu Data melarang penggunaan baris judul kolom di baris pertama.",
       },
     ],
     correctOptionKey: "A",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (A). Berkas melanggar Interoperabilitas Sintaktik dan Struktural (1.3.1): mesin membutuhkan 1 baris header unik, 1 nilai per sel (desa dan kecamatan dipisah), tanpa sel digabung, dan tanpa baris subtotal sisipan.",
-      "Terapkan 5 Hukum Tabel Rapi pada JA-04 sebelum menggabungkan laporan UPTD menjadi berkas CSV atau XLSX bersih.",
+      "Tepat. Mesin portal membutuhkan 1 baris judul kolom unik, 1 nilai per sel (nagari dan kecamatan dipisah), tanpa sel digabung, dan tanpa baris subtotal sisipan di tengah tabel.",
+      "Terapkan 5 aturan tabel rapi sebelum menggabungkan laporan UPTD menjadi berkas CSV atau XLSX bersih.",
       "Buka templat pengumpulan Excel terbaru di meja kerja Anda: berapa banyak sel digabung yang masih ada di baris kepala tabel?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Mengubah ke PDF justru memperburuk keterbacaan mesin; penolakan Portal SDI (1.3.1) disebabkan oleh sel digabung, kolom gabungan, dan baris subtotal sisipan yang merusak struktur tabel rapi.",
-      "Jalankan daftar periksa 5 Hukum Tabel Rapi di JA-04 untuk memisahkan kolom desa/kecamatan dan menghapus subtotal tengah.",
+      "Belum tepat. Mengubah ke PDF justru memperburuk keterbacaan mesin; penolakan Portal Satu Data disebabkan oleh sel digabung, kolom gabungan, dan baris subtotal sisipan yang merusak struktur tabel rapi.",
+      "Jalankan daftar periksa tabel rapi untuk memisahkan kolom wilayah dan menghapus baris jumlah sementara.",
       "Periksa satu rekap Excel dari UPTD bulan ini: apakah baris data murni sudah bebas dari sel digabung dan jumlah sementara?",
     ),
   },
@@ -238,17 +238,17 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Kompromin", focus: "Production" },
     misconceptionTag: "M-06",
     linkedJobAid: "JA-05",
-    title: "Kelengkapan Unit GSBPM 4.4 dan Nol Palsu",
+    title: "Kelengkapan Unit Pelapor & Larangan Nol Palsu",
     prompt:
-      "Total puskesmas target berjumlah 10 unit. Baru 8 unit menyetor data cakupan imunisasi dasar lengkap (total sementara 2.400 bayi); 2 unit masih gangguan listrik. Staf langsung menghitung persentase kabupaten dengan membagi 2.400 terhadap total sasaran 10 puskesmas. Apa kecacatan metodologisnya?",
+      "Total puskesmas target berjumlah 10 unit. Baru 8 unit menyetor data cakupan imunisasi dasar lengkap (total sementara 2.400 bayi); 2 unit masih gangguan listrik. Staf langsung menghitung persentase kabupaten dengan membagi 2.400 terhadap total sasaran 10 puskesmas. Apa kesalahannya?",
     options: [
       {
         key: "A",
-        label: "Tidak ada cacat karena 2 puskesmas yang belum melapor otomatis dianggap berjumlah nol bayi.",
+        label: "Tidak ada salah karena 2 puskesmas yang belum melapor otomatis dianggap berjumlah nol bayi.",
       },
       {
         key: "B",
-        label: "Terjadi Bias Penyebut dan Nol Palsu (GSBPM 4.4, 2.2.1): pembilang hanya 8 unit sedangkan penyebut 10 unit sehingga capaian anjlok semu.",
+        label: "Terjadi bias pembagi dan nol palsu: pembilang hanya berasal dari 8 unit sedangkan penyebut 10 unit sehingga capaian tampak anjlok semu.",
       },
       {
         key: "C",
@@ -258,15 +258,15 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     correctOptionKey: "B",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (B). Pembilang berasal dari 8 puskesmas sedangkan penyebut mencakup 10 puskesmas, memicu Bias Penyebut dan Nol Palsu seolah 2 puskesmas terpencil memiliki 0 imunisasi (GSBPM 4.4, 2.2.1, 3.2.1).",
-      "Aktifkan Gate 2 pada JA-05: tahan rilis final hingga 10 unit berstatus lengkap atau catat status susulan serta sesuaikan penyebut dengan label angka sementara.",
+      "Tepat. Pembilang berasal dari 8 puskesmas sedangkan penyebut mencakup 10 puskesmas, memicu bias pembagi dan nol palsu seolah 2 puskesmas terpencil memiliki 0 bayi yang diimunisasi.",
+      "Tahan rilis final hingga seluruh 10 unit berstatus lengkap, atau catat status belum melapor dan sesuaikan pembaginya dengan label angka sementara.",
       "Bagaimana berkas rekap harian di dinas Anda membedakan unit yang memang bernilai nol dengan unit yang belum melapor?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Menganggap 2 puskesmas yang gangguan listrik bernilai nol menghasilkan Bias Penyebut dan Nol Palsu yang menjatuhkan persentase kabupaten secara semu (GSBPM 4.4, 2.2.1).",
-      "Gunakan log pelacakan unit Gate 2 pada JA-05 agar nilai kosong (NA) tidak pernah diperlakukan sebagai angka nol.",
-      "Periksa tabel rekap bulanan dinas Anda: apakah unit yang terlambat menyetor sudah ditandai NA alih-alih angka 0?",
+      "Belum tepat. Menganggap 2 puskesmas yang gangguan listrik bernilai nol menghasilkan nol palsu yang menjatuhkan persentase kabupaten secara semu.",
+      "Gunakan kolom status pelaporan terpisah agar sel kosong atau belum melapor tidak pernah diisi dengan angka nol.",
+      "Periksa tabel rekap bulanan dinas Anda: apakah unit yang terlambat menyetor sudah ditandai kosong atau NA alih-alih angka 0?",
     ),
   },
   {
@@ -277,35 +277,35 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Kompromin", focus: "Production" },
     misconceptionTag: "M-08",
     linkedJobAid: "JA-04",
-    title: "Keseragaman Kode Referensi Wilayah 1.4.1",
+    title: "Keseragaman Kode Referensi Wilayah Antar-Bidang",
     prompt:
-      "Bidang A di Dinas Pertanian memakai kode KEC-01, sedangkan Bidang B di dinas yang sama memakai nama teks Kec. Koto Baru pada dataset lahan sawah. Apakah instansi ini bisa mengklaim Level 3 pada indikator 1.4.1?",
+      "Bidang A di Dinas Pertanian memakai kode KEC-01, sedangkan Bidang B di dinas yang sama memakai nama teks Kec. Koto Baru pada tabel lahan sawah. Apakah dinas ini memenuhi syarat keseragaman kode wilayah satu instansi?",
     options: [
       {
         key: "A",
-        label: "Tidak bisa, karena Level 3 indikator 1.4.1 mensyaratkan seluruh Produsen Data dalam satu instansi memakai satu kode referensi seragam.",
+        label: "Tidak memenuhi, karena seluruh unit dalam satu instansi wajib memakai satu kode referensi wilayah yang seragam.",
       },
       {
         key: "B",
-        label: "Bisa, asalkan kedua bidang masih berada di bawah satu Kepala Dinas yang sama.",
+        label: "Memenuhi, asalkan kedua bidang masih berada di bawah satu Kepala Dinas yang sama.",
       },
       {
         key: "C",
-        label: "Bisa, karena penulisan kode wilayah bebas sepanjang mudah dibaca manusia.",
+        label: "Memenuhi, karena penulisan kode wilayah bebas sepanjang mudah dibaca staf.",
       },
     ],
     correctOptionKey: "A",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (A). Indikator 1.4.1 Level 3 mensyaratkan seluruh Produsen Data dalam satu instansi menggunakan satu kode referensi seragam yang mengacu kesepakatan Forum SDI (Kode Wilayah Kemendagri atau jembatan Wilkerstat sig.bps.go.id).",
-      "Unduh tabel master kode wilayah baku pada JA-04 dan wajibkan seluruh bidang menggunakan kode numerik resmi yang sama.",
-      "Bandingkan dua dataset berbeda bidang di dinas Anda: apakah penulisan nama dan kode kecamatannya sudah identik?",
+      "Tepat. Seluruh unit dalam satu dinas wajib memakai satu kode referensi seragam sesuai kesepakatan Forum Satu Data (Kode Wilayah Kemendagri atau jembatan Wilkerstat di sig.bps.go.id).",
+      "Unduh daftar master kode wilayah resmi dan wajibkan seluruh bidang menggunakan kode numerik baku yang sama.",
+      "Bandingkan dua berkas dari bidang berbeda di dinas Anda: apakah penulisan nama dan kode kecamatannya sudah identik?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Perbedaan format kode internal antar-bidang menggagalkan klaim Level 3 pada indikator 1.4.1 karena tidak memenuhi keseragaman kode referensi satu instansi.",
-      "Gunakan tabel referensi wilayah pada JA-04 dan samakan kode Kemendagri-Wilkerstat lintas seluruh bidang.",
-      "Cek dua berkas berbeda bidang di folder kerja dinas Anda: apakah masih ada kode lokal seperti KEC-01?",
+      "Belum tepat. Perbedaan format kode internal antar-bidang menggagalkan penggabungan data dan tidak memenuhi syarat keseragaman kode referensi satu instansi.",
+      "Gunakan daftar kode wilayah resmi dan samakan kode Kemendagri-Wilkerstat lintas seluruh bidang.",
+      "Cek dua berkas berbeda bidang di folder kerja dinas Anda: apakah masih ada singkatan lokal seperti KEC-01?",
     ),
   },
   {
@@ -316,9 +316,9 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Kompromin", focus: "Privacy" },
     misconceptionTag: "M-10",
     linkedJobAid: "JA-06",
-    title: "Uji Kerahasiaan Sel n = 1 Tanpa Kolom Nama",
+    title: "Risiko Tebakan Identitas Sel Kecil (n = 1) Tanpa Kolom Nama",
     prompt:
-      "Dalam tabel terbuka Jumlah Kasus Kekerasan Terhadap Anak per Kelurahan, terdapat Kelurahan Makmur dengan nilai sel n = 1, kolom jenis kelamin Perempuan, dan rentang usia 13-15 tahun. Tanpa kolom nama pun, mengapa tabel ini ditolak pada uji kerahasiaan?",
+      "Dalam tabel terbuka Jumlah Kasus Kekerasan Terhadap Anak per Nagari/Kelurahan, terdapat Nagari Makmur dengan nilai sel n = 1, kolom jenis kelamin Perempuan, dan rentang usia 13-15 tahun. Tanpa kolom nama pun, mengapa tabel ini ditolak pada uji privasi?",
     options: [
       {
         key: "A",
@@ -326,24 +326,24 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
       },
       {
         key: "B",
-        label: "Terjadi risiko identifikasi tidak langsung (UU 16/1997 Ps. 21, 3.3.2, 4.1.4): sel n = 1 plus jenis kelamin dan usia memungkinkan warga mengenali korban.",
+        label: "Berisiko membocorkan identitas secara tidak langsung: sel n = 1 ditambah jenis kelamin dan usia memungkinkan warga mengenali korban.",
       },
       {
         key: "C",
-        label: "Ditolak hanya karena rentang usia 13-15 tahun tidak menggunakan kode angka Romawi.",
+        label: "Ditolak hanya karena rentang usia 13-15 tahun tidak menggunakan angka Romawi.",
       },
     ],
     correctOptionKey: "B",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (B). Di tingkat kelurahan kecil, kombinasi sel n = 1 dengan jenis kelamin dan rentang usia memungkinkan warga menebak identitas korban secara tidak langsung (UU 16/1997 Ps. 21, 3.3.2, 4.1.4).",
-      "Terapkan JA-06: gabungkan wilayah ke tingkat kecamatan atau lakukan penekanan sel (suppression) untuk n <= 2 beserta sel pasangannya.",
-      "Adakah tabel kasus sensitif per desa di portal OPD Anda yang masih memuat angka sel bernilai 1 atau 2?",
+      "Tepat. Di wilayah kecil, gabungan sel n = 1 dengan jenis kelamin dan rentang usia memungkinkan warga menebak identitas korban secara tidak langsung, yang dilarang UU 16/1997 Pasal 21 dan UU Perlindungan Data Pribadi.",
+      "Gabungkan wilayah ke tingkat kecamatan atau lakukan penyamaran sel kecil (n <= 2) beserta sel pasangannya sebelum dirilis terbuka.",
+      "Adakah tabel kasus sensitif per nagari atau desa di portal OPD Anda yang masih memuat angka sel bernilai 1 atau 2?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Menghapus Nama dan NIK tidak cukup jika tabulasi silang desa/kelurahan menyisakan sel n = 1 yang membuka peluang identifikasi tidak langsung (UU 16/1997 Ps. 21, 4.1.4).",
-      "Jalankan audit privasi JA-06 untuk menekan sel n <= 2 atau menggabungkan rincian ke tingkat kecamatan sebelum rilis terbuka.",
+      "Belum tepat. Menghapus Nama dan NIK tidak cukup jika tabulasi silang tingkat nagari/kelurahan menyisakan sel n = 1 yang membuka peluang warga mengenali korban.",
+      "Jalankan pemeriksaan privasi untuk menyamarkan sel n <= 2 atau menggabungkan rincian ke tingkat kecamatan sebelum rilis terbuka.",
       "Periksa tabel silang sensitif di bidang Anda hari ini: apakah masih ada sel kecil n = 1 atau n = 2 pada berkas terbuka?",
     ),
   },
@@ -355,17 +355,17 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Kompromin", focus: "Production" },
     misconceptionTag: "M-09",
     linkedJobAid: "JA-03",
-    title: "Sinkronisasi Data dan Metadata Pra-Rilis 6.1.1",
+    title: "Keselarasan Data dan Metadata Sebelum Rilis",
     prompt:
-      "Data anggaran bantuan pangan yang sudah bersih CSV diunggah ke Portal SDI pada bulan Juni, namun MS-Ind yang tertaut masih menggunakan definisi proyeksi lama tahun lalu sehingga cakupan rumah tangga sasaran berbeda. Apa pelanggaran utamanya?",
+      "Data anggaran bantuan pangan yang sudah bersih CSV diunggah ke Portal Satu Data pada bulan Juni, namun dokumen Metadata Indikator (MS-Ind) yang tertaut masih memakai definisi proyeksi lama tahun lalu sehingga cakupan rumah tangga sasaran berbeda. Apa masalah utamanya?",
     options: [
       {
         key: "A",
-        label: "Gagal sinkronisasi data-metadata 6.1.1 (2.4.1, 3.4.1) sehingga definisi di metadata menyesatkan pengguna atas angka terbaru.",
+        label: "Data dan metadata gagal disinkronkan sebelum rilis sehingga definisi di metadata menyesatkan pengguna atas angka terbaru.",
       },
       {
         key: "B",
-        label: "Tidak ada pelanggaran selama angka CSV berasal dari bendahara resmi.",
+        label: "Tidak ada masalah selama angka CSV berasal dari bendahara resmi.",
       },
       {
         key: "C",
@@ -375,14 +375,14 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     correctOptionKey: "A",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (A). Publikasi data tanpa menyinkronkan perubahan aktual pada metadata sebelum rilis (GSBPM 6.1.1) menyesatkan pengguna data dan melanggar 2.4.1 serta 3.4.1.",
-      "Jalankan Daftar Periksa Pra-Rilis pada JA-03 untuk memadankan rumus MS-Var dan MS-Ind final dengan kolom CSV tepat sebelum rilis.",
+      "Tepat. Menerbitkan data tanpa menyamakan definisi dan cakupan pada metadata sebelum rilis membuat pembaca salah menafsirkan angka terbaru.",
+      "Padankan rumus dan cakupan di MS-Var serta MS-Ind dengan kolom berkas CSV final tepat sebelum tayang di portal.",
       "Kapan terakhir kali staf Anda membuka dan mencocokkan isi MS-Var terhadap kolom aktual berkas Excel yang diunggah?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Angka CSV yang bersih tetap cacat guna jika metadata MS-Ind yang tertaut memakai definisi tahun lalu (gagal sinkronisasi 6.1.1, melanggar 2.4.1).",
-      "Gunakan langkah sinkronisasi JA-03 untuk memverifikasi kecocokan definisi, rumus, dan cakupan pada MS-Var/Ind sebelum rilis.",
+      "Belum tepat. Angka CSV yang bersih tetap cacat guna jika dokumen metadata yang tertaut masih memakai definisi lama yang tidak cocok dengan angkanya.",
+      "Cocokkan definisi, rumus, dan cakupan wilayah pada MS-Var dan MS-Ind dengan tabel final sebelum rilis.",
       "Bandingkan satu file rilis terbaru OPD Anda dengan dokumen MS-Ind terkait: apakah cakupan sasarannya sudah identik?",
     ),
   },
@@ -394,35 +394,35 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Lintas", focus: "Governance" },
     misconceptionTag: "M-13",
     linkedJobAid: "JA-07",
-    title: "Batas Level 3 vs Level 4 Indikator ARC 2.3.2",
+    title: "Batas Nilai Level 3 vs Level 4 pada Jadwal Rilis",
     prompt:
-      "Dinas telah menerbitkan seluruh dataset tepat waktu sepanjang tahun berdasarkan Advanced Release Calendar (ARC) yang diumumkan di situs Pemda, tetapi tidak pernah membuat laporan reviu evaluasi ketepatan waktu maupun perbaikan jadwal tahun depan. Level berapakah batas maksimal indikator 2.3.2?",
+      "Dinas telah menerbitkan seluruh dataset tepat waktu sepanjang tahun berdasarkan jadwal rilis tahunan (ARC) yang diumumkan di situs Pemda, tetapi tidak pernah membuat berita acara evaluasi ketepatan waktu maupun perbaikan jadwal tahun depan. Level berapakah batas maksimal capaian tersebut?",
     options: [
       {
         key: "A",
-        label: "Level 5, karena seluruh dataset sudah terbit tepat waktu sesuai ARC.",
+        label: "Level 5, karena seluruh dataset sudah terbit tepat waktu sesuai jadwal.",
       },
       {
         key: "B",
-        label: "Maksimal Level 3, karena naik ke Level 4 Domain 2 mewajibkan evaluasi berkala minimal 1 kali setahun disertai berita acara.",
+        label: "Maksimal Level 3, karena naik ke Level 4 kualitas data mewajibkan evaluasi berkala minimal 1 kali setahun disertai berita acara.",
       },
       {
         key: "C",
-        label: "Level 1, karena ARC harus dicetak di koran lokal setiap bulan.",
+        label: "Level 1, karena jadwal rilis harus dicetak di koran lokal setiap bulan.",
       },
     ],
     correctOptionKey: "B",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (B). Penerbitan ARC dan pemantauan ketepatan waktu memenuhi Level 3; untuk mencapai Level 4 Domain 2 wajib ada evaluasi berkala minimal 1 (satu) kali dalam setahun disertai berita acara/notulen kinerja rilis (2.3.2).",
-      "Jadwalkan rapat reviu akhir tahun di JA-07 pada pekan ke-2 Desember dan arsipkan berita acara serta tindak lanjut kalender berikutnya.",
-      "Sudahkah dinas Anda mempublikasikan jadwal ARC tahun berjalan sekaligus menjadwalkan tanggal reviu ketepatan rilisnya?",
+      "Tepat. Penerbitan jadwal rilis dan pemantauan ketepatan waktu memenuhi Level 3; untuk mencapai Level 4 wajib ada evaluasi berkala minimal 1 (satu) kali dalam setahun disertai berita acara dan notulen kinerja rilis.",
+      "Jadwalkan rapat evaluasi akhir tahun pada pekan kedua Desember dan arsipkan berita acara serta pembaruan jadwal tahun berikutnya.",
+      "Sudahkah dinas Anda mempublikasikan jadwal rilis tahun berjalan sekaligus menjadwalkan tanggal evaluasi ketepatannya?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Rilis tepat waktu tanpa bukti evaluasi berkala minimal 1 (satu) kali dalam setahun tertahan di Level 3 pada indikator 2.3.2 dan belum sah diklaim sebagai Level 4 atau 5.",
-      "Lengkapi bundel eviden JA-07 dengan undangan, daftar hadir, notulen evaluasi ketepatan rilis, dan pembaruan ARC tahun berikutnya.",
-      "Periksa folder eviden 2.3.2 dinas Anda: apakah sudah memuat berita acara reviu ketepatan rilis tahun lalu?",
+      "Belum tepat. Rilis tepat waktu tanpa bukti evaluasi berkala minimal 1 (satu) kali dalam setahun tertahan di Level 3 dan belum sah diklaim sebagai Level 4 atau Level 5.",
+      "Lengkapi bundel bukti dengan undangan, daftar hadir, notulen evaluasi ketepatan rilis, dan pembaruan jadwal tahun berikutnya.",
+      "Periksa folder bukti jadwal rilis dinas Anda: apakah sudah memuat berita acara evaluasi ketepatan rilis tahun lalu?",
     ),
   },
   {
@@ -433,35 +433,35 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Survei", focus: "Production" },
     misconceptionTag: "M-04",
     linkedJobAid: "JA-01",
-    title: "Sampel Non-Probabilitas dan Klaim Margin of Error",
+    title: "Sampel Kebetulan di Pintu Pasar & Klaim Margin of Error",
     prompt:
-      "Survei persepsi pedagang pasar dilakukan dengan mewawancarai 120 pedagang yang bersedia diwawancara di pintu masuk 2 pasar terbesar. Laporan menuliskan: Margin of error Kabupaten = +-3% pada tingkat kepercayaan 95%. Mengapa klaim MoE +-3% tersebut cacat ilmiah?",
+      "Survei persepsi pedagang pasar dilakukan dengan mewawancarai 120 pedagang yang bersedia diwawancara di pintu masuk 2 pasar terbesar. Laporan menuliskan: Margin of error Kabupaten = +-3% pada tingkat kepercayaan 95%. Mengapa klaim ini keliru secara ilmiah?",
     options: [
       {
         key: "A",
-        label: "Rumus Standard Error dan Margin of Error hanya sah untuk sampel probabilistik dari kerangka sampel utuh; sampel pintu masuk hanya studi indikatif.",
+        label: "Rumus Standard Error dan Margin of Error hanya sah untuk sampel acak dari daftar populasi utuh; wawancara pintu masuk hanya gambaran indikatif.",
       },
       {
         key: "B",
-        label: "Karena jumlah responden kurang dari 150 orang sehingga MoE otomatis menjadi 10%.",
+        label: "Karena jumlah responden kurang dari 150 orang sehingga batas kesalahannya otomatis menjadi 10%.",
       },
       {
         key: "C",
-        label: "Tidak cacat ilmiah selama tingkat kepercayaannya ditulis 95%.",
+        label: "Tidak keliru selama tingkat kepercayaannya ditulis 95%.",
       },
     ],
     correctOptionKey: "A",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (A). Rumus Standard Error (SE) dan MoE secara matematis hanya sah bila responden ditarik melalui sampel probabilistik dengan peluang pemilihan diketahui > 0 dari kerangka sampel utuh; sampel sukarela pintu masuk bersifat indikatif (3.1.2, 2.2.1).",
-      "Gunakan alur rancangan sampel di MOD-05 dan Paspor JA-01: susun daftar kios sebagai List Frame serta terapkan penarikan acak jika mengestimasi parameter kabupaten.",
-      "Periksa laporan survei dinas Anda tahun lalu: apakah responden benar-benar ditarik secara acak dari kerangka sampel?",
+      "Tepat. Rumus Standard Error dan Margin of Error secara matematis hanya sah bila responden ditarik secara acak terukur dari daftar populasi utuh; wawancara sukarela di pintu pasar hanya bersifat indikatif.",
+      "Susun daftar kios resmi sebagai daftar populasi dan terapkan penarikan sampel acak jika ingin memperkirakan angka tingkat kabupaten.",
+      "Periksa laporan survei dinas Anda tahun lalu: apakah responden benar-benar ditarik secara acak dari daftar populasi?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Sampel sukarela di pintu masuk pasar (convenience sampling) bukan sampel probabilistik, sehingga penghitungan MoE +-3% tidak sah secara statistik dan wajib dijelaskan keterbatasannya di metadata (2.2.1).",
-      "Tinjau rancangan penarikan sampel di MOD-05 serta konsultasikan melalui alur ROMANTIK pada JA-01 sebelum turun lapangan.",
-      "Cek rancangan survei aktif di bidang Anda: apakah kerangka sampel dan metode penarikan acaknya sudah tertulis jelas?",
+      "Belum tepat. Wawancara sukarela di pintu masuk pasar bukan sampel acak terukur, sehingga penghitungan Margin of Error +-3% tidak sah secara statistik dan wajib dijelaskan keterbatasannya di metadata.",
+      "Tinjau ulang cara penarikan sampel serta konsultasikan melalui alur ROMANTIK sebelum turun lapangan.",
+      "Cek rancangan survei aktif di bidang Anda: apakah daftar populasi dan cara pemilihan acaknya sudah tertulis jelas?",
     ),
   },
   {
@@ -472,34 +472,34 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Survei", focus: "Governance" },
     misconceptionTag: "M-13",
     linkedJobAid: "JA-07",
-    title: "Lima Syarat Kumulatif Big Data 5.3.3",
+    title: "Lima Syarat Wajib Pemanfaatan Big Data",
     prompt:
-      "Seorang analis IT OPD membuat program scraping lowongan kerja daring dan melampirkan kode skrip Python beserta tangkapan layar grafik internal sebagai bukti Level 4 indikator 5.3.3 (Big Data). Mengapa klaim ditolak TPB?",
+      "Seorang analis IT OPD membuat program pengambilan data lowongan kerja daring dan melampirkan skrip Python beserta tangkapan layar grafik internal sebagai bukti Level 4 pemanfaatan Big Data. Mengapa klaim tersebut ditolak tim penilai?",
     options: [
       {
         key: "A",
-        label: "Karena scraping lowongan kerja wajib memakai bahasa R, bukan Python.",
+        label: "Karena pengambilan data daring wajib memakai bahasa R, bukan Python.",
       },
       {
         key: "B",
-        label: "Karena 5.3.3 menuntut 5 syarat kumulatif (kebijakan resmi, SOP metodologi, unit khusus, laporan evaluasi QA, dan rilis publik), bukan sekadar skrip internal.",
+        label: "Karena pemanfaatan Big Data menuntut 5 syarat sekaligus (kebijakan resmi, SOP metodologi, tim khusus, laporan uji kualitas, dan rilis publik), bukan sekadar skrip internal.",
       },
       {
         key: "C",
-        label: "Karena indikator 5.3.3 hanya boleh dikerjakan oleh Diskominfo provinsi.",
+        label: "Karena pengolahan Big Data hanya boleh dikerjakan oleh Diskominfo provinsi.",
       },
     ],
     correctOptionKey: "B",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (B). Indikator 5.3.3 menuntut 5 syarat kumulatif: kebijakan resmi, SOP/pedoman metodologi, tim/unit khusus, laporan evaluasi atau QA pengendalian bias, dan produk statistik yang didiseminasikan ke publik.",
-      "Periksa Daftar Periksa 5 Syarat Big Data pada JA-07 dan lengkapi dokumen QA serta rilis publik sebelum mengajukan klaim di SIMBATIK.",
-      "Apakah inisiatif pemanfaatan data non-tradisional di Pemda Anda sudah memiliki dokumen SOP metodologi dan QA tertulis?",
+      "Tepat. Klaim matang pada pemanfaatan Big Data menuntut 5 syarat sekaligus: kebijakan resmi, SOP metodologi, tim khusus, laporan evaluasi kualitas atau pengendalian bias, dan produk statistik yang diterbitkan untuk publik.",
+      "Lengkapi seluruh dokumen dari kebijakan, laporan uji bias, hingga rilis publik sebelum mengajukan klaim Level 3 ke atas di SIMBATIK.",
+      "Apakah inisiatif pemanfaatan data modern di Pemda Anda sudah memiliki dokumen SOP metodologi dan laporan uji kualitas tertulis?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Skrip dan grafik internal saja tidak memenuhi 5 syarat kumulatif kematangan Big Data pada indikator 5.3.3 sehingga diturunkan nilainya oleh TPB.",
-      "Gunakan ceklis eviden JA-07 untuk memastikan kelima pilar 5.3.3 tersedia lengkap sebelum mengklaim Level 3 ke atas.",
+      "Belum tepat. Skrip dan grafik internal saja tidak memenuhi 5 syarat wajib kematangan Big Data sehingga diturunkan nilainya oleh tim penilai.",
+      "Pastikan kelima syarat Big Data tersedia lengkap sebelum mengklaim Level 3 ke atas, atau dahulukan pembenahan data rutin OPD.",
       "Cek folder bukti inovasi data OPD Anda: syarat mana di antara 5 pilar Big Data yang belum terdokumentasi?",
     ),
   },
@@ -511,13 +511,13 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Lintas", focus: "Governance" },
     misconceptionTag: "M-13",
     linkedJobAid: "JA-07",
-    title: "Eviden Kolaborasi Nyata Indikator 4.3.1",
+    title: "Bukti Kolaborasi Nyata Tim Kerja Daerah",
     prompt:
-      "Saat audit internal SIMBATIK, seorang TPI mengunggah SK Tim Pengelola SDI Kabupaten yang diteken Bupati tahun lalu untuk membuktikan indikator 4.3.1 pada dua kegiatan N-2 yang dievaluasi. Mengapa TPB masih berpeluang menurunkan nilai ke Level 2?",
+      "Saat pemeriksaan internal SIMBATIK, seorang tim daerah mengunggah SK Tim Pengelola Satu Data Kabupaten yang diteken Bupati tahun lalu untuk membuktikan kerja sama pada dua kegiatan tuntas yang dievaluasi. Mengapa tim penilai masih berpeluang menurunkan nilai ke Level 2?",
     options: [
       {
         key: "A",
-        label: "Karena SK saja tanpa bukti penerapan kolaborasi nyata pada kegiatan (jadwal bersama, notulen rancangan instrumen, laporan pelaksanaan) tidak membuktikan tim bekerja.",
+        label: "Karena SK saja tanpa bukti pelaksanaan kerja sama nyata pada kegiatan (jadwal bersama, notulen rancangan, laporan pelaksanaan) tidak membuktikan tim bekerja.",
       },
       {
         key: "B",
@@ -525,21 +525,21 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
       },
       {
         key: "C",
-        label: "Karena indikator 4.3.1 tidak memerlukan SK, cukup foto rapat daring.",
+        label: "Karena kerja sama penyelenggaraan data tidak memerlukan SK, cukup foto rapat daring.",
       },
     ],
     correctOptionKey: "A",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (A). SK kolektif tanpa bukti penerapan kolaborasi konkret pada kegiatan statistik N-2 tidak cukup membuktikan Level 3 atau 4 pada indikator 4.3.1.",
-      "Lengkapi tiap SK pada JA-07 dengan bundel 3 eviden: SK atau aturan, undangan/notulen/daftar hadir rapat kerja, serta hasil pekerjaan kegiatan.",
-      "Periksa folder eviden 4.3.1 di OPD Anda: apakah baru berisi dokumen SK tanpa notulen pelaksanaan kolaborasi?",
+      "Tepat. SK kolektif tanpa bukti pelaksanaan kolaborasi nyata pada dua kegiatan tuntas terpilih tidak cukup membuktikan Level 3 atau Level 4.",
+      "Lengkapi tiap SK dengan bundel 3 lapis bukti: SK atau aturan, undangan/notulen/daftar hadir rapat kerja, serta hasil nyata pelaksanaan kegiatan.",
+      "Periksa folder bukti kolaborasi di OPD Anda: apakah baru berisi dokumen SK tanpa notulen pelaksanaan kerja sama?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Ketiadaan bukti penerapan konkret di kegiatan statistik N-2 membuat TPB menurunkan klaim 4.3.1 ke Level 2 meskipun SK Bupati sudah diunggah.",
-      "Susun bundel 3 lapis eviden per indikator memakai daftar periksa JA-07 sebelum pengisian SIMBATIK.",
-      "Cek dokumen kolaborasi kegiatan tahun lalu di unit Anda: sudahkah notulen rapat lintas bidang terarsip bersama SK?",
+      "Belum tepat. Ketiadaan bukti pelaksanaan nyata di kegiatan statistik tuntas membuat tim penilai menurunkan nilai ke Level 2 meskipun SK Bupati sudah diunggah.",
+      "Susun bundel 3 lapis bukti per aspek sebelum pengisian akhir di SIMBATIK.",
+      "Cek dokumen kerja sama kegiatan tahun lalu di unit Anda: sudahkah notulen rapat lintas bidang terarsip bersama SK?",
     ),
   },
   {
@@ -550,35 +550,35 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Lintas", focus: "Governance" },
     misconceptionTag: "M-13",
     linkedJobAid: "JA-07",
-    title: "Aturan Seleksi 2 Kegiatan N-2 dan Ambang IPS 2,60",
+    title: "Aturan Memilih 2 Kegiatan Unggulan & Ambang IPS 2,60",
     prompt:
-      "Kabupaten S memperoleh IPS 2,42 (Cukup) tahun lalu. Dalam pemilihan 2 kegiatan statistik sektoral N-2 untuk penilaian tahun ini, apakah keduanya boleh langsung dipilih dari satu dinas yang paling rapi saja tanpa mengecek aturan PerBPS 3/2022?",
+      "Kabupaten S memperoleh nilai IPS 2,42 (Cukup) tahun lalu. Dalam pemilihan 2 kegiatan statistik sektoral untuk penilaian tahun ini, apakah keduanya boleh langsung dipilih dari satu dinas yang paling rapi saja tanpa mengecek aturan PerBPS 3/2022?",
     options: [
       {
         key: "A",
-        label: "Boleh sepenuhnya tanpa verifikasi karena batas IPS 2,42 bebas memilih kegiatan apa saja termasuk yang belum selesai.",
+        label: "Boleh sepenuhnya tanpa pemeriksaan karena nilai IPS 2,42 bebas memilih kegiatan apa saja termasuk yang belum selesai.",
       },
       {
         key: "B",
-        label: "TPI wajib memverifikasi aturan PerBPS 3/2022 dan pedoman tahun berjalan: kegiatan harus tuntas dalam kurun N-2 (t-2/t-1), lengkap bukti domain 1-3 dan 5.2.1, serta mematuhi ketentuan variasi ambang IPS < 2,60 vs >= 2,60.",
+        label: "Tim penilai daerah wajib memastikan aturan PerBPS 3/2022: kegiatan harus tuntas 1 sampai 2 tahun lalu, lengkap bukti produksi dan ROMANTIK, serta mematuhi ketentuan rentang skor < 2,60 vs >= 2,60.",
       },
       {
         key: "C",
-        label: "Tidak boleh ada kegiatan kompromin, wajib semuanya survei lapangan tahun berjalan.",
+        label: "Tidak boleh ada kegiatan kompilasi administrasi, wajib semuanya survei lapangan tahun berjalan.",
       },
     ],
     correctOptionKey: "B",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (B). TPI wajib memverifikasi aturan PerBPS 3/2022 dan pedoman tahun berjalan: kegiatan harus tuntas diseminasi dalam kurun N-2 (t-2/t-1), mewakili produsen utama, lengkap bukti domain 1-3 serta 5.2.1, dan selaras ketentuan ambang IPS < 2,60 vs >= 2,60.",
-      "Gunakan kartu kriteria seleksi N-2 di MOD-06 dan ceklis eviden JA-07 bersama BPS Pembina Data sebelum mengunci daftar di SIMBATIK.",
-      "Sudahkah TPI di daerah Anda menyiapkan 2 kegiatan cadangan tuntas N-2 seandainya 1 kegiatan utama gagal memenuhi kelengkapan eviden?",
+      "Tepat. Tim daerah wajib mematuhi aturan PerBPS 3/2022 dan pedoman tahun berjalan: kegiatan harus tuntas sampai publikasi dalam rentang 1 sampai 2 tahun terakhir, lengkap bukti proses hingga ROMANTIK, serta selaras aturan nilai IPS < 2,60 vs >= 2,60.",
+      "Gunakan daftar kriteria pemilihan kegiatan bersama Pembina Data BPS sebelum mengunci dua kegiatan unggulan di SIMBATIK.",
+      "Sudahkah tim penilai daerah Anda menyiapkan 2 kegiatan cadangan yang tuntas seandainya 1 kegiatan utama kurang lengkap buktinya?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Pemilihan kegiatan N-2 terikat aturan PerBPS 3/2022 (tuntas diseminasi t-2/t-1, kelengkapan eviden lintas domain, serta komposisi cakupan sesuai kategori IPS < 2,60 vs >= 2,60).",
-      "Verifikasi setiap kandidat kegiatan N-2 memakai JA-07 dan konsultasikan dengan BPS Pembina Data sebelum penguncian.",
-      "Cek daftar kandidat kegiatan N-2 daerah Anda: apakah seluruhnya sudah tuntas diseminasi pada t-2 atau t-1?",
+      "Belum tepat. Pemilihan 2 kegiatan penilaian terikat aturan PerBPS 3/2022 (harus tuntas publikasi 1 sampai 2 tahun lalu, lengkap bukti lintas tahap, serta sesuai ketentuan nilai IPS < 2,60 vs >= 2,60).",
+      "Verifikasi setiap kandidat kegiatan tuntas dan konsultasikan dengan Pembina Data BPS sebelum penguncian.",
+      "Cek daftar kandidat kegiatan penilaian daerah Anda: apakah seluruhnya sudah tuntas sampai publikasi pada 1 atau 2 tahun lalu?",
     ),
   },
 
@@ -591,9 +591,9 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Kompromin", focus: "Production" },
     misconceptionTag: "M-01",
     linkedJobAid: "JA-02",
-    title: "5 Komponen Wajib SDS Tanpa Mencampur Ukuran dan Satuan",
+    title: "5 Komponen Standar Data Tanpa Mencampur Ukuran & Satuan",
     prompt:
-      "Anda diminta membuat draf indikator baru Persentase Koperasi Aktif yang Melaksanakan RAT. Pasangan komponen Ukuran dan Satuan mana yang tepat sesuai PerBPS 4/2020 (1.1.1)?",
+      "Anda diminta membuat draf indikator baru Persentase Koperasi Aktif yang Melaksanakan Rapat Anggota Tahunan. Pasangan komponen Ukuran dan Satuan mana yang tepat sesuai PerBPS 4/2020?",
     options: [
       {
         key: "A",
@@ -611,15 +611,15 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     correctOptionKey: "B",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (B). Memisahkan Ukuran (Persentase atau Jumlah) dari Satuan (Persen atau Unit) melengkapi 5 komponen wajib SDS PerBPS 4/2020 dan mencegah penurunan skor 1.1.1.",
-      "Buka JA-02 dan salin pola 5 baris SDS ini pada satu indikator aktif OPD Anda hari ini.",
-      "Cek satu formulir SDS dinas Anda hari ini: apakah kolom Ukuran dan Satuan masih tertukar?",
+      "Tepat. Memisahkan Ukuran (Persentase atau Jumlah) dari Satuan (Persen atau Unit) melengkapi 5 komponen wajib Standar Data Statistik sesuai PerBPS 4/2020.",
+      "Salin pola 5 baris Standar Data ini pada satu indikator aktif di OPD Anda hari ini.",
+      "Cek satu formulir Standar Data dinas Anda hari ini: apakah kolom Ukuran dan Satuan masih tertukar?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Ukuran menyatakan besaran seperti Persentase atau Jumlah, sedangkan Satuan menyatakan unit ukur seperti Persen (%) atau Unit; mencampur keduanya melanggar PerBPS 4/2020 (1.1.1).",
-      "Gunakan templat 5 komponen SDS di JA-02 untuk memisahkan Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan secara eksplisit.",
-      "Tinjau kembali satu draf SDS bidang Anda minggu ini: apakah Ukuran dan Satuan sudah menempati kolom terpisah?",
+      "Belum tepat. Ukuran menyatakan besaran seperti Persentase atau Jumlah, sedangkan Satuan menyatakan unit ukur seperti Persen (%) atau Unit; mencampur keduanya melanggar PerBPS 4/2020.",
+      "Pisahkan Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan secara tegas pada formulir Standar Data.",
+      "Tinjau kembali satu draf Standar Data bidang Anda minggu ini: apakah Ukuran dan Satuan sudah menempati kolom terpisah?",
     ),
   },
   {
@@ -630,17 +630,17 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Kompromin", focus: "Governance" },
     misconceptionTag: "M-04",
     linkedJobAid: "JA-01",
-    title: "Alasan Strategis ROMANTIK untuk Kegiatan Kompromin",
+    title: "Manfaat ROMANTIK untuk Kegiatan Rekap Administrasi",
     prompt:
-      "Mengapa dinas yang 100% kegiatannya hanya Kompromin tetap disarankan mendaftar ke ROMANTIK, padahal secara huruf PP 51/1999 Ps. 26(2) mewajibkan rekomendasi untuk survei?",
+      "Mengapa dinas yang seluruh kegiatannya hanya kompilasi administrasi (Kompromin) tetap disarankan mendaftar ke ROMANTIK, padahal PP 51/1999 Pasal 26 mewajibkan rekomendasi secara hukum untuk survei?",
     options: [
       {
         key: "A",
-        label: "Karena PP 18/2016 dan rubrik EPSS 5.2.1 menilai pemanfaatan rekomendasi BPS sebagai standar akuntabilitas dan pendampingan metode statistik sektoral.",
+        label: "Karena pendaftaran sukarela ke ROMANTIK memberi pendampingan metode dari BPS sekaligus menjadi bukti tata kelola kegiatan statistik sektoral yang sah.",
       },
       {
         key: "B",
-        label: "Karena seluruh berkas Kompromin akan otomatis berubah menjadi survei sampel nasional.",
+        label: "Karena seluruh berkas rekap administrasi akan otomatis berubah menjadi survei sampel nasional.",
       },
       {
         key: "C",
@@ -650,15 +650,15 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     correctOptionKey: "A",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (A). Meski kewajiban hukum ketat PP 51/1999 Ps. 26(2) menyasar survei, PP 18/2016 dan rubrik EPSS 5.2.1 menilai pemanfaatan rekomendasi BPS sebagai standar akuntabilitas serta pendampingan metode kegiatan statistik sektoral (3,96% IPS).",
-      "Cek kolom status ROMANTIK pada Paspor JA-01 untuk seluruh daftar kegiatan kompromin strategis tahun berjalan.",
-      "Adakah kegiatan kompromin utama OPD Anda di Daftar Data tahun ini yang belum didaftarkan di romantik.bps.go.id?",
+      "Tepat. Meski kewajiban hukum ketat menyasar survei lapangan, mendaftarkan rekap administrasi strategis ke ROMANTIK selaras dengan PP 18/2016 untuk memperoleh pendampingan metode serta bukti tata kelola yang diakui saat evaluasi.",
+      "Catat status pengajuan ROMANTIK untuk daftar kegiatan rekap administrasi strategis dinas tahun berjalan.",
+      "Adakah kegiatan rekap utama OPD Anda di Daftar Data tahun ini yang belum didaftarkan di romantik.bps.go.id?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Pendaftaran ROMANTIK untuk kompromin tidak menghapus kewajiban SDS atau mengubah jenis kegiatan, melainkan memberi pendampingan metode sekaligus mengamankan skor EPSS 5.2.1 (selaras PP 18/2016).",
-      "Catat status ROMANTIK di JA-01 untuk kegiatan kompromin unggulan OPD Anda agar eviden 5.2.1 lengkap.",
-      "Periksa Daftar Data tahun ini di unit Anda: kegiatan kompromin prioritas mana yang belum diajukan ke ROMANTIK?",
+      "Belum tepat. Pendaftaran ROMANTIK untuk rekap administrasi tidak menghapus kewajiban Standar Data atau mengubah jenis kegiatan, melainkan memberi pendampingan metode sekaligus mengamankan bukti tata kelola.",
+      "Catat status ROMANTIK untuk kegiatan rekap unggulan OPD Anda agar bukti dukung evaluasi lengkap.",
+      "Periksa Daftar Data tahun ini di unit Anda: kegiatan rekap prioritas mana yang belum diajukan ke ROMANTIK?",
     ),
   },
   {
@@ -669,9 +669,9 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Kompromin", focus: "Production" },
     misconceptionTag: "M-07",
     linkedJobAid: "JA-04",
-    title: "Tiga Kesalahan Bentuk Excel Penolak Uji Interoperabilitas CSV",
+    title: "Tiga Kesalahan Bentuk Excel Penolak Unggah CSV",
     prompt:
-      "Manakah kombinasi 3 kesalahan bentuk Excel paling umum yang menyebabkan berkas XLSX tidak lulus uji Interoperabilitas (1.3.1) walau angkanya benar?",
+      "Manakah kombinasi 3 kesalahan bentuk Excel paling umum yang menyebabkan berkas XLSX ditolak sistem Portal Satu Data walau angkanya sudah benar?",
     options: [
       {
         key: "A",
@@ -679,7 +679,7 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
       },
       {
         key: "B",
-        label: "Sel digabung (merged cells), baris subtotal/total sisipan di tengah tabel, dan pencampuran dua informasi dalam satu sel (misal 14 ton).",
+        label: "Sel digabung (merged cells), baris subtotal sisipan di tengah tabel, dan pencampuran angka plus satuan dalam satu sel (misal 14 ton).",
       },
       {
         key: "C",
@@ -689,14 +689,14 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     correctOptionKey: "B",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (B). Sel digabung, baris subtotal sisipan di badan tabel, dan dua informasi dalam satu sel membuat parser Portal SDI / API membaca kolom sebagai teks rusak (1.3.1).",
-      "Terapkan pemeriksaan cepat tabel rapi pada JA-04 sebelum mengekspor lembar kerja ke format CSV standar.",
+      "Tepat. Sel digabung, baris subtotal sisipan di badan tabel, dan dua informasi dalam satu sel membuat sistem Portal Satu Data membaca kolom sebagai teks rusak.",
+      "Terapkan pemeriksaan cepat tabel rapi sebelum mengekspor lembar kerja Excel ke format CSV standar.",
       "Coba simpan satu sheet laporan dinas Anda menjadi format CSV hari ini: apakah seluruh baris dan kolomnya tetap sejajar rapi?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Penolakan mesin ingest 1.3.1 bukan soal jenis huruf, melainkan struktur non-atomik: sel digabung, baris subtotal sisipan, serta teks satuan atau wilayah yang dicampur dalam satu sel.",
-      "Bersihkan lembar kerja memakai 5 Hukum Tabel Rapi di JA-04 sebelum mengonversi berkas ke CSV.",
+      "Belum tepat. Penolakan mesin portal bukan soal jenis huruf, melainkan struktur non-atomik: sel digabung, baris subtotal sisipan, serta teks satuan atau wilayah yang dicampur dalam satu sel.",
+      "Bersihkan lembar kerja memakai 5 aturan tabel rapi sebelum mengonversi berkas ke CSV.",
       "Buka satu rekap Excel terakhir dinas Anda: apakah masih ada angka yang ditulis bersama teks satuan di sel yang sama?",
     ),
   },
@@ -708,13 +708,13 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Kompromin", focus: "Production" },
     misconceptionTag: "M-06",
     linkedJobAid: "JA-05",
-    title: "Aturan Kolom status_unit dan Larangan Angka 0 untuk Belum Lapor",
+    title: "Aturan Kolom Status Unit & Larangan Angka 0 untuk Belum Lapor",
     prompt:
-      "Jika sebuah desa atau sekolah hingga batas waktu H+3 belum mengirimkan laporan, apa yang wajib diisi pada kolom status_unit dan kolom angkanya sesuai Gate 2 (4.4)?",
+      "Jika sebuah nagari atau sekolah hingga batas waktu H+3 belum mengirimkan laporan, apa yang wajib diisi pada kolom status_unit dan kolom angkanya saat pemeriksaan kelengkapan?",
     options: [
       {
         key: "A",
-        label: "Isi status_unit dengan BELUM_LAPOR / SUSULAN dan biarkan sel angkanya kosong (NA/NULL), bukan angka 0.",
+        label: "Isi status_unit dengan BELUM_LAPOR atau SUSULAN dan biarkan sel angkanya kosong (NA/NULL), bukan angka 0.",
       },
       {
         key: "B",
@@ -722,20 +722,20 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
       },
       {
         key: "C",
-        label: "Hapus baris desa tersebut dari tabel target agar persentase kelengkapan terlihat 100%.",
+        label: "Hapus baris nagari tersebut dari tabel target agar persentase kelengkapan terlihat 100%.",
       },
     ],
     correctOptionKey: "A",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (A). Angka 0 bermakna peristiwa benar-benar terjadi nol kali setelah verifikasi (nol riil). Mencampur nol riil dengan unit belum melapor memalsukan rata-rata serta tren penurunan (2.2.1, 2.5.1, GSBPM 4.4).",
-      "Aktifkan log daftar seluruh unit target di JA-05 (Gate 2) sebelum menjumlahkan kolom capaian.",
+      "Tepat. Angka 0 bermakna peristiwa benar-benar terjadi nol kali setelah dicek (nol riil). Mencampur nol riil dengan unit belum melapor memalsukan rata-rata serta tren penurunan.",
+      "Aktifkan catatan daftar seluruh unit target sebelum menjumlahkan kolom capaian.",
       "Cek rekap bulan lalu di bidang Anda: berapa angka 0 yang sebenarnya belum pernah dikonfirmasi apakah memang nihil?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Mengisi angka 0 atau menghapus baris unit belum melapor menciptakan nol palsu serta bias penyebut yang merusak akurasi 2.2.1 dan keterbandingan 2.5.1.",
-      "Gunakan pemisahan kolom status_unit = BELUM_LAPOR/SUSULAN dan sel nilai NA pada templat Gate 2 di JA-05.",
+      "Belum tepat. Mengisi angka 0 atau menghapus baris unit belum melapor menciptakan nol palsu serta bias pembagi yang merusak keakuratan dan keterbandingan data.",
+      "Gunakan pemisahan kolom status_unit = BELUM_LAPOR/SUSULAN dan sel nilai NA pada templat pelacakan unit.",
       "Periksa templat rekap unit pelapor di dinas Anda: kolom mana yang menandai status keterlambatan tanpa menimpa angka dengan 0?",
     ),
   },
@@ -749,35 +749,35 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Kompromin", focus: "Production" },
     misconceptionTag: "M-08",
     linkedJobAid: "JA-04",
-    title: "Pemekaran Desa dan Jembatan Wilkerstat-Kemendagri",
+    title: "Pemekaran Wilayah & Jembatan Kode Kemendagri-Wilkerstat",
     prompt:
-      "Dinas Anda memiliki data tingkat desa, namun tahun lalu 2 desa induk baru saja dimekarkan sehingga kode desa lama tidak cocok dengan peta BPS Wilkerstat maupun Kemendagri. Apa tindakan resmi yang dituntut indikator 1.4.1 Level 4-5?",
+      "Dinas Anda memiliki data tingkat nagari/desa, namun tahun lalu 2 nagari induk baru saja dimekarkan sehingga kode lama tidak cocok dengan peta Wilkerstat BPS maupun Kemendagri. Apa langkah resmi yang harus dilakukan?",
     options: [
       {
         key: "A",
-        label: "Membuat kode lokal sementara seperti DESA-BARU-01 di internal bidang hingga tahun depan.",
+        label: "Membuat kode lokal sementara seperti NAGARI-BARU-01 di internal bidang hingga tahun depan.",
       },
       {
         key: "B",
-        label: "Menggunakan kode Kemendagri terbaru tervalidasi jembatan Wilkerstat-Kemendagri di sig.bps.go.id, mencatat kesepadanan historis (2.5.1), dan melaporkan konflik kode ke Forum SDI (4.3.2).",
+        label: "Menggunakan kode Kemendagri terbaru tervalidasi jembatan Wilkerstat di sig.bps.go.id, mencatat kesepadanan antar-tahun, dan melaporkan konflik kode ke Forum Satu Data.",
       },
       {
         key: "C",
-        label: "Menghapus 2 desa pemekaran dari tabel agar kode lama tetap utuh.",
+        label: "Menghapus 2 nagari pemekaran dari tabel agar kode lama tetap utuh.",
       },
     ],
     correctOptionKey: "B",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (B). Dilarang mengarang kode pemekaran sendiri. Gunakan kode Kemendagri terbaru lewat jembatan Wilkerstat-Kemendagri di sig.bps.go.id, dokumentasikan kesepadanan historis (2.5.1), dan laporkan konflik kode ke Forum SDI (4.3.2).",
-      "Pakai prosedur verifikasi master kode wilayah dan catatan kesepadanan historis pada JA-04.",
-      "Adakah desa atau kelurahan pemekaran di kabupaten Anda yang masih memakai kode lama atau kode lokal pada portal OPD?",
+      "Tepat. Dilarang mengarang kode pemekaran sendiri. Gunakan kode Kemendagri terbaru lewat jembatan Wilkerstat di sig.bps.go.id, catat kesepadanan historisnya, dan bawa konflik kode ke Forum Satu Data.",
+      "Lakukan pengecekan master kode wilayah dan catat kesepadanan pemekaran di keterangan seri waktu.",
+      "Adakah nagari atau desa pemekaran di kabupaten Anda yang masih memakai kode lama atau kode lokal pada portal OPD?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Mengarang kode lokal atau menghapus desa pemekaran merusak integrasi wilayah 1.4.1 dan memutus keterbandingan seri waktu 2.5.1.",
-      "Validasi kode wilayah lewat sig.bps.go.id dan dokumentasikan pemekaran melalui mekanisme Forum SDI pada JA-04.",
-      "Cek daftar kode desa di portal kerja OPD Anda: apakah seluruh desa hasil pemekaran sudah memakai kode Kemendagri resmi?",
+      "Belum tepat. Mengarang kode lokal atau menghapus wilayah pemekaran merusak penggabungan data wilayah dan memutus keterbandingan angka antar-tahun.",
+      "Cocokkan kode wilayah lewat sig.bps.go.id dan selesaikan pembaruannya melalui mekanisme Forum Satu Data.",
+      "Cek daftar kode wilayah di portal kerja OPD Anda: apakah seluruh wilayah hasil pemekaran sudah memakai kode Kemendagri resmi?",
     ),
   },
   {
@@ -788,9 +788,9 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Kompromin", focus: "Privacy" },
     misconceptionTag: "M-10",
     linkedJobAid: "JA-06",
-    title: "Risiko Identifikasi Tidak Langsung pada Tabel Silang n = 1",
+    title: "Risiko Tebakan Identitas pada Tabel Silang (n = 1)",
     prompt:
-      "Anda menemukan berkas rekap penerima beasiswa prestasi mahasiswa miskin yang hanya mencantumkan kolom: Kecamatan | Asal SMA | Jenis Disabilitas | Jumlah = 1. Apakah berkas ini aman diterbitkan dengan status Terbuka (Open) karena kolom Nama dan NIK sudah dihapus?",
+      "Anda menemukan berkas rekap penerima beasiswa prestasi mahasiswa miskin yang hanya mencantumkan kolom: Kecamatan | Asal SMA | Jenis Disabilitas | Jumlah = 1. Apakah berkas ini aman diterbitkan terbuka karena kolom Nama dan NIK sudah dihapus?",
     options: [
       {
         key: "A",
@@ -798,7 +798,7 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
       },
       {
         key: "B",
-        label: "Tidak aman, karena kombinasi Kecamatan, Asal SMA, dan Jenis Disabilitas pada sel n = 1 memungkinkan identifikasi tidak langsung (UU 16/1997 Ps. 21, 3.3.2, 4.1.4).",
+        label: "Tidak aman, karena kombinasi Kecamatan, Asal SMA, dan Jenis Disabilitas pada sel n = 1 memungkinkan orang sekitar mengenali penerimanya.",
       },
       {
         key: "C",
@@ -808,15 +808,15 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     correctOptionKey: "B",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (B). Menghapus Nama dan NIK tidak cukup apabila kombinasi variabel pembeda (Kecamatan + Asal SMA + Jenis Disabilitas) menghasilkan sel n = 1 yang memungkinkan masyarakat mengenali individu secara tidak langsung (UU 16/1997 Ps. 21, 3.3.2, 4.1.4).",
-      "Jalankan JA-06: gabungkan kategori atau wilayah yang terlalu rinci atau lakukan penekanan sel (suppression) untuk n <= 2.",
-      "Cek semua tabel silang (crosstab) publik di instansi Anda yang masih memuat sel bernilai 1 atau 2.",
+      "Tepat. Menghapus Nama dan NIK tidak cukup apabila gabungan variabel pembeda (Kecamatan, Asal SMA, Jenis Disabilitas) menghasilkan sel n = 1 yang memungkinkan warga mengenali individu secara tidak langsung.",
+      "Gabungkan kategori atau wilayah yang terlalu rinci, atau lakukan penyamaran sel untuk jumlah kecil n <= 2 sebelum terbit terbuka.",
+      "Cek semua tabel silang publik di instansi Anda yang masih memuat sel bernilai 1 atau 2.",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Sel kecil n = 1 hasil persilangan Kecamatan, Asal SMA, dan Jenis Disabilitas tetap berisiko membocorkan identitas individu secara tidak langsung dan melanggar 3.3.2 serta 4.1.4.",
-      "Terapkan uji kerahasiaan JA-06 dengan menyederhanakan kategori atau menekan sel n <= 2 sebelum publikasi terbuka.",
-      "Tinjau kembali tabel rincian penerima bantuan di dinas Anda: apakah sel kecil n = 1 sudah diagregasi atau ditekan?",
+      "Belum tepat. Sel kecil n = 1 hasil persilangan Kecamatan, Asal SMA, dan Jenis Disabilitas tetap berisiko membocorkan identitas individu secara tidak langsung dan melanggar kerahasiaan data.",
+      "Sederhanakan kategori atau samarkan sel n <= 2 sebelum berkas dirilis terbuka ke portal.",
+      "Tinjau kembali tabel rincian penerima bantuan di dinas Anda: apakah sel kecil n = 1 sudah digabungkan atau disamarkan?",
     ),
   },
   {
@@ -827,17 +827,17 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Kompromin", focus: "Production" },
     misconceptionTag: "M-14",
     linkedJobAid: "JA-05",
-    title: "Karantina Salah Cetak Modul 2 Gate 1 Lampu Merah",
+    title: "Aturan Benar Lampu Merah Gate 1 (Ralat Salah Cetak Modul Lama)",
     prompt:
-      "Seorang peserta membaca Modul 2 PDF hal. 51 dan beranggapan bahwa status Lampu Merah pada Quality Gate 1 berarti kegiatan sesuai jadwal dan siap lanjut tanpa eskalasi. Bagaimana Anda meluruskan kekeliruan ini?",
+      "Seorang peserta membaca cetakan modul PDF lama dan beranggapan bahwa status Lampu Merah pada pemeriksaan awal (Gate 1) berarti kegiatan sesuai jadwal dan siap lanjut tanpa eskalasi. Bagaimana Anda meluruskan kekeliruan ini?",
     options: [
       {
         key: "A",
-        label: "Membenarkan isi PDF hal. 51 karena seluruh cetakan modul tidak pernah mengandung salah salin-tempel.",
+        label: "Membenarkan isi PDF lama karena seluruh cetakan modul tidak pernah mengandung salah salin-tempel.",
       },
       {
         key: "B",
-        label: "Meluruskan bahwa teks pada Modul 2 L507 adalah salah cetak (typo): Lampu Merah wajib menghentikan atau menahan proses pengumpulan sementara dan eskalasi ke Sign-off Person.",
+        label: "Meluruskan bahwa teks di PDF lama itu salah cetak: Lampu Merah wajib menghentikan atau menahan proses pengumpulan sementara dan eskalasi ke Sign-off Person.",
       },
       {
         key: "C",
@@ -847,14 +847,14 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     correctOptionKey: "B",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (B). Teks pada Modul 2 hal. 51 (L507) merupakan ralat salah salin-tempel cetakan. Kaidah kendali mutu mewajibkan Lampu Merah: hentikan atau tahan proses pengumpulan sementara dan eskalasi kepada Sign-off Person untuk perbaikan (2.2.1, 3.2.1).",
-      "Selalu gunakan tabel Quality Gate 1 versi bersih pada JA-05 agar tim tidak terjebak ralat cetak Modul 2 L507.",
+      "Tepat. Teks pada cetakan modul lama merupakan ralat salah salin-tempel. Kaidah kendali mutu mewajibkan Lampu Merah: hentikan atau tahan proses pengumpulan sementara dan eskalasi kepada Sign-off Person untuk perbaikan.",
+      "Selalu gunakan panduan Gate 1 versi bersih agar tim tidak terjebak salah cetak modul lama.",
       "Tentukan hari ini siapa Sign-off Person di unit Anda yang berwenang menahan pengumpulan jika templat ditemukan rusak.",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Anggapan bahwa Lampu Merah aman berasal dari salah cetak Modul 2 hal. 51 (L507); aturan kendali mutu yang sah mewajibkan menahan atau hentikan pengumpulan sementara dan eskalasi ke Sign-off Person.",
-      "Buka tabel Quality Gate 1 bersih di JA-05 yang sudah mengkarantina ralat cetak Modul 2 L507.",
+      "Belum tepat. Anggapan bahwa Lampu Merah aman berasal dari salah cetak modul lama; aturan kendali mutu yang sah mewajibkan menahan atau hentikan pengumpulan sementara dan eskalasi ke Sign-off Person.",
+      "Gunakan panduan Gate 1 versi bersih yang sudah meluruskan salah cetak modul lama.",
       "Pastikan prosedur eskalasi kepada Sign-off Person di unit Anda tertulis jelas ketika ambang risiko Gate 1 terlampaui.",
     ),
   },
@@ -866,17 +866,17 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Kompromin", focus: "Governance" },
     misconceptionTag: "M-15",
     linkedJobAid: "JA-05",
-    title: "SOP Revisi Data Terbuka vs Ganti Diam-Diam",
+    title: "SOP Revisi Data Terbuka vs Menimpa File Diam-Diam",
     prompt:
-      "Setelah data luas tanam triwulan I terbit di Portal SDI, Kecamatan Barat menemukan kesalahan ketik satuan (hektare tertulis are, selisih 100 kali lipat). Apa dua langkah wajib sesuai 2.2.1 (SOP Revisi Data)?",
+      "Setelah data luas tanam triwulan I terbit di Portal Satu Data, Kecamatan Barat menemukan salah ketik satuan (hektare tertulis are, selisih 100 kali lipat). Apa dua langkah wajib sesuai prosedur revisi data?",
     options: [
       {
         key: "A",
-        label: "Menimpa berkas lama diam-diam di Portal SDI tanpa catatan agar publik tidak mengetahui kekeliruan satuan.",
+        label: "Menimpa berkas lama diam-diam di Portal Satu Data tanpa catatan agar publik tidak mengetahui kekeliruan satuan.",
       },
       {
         key: "B",
-        label: "Menerapkan SOP Revisi Data terbuka (unggah versi revisi dengan tanggal, indikator berubah, alasan teknis) serta mengumumkan ralat via saluran ARC/Portal SDI.",
+        label: "Menerapkan SOP Revisi Data terbuka (unggah versi revisi dengan tanggal, indikator berubah, alasan teknis) serta mengumumkan ralat lewat saluran resmi.",
       },
       {
         key: "C",
@@ -886,14 +886,14 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     correctOptionKey: "B",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (B). Menimpa file diam-diam merusak kepercayaan pengguna dan melanggar 2.2.1; revisi wajib mencatat tanggal, indikator berubah, alasan teknis, dan diumumkan lewat saluran ARC/Portal SDI (2.3.2, 4.1.1).",
-      "Isi dan lampirkan templat 1-halaman SOP Revisi Data dari JA-05 setiap kali ada koreksi pasca-rilis.",
+      "Tepat. Menimpa file diam-diam merusak kepercayaan pembaca; revisi wajib mencatat tanggal, baris atau indikator berubah, alasan teknis, dan diumumkan lewat saluran resmi portal.",
+      "Isi dan lampirkan catatan revisi data satu halaman setiap kali ada koreksi angka pasca-rilis.",
       "Di mana riwayat koreksi atau ralat angka disimpan pada folder kerja dinas Anda selama ini?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Mengganti berkas diam-diam atau membiarkan selisih 100 kali lipat melanggar akurasi 2.2.1 dan keterbandingan 2.5.1 serta meruntuhkan kepercayaan pengguna data.",
-      "Terapkan templat SOP Revisi Data pada JA-05 dengan catatan perubahan terbuka dan pengumuman pada kanal ARC/Portal SDI.",
+      "Belum tepat. Mengganti berkas diam-diam atau membiarkan selisih 100 kali lipat merusak keakuratan, memutus keterbandingan data, dan meruntuhkan kepercayaan pengguna.",
+      "Terapkan SOP Revisi Data dengan catatan perubahan terbuka dan pengumuman ralat pada portal.",
       "Periksa apakah unit Anda sudah memiliki log catatan revisi terbuka untuk dataset yang pernah diralat?",
     ),
   },
@@ -907,13 +907,13 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Lintas", focus: "Production" },
     misconceptionTag: "M-09",
     linkedJobAid: "JA-03",
-    title: "Metadata Overarching dan Risiko Gagal Sinkronisasi 6.1.1",
+    title: "Metadata dari Tahap Desain & Risiko Gagal Sinkronisasi",
     prompt:
-      "Mengapa pengisian MS-Var dan MS-Ind yang dilakukan sekaligus tergesa-gesa pada akhir bulan Desember (setelah data terbit) sering gagal memperbaiki skor meskipun file metadata ikut diunggah?",
+      "Mengapa pengisian Metadata Variabel (MS-Var) dan Indikator (MS-Ind) yang dilakukan tergesa-gesa sekaligus pada akhir bulan Desember (setelah data terbit) sering gagal memperbaiki skor meskipun file metadata ikut diunggah?",
     options: [
       {
         key: "A",
-        label: "Karena metadata GSBPM memayungi sejak tahap desain (3.2.3) hingga pra-rilis (6.1.1); pengisian belakangan memicu ketidakcocokan rumus dengan angka terbit dan rawan hilang saat staf mutasi.",
+        label: "Karena metadata mengawal sejak tahap rancangan hingga sebelum rilis; pengisian belakangan memicu ketidakcocokan rumus dengan angka terbit dan rawan hilang saat staf mutasi.",
       },
       {
         key: "B",
@@ -927,14 +927,14 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     correctOptionKey: "A",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (A). Metadata dalam GSBPM v5.2 bersifat memayungi sejak desain (3.2.3) hingga pra-rilis (6.1.1). Pengisian di akhir sering gagal sinkron dengan kolom angka terbit dan tidak melindungi memori kerja jika staf mengalami mutasi.",
-      "Kunci prosedur MS-Var draf di Tahap 1 lalu sinkronisasi final sebelum rilis pada Tahap 4 memakai JA-03.",
+      "Tepat. Metadata mengawal proses sejak tahap perancangan hingga pra-rilis. Pengisian di ujung tahun sering tidak cocok dengan kolom angka yang sudah terbit dan gagal menjaga ingatan kerja saat staf mutasi.",
+      "Susun draf metadata sejak tahap awal lalu cocokan ulang tepat sebelum data dirilis ke Portal Satu Data.",
       "Jika Anda pindah tugas besok pagi, dapatkah pengganti Anda menghitung ulang 100% angka indikator unggulan dinas hanya dengan membaca MS-Var dan MS-Ind yang ada?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Menyusun metadata di ujung Desember membuat definisi dan rumus MS-Var/Ind sering bertabrakan dengan berkas yang sudah terlanjur terbit (gagal sinkronisasi 6.1.1) dan rentan terhadap mutasi staf.",
-      "Terapkan pengisian draf metadata sejak tahap perencanaan dan cek sinkronisasi pra-rilis di JA-03.",
+      "Belum tepat. Menyusun metadata di ujung Desember membuat definisi dan rumus sering bertabrakan dengan berkas yang sudah terlanjur terbit serta tidak melindungi memori kerja bila staf berganti.",
+      "Terapkan pengisian draf metadata sejak tahap perencanaan dan periksa kesesuaiannya sebelum rilis.",
       "Periksa satu dataset unggulan dinas Anda: apakah isi MS-Var sudah cukup jelas untuk dipakai staf baru pasca-mutasi?",
     ),
   },
@@ -946,9 +946,9 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Lintas", focus: "Governance" },
     misconceptionTag: "M-13",
     linkedJobAid: "JA-07",
-    title: "Syarat Mutlak Level 4 dan Level 5 Domain 2 (Reviu Tahunan)",
+    title: "Syarat Mutlak Level 4 & Level 5 Kualitas Data (Reviu Tahunan)",
     prompt:
-      "Untuk mencapai Level 4 lalu Level 5 pada indikator Domain 2 (Kualitas Data, 24% IPS), pasangan jadwal dan dokumen bukti apa yang mutlak wajib tersedia?",
+      "Untuk mencapai Level 4 lalu Level 5 pada aspek Kualitas Data dalam penilaian daerah, pasangan jadwal dan dokumen bukti apa yang mutlak wajib tersedia?",
     options: [
       {
         key: "A",
@@ -956,7 +956,7 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
       },
       {
         key: "B",
-        label: "Dokumentasi reviu dan evaluasi formal minimal 1 (satu) kali dalam setahun (undangan, daftar hadir, notulen, berita acara = Level 4) diikuti bukti tindak lanjut pemutakhiran (Level 5).",
+        label: "Dokumentasi reviu dan evaluasi formal minimal 1 (satu) kali dalam setahun (undangan, daftar hadir, notulen, berita acara untuk Level 4) diikuti bukti tindak lanjut perbaikan (Level 5).",
       },
       {
         key: "C",
@@ -966,14 +966,14 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     correctOptionKey: "B",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (B). Rubrik Domain 2 mensyaratkan dokumentasi reviu dan evaluasi minimal 1 (satu) kali dalam setahun (undangan, daftar hadir, notulen, berita acara, laporan evaluasi = Level 4), diikuti bukti nyata pemutakhiran atau tindak lanjut perbaikan (Level 5).",
-      "Gunakan kalender siklus tahunan dan templat berita acara reviu pada JA-07.",
+      "Tepat. Rubrik kualitas data mensyaratkan dokumentasi reviu dan evaluasi minimal 1 (satu) kali dalam setahun (undangan, daftar hadir, notulen, berita acara, laporan evaluasi untuk Level 4), diikuti bukti nyata perbaikan atau pemutakhiran (Level 5).",
+      "Masukkan jadwal rapat evaluasi tahunan ke kalender kerja tetap dan siapkan templat berita acaranya.",
       "Sudahkah tanggal rapat reviu tahunan kualitas data dicantumkan di kalender kerja tahunan sekretariat OPD Anda?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Foto rapat rutin atau surat pernyataan tanpa dokumentasi reviu dan evaluasi minimal 1 (satu) kali dalam setahun serta tindak lanjut pemutakhiran akan diturunkan TPB dari Level 4/5 ke Level 3.",
-      "Siapkan bundel eviden reviu tahunan sesuai templat JA-07 agar Level 4 dan bukti pemutakhiran Level 5 sah terverifikasi.",
+      "Belum tepat. Foto rapat rutin atau surat pernyataan tanpa dokumentasi reviu dan evaluasi minimal 1 (satu) kali dalam setahun serta tindak lanjut pemutakhiran akan diturunkan tim penilai dari Level 4 atau 5 ke Level 3.",
+      "Siapkan bundel bukti evaluasi tahunan yang lengkap agar Level 4 dan bukti perbaikan Level 5 sah terverifikasi.",
       "Cek kalender kegiatan sekretariat OPD Anda tahun ini: kapan jadwal resmi reviu tahunan indikator kualitas data dilaksanakan?",
     ),
   },
@@ -985,35 +985,35 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Lintas", focus: "Governance" },
     misconceptionTag: "M-13",
     linkedJobAid: "JA-07",
-    title: "Pemisahan SDM Statistik 4.2.1 vs Manajemen Data DAMA 4.2.2",
+    title: "Beda Penilaian SDM Statistik vs Pengelolaan Data (DAMA)",
     prompt:
-      "Diskominfo menugaskan 2 staf TI (Prakom) ahli jaringan dan keamanan server, namun dinas teknis belum memiliki JF Statistisi maupun pemetaan pelatihan 8 komponen DAMA. Bagaimana keterpisahan evaluasi antara 4.2.1 dan 4.2.2?",
+      "Diskominfo menugaskan 2 staf TI ahli jaringan dan keamanan server, namun dinas teknis belum memiliki JF Statistisi maupun pemetaan pelatihan 8 keahlian manajemen data (DAMA). Bagaimana keterpisahan penilaian antara keduanya?",
     options: [
       {
         key: "A",
-        label: "4.2.1 dan 4.2.2 identik sehingga keberadaan 2 staf TI jaringan otomatis memenuhi nilai maksimal keduanya.",
+        label: "Keduanya sama sehingga keberadaan 2 staf TI jaringan otomatis memenuhi nilai maksimal untuk SDM statistik dan manajemen data.",
       },
       {
         key: "B",
-        label: "4.2.1 menilai SDM terlatih/JF bidang statistik (termasuk pelacakan mutasi), sedangkan 4.2.2 menilai SDM pengelola manajemen data pada 8 komponen DAMA secara terpisah.",
+        label: "Satu bagian menilai SDM terlatih/JF bidang statistik (termasuk pelacakan mutasi), sedangkan bagian lain menilai kecukupan keahlian manajemen data pada 8 area DAMA secara terpisah.",
       },
       {
         key: "C",
-        label: "4.2.2 hanya menilai penguasaan Microsoft Excel dasar bagi staf administrasi.",
+        label: "Pemetaan manajemen data DAMA hanya menilai penguasaan Microsoft Excel dasar bagi staf administrasi.",
       },
     ],
     correctOptionKey: "B",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (B). Indikator 4.2.1 menilai SDM bidang statistik (JF Statistisi sesuai PermenPANRB 12/2022/ABK, sertifikat diklat statistik, pelacakan mutasi), sedangkan 4.2.2 menilai SDM manajemen data pada 8 komponen DAMA secara terpisah.",
-      "Isi kedua matriks pemetaan kompetensi SDM pada JA-07 dan rencanakan usulan formasi JF Statistisi atau diklat terstruktur.",
-      "Komponen mana di antara 8 area DAMA yang paling belum terisi di tim TI atau Walidata daerah Anda?",
+      "Tepat. Penilaian kapasitas SDM memisahkan pemenuhan SDM statistik (JF Statistisi sesuai PermenPANRB 12/2022, sertifikat diklat statistik, pelacakan mutasi) dari pemenuhan kompetensi 8 area pengelolaan data DAMA.",
+      "Isi kedua peta kompetensi SDM tersebut secara terpisah dan rencanakan usulan formasi JF Statistisi atau pelatihan terstruktur.",
+      "Area mana di antara 8 keahlian pengelolaan data DAMA yang paling belum terisi di tim TI atau Walidata daerah Anda?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Memiliki staf TI jaringan saja tidak otomatis memenuhi SDM statistik (4.2.1) maupun cakupan lengkap 8 area manajemen data DAMA (4.2.2).",
-      "Gunakan matriks pemetaan 4.2.1 vs 4.2.2 di JA-07 untuk memetakan sertifikat pelatihan statistik dan 8 area DAMA.",
-      "Periksa daftar kompetensi tim data daerah Anda: bidang mana yang masih kosong pada SDM statistik (4.2.1) dan 8 area DAMA (4.2.2)?",
+      "Belum tepat. Memiliki staf TI jaringan saja tidak otomatis memenuhi kebutuhan SDM statistik maupun cakupan lengkap 8 area manajemen data DAMA.",
+      "Petakan sertifikat pelatihan statistik dan 8 area keahlian data DAMA dalam dua daftar terpisah.",
+      "Periksa daftar kompetensi tim data daerah Anda: bidang mana yang masih kosong pada SDM statistik dan 8 area DAMA?",
     ),
   },
   {
@@ -1024,13 +1024,13 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
     category: { workflow: "Lintas", focus: "Governance" },
     misconceptionTag: "M-13",
     linkedJobAid: "JA-07",
-    title: "Syarat Fasilitas Layanan Data & Survei Kepuasan pada 5.1.3",
+    title: "Syarat Fasilitas Layanan Data & Survei Kepuasan Pengguna",
     prompt:
-      "Sebuah dinas mengklaim Level 3 pada indikator 5.1.3 (Literasi dan Pelayanan Data) karena rutin memasang poster statistik bulanan di Instagram, namun nilainya diturunkan TPB ke Level 2. Apa syarat layanan yang paling sering dilupakan?",
+      "Sebuah dinas mengklaim Level 3 pada literasi dan pelayanan data karena rutin memasang poster statistik bulanan di Instagram, namun nilainya diturunkan tim penilai ke Level 2. Apa syarat layanan yang paling sering dilupakan?",
     options: [
       {
         key: "A",
-        label: "Belum tersedianya fasilitas pelayanan data statistik yang memiliki prosedur/SOP akses jelas serta pengukuran survei kepuasan pengguna (SKM/umpan balik layanan).",
+        label: "Belum tersedianya fasilitas pelayanan data statistik yang memiliki prosedur atau SOP akses jelas serta pengukuran survei kepuasan pengguna.",
       },
       {
         key: "B",
@@ -1038,20 +1038,20 @@ export const SPACED_DRILLS: readonly SpacedRetrievalDrill[] = [
       },
       {
         key: "C",
-        label: "Karena indikator 5.1.3 melarang dinas mempublikasikan infografis statistik.",
+        label: "Karena dinas dilarang mempublikasikan infografis statistik di media sosial.",
       },
     ],
     correctOptionKey: "A",
     correctFeedback: makeFeedback(
       "correct",
-      "Tepat (A). Indikator 5.1.3 mewajibkan bukan sekadar kegiatan sosialisasi atau infografis, melainkan fasilitas pelayanan data statistik dengan prosedur akses yang jelas dan pengukuran survei kepuasan pengguna disertai evaluasi berkala.",
-      "Terapkan daftar periksa 5.1.3 pada JA-07 dan cantumkan tautan kanal permintaan data plus formulir umpan balik ringkas di halaman portal data.",
+      "Tepat. Layanan data mewajibkan bukan sekadar kegiatan sosialisasi atau poster infografis, melainkan kanal pelayanan permintaan data dengan prosedur akses yang jelas dan survei kepuasan pengguna disertai evaluasi berkala.",
+      "Cantumkan tautan kanal permintaan data beserta formulir umpan balik ringkas di halaman Portal Satu Data.",
       "Jika warga atau mahasiswa ingin meminta klarifikasi tabel data dinas Anda hari ini, lewat kanal resmi mana ia melapor dan bagaimana kepuasannya dicatat?",
     ),
     incorrectFeedback: makeFeedback(
       "incorrect",
-      "Belum tepat. Poster media sosial saja tanpa prosedur layanan permintaan data dan instrumen survei kepuasan pengguna membuat klaim 5.1.3 tertahan di Level 2 saat diverifikasi TPB.",
-      "Lengkapi fasilitas kanal permintaan data, SOP layanan, dan form SKM/umpan balik sesuai daftar periksa JA-07.",
+      "Belum tepat. Poster media sosial saja tanpa prosedur layanan permintaan data dan instrumen survei kepuasan pengguna membuat nilai pelayanan data tertahan di Level 2.",
+      "Lengkapi fasilitas kanal permintaan data, SOP layanan, dan formulir survei kepuasan pengguna di portal.",
       "Cek halaman portal data OPD Anda hari ini: apakah tautan pengajuan permintaan data dan formulir kepuasan pengguna sudah tersedia?",
     ),
   },

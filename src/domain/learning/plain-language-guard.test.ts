@@ -1,5 +1,27 @@
 import { describe, expect, it } from "vitest";
+import {
+  CAPSTONE_3A_DOSSIER,
+  evaluateCapstone3A,
+  type CapstoneDefectSubmission,
+} from "@/domain/assessment/capstone-3a";
+import {
+  ALL_DIAGNOSTIC_SCENARIOS,
+  buildBerandaModules,
+  CORE_DIAGNOSTIC_SCENARIOS,
+  evaluateDiagnosticAnswer,
+  evaluateDiagnosticRoute,
+  POST_MUTASI_SCENARIOS,
+  ROLE_TIERS,
+  type DiagnosticOptionKey,
+} from "@/domain/assessment/diagnostic-router";
 import { validateFeedbackPayload } from "@/domain/assessment/feedback-validator";
+import {
+  buildInitialSpacedSchedule,
+  evaluateSpacedDrillAnswer,
+  selectPendingSpacedTray,
+  SPACED_DRILLS,
+  WAVE_LABELS,
+} from "@/domain/assessment/spaced-retrieval";
 import { getCaseById } from "@/domain/learning/case-bank";
 import {
   DEFAULT_DEFECT_LAB,
@@ -17,9 +39,29 @@ import {
   MOD_04_DEFINITION,
 } from "@/domain/learning/modules-stage-3-4";
 import {
+  MOD_05_DEFINITION,
+  MOD_06_DEFINITION,
+  type Stage56ModuleDefinition,
+} from "@/domain/learning/modules-stage-5-6";
+import {
+  EVIDEN_CLAIM_DOSSIERS,
+  evaluateEvidenClaim,
+  evaluateN2PortfolioSelection,
+  evaluateTpbDefenseAnswer,
+  N2_CANDIDATE_ACTIVITIES,
+  TPB_DEFENSE_CARDS,
+} from "@/domain/learning/simbatik-adjudicator";
+import {
   evaluateGate1Tolerance,
   evaluateRomantikBranch,
 } from "@/domain/learning/simulators-ip04";
+import {
+  BIG_DATA_533_CRITERIA,
+  calculateYamaneSampleSize,
+  classifyRseReliability,
+  evaluateBigDataReadiness533,
+  SURVEY_PRECISION_PRESETS,
+} from "@/domain/learning/survey-bigdata";
 
 export interface JargonPatternRule {
   readonly label: string;
@@ -47,18 +89,39 @@ export const DEFAULT_EXCLUDED_METADATA_KEYS: ReadonlySet<string> = new Set([
   "unitId",
   "moduleId",
   "caseId",
+  "dossierId",
+  "indicatorCode",
+  "drillId",
+  "itemId",
+  "moduleRef",
+  "presetId",
   "misconceptionId",
   "misconceptionIds",
   "misconceptionsAddressed",
+  "mappedMisconceptions",
+  "flaggedMisconceptions",
+  "misconceptionTag",
   "loIds",
   "learningObjectiveIds",
   "termId",
   "id",
   "kind",
+  "key",
+  "correctKey",
+  "correctOptionKey",
+  "correctEpssKey",
+  "correctRemediationKey",
   "correctBucketId",
   "targetId",
   "jobAidCode",
+  "linkedJobAid",
   "nextModuleId",
+  "recommendedModules",
+  "referenceModules",
+  "directTargetHref",
+  "href",
+  "selectedIds",
+  "rejectedIds",
   "sdiStageTag",
   "activeRail",
   "slotId",
@@ -429,5 +492,290 @@ describe("CASE-03 & CASE-04 plain-language audit (L-10)", () => {
     expect(case4.auditEpssOptions?.length).toBeGreaterThanOrEqual(6);
     expect(validateFeedbackPayload(case3.caseSummaryFeedback).ok).toBe(true);
     expect(validateFeedbackPayload(case4.caseSummaryFeedback).ok).toBe(true);
+  });
+});
+
+describe("MOD-05 & MOD-06 plain-language & visual cue audit (L-11)", () => {
+  const modules: readonly Stage56ModuleDefinition[] = [
+    MOD_05_DEFINITION,
+    MOD_06_DEFINITION,
+  ];
+
+  it("contains zero banned EPSS, GSBPM, internal taxonomy, middot, or 'OPD-mu' strings in MOD-05 and MOD-06", () => {
+    assertCleanLearnerCopy(MOD_05_DEFINITION, "MOD_05_DEFINITION");
+    assertCleanLearnerCopy(MOD_06_DEFINITION, "MOD_06_DEFINITION");
+  });
+
+  it("attaches a valid visualCue and populated coachReference to all 8 units of MOD-05 and MOD-06", () => {
+    for (const mod of modules) {
+      expect(mod.units).toHaveLength(4);
+      for (const unit of mod.units) {
+        expect(unit.visualCue, `${unit.unitId} must have visualCue`).toBeDefined();
+        if (unit.visualCue?.kind === "before-after") {
+          expect(unit.visualCue.beforeItems.length).toBeGreaterThanOrEqual(2);
+          expect(unit.visualCue.afterItems.length).toBeGreaterThanOrEqual(2);
+          expect(unit.visualCue.panduNote.trim().length).toBeGreaterThan(0);
+        } else if (unit.visualCue?.kind === "live-rule-toggle") {
+          expect(unit.visualCue.rules.length).toBeGreaterThanOrEqual(2);
+          expect(unit.visualCue.states.length).toBeGreaterThanOrEqual(3);
+        }
+
+        expect(
+          unit.coachReference,
+          `${unit.unitId} must have coachReference`,
+        ).toBeDefined();
+        expect(unit.coachReference?.epssIndicators.length).toBeGreaterThan(0);
+        expect(unit.coachReference?.coachNote?.trim().length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("upgrades MOD-05-U1 and MOD-06-U1 to interactive mini-role-sort exercises", () => {
+    for (const unitId of ["MOD-05-U1", "MOD-06-U1"] as const) {
+      const unit = [...MOD_05_DEFINITION.units, ...MOD_06_DEFINITION.units].find(
+        (u) => u.unitId === unitId,
+      );
+      expect(unit?.terapanLab.embed.kind, `${unitId} should be mini-role-sort`).toBe(
+        "mini-role-sort",
+      );
+      if (unit?.terapanLab.embed.kind === "mini-role-sort") {
+        expect(unit.terapanLab.embed.sortSpec.items).toHaveLength(3);
+        expect(unit.terapanLab.embed.sortSpec.buckets.length).toBeGreaterThanOrEqual(2);
+      }
+    }
+  });
+});
+
+describe("CASE-05, CASE-06, survey-bigdata, and simbatik-adjudicator plain-language audit (L-11)", () => {
+  it("contains zero banned jargon in CASE-05 and CASE-06 while preserving EPSS metadata", () => {
+    const case5 = getCaseById("CASE-05");
+    const case6 = getCaseById("CASE-06");
+
+    assertCleanLearnerCopy(case5, "CASE-05");
+    assertCleanLearnerCopy(case6, "CASE-06");
+
+    expect(case5.epssCoverage.length).toBeGreaterThan(0);
+    expect(case6.epssCoverage.length).toBeGreaterThan(0);
+    expect(case5.auditEpssOptions?.length).toBeGreaterThanOrEqual(5);
+    expect(case6.auditEpssOptions?.length).toBeGreaterThanOrEqual(6);
+    expect(validateFeedbackPayload(case5.caseSummaryFeedback).ok).toBe(true);
+    expect(validateFeedbackPayload(case6.caseSummaryFeedback).ok).toBe(true);
+  });
+
+  it("contains zero banned jargon across survey-bigdata constants and all Yamane/RSE/BigData outputs", () => {
+    assertCleanLearnerCopy(BIG_DATA_533_CRITERIA, "BIG_DATA_533_CRITERIA");
+    assertCleanLearnerCopy(SURVEY_PRECISION_PRESETS, "SURVEY_PRECISION_PRESETS");
+
+    const yamaneCases = [
+      { populationN: 2400, marginOfError: 0.05, responseRate: 0.9 },
+      { populationN: 1000, marginOfError: 0.15, responseRate: 0.9 },
+      { populationN: 0, marginOfError: 0.05 },
+      { populationN: 500, marginOfError: 1.5 },
+      { populationN: 500, marginOfError: 0.05, responseRate: 0 },
+    ];
+    for (const input of yamaneCases) {
+      assertCleanLearnerCopy(
+        calculateYamaneSampleSize(input),
+        `calculateYamaneSampleSize(${input.populationN},${input.marginOfError})`,
+      );
+    }
+
+    const rseCases = [
+      { estimate: 100, standardError: 20 },
+      { estimate: 100, standardError: 35 },
+      { estimate: 100, standardError: 60 },
+      { estimate: 0, standardError: 5 },
+      { estimate: 10, standardError: -1 },
+    ];
+    for (const input of rseCases) {
+      assertCleanLearnerCopy(
+        classifyRseReliability(input),
+        `classifyRseReliability(${input.estimate},${input.standardError})`,
+      );
+    }
+
+    const bigDataInputs = [
+      {
+        hasFormalPolicy: false,
+        hasTechnicalSop: false,
+        hasDedicatedTeam: false,
+        hasQualityEvaluation: false,
+        hasPublicOutputAndReview: false,
+      },
+      {
+        hasFormalPolicy: true,
+        hasTechnicalSop: true,
+        hasDedicatedTeam: false,
+        hasQualityEvaluation: false,
+        hasPublicOutputAndReview: false,
+      },
+      {
+        hasFormalPolicy: true,
+        hasTechnicalSop: true,
+        hasDedicatedTeam: true,
+        hasQualityEvaluation: true,
+        hasPublicOutputAndReview: true,
+      },
+    ];
+    for (const input of bigDataInputs) {
+      assertCleanLearnerCopy(
+        evaluateBigDataReadiness533(input),
+        "evaluateBigDataReadiness533",
+      );
+    }
+  });
+
+  it("contains zero banned jargon across simbatik-adjudicator dossiers, TPB cards, and evaluation outputs", () => {
+    assertCleanLearnerCopy(N2_CANDIDATE_ACTIVITIES, "N2_CANDIDATE_ACTIVITIES");
+    assertCleanLearnerCopy(EVIDEN_CLAIM_DOSSIERS, "EVIDEN_CLAIM_DOSSIERS");
+    assertCleanLearnerCopy(TPB_DEFENSE_CARDS, "TPB_DEFENSE_CARDS");
+
+    const n2Selections: Array<[readonly string[], "lt_2_6" | "gte_2_6"]> = [
+      [["ACT-T-SURVEY", "ACT-T2-STUNTING"], "lt_2_6"],
+      [["ACT-T1-TRADE"], "lt_2_6"],
+      [["ACT-T2-STUNTING", "ACT-T1-TRADE"], "lt_2_6"],
+      [["ACT-T2-STUNTING", "ACT-T1-TRADE"], "gte_2_6"],
+    ];
+    for (const [ids, band] of n2Selections) {
+      assertCleanLearnerCopy(
+        evaluateN2PortfolioSelection(ids, band),
+        `evaluateN2PortfolioSelection(${ids.join(",")},${band})`,
+      );
+    }
+
+    for (const dossier of EVIDEN_CLAIM_DOSSIERS) {
+      assertCleanLearnerCopy(
+        evaluateEvidenClaim(dossier.dossierId, dossier.expectedRealisticLevel, dossier.expectedGates),
+        `evaluateEvidenClaim.accurate(${dossier.dossierId})`,
+      );
+      assertCleanLearnerCopy(
+        evaluateEvidenClaim(dossier.dossierId, 5, {
+          gateA: true,
+          gateB: true,
+          gateC: true,
+          hasLevel5Update: true,
+        }),
+        `evaluateEvidenClaim.inflated(${dossier.dossierId})`,
+      );
+    }
+
+    for (const card of TPB_DEFENSE_CARDS) {
+      for (const opt of card.options) {
+        assertCleanLearnerCopy(
+          evaluateTpbDefenseAnswer(card.cardId, opt.id),
+          `evaluateTpbDefenseAnswer(${card.cardId},${opt.id})`,
+        );
+      }
+    }
+  });
+});
+
+describe("Diagnostic, Spaced Retrieval, and Capstone Audit plain-language coverage (L-11)", () => {
+  it("contains zero banned jargon across all 8 diagnostic scenarios, ROLE_TIERS, and routing outputs", () => {
+    assertCleanLearnerCopy(ROLE_TIERS, "ROLE_TIERS");
+    assertCleanLearnerCopy(CORE_DIAGNOSTIC_SCENARIOS, "CORE_DIAGNOSTIC_SCENARIOS");
+    assertCleanLearnerCopy(POST_MUTASI_SCENARIOS, "POST_MUTASI_SCENARIOS");
+
+    for (const scenario of ALL_DIAGNOSTIC_SCENARIOS) {
+      assertCleanLearnerCopy(
+        evaluateDiagnosticAnswer(scenario.id, scenario.correctKey),
+        `evaluateDiagnosticAnswer.correct(${scenario.id})`,
+      );
+      const wrongKey: DiagnosticOptionKey = scenario.correctKey === "A" ? "B" : "A";
+      assertCleanLearnerCopy(
+        evaluateDiagnosticAnswer(scenario.id, wrongKey),
+        `evaluateDiagnosticAnswer.wrong(${scenario.id})`,
+      );
+    }
+
+    const coreNovice = evaluateDiagnosticRoute({
+      roleTier: 1,
+      runsSurvey: false,
+      isPostMutasi: false,
+      answers: { "D-01": "A", "D-02": "A", "D-03": "A", "D-04": "A", "D-05": "A" },
+    });
+    const coreBypass = evaluateDiagnosticRoute({
+      roleTier: 3,
+      runsSurvey: true,
+      isPostMutasi: false,
+      answers: { "D-01": "B", "D-02": "C", "D-03": "C", "D-04": "B", "D-05": "B" },
+    });
+    const mutasiIntermediate = evaluateDiagnosticRoute({
+      roleTier: 2,
+      runsSurvey: true,
+      isPostMutasi: true,
+      answers: { "D-Alt-01": "B", "D-Alt-02": "C", "D-Alt-03": "A" },
+    });
+    const execRoute = evaluateDiagnosticRoute({
+      roleTier: 5,
+      runsSurvey: false,
+      isPostMutasi: false,
+      answers: {},
+    });
+
+    assertCleanLearnerCopy(coreNovice, "evaluateDiagnosticRoute.novice");
+    assertCleanLearnerCopy(coreBypass, "evaluateDiagnosticRoute.bypass");
+    assertCleanLearnerCopy(mutasiIntermediate, "evaluateDiagnosticRoute.mutasi");
+    assertCleanLearnerCopy(execRoute, "evaluateDiagnosticRoute.executive");
+
+    assertCleanLearnerCopy(
+      buildBerandaModules({
+        roleTier: 3,
+        runsSurvey: true,
+        pathwayMode: "bypass",
+        completedModuleIds: new Set<string>(["MOD-06"]),
+        diagnosticCompleted: true,
+      }),
+      "buildBerandaModules.bypass",
+    );
+  });
+
+  it("contains zero banned jargon across all 24 spaced retrieval drills and tray/evaluation outputs", () => {
+    expect(SPACED_DRILLS).toHaveLength(24);
+    assertCleanLearnerCopy(WAVE_LABELS, "WAVE_LABELS");
+    assertCleanLearnerCopy(SPACED_DRILLS, "SPACED_DRILLS");
+
+    const now = new Date("2026-12-01T08:00:00.000Z");
+    const schedule = buildInitialSpacedSchedule(now, ["M-10"]);
+    for (const drill of SPACED_DRILLS) {
+      const entry = schedule.find((s) => s.itemId === drill.drillId)!;
+      assertCleanLearnerCopy(
+        evaluateSpacedDrillAnswer(entry, drill.drillId, drill.correctOptionKey, now),
+        `evaluateSpacedDrillAnswer.correct(${drill.drillId})`,
+      );
+      const wrongOpt = drill.correctOptionKey === "A" ? "B" : "A";
+      assertCleanLearnerCopy(
+        evaluateSpacedDrillAnswer(entry, drill.drillId, wrongOpt, now),
+        `evaluateSpacedDrillAnswer.wrong(${drill.drillId})`,
+      );
+    }
+
+    assertCleanLearnerCopy(
+      selectPendingSpacedTray(schedule, new Date("2026-12-10T08:00:00.000Z")),
+      "selectPendingSpacedTray.due",
+    );
+    assertCleanLearnerCopy(selectPendingSpacedTray([], now), "selectPendingSpacedTray.empty");
+  });
+
+  it("contains zero banned jargon across CAPSTONE_3A_DOSSIER and evaluateCapstone3A feedback", () => {
+    expect(CAPSTONE_3A_DOSSIER.defects).toHaveLength(10);
+    assertCleanLearnerCopy(CAPSTONE_3A_DOSSIER, "CAPSTONE_3A_DOSSIER");
+
+    const allCorrect: CapstoneDefectSubmission[] = CAPSTONE_3A_DOSSIER.defects.map((d) => ({
+      defectId: d.defectId,
+      epssKey: d.correctEpssKey,
+      remediationKey: d.correctRemediationKey,
+    }));
+    const partialMix: CapstoneDefectSubmission[] = CAPSTONE_3A_DOSSIER.defects.map(
+      (d, idx) => ({
+        defectId: d.defectId,
+        epssKey: idx < 8 ? d.correctEpssKey : "WRONG",
+        remediationKey: idx < 7 ? d.correctRemediationKey : "WRONG",
+      }),
+    );
+
+    assertCleanLearnerCopy(evaluateCapstone3A(allCorrect), "evaluateCapstone3A.pass100");
+    assertCleanLearnerCopy(evaluateCapstone3A(partialMix), "evaluateCapstone3A.partial75");
+    assertCleanLearnerCopy(evaluateCapstone3A([]), "evaluateCapstone3A.fail0");
   });
 });

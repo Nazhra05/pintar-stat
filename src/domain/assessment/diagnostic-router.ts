@@ -31,38 +31,38 @@ export interface RoleTierMeta {
 export const ROLE_TIERS: readonly RoleTierMeta[] = [
   {
     tier: 1,
-    shortTitle: "Tier 1",
+    shortTitle: "Produsen Data OPD",
     label: "Produsen Data / Pengelola Data OPD",
     actor: "Staf teknis dinas atau badan penghasil data sektoral",
-    summary: "Fokus penyusunan standar, tabel rapi, audit kelengkapan, dan privasi data OPD.",
+    summary: "Fokus penyusunan standar data, tabel rapi, pemeriksaan kelengkapan, dan privasi data OPD.",
   },
   {
     tier: 2,
-    shortTitle: "Tier 2",
+    shortTitle: "Pemeriksa Internal OPD",
     label: "Walidata Pendukung OPD",
     actor: "Sekretariat atau Subbag Program dan Data di dalam OPD",
     summary: "Pemeriksa mutu internal sebelum data OPD dikirim ke Diskominfo.",
   },
   {
     tier: 3,
-    shortTitle: "Tier 3",
+    shortTitle: "Walidata Daerah",
     label: "Walidata Daerah (Diskominfo)",
     actor: "Bidang Statistik dan Persandian Diskominfo Kabupaten",
-    summary: "Verifikasi prinsip SDI, Portal Satu Data, dan pembinaan lintas OPD.",
+    summary: "Pemeriksaan prinsip Satu Data, pengelolaan Portal Satu Data, dan pembinaan lintas OPD.",
   },
   {
     tier: 4,
-    shortTitle: "Tier 4",
-    label: "TPI / Forum SDI (Bappeda / Tim Pembina)",
-    actor: "Koordinator Forum SDI dan Tim Penilai Internal EPSS",
-    summary: "Kurasi 2 kegiatan N-2, audit eviden SIMBATIK, dan sinkronisasi Renaksi SDI.",
+    shortTitle: "Tim Penilai & Forum",
+    label: "Tim Penilai Daerah / Forum Satu Data (Bappeda)",
+    actor: "Koordinator Forum Satu Data dan Tim Penilai Internal daerah",
+    summary: "Kurasi 2 kegiatan tuntas dua tahun terakhir, audit bukti SIMBATIK, dan rencana aksi Satu Data.",
   },
   {
     tier: 5,
-    shortTitle: "Tier 5",
+    shortTitle: "Pimpinan Daerah",
     label: "Pimpinan Daerah (Kepala OPD / Sekda)",
     actor: "Pengambil keputusan struktural non-pelatihan",
-    summary: "Ringkasan Eksekutif JA-08: Perkada/SK, APBD, mutasi, dan ABK JF Statistisi.",
+    summary: "Ringkasan Eksekutif Pimpinan: Perkada Satu Data, dukungan APBD, serah terima mutasi, dan formasi JF Statistisi.",
   },
 ] as const;
 
@@ -88,9 +88,9 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
   {
     id: "D-01",
     set: "core",
-    title: "Pemetaan Peran Penyelenggara SDI",
+    title: "Pemetaan Peran Penyelenggara Satu Data",
     prompt:
-      "Saat Diskominfo meminta Dinas Sosial mengirim data penyandang disabilitas beserta metadatanya untuk Portal Satu Data Daerah, staf Dinsos menjawab: 'Kami cukup kirim angka totalnya via WhatsApp; penyusunan Standar Data, Metadata Kegiatan, dan pembersihan baris ganda biar dikerjakan Diskominfo sebagai Walidata.' Evaluasi pernyataan tersebut:",
+      "Saat Diskominfo meminta Dinas Sosial mengirim data penyandang disabilitas beserta penjelasannya (metadata) untuk Portal Satu Data Daerah, staf Dinsos menjawab: 'Kami cukup kirim angka totalnya via WhatsApp; penyusunan Standar Data, keterangan variabel, dan pembersihan baris ganda biar dikerjakan Diskominfo sebagai Walidata.' Bagaimana penilaian Anda atas pernyataan tersebut?",
     options: [
       {
         key: "A",
@@ -99,15 +99,15 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
       {
         key: "B",
         label:
-          "Kurang tepat; Dinas Sosial adalah Produsen Data yang wajib menyiapkan data sesuai standar dan metadata sebelum diperiksa Walidata Pendukung serta Diskominfo, dan Diskominfo berhak mengembalikan berkas jika belum sesuai prinsip SDI.",
+          "Kurang tepat; Dinas Sosial adalah Produsen Data yang wajib menyiapkan standar, metadata, dan kebersihan tabel sebelum diperiksa Diskominfo, dan Diskominfo berhak mengembalikan berkas jika belum sesuai.",
       },
       {
         key: "C",
-        label: "Benar, asalkan datanya berasal dari kompilasi produk administrasi rutin.",
+        label: "Benar, asalkan datanya berasal dari rekap catatan administrasi harian dinas.",
       },
       {
         key: "D",
-        label: "Hanya berlaku untuk data prioritas nasional dari kementerian pusat.",
+        label: "Hanya berlaku untuk data prioritas nasional yang diminta oleh kementerian pusat.",
       },
     ],
     correctKey: "B",
@@ -116,11 +116,11 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Tepat. OPD teknis bertindak sebagai Produsen Data (Perpres 39/2019 Pasal 22), bukan sekadar pengirim berkas mentah.",
+        "Tepat. OPD teknis bertindak sebagai Produsen Data (Perpres 39/2019 Pasal 22), bukan sekadar pengirim angka mentah.",
       process_guidance_fp:
-        "Tinjau rantai 4 aktor (Produsen Data, Walidata Pendukung, Walidata Diskominfo, Pembina Data BPS) pada JA-01 sebelum mengirim data.",
+        "Tinjau pembagian tugas 4 peran (Produsen Data, Pemeriksa Internal OPD, Walidata Diskominfo, dan Pembina Data BPS) sebelum mengirim berkas.",
       self_regulation_fr:
-        "Di dinas Anda saat ini, siapa staf atau pejabat yang bertugas menjadi pemeriksa internal (Walidata Pendukung) sebelum berkas dikirim ke Diskominfo?",
+        "Di dinas Anda saat ini, siapa staf atau pejabat yang bertugas menjadi pemeriksa internal sebelum berkas dikirim ke Diskominfo?",
       validator_flag: "NO_FS_PRAISE",
     },
     incorrectFeedback: {
@@ -128,7 +128,7 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
       task_correction_ft:
         "Belum tepat. Menurut Perpres 39/2019 Pasal 20 sampai 22, Produsen Data (OPD) wajib menyiapkan Standar Data, metadata, dan kebersihan data, sedangkan Walidata memeriksa kesesuaian serta berhak mengembalikan berkas.",
       process_guidance_fp:
-        "Gunakan matriks pembagian tugas RACI pada JA-01 agar alur Produsen Data ke Walidata Pendukung hingga Diskominfo berjalan jelas.",
+        "Gunakan matriks pembagian tugas agar alur dari Produsen Data ke pemeriksa internal OPD hingga Diskominfo berjalan jelas.",
       self_regulation_fr:
         "Pada pengiriman data terakhir di OPD Anda, bagian mana yang masih menyerahkan pembersihan tabel atau metadata kepada Diskominfo?",
       validator_flag: "NO_FS_PRAISE",
@@ -137,26 +137,26 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
   {
     id: "D-02",
     set: "core",
-    title: "Memilah Kompromin vs Survei",
+    title: "Memilah Rekap Administrasi vs Survei Lapangan",
     prompt:
-      "Dinas Pendidikan merekap data jumlah guru bersertifikat dari aplikasi kepegawaian seluruh sekolah negeri dan swasta se-kabupaten (100% populasi sekolah dalam register administrasi). Dari sudut pandang MOD-00 dan GSBPM, kegiatan ini:",
+      "Dinas Pendidikan merekap data jumlah guru bersertifikat dari aplikasi kepegawaian seluruh sekolah negeri dan swasta se-kabupaten (100% sekolah tercatat dalam daftar administrasi dinas). Dalam penyelenggaraan data sektoral, kegiatan ini termasuk apa?",
     options: [
       {
         key: "A",
-        label: "Tidak termasuk kegiatan statistik dan tidak perlu mengikuti alur kualitas GSBPM sama sekali.",
+        label: "Bukan kegiatan statistik sehingga tidak perlu mengikuti standar kualitas data sama sekali.",
       },
       {
         key: "B",
-        label: "Adalah kegiatan Survei sehingga wajib menyusun kerangka sampel dan menghitung penimbang.",
+        label: "Adalah kegiatan Survei sehingga wajib menyusun daftar sampel acak dan menghitung bobot penimbang.",
       },
       {
         key: "C",
         label:
-          "Adalah Kompilasi Produk Administrasi (Kompromin); tidak perlu desain sampel atau penimbang, tetapi tetap wajib membakukan definisi, memeriksa kelengkapan 100% sekolah (4.4), menghapus duplikasi, menjaga privasi, dan menyinkronkan metadata.",
+          "Adalah Kompilasi Produk Administrasi (Kompromin); tidak perlu sampel acak atau penimbang, tetapi tetap wajib membakukan definisi, memeriksa kelengkapan 100% sekolah, menghapus duplikat, menjaga privasi, dan menyinkronkan metadata.",
       },
       {
         key: "D",
-        label: "Termasuk Statistik Khusus karena datanya menyangkut sekolah swasta.",
+        label: "Termasuk Statistik Khusus karena datanya juga mencatat sekolah swasta.",
       },
     ],
     correctKey: "C",
@@ -165,9 +165,9 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Tepat. Merekap register rutin seluruh unit administrasi merupakan Kompromin (UU 16/1997 Pasal 7), bukan Survei dan bukan Statistik Khusus.",
+        "Tepat. Merekap catatan rutin seluruh unit administrasi merupakan Kompilasi Produk Administrasi (Kompromin sesuai UU 16/1997 Pasal 7), bukan Survei dan bukan Statistik Khusus.",
       process_guidance_fp:
-        "Gunakan daftar periksa Kompromin pada JA-01: lewati desain sampel dan penimbang, tetapi kunci kelengkapan 100% unit (4.4), deduplikasi, dan metadata.",
+        "Untuk kegiatan Kompromin, lewati rancangan sampel dan penimbang, tetapi kunci kelengkapan 100% unit pelapor, penghapusan data ganda, dan metadata.",
       self_regulation_fr:
         "Pada rekap administrasi terakhir OPD Anda, apakah ada unit pelapor yang terlambat lalu otomatis terhitung sebagai angka nol?",
       validator_flag: "NO_FS_PRAISE",
@@ -175,20 +175,20 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
     incorrectFeedback: {
       correctness_state: "incorrect",
       task_correction_ft:
-        "Belum tepat. Kompromin tetap merupakan Statistik Sektoral yang tunduk pada GSBPM: hanya melewati desain sampel dan penimbang, namun wajib menjalankan standar data, audit kelengkapan 4.4, privasi 6.4, dan metadata.",
+        "Belum tepat. Kompromin tetap merupakan Statistik Sektoral yang tunduk pada alur mutu: hanya melewati rancangan sampel dan penimbang, namun tetap wajib menjaga standar data, kelengkapan unit, privasi, dan metadata.",
       process_guidance_fp:
-        "Pakai Kartu Klasifikasi Data JA-01 untuk memisahkan kegiatan Kompromin dari Survei sampel sejak awal perencanaan.",
+        "Pisahkan kegiatan rekap catatan administrasi (Kompromin) dari Survei sampel sejak awal perencanaan kerja tahunan.",
       self_regulation_fr:
-        "Cek daftar kegiatan data OPD Anda tahun ini: mana yang sebenarnya Kompromin dari register rutin dan mana yang benar-benar Survei sampel?",
+        "Cek daftar kegiatan data OPD Anda tahun ini: mana yang berasal dari rekap rutin dan mana yang benar-benar turun lapangan menarik sampel?",
       validator_flag: "NO_FS_PRAISE",
     },
   },
   {
     id: "D-03",
     set: "core",
-    title: "Kaidah Tabel Rapi dan Interoperabilitas",
+    title: "Kaidah Tabel Rapi dan Kemudahan Dibaca Sistem",
     prompt:
-      "Dari empat bentuk berkas berikut yang disiapkan staf OPD untuk diunggah ke Portal SDI dan e-Walidata, manakah yang paling memenuhi syarat interoperabilitas awal (1.3.1)?",
+      "Dari empat bentuk berkas berikut yang disiapkan staf OPD untuk diunggah ke Portal Satu Data, manakah yang paling memenuhi syarat agar data bisa langsung dibaca dan diolah oleh sistem?",
     options: [
       {
         key: "A",
@@ -196,12 +196,12 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
       },
       {
         key: "B",
-        label: "Berkas Excel dengan judul 3 baris di-merge, subtotal kuning di tengah tabel, dan angka bertuliskan '12 org'.",
+        label: "Berkas Excel dengan judul 3 baris digabung, subtotal kuning di tengah tabel, dan angka bertuliskan '12 org'.",
       },
       {
         key: "C",
         label:
-          "Berkas tabel datar CSV/XLSX dengan satu baris judul kolom baku tanpa merge cells, kode wilayah standar Kemendagri/BPS, dan kolom angka numerik murni terpisah dari kolom satuan.",
+          "Berkas tabel datar CSV/XLSX dengan satu baris judul kolom baku tanpa sel digabung, kode wilayah standar Kemendagri/BPS, dan kolom angka murni terpisah dari kolom satuan.",
       },
       {
         key: "D",
@@ -214,9 +214,9 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Tepat. Interoperabilitas SDI (Permenkominfo 1/2023 dan indikator EPSS 1.3.1) menuntut format terbuka terbaca mesin tanpa sel digabung.",
+        "Tepat. Pertukaran data Portal Satu Data (Permenkominfo 1/2023) menuntut format terbuka terbaca mesin seperti CSV atau XLSX rapi tanpa sel digabung.",
       process_guidance_fp:
-        "Terapkan 5 Hukum Tabel Rapi pada JA-04 sebelum ekspor CSV/XLSX: satu baris header unik, satu nilai per sel, dan pisahkan angka dari satuan.",
+        "Terapkan 5 aturan tabel rapi sebelum ekspor CSV atau XLSX: satu baris judul kolom unik, satu nilai per sel, dan pisahkan angka dari satuan.",
       self_regulation_fr:
         "Coba buka satu tabel Excel dinas Anda minggu ini: berapa baris judul dan sel yang masih digabung (merge cells)?",
       validator_flag: "NO_FS_PRAISE",
@@ -224,9 +224,9 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
     incorrectFeedback: {
       correctness_state: "incorrect",
       task_correction_ft:
-        "Belum tepat. PDF hasil pindai, gambar infografis, atau Excel dengan merge cells dan teks satuan campur tidak terbaca mesin dan gagal memenuhi indikator EPSS 1.3.1.",
+        "Belum tepat. PDF hasil pindai, gambar infografis, atau Excel dengan sel digabung dan teks satuan campur tidak bisa dibaca mesin dan ditolak portal.",
       process_guidance_fp:
-        "Gunakan daftar periksa JA-04 untuk mengubah tabel cetak menjadi tabel datar CSV/XLSX satu baris header dengan kolom satuan terpisah.",
+        "Ubah tampilan laporan cetak menjadi tabel datar CSV/XLSX satu baris judul kolom dengan kolom satuan terpisah.",
       self_regulation_fr:
         "Jika satu sheet laporan Excel dinas Anda disimpan langsung sebagai file CSV hari ini, apakah kolomnya tetap sejajar rapi?",
       validator_flag: "NO_FS_PRAISE",
@@ -235,26 +235,26 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
   {
     id: "D-04",
     set: "core",
-    title: "Kesadaran Privasi dan Disclosure Control",
+    title: "Perlindungan Privasi dan Pengendalian Data Sensitif",
     prompt:
-      "Untuk membuktikan keterbukaan data pada publik, seorang pengelola data OPD mengunggah berkas Excel terbuka berisi tabel pasien penerima pengobatan penyakit menular tertentu yang merinci Nama Lengkap, NIK 16 Digit, Alamat RT/RW, Desa, Jenis Kelamin, dan Diagnosis. Bagaimana status tindakan tersebut?",
+      "Untuk membuktikan keterbukaan data pada publik, seorang pengelola data OPD mengunggah berkas Excel terbuka berisi tabel pasien penerima pengobatan penyakit menular tertentu yang merinci Nama Lengkap, NIK 16 Digit, Alamat RT/RW, Nagari/Desa, Jenis Kelamin, dan Diagnosis. Bagaimana status tindakan tersebut?",
     options: [
       {
         key: "A",
-        label: "Tepat, karena mendukung prinsip keterbukaan informasi publik dan transparansi SDI.",
+        label: "Tepat, karena mendukung prinsip keterbukaan informasi publik dan transparansi Satu Data.",
       },
       {
         key: "B",
         label:
-          "Salah berat; melanggar prinsip kerahasiaan statistik (UU 16/1997 Pasal 21, EPSS 4.1.4, dan GSBPM 6.4) karena memungkinkan identifikasi individu dan seharusnya diagregasi serta diklasifikasikan aksesnya.",
+          "Salah berat; melanggar prinsip kerahasiaan data (UU 16/1997 Pasal 21 dan UU Perlindungan Data Pribadi) karena memungkinkan pengenalan identitas warga dan seharusnya direkap per wilayah serta dibatasi aksesnya.",
       },
       {
         key: "C",
-        label: "Diperbolehkan asalkan diunggah ke format CSV yang interoperabel.",
+        label: "Diperbolehkan asalkan berkas diunggah ke format CSV agar mudah dibaca sistem.",
       },
       {
         key: "D",
-        label: "Sah selama disetujui sekretaris dinas tanpa pembatasan akses.",
+        label: "Sah selama sudah disetujui sekretaris dinas tanpa perlu pembatasan akses.",
       },
     ],
     correctKey: "B",
@@ -263,19 +263,19 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Tepat. Data statistik wajib melindungi kerahasiaan responden baik identifikasi langsung (NIK atau Nama) maupun tidak langsung (sel kecil n <= 2) sesuai UU 16/1997 Pasal 21 dan UU 27/2022.",
+        "Tepat. Data statistik wajib melindungi kerahasiaan warga baik pengenalan langsung (NIK atau Nama) maupun tidak langsung (sel kecil berisi 1 atau 2 orang) sesuai UU 16/1997 Pasal 21 dan UU 27/2022.",
       process_guidance_fp:
-        "Jalankan uji GSBPM 6.4 Disclosure Control pada JA-06 sebelum rilis, lalu pisahkan berkas mikro Tertutup/Terbatas dari tabel agregat Terbuka.",
+        "Jalankan pemeriksaan privasi sebelum rilis, lalu pisahkan data individu berstatus Tertutup atau Terbatas dari rekap angka wilayah yang Terbuka.",
       self_regulation_fr:
-        "Adakah berkas publikasi di situs atau folder berbagi dinas Anda yang masih menyertakan data by name by address tanpa pembatasan akses?",
+        "Adakah berkas publikasi di situs atau folder berbagi dinas Anda yang masih menyertakan data nama dan alamat lengkap tanpa pembatasan akses?",
       validator_flag: "NO_FS_PRAISE",
     },
     incorrectFeedback: {
       correctness_state: "incorrect",
       task_correction_ft:
-        "Belum tepat. Mengunggah NIK atau data by name by address ke publik melanggar UU 16/1997 Pasal 21, UU 27/2022, dan EPSS 4.1.4 meskipun formatnya CSV atau disetujui internal.",
+        "Belum tepat. Mengunggah NIK atau daftar nama dan alamat lengkap ke publik melanggar UU 16/1997 Pasal 21 dan UU 27/2022 meskipun formatnya CSV atau disetujui internal.",
       process_guidance_fp:
-        "Wajib lakukan agregasi, penekanan sel berisiko n <= 2, serta penetapan kategori akses Terbuka, Terbatas, atau Tertutup memakai JA-06.",
+        "Wajib lakukan penggabungan angka per wilayah, penekanan sel berisiko berisi 1 atau 2 kasus, serta pemisahan status akses Terbuka, Terbatas, atau Tertutup.",
       self_regulation_fr:
         "Periksa tabel kasus sensitif di OPD Anda hari ini: apakah kolom NIK dan nama sudah dihapus serta sel bernilai 1 atau 2 sudah dilindungi?",
       validator_flag: "NO_FS_PRAISE",
@@ -284,26 +284,26 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
   {
     id: "D-05",
     set: "core",
-    title: "Logika Bukti Dukung Eviden EPSS Level 3 sampai 5",
+    title: "Syarat Bukti Dukung Penilaian Kematangan Level 3 sampai Level 5",
     prompt:
-      "Pada evaluasi EPSS, sebuah OPD mengklaim Level 4 (Terpadu dan Terukur) atau Level 5 (Optimum) untuk indikator kualitas data hanya dengan melampirkan foto rapat tim dan satu surat tugas umum kepala dinas tahun lalu. Mengapa klaim tersebut berisiko tinggi diturunkan oleh TPB BPS ke Level 1 atau Level 2?",
+      "Pada pengisian penilaian mandiri, sebuah OPD mengklaim Level 4 (Terpadu dan Terukur) atau Level 5 (Optimum) untuk kualitas data hanya dengan melampirkan foto rapat tim dan satu surat tugas umum kepala dinas tahun lalu. Mengapa klaim tersebut berisiko tinggi diturunkan oleh tim penilai BPS ke Level 1 atau Level 2?",
     options: [
       {
         key: "A",
-        label: "Karena EPSS hanya menilai instansi yang memiliki pejabat fungsional statistisi.",
+        label: "Karena penilaian hanya memberi nilai tinggi bagi instansi yang memiliki pejabat fungsional statistisi.",
       },
       {
         key: "B",
         label:
-          "Karena Level 3 menuntut SOP baku yang terbukti dijalankan pada kegiatan N-2, sedangkan Level 4 sampai 5 wajib membuktikan catatan reviu dan evaluasi berkala (minimal 1 (satu) kali dalam setahun pada Domain 2) beserta bukti pemutakhiran.",
+          "Karena Level 3 menuntut SOP baku yang terbukti dijalankan pada kegiatan tuntas, sedangkan Level 4 sampai 5 wajib membuktikan catatan reviu formal (minimal 1 (satu) kali dalam setahun untuk kualitas data) beserta bukti perbaikan nyata.",
       },
       {
         key: "C",
-        label: "Karena foto rapat harus dicap basah oleh Bappeda terlebih dahulu.",
+        label: "Karena foto rapat tim harus dicap basah oleh Bappeda terlebih dahulu.",
       },
       {
         key: "D",
-        label: "Karena klaim Level 4 hanya boleh diisi oleh Pemerintah Provinsi.",
+        label: "Karena klaim Level 4 ke atas hanya boleh diisi oleh Pemerintah Provinsi.",
       },
     ],
     correctKey: "B",
@@ -312,21 +312,21 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Tepat. Penurunan nilai TPI ke TPB sering terjadi karena dokumen umum tidak disertai bukti pelaksanaan kegiatan N-2, reviu berkala minimal 1 (satu) kali dalam setahun, dan tindak lanjut pemutakhiran.",
+        "Tepat. Penurunan nilai sering terjadi karena dokumen umum tidak disertai bukti pelaksanaan pada kegiatan tuntas, reviu berkala minimal 1 (satu) kali dalam setahun, dan tindak lanjut perbaikan.",
       process_guidance_fp:
-        "Susun satu bundel eviden standar per kegiatan memakai JA-07: SK/SOP berlaku, log kendali mutu kegiatan, serta berita acara reviu dan pemutakhiran tahunan.",
+        "Susun satu bundel bukti standar per kegiatan: SOP berlaku, log kendali mutu kegiatan, serta berita acara evaluasi dan pemutakhiran tahunan.",
       self_regulation_fr:
-        "Jika evaluator BPS memeriksa satu indikator andalan OPD Anda hari ini, bukti tindak lanjut pemutakhiran tahunan apa yang sudah siap ditunjukkan?",
+        "Jika tim penilai BPS memeriksa satu indikator andalan OPD Anda hari ini, bukti perbaikan tahunan apa yang sudah siap ditunjukkan?",
       validator_flag: "NO_FS_PRAISE",
     },
     incorrectFeedback: {
       correctness_state: "incorrect",
       task_correction_ft:
-        "Belum tepat. Klaim Level 3 ke atas tidak cukup bermodal foto rapat atau SK umum; Domain 2 Level 4 mewajibkan reviu dan evaluasi formal minimal 1 (satu) kali dalam setahun, dan Level 5 menuntut bukti pemutakhiran nyata.",
+        "Belum tepat. Klaim Level 3 ke atas tidak cukup bermodal foto rapat atau surat tugas umum; kualitas data Level 4 mewajibkan evaluasi formal minimal 1 (satu) kali dalam setahun, dan Level 5 menuntut bukti perbaikan nyata.",
       process_guidance_fp:
-        "Audit kelengkapan eviden memakai matriks 38 indikator JA-07 sebelum mengunci nilai mandiri di SIMBATIK.",
+        "Periksa kelengkapan bukti menggunakan daftar cek 3 lapis sebelum mengunci nilai mandiri di aplikasi penilaian.",
       self_regulation_fr:
-        "Lihat map eviden OPD Anda saat ini: apakah sudah memuat berita acara evaluasi tahunan dan SOP versi pemutakhiran?",
+        "Lihat map bukti dukung OPD Anda saat ini: apakah sudah memuat berita acara evaluasi tahunan dan SOP versi terbaru?",
       validator_flag: "NO_FS_PRAISE",
     },
   },
@@ -338,20 +338,20 @@ export const POST_MUTASI_SCENARIOS: readonly DiagnosticScenario[] = [
     set: "post-mutasi",
     title: "Batas Peran Produsen Data dan Walidata (Pasca-Mutasi)",
     prompt:
-      "Bidang Pariwisata mengirim tabel jumlah kunjungan wisatawan dalam format PDF hasil scan surat berkop ke Diskominfo sambil berkata: 'Nanti tolong staf Kominfo ketik ulang jadi CSV lalu perbaiki sendiri angka Februari yang selisih 200 kunjungan.' Apa respons tepat Walidata Diskominfo?",
+      "Bidang Pariwisata mengirim tabel jumlah kunjungan wisatawan dalam format PDF hasil pindai surat berkop ke Diskominfo sambil berkata: 'Nanti tolong staf Kominfo ketik ulang jadi CSV lalu perbaiki sendiri angka Februari yang selisih 200 kunjungan.' Apa respons tepat Walidata Diskominfo?",
     options: [
       {
         key: "A",
-        label: "Mengubah angka Februari sendiri agar cepat naik ke Portal SDI.",
+        label: "Mengubah angka Februari sendiri agar cepat naik ke Portal Satu Data.",
       },
       {
         key: "B",
         label:
-          "Mengembalikan berkas ke Dinas Pariwisata (Produsen Data) dengan catatan wajib perbaikan format terbuka (CSV/XLSX) dan verifikasi ulang angka Februari oleh Produsen Data.",
+          "Mengembalikan berkas ke Dinas Pariwisata (Produsen Data) dengan catatan wajib perbaikan format terbuka (CSV/XLSX) dan pemeriksaan ulang angka Februari oleh Produsen Data.",
       },
       {
         key: "C",
-        label: "Mengunggah PDF scan apa adanya karena itu dokumen resmi bertanda tangan pimpinan.",
+        label: "Mengunggah PDF pindai apa adanya karena itu dokumen resmi bertanda tangan pimpinan.",
       },
     ],
     correctKey: "B",
@@ -360,9 +360,9 @@ export const POST_MUTASI_SCENARIOS: readonly DiagnosticScenario[] = [
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Tepat. Berdasarkan Perpres 39/2019 Pasal 20 sampai 22 dan indikator 1.3.1, Produsen Data bertanggung jawab atas keakuratan angka dan format terbuka, sedangkan Walidata memeriksa dan berhak mengembalikan berkas cacat.",
+        "Tepat. Berdasarkan Perpres 39/2019 Pasal 20 sampai 22, Produsen Data bertanggung jawab atas keakuratan angka dan format terbuka, sedangkan Walidata memeriksa dan berhak mengembalikan berkas cacat.",
       process_guidance_fp:
-        "Periksa matriks RACI pada JA-01 sebelum menerima atau mengubah angka yang berasal dari bidang teknis.",
+        "Periksa pembagian tugas sebelum menerima atau menyentuh angka yang berasal dari bidang teknis.",
       self_regulation_fr:
         "Saat menerima serah terima tugas di OPD Anda, apakah sudah jelas siapa yang memverifikasi angka sebelum berkas keluar ke Diskominfo?",
       validator_flag: "NO_FS_PRAISE",
@@ -370,9 +370,9 @@ export const POST_MUTASI_SCENARIOS: readonly DiagnosticScenario[] = [
     incorrectFeedback: {
       correctness_state: "incorrect",
       task_correction_ft:
-        "Belum tepat. Walidata tidak boleh mengubah angka mentah dinas teknis secara sepihak ataupun meloloskan PDF scan ke Portal SDI (1.3.1, 4.3.4).",
+        "Belum tepat. Walidata tidak boleh mengubah angka mentah dinas teknis secara sepihak ataupun meloloskan PDF hasil pindai ke Portal Satu Data.",
       process_guidance_fp:
-        "Terapkan alur pengembalian berkas Walidata pada JA-01 dan pastikan Produsen Data menyerahkan CSV/XLSX rapi beserta verifikasi angka.",
+        "Terapkan alur pengembalian berkas resmi dan pastikan Produsen Data menyerahkan CSV/XLSX rapi beserta pemeriksaan angka.",
       self_regulation_fr:
         "Pernahkah unit Anda meminta Diskominfo memperbaiki atau mengetik ulang angka yang sebenarnya berasal dari catatan bidang Anda?",
       validator_flag: "NO_FS_PRAISE",
@@ -381,9 +381,9 @@ export const POST_MUTASI_SCENARIOS: readonly DiagnosticScenario[] = [
   {
     id: "D-Alt-02",
     set: "post-mutasi",
-    title: "Perlakuan Seri Data dan Break in Series",
+    title: "Perlakuan Seri Data dan Perubahan Definisi Antar-Tahun",
     prompt:
-      "Selama 3 tahun terakhir, jumlah penyandang disabilitas tercatat di Dinas Sosial naik 45% pada tahun ke-3 karena perubahan metode pendataan (tahun ke-1 hanya mencatat penerima bantuan tunai, tahun ke-3 mencatat seluruh warga berkartu disabilitas di desa). Pada tabel publik Portal SDI, apa perlakuan wajib agar indikator 2.5.1 (Keterbandingan) terpenuhi?",
+      "Selama 3 tahun terakhir, jumlah penyandang disabilitas tercatat di Dinas Sosial naik 45% pada tahun ke-3 karena perubahan cara pendataan (tahun ke-1 hanya mencatat penerima bantuan tunai, tahun ke-3 mencatat seluruh warga berkartu disabilitas di nagari/desa). Pada tabel publik Portal Satu Data, apa perlakuan wajib agar angka tetap bisa dibandingkan?",
     options: [
       {
         key: "A",
@@ -396,7 +396,7 @@ export const POST_MUTASI_SCENARIOS: readonly DiagnosticScenario[] = [
       {
         key: "C",
         label:
-          "Tetap menyajikan seri data lengkap dengan catatan kaki perubahan metodologi (break in series) dan penjelasan perbedaan cakupan definisi secara terbuka.",
+          "Tetap menyajikan seri data lengkap dengan catatan kaki perubahan metode (jeda seri) dan penjelasan perbedaan cakupan definisi secara terbuka.",
       },
     ],
     correctKey: "C",
@@ -405,9 +405,9 @@ export const POST_MUTASI_SCENARIOS: readonly DiagnosticScenario[] = [
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Tepat. Indikator 2.5.1 dan 4.1.1 mewajibkan penjelasan eksplisit setiap terjadi perubahan konsep atau cakupan (break in series), bukan menyembunyikan data lama atau menafsirkan lonjakan administratif secara keliru.",
+        "Tepat. Keterbandingan dan transparansi mewajibkan penjelasan terbuka setiap terjadi perubahan konsep atau cakupan (jeda seri), bukan menyembunyikan data lama atau menafsirkan lonjakan pencatatan sebagai kenyataan baru.",
       process_guidance_fp:
-        "Gunakan pola 3 baris catatan seri waktu pada JA-05 setiap kali cakupan register administrasi berubah antar-tahun.",
+        "Tulis catatan kaki seri waktu secara jelas setiap kali cakupan catatan administrasi berubah antar-tahun.",
       self_regulation_fr:
         "Adakah tren naik-turun tajam pada grafik tahunan di meja serah terima OPD Anda yang sebenarnya dipicu perubahan formulir atau aturan pendataan?",
       validator_flag: "NO_FS_PRAISE",
@@ -415,29 +415,29 @@ export const POST_MUTASI_SCENARIOS: readonly DiagnosticScenario[] = [
     incorrectFeedback: {
       correctness_state: "incorrect",
       task_correction_ft:
-        "Belum tepat. Menghapus histori atau menafsirkan perubahan cakupan sebagai fenomena nyata melanggar keterbandingan data (2.5.1) dan keterbatasan register (M-05).",
+        "Belum tepat. Menghapus data lama atau menafsirkan perubahan cakupan sebagai lonjakan kasus nyata merusak keterbandingan data dan menyesatkan pembaca.",
       process_guidance_fp:
-        "Sajikan seri utuh disertai catatan kaki break in series dan jelaskan perubahan definisi di Metadata Kegiatan (JA-05 dan JA-03).",
+        "Sajikan seri utuh disertai catatan kaki jeda seri dan jelaskan perubahan definisi di Metadata Kegiatan.",
       self_regulation_fr:
-        "Periksa laporan tahunan warisan petugas sebelumnya: apakah perubahan metode pengumpulan antar-tahun sudah ditulis di catatan tabel?",
+        "Periksa laporan tahunan warisan petugas sebelumnya: apakah perubahan cara pengumpulan antar-tahun sudah ditulis di catatan tabel?",
       validator_flag: "NO_FS_PRAISE",
     },
   },
   {
     id: "D-Alt-03",
     set: "post-mutasi",
-    title: "Audit Eviden Level 3 vs Level 4 pada SIMBATIK",
+    title: "Menilai Bukti Dukung Level 3 vs Level 4 pada SIMBATIK",
     prompt:
-      "Saat pengisian SIMBATIK, sebuah dinas melampirkan: (1) SK Kepala Dinas tentang SOP Pengolahan Data yang berlaku seluruh bidang, (2) log pengecekan kesalahan Excel untuk kegiatan N-2, dan (3) foto rapat umum akhir tahun tanpa notulen evaluasi indikator maupun matriks pemutakhiran. Berapa batas wajar nilai EPSS indikator 2.2.1?",
+      "Saat pengisian SIMBATIK, sebuah dinas melampirkan: (1) SK Kepala Dinas tentang SOP Pengolahan Data yang berlaku seluruh bidang, (2) log pengecekan kesalahan Excel untuk kegiatan dua tahun terakhir, dan (3) foto rapat umum akhir tahun tanpa notulen evaluasi indikator maupun matriks pembaruan. Berapa batas wajar nilai kualitas data tersebut?",
     options: [
       {
         key: "A",
-        label: "Level 5 karena sudah ada SOP dan rapat akhir tahun.",
+        label: "Level 5 karena sudah ada SOP dan foto rapat akhir tahun.",
       },
       {
         key: "B",
         label:
-          "Level 3, karena aturan dan penerapan pada kegiatan ada, tetapi syarat reviu dan evaluasi formal minimal 1 (satu) kali dalam setahun (Level 4) dan tindak lanjut (Level 5) belum terbukti oleh berita acara atau notulen.",
+          "Level 3, karena aturan dan penerapan pada kegiatan ada, tetapi syarat reviu formal minimal 1 (satu) kali dalam setahun (Level 4) dan tindak lanjut (Level 5) belum terbukti oleh berita acara atau notulen.",
       },
       {
         key: "C",
@@ -450,19 +450,19 @@ export const POST_MUTASI_SCENARIOS: readonly DiagnosticScenario[] = [
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Tepat. Level 4 pada Domain 2 menuntut bukti evaluasi berkala formal minimal 1 (satu) kali dalam setahun berupa berita acara, notulen, daftar hadir, dan matriks reviu, bukan sekadar foto rapat umum.",
+        "Tepat. Level 4 pada aspek kualitas data menuntut bukti evaluasi berkala formal minimal 1 (satu) kali dalam setahun berupa berita acara, notulen, daftar hadir, dan matriks reviu, bukan sekadar foto rapat umum.",
       process_guidance_fp:
-        "Uji setiap klaim eviden sebelum diajukan ke SIMBATIK memakai daftar periksa Level 3 sampai 5 pada JA-07.",
+        "Uji setiap klaim bukti sebelum diajukan ke SIMBATIK memakai daftar periksa 3 lapis (Aturan, Pelaksanaan, dan Reviu Tahunan).",
       self_regulation_fr:
-        "Cek folder serah terima eviden di dinas Anda: apakah rapat koordinasi akhir tahun sudah menghasilkan matriks evaluasi khusus indikator statistik?",
+        "Cek folder serah terima bukti di dinas Anda: apakah rapat koordinasi akhir tahun sudah menghasilkan matriks evaluasi khusus indikator statistik?",
       validator_flag: "NO_FS_PRAISE",
     },
     incorrectFeedback: {
       correctness_state: "incorrect",
       task_correction_ft:
-        "Belum tepat. EPSS tidak menuntut perangkat lunak berbayar (Level 1 salah), namun Level 4 sampai 5 juga tidak sah tanpa berita acara evaluasi formal minimal 1 (satu) kali dalam setahun dan bukti tindak lanjut.",
+        "Belum tepat. Penilaian tidak menuntut perangkat lunak berbayar (Level 1 salah), namun Level 4 sampai 5 juga tidak sah tanpa berita acara evaluasi formal minimal 1 (satu) kali dalam setahun dan bukti tindak lanjut.",
       process_guidance_fp:
-        "Gunakan templat Berita Acara Reviu dan Pemutakhiran Tahunan pada JA-07 agar bukti dukung Level 4 dan Level 5 tersusun rapi.",
+        "Siapkan Berita Acara Reviu dan Pemutakhiran Tahunan agar bukti dukung Level 4 dan Level 5 tersusun rapi.",
       self_regulation_fr:
         "Di arsip kegiatan tahun lalu OPD Anda, dokumen notulen mana yang secara khusus mengevaluasi kualitas indikator statistik sektoral?",
       validator_flag: "NO_FS_PRAISE",
@@ -704,11 +704,11 @@ export interface BerandaModuleCardItem {
 }
 
 const MODULE_SHORT_TITLES: Record<ModuleId, string> = {
-  "MOD-00": "Peta Ekosistem & Diagnostik",
-  "MOD-01": "Tahap 1: Perencanaan & SDS",
-  "MOD-02": "Tahap 2: Tabel Rapi & Gate 2",
-  "MOD-03": "Tahap 3: Olah & Privasi 6.4",
-  "MOD-04": "Tahap 4: Rilis, ARC & Reviu",
+  "MOD-00": "Peta Kerja & Pemetaan Awal",
+  "MOD-01": "Tahap 1: Rencana & Standar Data",
+  "MOD-02": "Tahap 2: Tabel Rapi & Cek Masuk",
+  "MOD-03": "Tahap 3: Olah & Jaga Privasi",
+  "MOD-04": "Tahap 4: Rilis, Jadwal & Reviu",
   "MOD-05": "Cabang Survei & Big Data",
   "MOD-06": "Tata Kelola & Audit SIMBATIK",
 };

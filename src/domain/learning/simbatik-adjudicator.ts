@@ -29,9 +29,9 @@ export const N2_CANDIDATE_ACTIVITIES: readonly N2CandidateActivity[] = [
     isRepeatFromLastCycle: false,
     isEligibleN2: false,
     evidenceSummary:
-      "Pencacahan masih berlangsung bulan ini (tahun t), belum ada laporan hasil, rilis Portal SDI, maupun berita acara reviu.",
+      "Pencacahan masih berlangsung bulan ini (tahun berjalan), belum ada laporan hasil, rilis Portal Satu Data, maupun berita acara reviu.",
     ineligibilityReason:
-      "Gugur berdasarkan PerBPS 3/2022 karena kegiatan tahun berjalan t belum tuntas dilaksanakan sampai tahap diseminasi.",
+      "Gugur berdasarkan PerBPS 3/2022 karena kegiatan tahun berjalan belum tuntas dilaksanakan sampai tahap publikasi.",
   },
   {
     id: "ACT-T2-STUNTING",
@@ -43,7 +43,7 @@ export const N2_CANDIDATE_ACTIVITIES: readonly N2CandidateActivity[] = [
     isRepeatFromLastCycle: true,
     isEligibleN2: true,
     evidenceSummary:
-      "Selesai 100% pada tahun t-2 lengkap dengan SDS, MS-Keg/Var/Ind, surat ROMANTIK, lembar Quality Gate 1-3, dan Berita Acara Reviu Tahunan.",
+      "Selesai 100% dua tahun lalu lengkap dengan Standar Data, Metadata Kegiatan/Variabel/Indikator, surat ROMANTIK, lembar pemeriksaan mutu, dan Berita Acara Reviu Tahunan.",
   },
   {
     id: "ACT-T1-TRADE",
@@ -55,7 +55,7 @@ export const N2_CANDIDATE_ACTIVITIES: readonly N2CandidateActivity[] = [
     isRepeatFromLastCycle: false,
     isEligibleN2: true,
     evidenceSummary:
-      "Judul baru yang tuntas 100% pada tahun t-1 beserta tabel CSV rapi di Portal SDI, MS-Var pada INDAH, kode Kemendagri, dan SOP Revisi Data.",
+      "Judul baru yang tuntas 100% tahun lalu beserta tabel CSV rapi di Portal Satu Data, metadata variabel di portal INDAH, kode Kemendagri baku, dan SOP Revisi Data.",
   },
 ];
 
@@ -115,16 +115,16 @@ export const EVIDEN_CLAIM_DOSSIERS: readonly EvidenClaimDossier[] = [
   {
     dossierId: "CLAIM-2-2-1",
     indicatorCode: "2.2.1",
-    indicatorTitle: "Penjaminan Akurasi Data (Domain 2)",
+    indicatorTitle: "Penjaminan Akurasi Data",
     pemdaSelfClaimLevel: 4,
     scenarioContext:
-      "TPI mengklaim Level 4 untuk 2.2.1 karena sudah memiliki SOP Validasi Data tingkat kabupaten dan log pengecekan error kegiatan N-2, tetapi rapat evaluasi akurasi hanya dibahas sambil lalu pada rapat koordinasi umum tahun lalu.",
+      "Tim daerah mengklaim Level 4 pada penjaminan akurasi data karena sudah memiliki SOP Pemeriksaan Data tingkat kabupaten dan log pengecekan salah ketik pada kegiatan tuntas, tetapi evaluasi akurasi hanya dibahas sambil lalu dalam rapat koordinasi umum tahun lalu.",
     gateACheckPrompt:
-      "Gate A (Aturan Level 3): Tersedia SOP Validasi Data dan SOP Revisi Data yang berlaku seragam lintas Produsen Data?",
+      "Gate A (Aturan Level 3): Tersedia SOP Pemeriksaan dan SOP Revisi Data yang berlaku seragam lintas seluruh OPD?",
     gateBCheckPrompt:
-      "Gate B (Implementasi): Tersedia bukti penerapan pengecekan error dan kelengkapan pada 2 kegiatan N-2 terpilih?",
+      "Gate B (Pelaksanaan): Tersedia bukti penerapan pengecekan salah ketik dan kelengkapan pada 2 kegiatan tuntas terpilih?",
     gateCCheckPrompt:
-      "Gate C (Reviu Tahunan Domain 2): Tersedia Berita Acara dan Notulen evaluasi akurasi khusus minimal 1 (satu) kali dalam setahun?",
+      "Gate C (Reviu Tahunan Kualitas Data): Tersedia Berita Acara dan Notulen evaluasi akurasi khusus minimal 1 (satu) kali dalam setahun?",
     expectedGates: {
       gateA: true,
       gateB: true,
@@ -136,13 +136,13 @@ export const EVIDEN_CLAIM_DOSSIERS: readonly EvidenClaimDossier[] = [
       {
         fileName: "SOP_Validasi_Akurasi_Kabupaten.pdf",
         gateTarget: "Gate A",
-        summary: "SOP Validasi dan Revisi Data resmi berlaku untuk seluruh OPD Produsen Data.",
+        summary: "SOP Pemeriksaan dan Revisi Data resmi berlaku untuk seluruh OPD Produsen Data.",
         passesGate: true,
       },
       {
         fileName: "Log_Quality_Gate_Error_Kegiatan_N2.pdf",
         gateTarget: "Gate B",
-        summary: "Lembar pengecekan outlier dan validasi kelengkapan terisi pada kegiatan N-2 terpilih.",
+        summary: "Lembar pengecekan angka janggal dan kelengkapan unit terisi pada kegiatan tuntas terpilih.",
         passesGate: true,
       },
       {
@@ -154,23 +154,23 @@ export const EVIDEN_CLAIM_DOSSIERS: readonly EvidenClaimDossier[] = [
       },
     ],
     tpbReasoning:
-      "Seluruh 10 indikator Domain 2 mewajibkan reviu dan evaluasi formal minimal 1 (satu) kali dalam setahun untuk mencapai Level 4. Karena Gate A dan Gate B terpenuhi tetapi Gate C gagal, skor realistis berhenti di Level 3.",
+      "Seluruh aspek kualitas data mewajibkan reviu dan evaluasi formal minimal 1 (satu) kali dalam setahun untuk mencapai Level 4. Karena Gate A dan Gate B terpenuhi tetapi Gate C gagal, nilai realistis berhenti di Level 3.",
     remediationAction:
-      "Selenggarakan rapat evaluasi akurasi formal dengan Undangan, Daftar Hadir, dan Berita Acara (JA-07) sebelum batas unggah SIMBATIK, atau klaim jujur di Level 3.",
+      "Selenggarakan rapat evaluasi akurasi formal dengan Undangan, Daftar Hadir, dan Berita Acara sebelum batas unggah SIMBATIK, atau ajukan nilai jujur di Level 3.",
   },
   {
     dossierId: "CLAIM-4-2-1",
     indicatorCode: "4.2.1",
-    indicatorTitle: "Pemenuhan Kompetensi SDM Bidang Statistik (Domain 4)",
+    indicatorTitle: "Pemenuhan Kompetensi SDM Bidang Statistik",
     pemdaSelfClaimLevel: 4,
     scenarioContext:
-      "TPI melampirkan sertifikat Bimtek SDI untuk 12 staf tahun t-3, namun 8 dari 12 staf telah mutasi ke kecamatan/kelurahan, formasi JF Statistisi 0 orang, dan belum ada pelacakan pasca-mutasi.",
+      "Tim daerah melampirkan sertifikat bimbingan teknis untuk 12 staf tiga tahun lalu, namun 8 dari 12 staf sudah mutasi ke kecamatan atau nagari, belum ada formasi JF Statistisi, dan belum ada catatan serah terima pasca-mutasi.",
     gateACheckPrompt:
-      "Gate A (Aturan & Perencanaan SDM): Tersedia pemetaan kebutuhan SDM statistik (ABK JF Statistisi) dan kebijakan pembinaan kompetensi lintas OPD?",
+      "Gate A (Aturan & Perencanaan SDM): Tersedia pemetaan kebutuhan SDM statistik (usulan formasi JF Statistisi) dan kebijakan pembinaan kompetensi lintas OPD?",
     gateBCheckPrompt:
-      "Gate B (Implementasi Aktif & Log Mutasi): Sertifikat kompetensi mencerminkan staf aktif (termasuk catatan mitigasi mutasi pegawai), bukan staf yang sudah pindah?",
+      "Gate B (Pelaksanaan Aktif & Log Mutasi): Sertifikat kompetensi mencerminkan staf aktif (disertai catatan serah terima mutasi pegawai), bukan staf yang sudah pindah?",
     gateCCheckPrompt:
-      "Gate C (Reviu Tahunan): Tersedia evaluasi berkala kecukupan dan dampak mutasi SDM statistik setiap tahun?",
+      "Gate C (Reviu Tahunan): Tersedia evaluasi berkala kecukupan dan dampak mutasi SDM pengelola data setiap tahun?",
     expectedGates: {
       gateA: false,
       gateB: false,
@@ -183,39 +183,39 @@ export const EVIDEN_CLAIM_DOSSIERS: readonly EvidenClaimDossier[] = [
         fileName: "Kumpulan_Sertifikat_Bimtek_t3.pdf",
         gateTarget: "Gate A",
         summary:
-          "Hanya sertifikat pelatihan tahun t-3 tanpa pemetaan ABK JF Statistisi maupun kebijakan pemerataan lintas OPD.",
+          "Hanya sertifikat pelatihan tiga tahun lalu tanpa pemetaan kebutuhan JF Statistisi maupun kebijakan pemerataan lintas OPD.",
         passesGate: false,
       },
       {
         fileName: "Rekap_Mutasi_8_dari_12_Pegawai.xlsx",
         gateTarget: "Gate B",
         summary:
-          "Catatan BKPSDM menunjukkan 8 dari 12 penerima sertifikat telah mutasi keluar tanpa serah terima JA-01 maupun pelatihan pengganti aktif.",
+          "Catatan BKPSDM menunjukkan 8 dari 12 penerima sertifikat telah mutasi keluar tanpa kartu serah terima tugas maupun pelatihan pengganti aktif.",
         passesGate: false,
       },
       {
         fileName: "Catatan_Kosong_Evaluasi_SDM.txt",
         gateTarget: "Gate C",
-        summary: "Belum ada laporan evaluasi tahunan kompetensi SDM dan mitigasi perputaran pegawai.",
+        summary: "Belum ada laporan evaluasi tahunan kompetensi SDM dan mitigasi pergantian pegawai.",
         passesGate: false,
       },
     ],
     tpbReasoning:
-      "Indikator 4.2.1 menilai kapasitas SDM aktif lintas instansi serta mitigasi promosi, rotasi, dan mutasi cepat. Sertifikat lama dari pegawai yang sudah mutasi tanpa pemetaan ABK JF Statistisi dan evaluasi tahunan turun ke Level 1 atau Level 2.",
+      "Penilaian kompetensi SDM melihat kapasitas staf aktif lintas OPD serta penanganan rotasi dan mutasi cepat. Sertifikat lama dari pegawai yang sudah pindah tanpa pemetaan kebutuhan JF Statistisi dan evaluasi tahunan turun ke Level 1 atau Level 2.",
     remediationAction:
-      "Terapkan Paspor Serah Terima Mutasi (JA-01), petakan staf aktif saat ini, ajukan usulan ABK JF Statistisi ke BKPSDM (JA-08), dan adakan Coaching Clinic lintas OPD.",
+      "Terapkan serah terima mutasi pengelola data, petakan staf aktif saat ini, ajukan usulan formasi JF Statistisi ke BKPSDM, dan adakan klinik pendampingan lintas OPD.",
   },
   {
     dossierId: "CLAIM-5-2-1",
     indicatorCode: "5.2.1",
-    indicatorTitle: "Rekomendasi Kegiatan Statistik ROMANTIK (Domain 5)",
+    indicatorTitle: "Rekomendasi Kegiatan Statistik ROMANTIK",
     pemdaSelfClaimLevel: 3,
     scenarioContext:
-      "Dinas Koperasi mengisi draf awal formulir di aplikasi ROMANTIK dua tahun lalu, tetapi belum pernah mengunduh Surat Rekomendasi resmi, tidak mencantumkan kode rekomendasi pada instrumen, dan belum menyerahkan hasil kegiatan ke BPS.",
+      "Dinas Koperasi mengisi draf awal formulir di aplikasi ROMANTIK dua tahun lalu, tetapi belum pernah mengunduh Surat Rekomendasi resmi, tidak mencantumkan kode rekomendasi pada kuesioner, dan belum menyerahkan hasil kegiatan ke BPS.",
     gateACheckPrompt:
       "Gate A (Aturan): Tersedia aturan instansi yang mewajibkan pengajuan rekomendasi kegiatan statistik sebelum pengumpulan data?",
     gateBCheckPrompt:
-      "Gate B (Implementasi 3-Langkah Berantai 5.2.1): Tersedia bukti lengkap (1) Surat Rekomendasi terbit, (2) kode tercantum di instrumen/MS-Keg, dan (3) penyerahan hasil ke BPS?",
+      "Gate B (Pelaksanaan 3 Langkah Berantai): Tersedia bukti lengkap berupa Surat Rekomendasi terbit, kode tercantum di kuesioner atau metadata, dan penyerahan hasil ke BPS?",
     gateCCheckPrompt:
       "Gate C (Reviu Tahunan): Tersedia evaluasi kepatuhan pengajuan ROMANTIK seluruh kegiatan statistik OPD?",
     expectedGates: {
@@ -248,21 +248,21 @@ export const EVIDEN_CLAIM_DOSSIERS: readonly EvidenClaimDossier[] = [
       },
     ],
     tpbReasoning:
-      "Level 3 pada indikator 5.2.1 (bobot 3,96% IPS) mensyaratkan bukti berantai 3 langkah lengkap: surat rekomendasi terbit (receipt), pencantuman kode rekomendasi pada instrumen/metadata, dan penyerahan hasil kegiatan ke BPS.",
+      "Klaim Level 3 pada kepatuhan ROMANTIK mensyaratkan bukti berantai 3 langkah lengkap: surat rekomendasi terbit, pencantuman nomor rekomendasi pada instrumen atau metadata, dan penyerahan hasil kegiatan ke BPS.",
     remediationAction:
-      "Selesaikan alur pengajuan FS3 di romantik.web.bps.go.id sampai surat terbit, pasang nomor rekomendasi pada kuesioner/MS-Keg, dan kirimkan hasil rilis ke BPS.",
+      "Selesaikan pengajuan di romantik.web.bps.go.id sampai surat terbit, pasang nomor rekomendasi pada kuesioner dan metadata, lalu kirimkan hasil rilis ke BPS.",
   },
   {
     dossierId: "CLAIM-5-3-3",
     indicatorCode: "5.3.3",
-    indicatorTitle: "Pemanfaatan Big Data (Domain 5)",
+    indicatorTitle: "Pemanfaatan Big Data",
     pemdaSelfClaimLevel: 3,
     scenarioContext:
-      "Diskominfo membuat dasbor web scraping harga cabai dari satu situs pasar daring selama 3 bulan oleh 1 tenaga kontrak IT, tanpa SK kebijakan Big Data Pemda, tanpa SOP metodologi, tanpa tim khusus, tanpa laporan QA bias platform, dan hanya dipakai internal.",
+      "Diskominfo membuat dasbor pemantauan harga cabai dari satu situs pasar daring selama 3 bulan oleh 1 tenaga kontrak IT, tanpa SK kebijakan Big Data Pemda, tanpa SOP metodologi, tanpa tim khusus, tanpa laporan uji bias platform, dan hanya dipakai internal.",
     gateACheckPrompt:
-      "Gate A (Aturan): Tersedia kebijakan resmi instansi dan SOP/pedoman teknis baku pengolahan Big Data?",
+      "Gate A (Aturan): Tersedia kebijakan resmi instansi dan SOP atau pedoman teknis baku pengolahan Big Data?",
     gateBCheckPrompt:
-      "Gate B (5 Syarat Kumulatif 5.3.3): Terpenuhi seluruh 5 syarat (kebijakan, SOP, tim pengelola, laporan QA bias representasi, dan produk publik)?",
+      "Gate B (5 Syarat Wajib Sekaligus): Terpenuhi seluruh 5 syarat yakni kebijakan, SOP, tim pengelola, laporan uji bias representasi, dan produk publik?",
     gateCCheckPrompt:
       "Gate C (Reviu Berkala): Tersedia bukti reviu dan evaluasi berkala pemanfaatan Big Data serta tindak lanjut perbaikannya?",
     expectedGates: {
@@ -284,20 +284,20 @@ export const EVIDEN_CLAIM_DOSSIERS: readonly EvidenClaimDossier[] = [
         fileName: "Catatan_Scraping_Tanpa_Tim_dan_QA.txt",
         gateTarget: "Gate B",
         summary:
-          "Tidak memenuhi 5 syarat kumulatif 5.3.3 karena belum ada tim khusus, belum ada laporan evaluasi QA bias platform, dan belum dirilis untuk publik.",
+          "Tidak memenuhi 5 syarat wajib Big Data karena belum ada tim khusus, belum ada laporan evaluasi uji bias platform, dan belum dirilis untuk publik.",
         passesGate: false,
       },
       {
-        fileName: "Tanpa_Reviu_Berkala_533.txt",
+        fileName: "Tanpa_Reviu_Berkala_BigData.txt",
         gateTarget: "Gate C",
         summary: "Belum tersedia berita acara reviu berkala dan pemutakhiran metodologi Big Data.",
         passesGate: false,
       },
     ],
     tpbReasoning:
-      "Indikator 5.3.3 menuntut 5 syarat kumulatif sekaligus (kebijakan, SOP, tim, laporan QA bias platform, dan publikasi terbuka plus reviu berkala). Dasbor internal saja paling tinggi dinilai Level 1 atau Level 2 oleh TPB.",
+      "Pemanfaatan Big Data menuntut 5 syarat wajib terpenuhi sekaligus (kebijakan, SOP, tim khusus, laporan uji bias platform, dan publikasi terbuka plus reviu berkala). Dasbor internal saja paling tinggi dinilai Level 1 atau Level 2 oleh tim penilai.",
     remediationAction:
-      "Fokuskan sumber daya pada penguatan 71% indikator inti Domain 1-3 terlebih dahulu atau lengkapi seluruh 5 syarat kumulatif 5.3.3 sebelum klaim Level 3.",
+      "Fokuskan tenaga pada penguatan indikator inti data rutin OPD terlebih dahulu atau lengkapi seluruh 5 syarat wajib Big Data sebelum mengajukan Level 3.",
   },
 ];
 
@@ -329,15 +329,15 @@ export interface TpbDefenseCard {
 export const TPB_DEFENSE_CARDS: readonly TpbDefenseCard[] = [
   {
     cardId: "TPB-432-FORUM",
-    epssFocus: "4.3.2 Penyelenggaraan Forum SDI",
+    epssFocus: "Penyelenggaraan Forum Satu Data",
     panelQuestion:
-      "Panel TPB menanyakan mengapa Pemda mengklaim Level 3 ke atas pada Forum SDI (4.3.2), padahal SK Forum SDI diterbitkan tahun 2022. Bukti dan jawaban apa yang paling kuat?",
+      "Panel penilai menanyakan mengapa Pemda mengklaim Level 3 ke atas pada penyelenggaraan Forum Satu Data, padahal SK Forum hanya diterbitkan tahun 2022. Bukti dan jawaban apa yang paling kuat?",
     weakClaimTrap: "Menunjukkan SK 2022 dan dua foto seremonial rapat koordinasi tanpa notulen.",
     options: [
       {
         id: "opt-strong",
         label:
-          "Menunjukkan bundel lengkap: SK penetapan 1 Walidata dan Forum SDI, Undangan, Daftar Hadir, Berita Acara pembahasan 8 agenda SDI (Daftar Data, Data Prioritas, Kode Referensi, Renaksi), serta matriks monitoring tindak lanjut OPD.",
+          "Menunjukkan bundel lengkap: SK penetapan 1 Walidata dan Forum Satu Data, Undangan, Daftar Hadir, Berita Acara pembahasan 8 agenda (Daftar Data, Data Prioritas, Kode Referensi, Renaksi), serta matriks pantauan tindak lanjut OPD.",
         isStrongDefense: true,
       },
       {
@@ -350,73 +350,73 @@ export const TPB_DEFENSE_CARDS: readonly TpbDefenseCard[] = [
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Tepat: bukti Forum SDI (4.3.2) menuntut rekam proses dan tindak lanjut kesepakatan Daftar Data dan Kode Referensi, bukan sekadar SK pendirian.",
+        "Tepat: bukti Forum Satu Data menuntut rekam proses dan tindak lanjut kesepakatan Daftar Data serta Kode Referensi, bukan sekadar SK pendirian.",
       process_guidance_fp:
-        "Siapkan folder eviden 4.3.2 pada JA-07 berisi SK Forum SDI, Daftar Hadir, Berita Acara Daftar Data, dan matriks tindak lanjut OPD sebelum interviu TPB.",
+        "Siapkan folder bukti Forum Satu Data berisi SK, Daftar Hadir, Berita Acara Daftar Data, dan matriks tindak lanjut OPD sebelum wawancara penilai.",
       self_regulation_fr:
-        "Apakah hasil kesepakatan Daftar Data pada rapat Forum SDI terakhir di daerah Anda sudah dipantau realisasinya per OPD?",
+        "Apakah hasil kesepakatan Daftar Data pada rapat Forum Satu Data terakhir di daerah Anda sudah dipantau realisasinya per OPD?",
       validator_flag: "NO_FS_PRAISE",
     },
     incorrectFeedback: {
       correctness_state: "incorrect",
       task_correction_ft:
-        "Belum tepat: klaim lisan atau foto seremonial tanpa Daftar Hadir, Berita Acara, dan bukti tindak lanjut OPD pada 8 agenda SDI akan diturunkan TPB ke Level 2.",
+        "Belum tepat: klaim lisan atau foto seremonial tanpa Daftar Hadir, Berita Acara, dan bukti tindak lanjut OPD pada agenda rapat akan diturunkan tim penilai ke Level 2.",
       process_guidance_fp:
-        "Lengkapi bukti tertulis Forum SDI di JA-07 sebelum wawancara TPB dan pastikan Bappeda bersama Diskominfo mendokumentasikan tindak lanjut OPD.",
+        "Lengkapi bukti tertulis Forum Satu Data sebelum wawancara dan pastikan Bappeda bersama Diskominfo mencatat tindak lanjut OPD.",
       self_regulation_fr:
-        "Dokumen notulen atau matriks tindak lanjut Forum SDI mana yang paling cepat dapat disusun dari arsip rapat tahun ini?",
+        "Dokumen notulen atau matriks tindak lanjut Forum Satu Data mana yang paling cepat dapat disusun dari arsip rapat tahun ini?",
       validator_flag: "NO_FS_PRAISE",
     },
   },
   {
     cardId: "TPB-434-RETURN",
-    epssFocus: "4.3.4 Tugas Walidata & Nota Pengembalian Verifikasi",
+    epssFocus: "Tugas Walidata & Nota Pengembalian Verifikasi",
     panelQuestion:
-      "Panel TPB menguji indikator 4.3.4: bagaimana Diskominfo sebagai Walidata menangani berkas OPD Eselon II yang formatnya rusak atau belum dilengkapi metadata, tanpa melampaui kewenangan?",
+      "Panel penilai menguji peran Walidata: bagaimana Diskominfo menangani berkas OPD Eselon II yang formatnya rusak atau belum dilengkapi metadata, tanpa melampaui kewenangan?",
     weakClaimTrap:
       "Staf Diskominfo mengedit angka Excel milik OPD sendiri atau membiarkan berkas rusak langsung tayang.",
     options: [
       {
         id: "opt-strong",
         label:
-          "Diskominfo menggunakan mandat Perkada SDI untuk menerbitkan Nota Pengembalian Verifikasi resmi ke Walidata Pendukung OPD dan memberikan Coaching Clinic pembinaan (4.3.4), tanpa mengubah angka substantif Produsen Data.",
+          "Diskominfo menggunakan mandat Perkada Satu Data untuk menerbitkan Nota Pengembalian Verifikasi resmi ke Walidata Pendukung OPD dan memberikan pendampingan pembinaan, tanpa mengubah angka substansi Produsen Data.",
         isStrongDefense: true,
       },
       {
         id: "opt-weak",
         label:
-          "Staf Diskominfo langsung menaksir dan memperbaiki angka di tabel OPD agar cepat selesai sebelum tenggat Portal SDI.",
+          "Staf Diskominfo langsung menaksir dan memperbaiki angka di tabel OPD agar cepat selesai sebelum tenggat Portal Satu Data.",
         isStrongDefense: false,
       },
     ],
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Tepat: peran 4.3.4 menempatkan Walidata sebagai pemeriksa kesesuaian prinsip SDI, pengelola Portal SDI, sekaligus pembina Produsen Data dengan mandat Perkada dan Forum SDI.",
+        "Tepat: peran Walidata menempatkan Diskominfo sebagai pemeriksa kesesuaian prinsip Satu Data, pengelola portal, sekaligus pembina Produsen Data dengan mandat Perkada dan Forum Satu Data.",
       process_guidance_fp:
-        "Arsipkan Nota Pengembalian Verifikasi dan daftar hadir Coaching Clinic singkat sebagai bukti sah pelaksanaan tugas Walidata (4.3.4) di JA-07 dan JA-08.",
+        "Arsipkan Nota Pengembalian Verifikasi dan daftar hadir klinik pendampingan singkat sebagai bukti sah pelaksanaan tugas Walidata.",
       self_regulation_fr:
-        "Apakah Perkada SDI di daerah Anda sudah secara eksplisit mencantumkan mekanisme penolakan dan pengembalian data oleh Walidata?",
+        "Apakah Perkada Satu Data di daerah Anda sudah secara tegas mencantumkan mekanisme penolakan dan pengembalian data oleh Walidata?",
       validator_flag: "NO_FS_PRAISE",
     },
     incorrectFeedback: {
       correctness_state: "incorrect",
       task_correction_ft:
-        "Belum tepat: mengubah angka milik OPD secara sepihak melanggar pemisahan peran Produsen Data vs Walidata pada Perpres 39/2019 dan memicu risiko salah tafsir (M-02).",
+        "Belum tepat: mengubah angka milik OPD secara sepihak melanggar pemisahan peran Produsen Data vs Walidata pada Perpres 39/2019 dan memicu salah tafsir data.",
       process_guidance_fp:
-        "Terapkan alur pengembalian resmi berbasis daftar periksa JA-06 dan berikan pendampingan teknis ke Walidata Pendukung OPD.",
+        "Terapkan alur pengembalian resmi berbasis daftar periksa verifikasi dan berikan pendampingan teknis ke Walidata Pendukung OPD.",
       self_regulation_fr:
-        "Bagaimana mekanisme eskalasi Forum SDI di instansi Anda jika ada OPD yang berulang kali mengirim berkas tanpa metadata?",
+        "Bagaimana mekanisme eskalasi Forum Satu Data di instansi Anda jika ada OPD yang berulang kali mengirim berkas tanpa metadata?",
       validator_flag: "NO_FS_PRAISE",
     },
   },
   {
     cardId: "TPB-M13-HONEST",
-    epssFocus: "M-13 Kejujuran Skor Mandiri SIMBATIK",
+    epssFocus: "Kejujuran Nilai Mandiri SIMBATIK",
     panelQuestion:
-      "Menjelang penutupan SIMBATIK, satu indikator belum memiliki Berita Acara reviu tahunan dan bukti tindak lanjut. Langkah apa yang paling menjaga kredibilitas TPI di hadapan TPB?",
+      "Menjelang penutupan SIMBATIK, satu indikator belum memiliki Berita Acara reviu tahunan dan bukti tindak lanjut. Langkah apa yang paling menjaga kredibilitas tim daerah di hadapan penilai?",
     weakClaimTrap:
-      "Mengklaim Level 4 atau Level 5 terlebih dahulu dengan harapan tidak diperiksa detail oleh TPB.",
+      "Mengklaim Level 4 atau Level 5 terlebih dahulu dengan harapan tidak diperiksa detail oleh penilai.",
     options: [
       {
         id: "opt-strong",
@@ -427,28 +427,28 @@ export const TPB_DEFENSE_CARDS: readonly TpbDefenseCard[] = [
       {
         id: "opt-weak",
         label:
-          "Menaikkan seluruh klaim ke Level 4 agar skor sementara tampak tinggi saat pleno TPK dan TPB.",
+          "Menaikkan seluruh klaim ke Level 4 agar nilai sementara tampak tinggi saat pleno tim daerah dan wawancara.",
         isStrongDefense: false,
       },
     ],
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Tepat: mengklaim level secara jujur sesuai bukti Gate A, Gate B, dan Gate C mencegah penurunan skor mendadak saat verifikasi TPB (anti-M-13).",
+        "Tepat: mengklaim level secara jujur sesuai bukti Gate A, Gate B, dan Gate C mencegah penurunan nilai mendadak saat verifikasi tim penilai.",
       process_guidance_fp:
-        "Jalankan audit pra-unggah JA-07 empat minggu sebelum penutupan SIMBATIK untuk mengunci bukti Level 3 terlebih dahulu dan menjadwalkan rapat reviu tahunan Level 4.",
+        "Jalankan audit pra-unggah empat minggu sebelum penutupan SIMBATIK untuk mengunci bukti Level 3 terlebih dahulu dan menjadwalkan rapat reviu tahunan Level 4.",
       self_regulation_fr:
-        "Dari 38 indikator di instansi Anda, indikator mana yang tahun lalu turun level saat TPB karena kekurangan bukti reviu tahunan?",
+        "Dari seluruh indikator di instansi Anda, bagian mana yang tahun lalu turun level saat evaluasi karena kekurangan bukti reviu tahunan?",
       validator_flag: "NO_FS_PRAISE",
     },
     incorrectFeedback: {
       correctness_state: "incorrect",
       task_correction_ft:
-        "Belum tepat: inflasi skor tanpa Berita Acara reviu minimal 1 (satu) kali dalam setahun akan langsung diturunkan oleh TPB dan melemahkan argumentasi TPI pada indikator lain (M-13).",
+        "Belum tepat: pengisian nilai tinggi tanpa Berita Acara reviu minimal 1 (satu) kali dalam setahun akan langsung diturunkan oleh tim penilai dan melemahkan pembelaan tim pada indikator lain.",
       process_guidance_fp:
-        "Gunakan uji 3-lapis (Aturan, Implementasi, Reviu Tahunan) di JA-07 sebelum mengunci angka kematangan di SIMBATIK.",
+        "Gunakan uji 3 lapis (Aturan, Pelaksanaan, Reviu Tahunan) sebelum mengunci angka kematangan di SIMBATIK.",
       self_regulation_fr:
-        "Sudahkah tim TPI di daerah Anda menyepakati standar bukti minimum sebelum menyetujui klaim Level 4?",
+        "Sudahkah tim penilai internal di daerah Anda menyepakati standar bukti minimum sebelum menyetujui klaim Level 4?",
       validator_flag: "NO_FS_PRAISE",
     },
   },
@@ -483,7 +483,7 @@ export function evaluateN2PortfolioSelection(
 
   const continuityNote =
     pemdaScoreBand === "lt_2_6"
-      ? "Aturan Kontinuitas (IPS < 2,60): Pemda boleh mengajukan ulang judul kegiatan tahun lalu (seperti kompilasi stunting t-2) dengan tahun/bukti yang telah dibenahi."
+      ? "Aturan Kontinuitas (IPS < 2,60): Pemda boleh mengajukan ulang judul kegiatan tahun lalu (seperti kompilasi stunting dua tahun lalu) dengan tahun dan bukti yang telah dibenahi."
       : "Aturan Kontinuitas (IPS >= 2,60): Pemda diarahkan mengajukan kegiatan statistik baru untuk memperluas pembinaan ke OPD lain daripada mengulang judul yang sama.";
 
   if (rejectedIds.length > 0) {
@@ -496,11 +496,11 @@ export function evaluateN2PortfolioSelection(
       feedback: buildFeedback({
         correctness_state: "incorrect",
         task_correction_ft:
-          "Tidak sah: kegiatan tahun berjalan (t) yang belum selesai diseminasi ditolak oleh PerBPS 3/2022 karena belum memiliki bukti lengkap Tahap 3 dan Tahap 4 dalam jendela N-2.",
+          "Tidak sah: kegiatan tahun berjalan yang belum selesai publikasi ditolak oleh PerBPS 3/2022 karena belum memiliki bukti lengkap pengolahan dan diseminasi dalam rentang 1 sampai 2 tahun terakhir.",
         process_guidance_fp:
-          "Pilih tepat 2 kegiatan yang telah selesai 100% dalam rentang N-2 (tahun t-2 atau t-1) dengan dokumen SDS, MS-Keg/Var/Ind, Quality Gate, dan reviu paling lengkap (JA-07).",
+          "Pilih tepat 2 kegiatan yang telah selesai 100% dalam rentang 1 sampai 2 tahun lalu dengan dokumen Standar Data, Metadata, Quality Gate, dan reviu paling lengkap.",
         self_regulation_fr:
-          "Periksa kandidat kegiatan EPSS daerah Anda: apakah seluruhnya sudah tuntas sampai diseminasi pada rentang N-2?",
+          "Periksa kandidat kegiatan daerah Anda: apakah seluruhnya sudah tuntas sampai publikasi pada rentang 1 sampai 2 tahun sebelum evaluasi?",
         validator_flag: "NO_FS_PRAISE",
       }),
     };
@@ -515,11 +515,11 @@ export function evaluateN2PortfolioSelection(
       continuityNote,
       feedback: buildFeedback({
         correctness_state: validSelectedIds.length === 1 ? "partial" : "incorrect",
-        task_correction_ft: `Belum lengkap: dipilih ${validSelectedIds.length} kegiatan sah N-2, sedangkan penilaian EPSS mewajibkan pemilihan maksimal 2 kegiatan statistik tuntas N-2.`,
+        task_correction_ft: `Belum lengkap: dipilih ${validSelectedIds.length} kegiatan tuntas yang sah, sedangkan penilaian mewajibkan pemilihan maksimal 2 kegiatan statistik tuntas.`,
         process_guidance_fp:
-          "Kunci tepat 2 kegiatan tuntas N-2 (Stunting t-2 dan Perdagangan t-1) serta periksa kelengkapan bukti dukung Domain 1 sampai Domain 3 dan 5.2.1 pada JA-07.",
+          "Kunci tepat 2 kegiatan tuntas (Stunting dua tahun lalu dan Perdagangan tahun lalu) serta periksa kelengkapan bukti dari perencanaan, kualitas, hingga surat ROMANTIK.",
         self_regulation_fr:
-          "OPD mana di daerah Anda yang paling siap kelengkapan berkas desain hingga diseminasinya untuk menjadi dua kegiatan unggulan N-2?",
+          "OPD mana di daerah Anda yang paling siap kelengkapan berkas desain hingga publikasinya untuk menjadi dua kegiatan unggulan?",
         validator_flag: "NO_FS_PRAISE",
       }),
     };
@@ -536,9 +536,9 @@ export function evaluateN2PortfolioSelection(
       feedback: buildFeedback({
         correctness_state: "correct",
         task_correction_ft:
-          "Sah secara jendela waktu N-2 (t-2 dan t-1 sudah tuntas 100%, dan kegiatan berjalan t berhasil disingkirkan). Catatan aturan >= 2,60: karena skor tahun lalu sudah Baik (>= 2,60), usahakan mengganti judul ulangan t-2 dengan kegiatan baru pada siklus berikutnya agar pembinaan meluas.",
+          "Sah secara jendela waktu N-2 (kegiatan dua tahun lalu dan tahun lalu sudah tuntas 100%, dan survei tahun berjalan berhasil disingkirkan). Catatan aturan >= 2,60: karena skor tahun lalu sudah Baik (>= 2,60), usahakan mengganti judul ulangan dengan kegiatan baru pada siklus berikutnya agar pembinaan meluas.",
         process_guidance_fp:
-          "Pastikan 2 kegiatan N-2 terpilih melampirkan SDS, MS-Keg/Var/Ind, ROMANTIK (5.2.1), dan Berita Acara Reviu sebelum penguncian SIMBATIK (JA-07).",
+          "Pastikan 2 kegiatan terpilih melampirkan Standar Data, Metadata Kegiatan/Variabel/Indikator, surat ROMANTIK, dan Berita Acara Reviu sebelum penguncian SIMBATIK.",
         self_regulation_fr:
           "Jika daerah Anda sudah meraih IPS >= 2,60, OPD baru mana yang perlu didampingi tahun ini agar portofolio kegiatan semakin merata?",
         validator_flag: "NO_FS_PRAISE",
@@ -555,11 +555,11 @@ export function evaluateN2PortfolioSelection(
     feedback: buildFeedback({
       correctness_state: "correct",
       task_correction_ft:
-        "Tepat: kedua kegiatan terpilih tuntas pada jendela N-2 (t-2 dan t-1), kegiatan berjalan tahun t ditolak, dan pengajuan ulang stunting t-2 yang dibenahi sah menurut aturan kontinuitas IPS < 2,60 (PerBPS 3/2022).",
+        "Tepat: kedua kegiatan terpilih tuntas dalam jendela 1 sampai 2 tahun terakhir, kegiatan berjalan tahun ini ditolak, dan pengajuan ulang stunting yang dibenahi sah menurut aturan IPS < 2,60 (PerBPS 3/2022).",
       process_guidance_fp:
-        "Verifikasi bukti dukung kedua kegiatan pada 8 indikator aspek tunggal (44,73% IPS) memakai daftar periksa JA-07 sebelum unggah SIMBATIK.",
+        "Verifikasi bukti dukung kedua kegiatan pada seluruh tahapan mulai dari standar data, metadata, kualitas, hingga publikasi sebelum unggah ke SIMBATIK.",
       self_regulation_fr:
-        "Apakah dua kegiatan pilihan tim TPI daerah Anda saat ini sudah bebas dari kegiatan berjalan tahun t?",
+        "Apakah dua kegiatan pilihan tim daerah Anda saat ini sudah bebas dari kegiatan yang masih berjalan pada tahun evaluasi?",
       validator_flag: "NO_FS_PRAISE",
     }),
   };
@@ -608,9 +608,9 @@ export function evaluateEvidenClaim(
       gateMismatches: [],
       feedback: buildFeedback({
         correctness_state: "correct",
-        task_correction_ft: `Tepat: indikator ${dossier.indicatorCode} realistis berada di Level ${dossier.expectedRealisticLevel} (bukan klaim awal Level ${dossier.pemdaSelfClaimLevel}). ${dossier.tpbReasoning}`,
-        process_guidance_fp: `${dossier.remediationAction} Gunakan daftar periksa JA-07 untuk mengaudit Gate A, Gate B, dan Gate C minimal 4 minggu sebelum batas SIMBATIK.`,
-        self_regulation_fr: `Pada berkas ${dossier.indicatorCode} di instansi Anda, apakah bukti pelaksanaan dan notulen reviu minimal 1 (satu) kali dalam setahun sudah tersimpan lengkap?`,
+        task_correction_ft: `Tepat: berkas ${dossier.indicatorTitle} realistis berada di Level ${dossier.expectedRealisticLevel} (bukan klaim awal Level ${dossier.pemdaSelfClaimLevel}). ${dossier.tpbReasoning}`,
+        process_guidance_fp: `${dossier.remediationAction} Periksa kembali Gate A, Gate B, dan Gate C minimal 4 minggu sebelum batas penutupan SIMBATIK.`,
+        self_regulation_fr: `Pada berkas ${dossier.indicatorTitle} di instansi Anda, apakah bukti pelaksanaan dan notulen reviu minimal 1 (satu) kali dalam setahun sudah tersimpan lengkap?`,
         validator_flag: "NO_FS_PRAISE",
       }),
     };
@@ -629,14 +629,14 @@ export function evaluateEvidenClaim(
     gateMismatches,
     feedback: buildFeedback({
       correctness_state: state,
-      task_correction_ft: `Belum tepat (klaim prediksi Anda Level ${guessedLevel}, realistis TPB Level ${dossier.expectedRealisticLevel}): ${dossier.tpbReasoning}${
+      task_correction_ft: `Belum tepat (prediksi Anda Level ${guessedLevel}, realistis penilai Level ${dossier.expectedRealisticLevel}): ${dossier.tpbReasoning}${
         gateMismatches.length > 0
           ? ` Celah penentuan gerbang: ${gateMismatches.join("; ")}.`
           : ""
       }`,
-      process_guidance_fp: `Periksa ulang ketiga berkas dukung pada tabel bukti, lalu terapkan uji 3-lapis JA-07: ${dossier.remediationAction}`,
+      process_guidance_fp: `Periksa ulang ketiga berkas dukung pada tabel bukti, lalu terapkan uji 3 lapis gerbang: ${dossier.remediationAction}`,
       self_regulation_fr:
-        "Apakah tim TPI Anda masih meloloskan klaim Level 3-4 hanya berdasarkan SOP umum atau sertifikat staf yang sudah dimutasi (M-13)?",
+        "Apakah tim daerah Anda masih meloloskan klaim Level 3 sampai Level 4 hanya berdasarkan SOP umum atau sertifikat staf yang sudah pindah tugas?",
       validator_flag: "NO_FS_PRAISE",
     }),
   };
