@@ -18,6 +18,7 @@ import {
   type AccentTone,
 } from "@/domain/curriculum/display-copy";
 import type { JobAidId } from "@/domain/job-aids/job-aids";
+import { computeModuleCompletionSummary } from "@/domain/learning/progress-parity";
 import type {
   LearnerProfileRecord,
   ModuleProgressRecord,
@@ -95,11 +96,7 @@ export function Dashboard({
   const roleDisplay = getRoleTierDisplay(roleTier);
   const shortOpd = shortOpdName(opdName);
 
-  const completedModuleIds = new Set(
-    moduleProgress
-      .filter((row) => row.status === "done" || row.status === "completed")
-      .map((row) => row.moduleId),
-  );
+  const { completedModuleIds } = computeModuleCompletionSummary(moduleProgress);
 
   const cards = buildBerandaModules({
     roleTier,

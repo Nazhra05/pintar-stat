@@ -430,4 +430,54 @@ describe("MOD-00 Diagnostic Router (IP-01)", () => {
       expect(postMutasiComplete.totalCount).toBe(3);
     });
   });
+
+  describe("Anti-Spoiler Option Length Balance (L-12)", () => {
+    it("ensures the correct option never exceeds 1.30x the average distractor length across all scenarios", () => {
+      for (const scenario of ALL_DIAGNOSTIC_SCENARIOS) {
+        const correctOption = scenario.options.find(
+          (option) => option.key === scenario.correctKey,
+        );
+        const distractors = scenario.options.filter(
+          (option) => option.key !== scenario.correctKey,
+        );
+
+        expect(correctOption).toBeDefined();
+        expect(distractors.length).toBeGreaterThan(0);
+
+        const correctLength = correctOption!.label.trim().length;
+        const avgDistractorLength =
+          distractors.reduce((sum, d) => sum + d.label.trim().length, 0) /
+          distractors.length;
+
+        expect(
+          correctLength / avgDistractorLength,
+          `${scenario.id} correct option (${correctLength} chars) exceeds 1.30x distractor average (${avgDistractorLength.toFixed(1)} chars)`,
+        ).toBeLessThanOrEqual(1.3);
+      }
+    });
+
+    it("ensures the correct option is not the single strictly longest option in more than 2 of the 5 core scenarios", () => {
+      let strictlyLongestCount = 0;
+
+      for (const scenario of CORE_DIAGNOSTIC_SCENARIOS) {
+        const correctOption = scenario.options.find(
+          (option) => option.key === scenario.correctKey,
+        );
+        const distractors = scenario.options.filter(
+          (option) => option.key !== scenario.correctKey,
+        );
+
+        const correctLength = correctOption!.label.trim().length;
+        const maxDistractorLength = Math.max(
+          ...distractors.map((d) => d.label.trim().length),
+        );
+
+        if (correctLength > maxDistractorLength) {
+          strictlyLongestCount += 1;
+        }
+      }
+
+      expect(strictlyLongestCount).toBeLessThanOrEqual(2);
+    });
+  });
 });

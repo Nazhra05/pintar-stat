@@ -5,9 +5,7 @@ import { BottomBar } from "@/components/shell/bottom-bar";
 import { Navbar } from "@/components/shell/navbar";
 import type { RoleTierNumber } from "@/domain/assessment/diagnostic-router";
 import { LEARNING_MODULES } from "@/domain/curriculum/registry";
-import { STAGE_1_2_MODULES } from "@/domain/learning/modules-stage-1-2";
-import { STAGE_3_4_MODULES } from "@/domain/learning/modules-stage-3-4";
-import { STAGE_5_6_MODULES } from "@/domain/learning/modules-stage-5-6";
+import { computeModuleCompletionSummary } from "@/domain/learning/progress-parity";
 import {
   computePersonalMasterySummary,
   type PersonalModuleProgressInput,
@@ -21,15 +19,6 @@ import {
 } from "@/infrastructure/db/learning-repository";
 import { spacedRetrievalItems } from "@/infrastructure/db/schema";
 import type { OfflineLearningState } from "@/infrastructure/offline/local-store";
-
-const UNIT_COUNTS_BY_MODULE: Partial<Record<string, number>> = {
-  "MOD-01": STAGE_1_2_MODULES["MOD-01"]?.units.length,
-  "MOD-02": STAGE_1_2_MODULES["MOD-02"]?.units.length,
-  "MOD-03": STAGE_3_4_MODULES["MOD-03"]?.units.length,
-  "MOD-04": STAGE_3_4_MODULES["MOD-04"]?.units.length,
-  "MOD-05": STAGE_5_6_MODULES["MOD-05"]?.units.length,
-  "MOD-06": STAGE_5_6_MODULES["MOD-06"]?.units.length,
-};
 
 function toRoleTier(value: number | undefined): RoleTierNumber {
   if (value === 2 || value === 3 || value === 4 || value === 5) {
@@ -75,12 +64,7 @@ export default async function SayaPage() {
   const diagnosticScore = profile?.diagnosticScore ?? 0;
   const flaggedMisconceptions = profile?.flaggedMisconceptions ?? [];
 
-  const rowsByModule = new Map<string, typeof moduleProgressRows>();
-  for (const row of moduleProgressRows) {
-    const list = rowsByModule.get(row.moduleId) ?? [];
-    list.push(row);
-    rowsByModule.set(row.moduleId, list);
-  }
+  const completionSummary = computeModuleCompletionSummary(moduleProgressRows);
 
   const diagnosticDone =
     profile !== null &&
@@ -99,16 +83,15 @@ export default async function SayaPage() {
         };
       }
 
-      const unitRows = rowsByModule.get(mod.module_id) ?? [];
-      const expectedUnits = UNIT_COUNTS_BY_MODULE[mod.module_id] ?? 1;
-      const completedUnits = unitRows.filter(
-        (u) => u.status === "completed" || u.status === "done",
-      ).length;
+      const entry = completionSummary.byModule[mod.module_id];
+      const hasStartedRow = moduleProgressRows.some(
+        (u) => u.moduleId === mod.module_id && u.status !== "not_started",
+      );
 
-      if (completedUnits >= expectedUnits) {
+      if (entry.isComplete) {
         return { moduleId: mod.module_id, status: "completed" };
       }
-      if (unitRows.length > 0) {
+      if (entry.completedUnits > 0 || hasStartedRow) {
         return { moduleId: mod.module_id, status: "in_progress" };
       }
       return { moduleId: mod.module_id, status: "not_started" };

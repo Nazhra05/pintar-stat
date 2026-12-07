@@ -80,6 +80,7 @@ export interface DiagnosticScenario {
   correctKey: DiagnosticOptionKey;
   mappedMisconceptions: readonly string[];
   jobAidCode: string;
+  rationale: string;
   correctFeedback: FeedbackPayload;
   incorrectFeedback: FeedbackPayload;
 }
@@ -94,29 +95,34 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
     options: [
       {
         key: "A",
-        label: "Benar, karena Perpres 39/2019 menugaskan seluruh pengelolaan metadata kepada Walidata.",
+        label:
+          "Benar, karena Perpres 39/2019 menugaskan Diskominfo sebagai Walidata menyusun seluruh metadata dan membersihkan angka mentah milik OPD.",
       },
       {
         key: "B",
         label:
-          "Kurang tepat; Dinas Sosial adalah Produsen Data yang wajib menyiapkan standar, metadata, dan kebersihan tabel sebelum diperiksa Diskominfo, dan Diskominfo berhak mengembalikan berkas jika belum sesuai.",
+          "Kurang tepat; Dinsos menyiapkan metadata dan data bersih sesuai standar Pembina Data (BPS) sebelum diperiksa Walidata (Diskominfo).",
       },
       {
         key: "C",
-        label: "Benar, asalkan datanya berasal dari rekap catatan administrasi harian dinas.",
+        label:
+          "Benar, asalkan angka tersebut berasal dari catatan administrasi harian dan dikirim resmi melalui surat pengantar kepala dinas.",
       },
       {
         key: "D",
-        label: "Hanya berlaku untuk data prioritas nasional yang diminta oleh kementerian pusat.",
+        label:
+          "Aturan kelengkapan metadata dan pemeriksaan Walidata hanya berlaku bagi data prioritas yang diminta oleh kementerian pusat.",
       },
     ],
     correctKey: "B",
     mappedMisconceptions: ["M-01", "M-02"],
     jobAidCode: "JA-01",
+    rationale:
+      "OPD sebagai Produsen Data wajib menyiapkan metadata dan kebersihan data sesuai standar Pembina Data (BPS) sebelum diperiksa dan disebarluaskan Walidata (Diskominfo).",
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Tepat. OPD teknis bertindak sebagai Produsen Data (Perpres 39/2019 Pasal 22), bukan sekadar pengirim angka mentah.",
+        "Tepat. Perpres 39/2019 menetapkan Pembina Data (BPS) menyusun standar dan pembinaan, Produsen Data (OPD) menyiapkan data bersih dan metadata, lalu Walidata (Diskominfo) memeriksa serta menyebarluaskannya.",
       process_guidance_fp:
         "Tinjau pembagian tugas 4 peran (Produsen Data, Pemeriksa Internal OPD, Walidata Diskominfo, dan Pembina Data BPS) sebelum mengirim berkas.",
       self_regulation_fr:
@@ -126,7 +132,7 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
     incorrectFeedback: {
       correctness_state: "incorrect",
       task_correction_ft:
-        "Belum tepat. Menurut Perpres 39/2019 Pasal 20 sampai 22, Produsen Data (OPD) wajib menyiapkan Standar Data, metadata, dan kebersihan data, sedangkan Walidata memeriksa kesesuaian serta berhak mengembalikan berkas.",
+        "Belum tepat. Menurut Perpres 39/2019, Pembina Data (BPS) menetapkan standar dan membina, Produsen Data (OPD) menyiapkan metadata dan data bersih sesuai standar, sedangkan Walidata (Diskominfo) memeriksa sebelum menyebarluaskan.",
       process_guidance_fp:
         "Gunakan matriks pembagian tugas agar alur dari Produsen Data ke pemeriksa internal OPD hingga Diskominfo berjalan jelas.",
       self_regulation_fr:
@@ -143,25 +149,30 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
     options: [
       {
         key: "A",
-        label: "Bukan kegiatan statistik sehingga tidak perlu mengikuti standar kualitas data sama sekali.",
+        label:
+          "Bukan kegiatan statistik sehingga dinas pelaksana tidak perlu mengikuti standar kualitas maupun penyusunan metadata data.",
       },
       {
         key: "B",
-        label: "Adalah kegiatan Survei sehingga wajib menyusun daftar sampel acak dan menghitung bobot penimbang.",
+        label:
+          "Termasuk kegiatan Survei sehingga dinas wajib menyusun rancangan sampel acak dan menghitung bobot penimbang untuk seluruh sekolah di daerah.",
       },
       {
         key: "C",
         label:
-          "Adalah Kompilasi Produk Administrasi (Kompromin); tidak perlu sampel acak atau penimbang, tetapi tetap wajib membakukan definisi, memeriksa kelengkapan 100% sekolah, menghapus duplikat, menjaga privasi, dan menyinkronkan metadata.",
+          "Termasuk Kompromin; tanpa sampel acak, namun wajib menjaga definisi baku, kelengkapan seluruh sekolah, privasi, serta metadata.",
       },
       {
         key: "D",
-        label: "Termasuk Statistik Khusus karena datanya juga mencatat sekolah swasta.",
+        label:
+          "Termasuk Statistik Khusus karena datanya menggabungkan catatan administrasi milik sekolah negeri dan sekolah swasta di daerah.",
       },
     ],
     correctKey: "C",
     mappedMisconceptions: ["M-03", "M-12"],
     jobAidCode: "JA-01",
+    rationale:
+      "Rekap catatan rutin seluruh unit populasi adalah Kompromin: tidak butuh sampel acak, tetapi tetap wajib menjaga definisi, kelengkapan, privasi, dan metadata.",
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
@@ -192,25 +203,30 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
     options: [
       {
         key: "A",
-        label: "Berkas PDF hasil pindai surat laporan tahunan bertanda tangan kepala dinas.",
+        label:
+          "Berkas PDF hasil pindai surat laporan tahunan bertanda tangan kepala dinas beserta lampiran tabel rekap yang sudah dicetak.",
       },
       {
         key: "B",
-        label: "Berkas Excel dengan judul 3 baris digabung, subtotal kuning di tengah tabel, dan angka bertuliskan '12 org'.",
+        label:
+          "Berkas Excel dengan judul bertingkat tiga baris yang digabung, baris subtotal kuning di tengah tabel, dan angka bertuliskan '12 org'.",
       },
       {
         key: "C",
         label:
-          "Berkas tabel datar CSV/XLSX dengan satu baris judul kolom baku tanpa sel digabung, kode wilayah standar Kemendagri/BPS, dan kolom angka murni terpisah dari kolom satuan.",
+          "Berkas tabel datar CSV/XLSX satu baris judul kolom tanpa sel digabung, kode wilayah baku, dan kolom angka terpisah dari satuan.",
       },
       {
         key: "D",
-        label: "Gambar infografis beresolusi tinggi berformat PNG/JPEG di media sosial OPD.",
+        label:
+          "Gambar infografis beresolusi tinggi berformat PNG atau JPEG yang sudah dipublikasikan di situs web dan media sosial resmi dinas.",
       },
     ],
     correctKey: "C",
     mappedMisconceptions: ["M-07"],
     jobAidCode: "JA-04",
+    rationale:
+      "Portal Satu Data memerlukan tabel datar CSV atau XLSX berformat terbuka tanpa sel digabung, dengan kode wilayah baku dan kolom angka terpisah dari satuan.",
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
@@ -241,25 +257,30 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
     options: [
       {
         key: "A",
-        label: "Tepat, karena mendukung prinsip keterbukaan informasi publik dan transparansi Satu Data.",
+        label:
+          "Tepat, karena langkah tersebut mendukung prinsip keterbukaan informasi publik dan transparansi data daerah pada Portal Satu Data.",
       },
       {
         key: "B",
         label:
-          "Salah berat; melanggar prinsip kerahasiaan data (UU 16/1997 Pasal 21 dan UU Perlindungan Data Pribadi) karena memungkinkan pengenalan identitas warga dan seharusnya direkap per wilayah serta dibatasi aksesnya.",
+          "Salah; melanggar kerahasiaan data pribadi karena identitas warga terlihat dan seharusnya direkap per wilayah serta dibatasi aksesnya.",
       },
       {
         key: "C",
-        label: "Diperbolehkan asalkan berkas diunggah ke format CSV agar mudah dibaca sistem.",
+        label:
+          "Diperbolehkan sepanjang berkasnya diubah menjadi format tabel datar CSV terbuka agar mudah dibaca oleh sistem portal data daerah.",
       },
       {
         key: "D",
-        label: "Sah selama sudah disetujui sekretaris dinas tanpa perlu pembatasan akses.",
+        label:
+          "Sah dijalankan selama berkas sudah mendapat persetujuan tertulis dari sekretaris dinas tanpa perlu membatasi akses unduhan publik.",
       },
     ],
     correctKey: "B",
     mappedMisconceptions: ["M-10"],
     jobAidCode: "JA-06",
+    rationale:
+      "Data individu sensitif seperti NIK dan nama lengkap dilarang dipublikasikan terbuka; rekap angkanya per wilayah dan batasi akses data rincinya.",
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
@@ -290,25 +311,30 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
     options: [
       {
         key: "A",
-        label: "Karena penilaian hanya memberi nilai tinggi bagi instansi yang memiliki pejabat fungsional statistisi.",
+        label:
+          "Karena nilai tinggi hanya diberikan bagi instansi daerah yang sudah memiliki pejabat fungsional statistisi ahli di unit pengelola data.",
       },
       {
         key: "B",
         label:
-          "Karena Level 3 menuntut SOP baku yang terbukti dijalankan pada kegiatan tuntas, sedangkan Level 4 sampai 5 wajib membuktikan catatan reviu formal (minimal 1 (satu) kali dalam setahun untuk kualitas data) beserta bukti perbaikan nyata.",
+          "Karena Level 3 menuntut penerapan SOP pada kegiatan tuntas, sedangkan Level 4 sampai 5 wajib disertai reviu tahunan dan bukti perbaikan.",
       },
       {
         key: "C",
-        label: "Karena foto rapat tim harus dicap basah oleh Bappeda terlebih dahulu.",
+        label:
+          "Karena seluruh foto rapat evaluasi tim harus dilegalisasi dan dicap basah terlebih dahulu oleh koordinator forum data di Bappeda.",
       },
       {
         key: "D",
-        label: "Karena klaim Level 4 ke atas hanya boleh diisi oleh Pemerintah Provinsi.",
+        label:
+          "Karena pengisian nilai kematangan Level 4 ke atas hanya diperuntukkan bagi dinas tingkat pemerintah provinsi, bukan tingkat kabupaten.",
       },
     ],
     correctKey: "B",
     mappedMisconceptions: ["M-13"],
     jobAidCode: "JA-07",
+    rationale:
+      "Level 3 menuntut SOP yang dijalankan pada kegiatan tuntas, sedangkan Level 4 sampai 5 wajib disertai berita acara evaluasi tahunan dan bukti perbaikan.",
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
@@ -342,21 +368,25 @@ export const POST_MUTASI_SCENARIOS: readonly DiagnosticScenario[] = [
     options: [
       {
         key: "A",
-        label: "Mengubah angka Februari sendiri agar cepat naik ke Portal Satu Data.",
+        label:
+          "Mengetik ulang PDF menjadi tabel CSV lalu mengubah angka Februari sendiri agar data cepat tayang di Portal Satu Data.",
       },
       {
         key: "B",
         label:
-          "Mengembalikan berkas ke Dinas Pariwisata (Produsen Data) dengan catatan wajib perbaikan format terbuka (CSV/XLSX) dan pemeriksaan ulang angka Februari oleh Produsen Data.",
+          "Mengembalikan berkas ke Dinas Pariwisata agar diperbaiki ke format CSV/XLSX dan diverifikasi ulang angkanya oleh Produsen Data.",
       },
       {
         key: "C",
-        label: "Mengunggah PDF pindai apa adanya karena itu dokumen resmi bertanda tangan pimpinan.",
+        label:
+          "Mengunggah berkas PDF hasil pindai apa adanya karena surat tersebut sudah resmi bertanda tangan kepala dinas teknis.",
       },
     ],
     correctKey: "B",
     mappedMisconceptions: ["M-02", "M-07"],
     jobAidCode: "JA-01",
+    rationale:
+      "Produsen Data bertanggung jawab atas kebenaran angka dan format tabel terbuka, sementara Walidata memeriksa serta berhak mengembalikan berkas yang belum sesuai.",
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
@@ -387,21 +417,25 @@ export const POST_MUTASI_SCENARIOS: readonly DiagnosticScenario[] = [
     options: [
       {
         key: "A",
-        label: "Langsung menampilkan grafik kenaikan 45% sebagai lonjakan jumlah penyandang disabilitas baru.",
+        label:
+          "Langsung menampilkan grafik kenaikan 45% pada portal sebagai lonjakan jumlah penyandang disabilitas baru di daerah.",
       },
       {
         key: "B",
-        label: "Menghapus data 2 tahun pertama dari portal agar publik tidak bertanya-tanya.",
+        label:
+          "Menghapus seluruh data dua tahun pertama dari portal agar pembaca publik tidak bingung melihat perubahan angkanya.",
       },
       {
         key: "C",
         label:
-          "Tetap menyajikan seri data lengkap dengan catatan kaki perubahan metode (jeda seri) dan penjelasan perbedaan cakupan definisi secara terbuka.",
+          "Tetap menyajikan seri data lengkap disertai catatan kaki perubahan metode dan perbedaan cakupan definisi secara terbuka.",
       },
     ],
     correctKey: "C",
     mappedMisconceptions: ["M-05", "M-11"],
     jobAidCode: "JA-05",
+    rationale:
+      "Perubahan definisi atau cakupan antar-tahun wajib dijelaskan dengan catatan kaki jeda seri agar pembaca tidak salah menafsirkan tren data.",
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:
@@ -432,21 +466,25 @@ export const POST_MUTASI_SCENARIOS: readonly DiagnosticScenario[] = [
     options: [
       {
         key: "A",
-        label: "Level 5 karena sudah ada SOP dan foto rapat akhir tahun.",
+        label:
+          "Level 5, karena dinas sudah memiliki SK SOP kepala dinas dan dokumentasi foto rapat koordinasi akhir tahun.",
       },
       {
         key: "B",
         label:
-          "Level 3, karena aturan dan penerapan pada kegiatan ada, tetapi syarat reviu formal minimal 1 (satu) kali dalam setahun (Level 4) dan tindak lanjut (Level 5) belum terbukti oleh berita acara atau notulen.",
+          "Level 3, karena aturan dan log kegiatan tersedia, tetapi reviu formal tahunan serta bukti perbaikan belum ada.",
       },
       {
         key: "C",
-        label: "Level 1, karena tidak memakai aplikasi statistik berbayar.",
+        label:
+          "Level 1, karena seluruh pengolahan datanya belum menggunakan aplikasi perangkat lunak statistik berbayar.",
       },
     ],
     correctKey: "B",
     mappedMisconceptions: ["M-13"],
     jobAidCode: "JA-07",
+    rationale:
+      "Level 4 menuntut berita acara atau notulen reviu formal minimal 1 kali setahun dan Level 5 menuntut bukti tindak lanjut perbaikan.",
     correctFeedback: {
       correctness_state: "correct",
       task_correction_ft:

@@ -360,6 +360,27 @@ export function DiagnosticTriage({
                 </div>
               ) : null}
 
+              {routeResult.totalQuestions > 0 ? (
+                <details className="ps-tech-ref">
+                  <summary>
+                    Lihat Penjelasan Singkat ({scenarios.length} Kasus)
+                  </summary>
+                  <ul className="ps-onboard-notes-list">
+                    {scenarios.map((scenario, idx) => {
+                      const isRight = answers[scenario.id] === scenario.correctKey;
+                      return (
+                        <li key={scenario.id}>
+                          <strong>
+                            Kasus {idx + 1}: {scenario.title}
+                          </strong>{" "}
+                          ({isRight ? "Tepat" : "Perlu Diperkuat"}): {scenario.rationale}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </details>
+              ) : null}
+
               <div className="ps-onboard-plan-grid">
                 <div className="ps-onboard-plan-box">
                   <h2 className="ps-onboard-box-title">Topik Utama Anda</h2>

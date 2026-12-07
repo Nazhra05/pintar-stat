@@ -10,9 +10,10 @@ import {
   type AccentTone,
 } from "@/domain/curriculum/display-copy";
 import type { ModuleId } from "@/domain/curriculum/types";
-import { STAGE_1_2_MODULES } from "@/domain/learning/modules-stage-1-2";
-import { STAGE_3_4_MODULES } from "@/domain/learning/modules-stage-3-4";
-import { STAGE_5_6_MODULES } from "@/domain/learning/modules-stage-5-6";
+import {
+  computeModuleCompletionSummary,
+  type ModuleCompletionSummary,
+} from "@/domain/learning/progress-parity";
 import type {
   LearnerProfileRecord,
   ModuleProgressRecord,
@@ -46,15 +47,6 @@ interface CatalogTopicItem {
 }
 
 const CORE_ORDER: readonly ModuleId[] = ["MOD-01", "MOD-02", "MOD-03", "MOD-04"];
-
-const TOTAL_UNITS_BY_MODULE: Partial<Record<ModuleId, number>> = {
-  "MOD-01": STAGE_1_2_MODULES["MOD-01"]?.units.length,
-  "MOD-02": STAGE_1_2_MODULES["MOD-02"]?.units.length,
-  "MOD-03": STAGE_3_4_MODULES["MOD-03"]?.units.length,
-  "MOD-04": STAGE_3_4_MODULES["MOD-04"]?.units.length,
-  "MOD-05": STAGE_5_6_MODULES["MOD-05"]?.units.length,
-  "MOD-06": STAGE_5_6_MODULES["MOD-06"]?.units.length,
-};
 
 function toRoleTier(value: number | undefined): RoleTierNumber {
   if (value === 2 || value === 3 || value === 4 || value === 5) {
@@ -129,11 +121,12 @@ export function resolveTrackForModule(params: {
   return { trackKind: "recommended", trackLabel: "Jalur Utama" };
 }
 
-function resolveProgressForModule(params: {
+export function resolveProgressForModule(params: {
   moduleId: ModuleId;
   hasProfile: boolean;
   isExecutive: boolean;
-  moduleProgress: readonly ModuleProgressRecord[];
+  moduleProgress: readonly Pick<ModuleProgressRecord, "moduleId" | "unitId" | "status">[];
+  completionSummary?: ModuleCompletionSummary;
 }): { progressKind: ProgressStateKind; progressLabel: string } {
   const { moduleId, hasProfile, isExecutive, moduleProgress } = params;
 
@@ -146,38 +139,32 @@ function resolveProgressForModule(params: {
       : { progressKind: "pending", progressLabel: "Belum Mulai" };
   }
 
-  const rows = moduleProgress.filter((row) => row.moduleId === moduleId);
-  const completedRows = rows.filter(
-    (row) => row.status === "completed" || row.status === "done",
+  const summary =
+    params.completionSummary ?? computeModuleCompletionSummary(moduleProgress);
+  const entry = summary.byModule[moduleId];
+  const hasStartedRow = moduleProgress.some(
+    (row) => row.moduleId === moduleId && row.status !== "not_started",
   );
-  const totalUnits = TOTAL_UNITS_BY_MODULE[moduleId];
 
-  if (totalUnits && totalUnits > 0) {
-    if (completedRows.length >= totalUnits) {
-      return {
-        progressKind: "done",
-        progressLabel: "Selesai",
-      };
-    }
-    if (completedRows.length > 0 || rows.length > 0) {
-      return {
-        progressKind: "in_progress",
-        progressLabel: `Sedang Dipelajari ${completedRows.length}/${totalUnits}`,
-      };
-    }
+  if (entry.isComplete) {
     return {
-      progressKind: "pending",
-      progressLabel: "Belum Mulai",
+      progressKind: "done",
+      progressLabel: "Selesai",
     };
   }
-
-  if (completedRows.length > 0) {
-    return { progressKind: "done", progressLabel: "Selesai" };
+  if (entry.completedUnits > 0 || hasStartedRow) {
+    return {
+      progressKind: "in_progress",
+      progressLabel:
+        entry.totalUnits > 0
+          ? `Sedang Dipelajari ${entry.completedUnits}/${entry.totalUnits}`
+          : "Sedang Dipelajari",
+    };
   }
-  if (rows.length > 0) {
-    return { progressKind: "in_progress", progressLabel: "Sedang Dipelajari" };
-  }
-  return { progressKind: "pending", progressLabel: "Belum Mulai" };
+  return {
+    progressKind: "pending",
+    progressLabel: "Belum Mulai",
+  };
 }
 
 function buildTopicItem(params: {
@@ -188,11 +175,13 @@ function buildTopicItem(params: {
   hasProfile: boolean;
   isExecutive: boolean;
   moduleProgress: readonly ModuleProgressRecord[];
+  completionSummary: ModuleCompletionSummary;
 }): CatalogTopicItem {
   const display = getModuleDisplay(params.moduleId);
   const track = resolveTrackForModule(params);
   const progress = resolveProgressForModule(params);
-  const unitCount = TOTAL_UNITS_BY_MODULE[params.moduleId] ?? null;
+  const totalUnits = params.completionSummary.byModule[params.moduleId]?.totalUnits ?? 0;
+  const unitCount = totalUnits > 0 ? totalUnits : null;
 
   return {
     moduleId: params.moduleId,
@@ -274,6 +263,7 @@ export function ModuleCatalog({
   const pathwayMode = toPathwayMode(profile?.pathwayMode);
   const hasProfile = Boolean(profile);
   const isExecutive = roleTier === 5 || pathwayMode === "executive";
+  const completionSummary = computeModuleCompletionSummary(moduleProgress);
 
   const makeItem = (moduleId: ModuleId) =>
     buildTopicItem({
@@ -284,6 +274,7 @@ export function ModuleCatalog({
       hasProfile,
       isExecutive,
       moduleProgress,
+      completionSummary,
     });
 
   const coreItems = CORE_ORDER.map(makeItem);

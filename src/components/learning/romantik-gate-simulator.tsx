@@ -29,6 +29,7 @@ export function RomantikSimulator({
   const [isStrategicMetric, setIsStrategicMetric] = useState(initialIsStrategicMetric);
   const [checkedIndah, setCheckedIndah] = useState(initialCheckedIndah);
   const [hasInteracted, setHasInteracted] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
   const [decisionStatus, setDecisionStatus] = useState<
     "passed" | "needs-indah" | "needs-interaction" | null
   >(null);
@@ -39,11 +40,15 @@ export function RomantikSimulator({
     checkedIndah,
   });
 
+  const showEvaluation = submitted && hasInteracted;
+
   function handleVerifyRomantik() {
     if (!hasInteracted) {
+      setSubmitted(false);
       setDecisionStatus("needs-interaction");
       return;
     }
+    setSubmitted(true);
     if (result.feedback.correctness_state === "correct") {
       setDecisionStatus("passed");
       onSolved?.();
@@ -67,13 +72,19 @@ export function RomantikSimulator({
             <GlossaryTermTrigger termId="GLOSS-14" term="ROMANTIK" />
           </h3>
         </div>
-        <span
-          className={`lui-sim-mode-pill ${
-            result.activityMode === "Survei" ? "is-survey" : "is-kompromin"
-          }`}
-        >
-          Jalur Terdeteksi: {result.activityMode}
-        </span>
+        {showEvaluation ? (
+          <span
+            className={`lui-sim-mode-pill ${
+              result.activityMode === "Survei" ? "is-survey" : "is-kompromin"
+            }`}
+          >
+            Jalur Terdeteksi: {result.activityMode}
+          </span>
+        ) : (
+          <span className="lui-sim-mode-pill">
+            Pilihan Sementara
+          </span>
+        )}
       </div>
 
       <div className="lui-toggle-grid">
@@ -94,6 +105,7 @@ export function RomantikSimulator({
                   setUsesSampling(true);
                   setHasInteracted(true);
                 }
+                setSubmitted(false);
                 setDecisionStatus(null);
               }}
             >
@@ -108,6 +120,7 @@ export function RomantikSimulator({
                   setUsesSampling(false);
                   setHasInteracted(true);
                 }
+                setSubmitted(false);
                 setDecisionStatus(null);
               }}
             >
@@ -133,6 +146,7 @@ export function RomantikSimulator({
                   setIsStrategicMetric(true);
                   setHasInteracted(true);
                 }
+                setSubmitted(false);
                 setDecisionStatus(null);
               }}
             >
@@ -147,6 +161,7 @@ export function RomantikSimulator({
                   setIsStrategicMetric(false);
                   setHasInteracted(true);
                 }
+                setSubmitted(false);
                 setDecisionStatus(null);
               }}
             >
@@ -175,6 +190,7 @@ export function RomantikSimulator({
                   setCheckedIndah(true);
                   setHasInteracted(true);
                 }
+                setSubmitted(false);
                 setDecisionStatus(null);
               }}
             >
@@ -189,6 +205,7 @@ export function RomantikSimulator({
                   setCheckedIndah(false);
                   setHasInteracted(true);
                 }
+                setSubmitted(false);
                 setDecisionStatus(null);
               }}
             >
@@ -198,43 +215,74 @@ export function RomantikSimulator({
         </div>
       </div>
 
-      <div className="lui-dual-verdict">
-        <article
-          className={`lui-verdict-box${result.legalMandatory ? " is-highlight" : ""}`}
-        >
-          <span className="lui-verdict-code">{result.legalDetermination.ruleCode}</span>
-          <h4 className="lui-verdict-status">{result.legalDetermination.statusLabel}</h4>
-          <p className="lui-verdict-text">{result.legalDetermination.explanation}</p>
-        </article>
+      {showEvaluation ? (
+        <>
+          <div className="lui-dual-verdict">
+            <article
+              className={`lui-verdict-box${result.legalMandatory ? " is-highlight" : ""}`}
+            >
+              <span className="lui-verdict-code">{result.legalDetermination.ruleCode}</span>
+              <h4 className="lui-verdict-status">{result.legalDetermination.statusLabel}</h4>
+              <p className="lui-verdict-text">{result.legalDetermination.explanation}</p>
+            </article>
 
-        <article
-          className={`lui-verdict-box${
-            result.governanceRecommended ? " is-highlight-sky" : ""
-          }`}
-        >
-          <span className="lui-verdict-code">
-            {result.governanceDetermination.ruleCode}
-          </span>
-          <h4 className="lui-verdict-status">
-            {result.governanceDetermination.statusLabel}
-          </h4>
-          <p className="lui-verdict-text">{result.governanceDetermination.explanation}</p>
-        </article>
-      </div>
+            <article
+              className={`lui-verdict-box${
+                result.governanceRecommended ? " is-highlight-sky" : ""
+              }`}
+            >
+              <span className="lui-verdict-code">
+                {result.governanceDetermination.ruleCode}
+              </span>
+              <h4 className="lui-verdict-status">
+                {result.governanceDetermination.statusLabel}
+              </h4>
+              <p className="lui-verdict-text">{result.governanceDetermination.explanation}</p>
+            </article>
+          </div>
 
-      <div className="lui-sim-subbox">
-        <h4 className="lui-sim-subtitle">Daftar Aksi Wajib & Kewenangan BPS</h4>
-        <ul className="lui-sim-list">
-          {result.actionChecklist.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <p className="lui-sim-note">
-          <strong>Kewenangan wilayah:</strong> {result.jurisdictionGuide.join(" ")}
-        </p>
-      </div>
+          <div className="lui-sim-subbox">
+            <h4 className="lui-sim-subtitle">Daftar Aksi Wajib &amp; Kewenangan BPS</h4>
+            <ul className="lui-sim-list">
+              {result.actionChecklist.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="lui-sim-note">
+              <strong>Kewenangan wilayah:</strong> {result.jurisdictionGuide.join(" ")}
+            </p>
+          </div>
 
-      <FtFpFrFeedbackCard payload={result.feedback} jobAidCode="JA-01" />
+          <FtFpFrFeedbackCard payload={result.feedback} jobAidCode="JA-01" />
+        </>
+      ) : (
+        <div className="lui-sim-subbox" aria-live="polite">
+          <h4 className="lui-sim-subtitle">Ringkasan Pilihan Sementara</h4>
+          <ul className="lui-sim-list">
+            <li>
+              <strong>Metode kegiatan:</strong>{" "}
+              {usesSampling
+                ? "Menggunakan sampling atau kuesioner responden"
+                : "Rekap catatan administrasi rutin tanpa sampling"}
+            </li>
+            <li>
+              <strong>Sifat indikator:</strong>{" "}
+              {isStrategicMetric
+                ? "Indikator strategis (RKPD, LPPD, atau unggulan)"
+                : "Operasional rutin internal"}
+            </li>
+            <li>
+              <strong>Pengecekan data eksisting:</strong>{" "}
+              {checkedIndah
+                ? "Sudah dicek di INDAH dan Portal SDI"
+                : "Belum dicek di INDAH dan Portal SDI"}
+            </li>
+          </ul>
+          <p className="lui-sim-note">
+            Sesuaikan sakelar skenario di atas, lalu klik &ldquo;Verifikasi Keputusan ROMANTIK&rdquo; untuk menampilkan analisis jalur dan umpan balik.
+          </p>
+        </div>
+      )}
 
       <div className="lui-quick-actions">
         <button
@@ -293,6 +341,7 @@ export function Gate1ToleranceSimulator({
   const [hasSignOffApproval, setHasSignOffApproval] = useState(
     initialHasSignOffApproval,
   );
+  const [submitted, setSubmitted] = useState(false);
   const [gateVerifyStatus, setGateVerifyStatus] = useState<
     "passed" | "blocked" | null
   >(null);
@@ -304,6 +353,7 @@ export function Gate1ToleranceSimulator({
   });
 
   function handleConfirmGate1() {
+    setSubmitted(true);
     if (result.band === "green") {
       setGateVerifyStatus("passed");
       onSolved?.();
@@ -327,24 +377,18 @@ export function Gate1ToleranceSimulator({
             <GlossaryTermTrigger termId="GLOSS-12" term="Quality Gates (QG)" /> 1
           </h3>
         </div>
-        <span className={`lui-lamp-pill ${BAND_CLASS_MAP[result.band]}`}>
-          {result.bandLabel}
-        </span>
+        {submitted ? (
+          <span className={`lui-lamp-pill ${BAND_CLASS_MAP[result.band]}`}>
+            {result.bandLabel}
+          </span>
+        ) : (
+          <span className="lui-lamp-pill">
+            Belum Dikunci
+          </span>
+        )}
       </div>
 
-      <div className="lui-preset-row" aria-label="Contoh skenario cepat Gate 1">
-        <button
-          type="button"
-          className="lui-preset-btn"
-          onClick={() => {
-            setMissingRatePercent(0);
-            setInvalidCodePercent(0);
-            setHasSignOffApproval(true);
-            setGateVerifyStatus(null);
-          }}
-        >
-          Uji Lampu Hijau (0% / Sign-off Ya)
-        </button>
+      <div className="lui-preset-row" aria-label="Contoh skenario pemeriksaan Gate 1">
         <button
           type="button"
           className="lui-preset-btn"
@@ -352,10 +396,11 @@ export function Gate1ToleranceSimulator({
             setMissingRatePercent(3);
             setInvalidCodePercent(2);
             setHasSignOffApproval(true);
+            setSubmitted(false);
             setGateVerifyStatus(null);
           }}
         >
-          Uji Lampu Kuning (3% / 2%)
+          Contoh Lampu Kuning (3% / 2%)
         </button>
         <button
           type="button"
@@ -364,10 +409,11 @@ export function Gate1ToleranceSimulator({
             setMissingRatePercent(12);
             setInvalidCodePercent(8);
             setHasSignOffApproval(false);
+            setSubmitted(false);
             setGateVerifyStatus(null);
           }}
         >
-          Uji Lampu Merah (12% / 8%)
+          Contoh Lampu Merah (12% / 8%)
         </button>
       </div>
 
@@ -384,6 +430,7 @@ export function Gate1ToleranceSimulator({
             value={result.missingRatePercent}
             onChange={(event) => {
               setMissingRatePercent(Number(event.target.value));
+              setSubmitted(false);
               setGateVerifyStatus(null);
             }}
           />
@@ -402,6 +449,7 @@ export function Gate1ToleranceSimulator({
             value={result.invalidCodePercent}
             onChange={(event) => {
               setInvalidCodePercent(Number(event.target.value));
+              setSubmitted(false);
               setGateVerifyStatus(null);
             }}
           />
@@ -413,6 +461,7 @@ export function Gate1ToleranceSimulator({
             checked={hasSignOffApproval}
             onChange={(event) => {
               setHasSignOffApproval(event.target.checked);
+              setSubmitted(false);
               setGateVerifyStatus(null);
             }}
           />
@@ -422,35 +471,81 @@ export function Gate1ToleranceSimulator({
         </label>
       </div>
 
-      <div className="lui-gate-split">
-        <article className={`lui-gate-verdict ${BAND_CLASS_MAP[result.band]}`}>
-          <h4 className="lui-sim-subtitle">Aksi Wajib Gate 1 ({result.bandLabel})</h4>
-          <p className="lui-verdict-text">{result.actionSummary}</p>
-        </article>
+      {submitted ? (
+        <>
+          <div className="lui-gate-split">
+            <article className={`lui-gate-verdict ${BAND_CLASS_MAP[result.band]}`}>
+              <h4 className="lui-sim-subtitle">Aksi Wajib Gate 1 ({result.bandLabel})</h4>
+              <p className="lui-verdict-text">{result.actionSummary}</p>
+            </article>
 
-        <aside
-          className="lui-quarantine-box"
-          aria-label="Catatan Koreksi Aturan Pemeriksaan"
-        >
-          <div className="lui-quarantine-head">
-            <span className="lui-sim-kicker lui-sim-kicker--magenta">
-              Koreksi Pedoman
-            </span>
-            <strong>{result.erratumQuarantineNote.warningTitle}</strong>
+            <aside
+              className="lui-quarantine-box"
+              aria-label="Catatan Koreksi Aturan Pemeriksaan"
+            >
+              <div className="lui-quarantine-head">
+                <span className="lui-sim-kicker lui-sim-kicker--magenta">
+                  Koreksi Pedoman
+                </span>
+                <strong>{result.erratumQuarantineNote.warningTitle}</strong>
+              </div>
+              <p className="lui-verdict-text">
+                <strong>Sumber:</strong> {result.erratumQuarantineNote.sourceRef}
+              </p>
+              <p className="lui-verdict-text">
+                {result.erratumQuarantineNote.quarantinedExplanation}
+              </p>
+              <p className="lui-verdict-text">
+                <strong>{result.erratumQuarantineNote.correctedRule}</strong>
+              </p>
+            </aside>
           </div>
-          <p className="lui-verdict-text">
-            <strong>Sumber:</strong> {result.erratumQuarantineNote.sourceRef}
-          </p>
-          <p className="lui-verdict-text">
-            {result.erratumQuarantineNote.quarantinedExplanation}
-          </p>
-          <p className="lui-verdict-text">
-            <strong>{result.erratumQuarantineNote.correctedRule}</strong>
-          </p>
-        </aside>
-      </div>
 
-      <FtFpFrFeedbackCard payload={result.feedback} jobAidCode="JA-05" />
+          <FtFpFrFeedbackCard payload={result.feedback} jobAidCode="JA-05" />
+        </>
+      ) : (
+        <div className="lui-gate-split">
+          <div className="lui-sim-subbox" aria-live="polite">
+            <h4 className="lui-sim-subtitle">Ringkasan Parameter Gate 1</h4>
+            <ul className="lui-sim-list">
+              <li>
+                <strong>Field wajib kosong / error:</strong> {result.missingRatePercent}%
+              </li>
+              <li>
+                <strong>Kode referensi tidak baku:</strong> {result.invalidCodePercent}%
+              </li>
+              <li>
+                <strong>Persetujuan Sign-off Person:</strong>{" "}
+                {hasSignOffApproval ? "Sudah dicatat" : "Belum dicatat"}
+              </li>
+            </ul>
+            <p className="lui-sim-note">
+              Sesuaikan penggeser dan persetujuan di atas, lalu klik &ldquo;Kunci Keputusan Quality Gate&rdquo; untuk memeriksa apakah templat sudah memenuhi syarat Gate 1.
+            </p>
+          </div>
+
+          <aside
+            className="lui-quarantine-box"
+            aria-label="Catatan Koreksi Aturan Pemeriksaan"
+          >
+            <div className="lui-quarantine-head">
+              <span className="lui-sim-kicker lui-sim-kicker--magenta">
+                Koreksi Pedoman
+              </span>
+              <strong>{result.erratumQuarantineNote.warningTitle}</strong>
+            </div>
+            <p className="lui-verdict-text">
+              <strong>Sumber:</strong> {result.erratumQuarantineNote.sourceRef}
+            </p>
+            <p className="lui-verdict-text">
+              {result.erratumQuarantineNote.quarantinedExplanation}
+            </p>
+            <p className="lui-verdict-text">
+              <strong>{result.erratumQuarantineNote.correctedRule}</strong>
+            </p>
+          </aside>
+        </div>
+      )}
 
       <div className="lui-quick-actions">
         <button
@@ -460,13 +555,15 @@ export function Gate1ToleranceSimulator({
         >
           {gateVerifyStatus === "passed"
             ? "Gate 1 Lampu Hijau Terverifikasi"
-            : "Kunci & Terapkan Status Gate 1"}
+            : "Kunci Keputusan Quality Gate"}
         </button>
       </div>
 
       {gateVerifyStatus === "blocked" ? (
         <p className="lui-status-msg is-err" role="status">
-          Gate 1 belum memenuhi Lampu Hijau. Nolkan kekosongan dan kode tak baku serta aktifkan persetujuan Sign-off Person sebelum mengunci templat.
+          {result.band === "red"
+            ? "Belum dapat lolos Gate 1 (Lampu Merah): kesalahan di atas 5% wajib menahan pengumpulan. Turunkan field kosong dan kode tak baku ke 0% serta centang persetujuan Sign-off Person."
+            : "Belum dapat lolos Gate 1 (Lampu Kuning): masih ada kekosongan/kode tak baku atau persetujuan Sign-off Person belum dicatat. Pastikan keduanya 0% dan persetujuan Sign-off Person aktif."}
         </p>
       ) : null}
     </section>

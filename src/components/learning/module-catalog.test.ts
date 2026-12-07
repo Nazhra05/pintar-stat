@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { resolveTrackForModule } from "@/components/learning/module-catalog";
+import {
+  resolveProgressForModule,
+  resolveTrackForModule,
+} from "@/components/learning/module-catalog";
 import type {
   DiagnosticPathwayMode,
   RoleTierNumber,
@@ -217,5 +220,57 @@ describe("resolveTrackForModule", () => {
         trackLabel: "Jalur Utama",
       });
     }
+  });
+});
+
+describe("resolveProgressForModule (L-12 parity)", () => {
+  it("reports Sedang Dipelajari when only 1 of N units or repeated same-unit rows exist, and Selesai only when all N distinct units finish", () => {
+    expect(
+      resolveProgressForModule({
+        moduleId: "MOD-02",
+        hasProfile: true,
+        isExecutive: false,
+        moduleProgress: [
+          { moduleId: "MOD-02", unitId: "MOD-02-U1", status: "completed" },
+        ],
+      }),
+    ).toEqual({
+      progressKind: "in_progress",
+      progressLabel: "Sedang Dipelajari 1/4",
+    });
+
+    expect(
+      resolveProgressForModule({
+        moduleId: "MOD-02",
+        hasProfile: true,
+        isExecutive: false,
+        moduleProgress: [
+          { moduleId: "MOD-02", unitId: "MOD-02-U1", status: "completed" },
+          { moduleId: "MOD-02", unitId: "MOD-02-U1", status: "done" },
+          { moduleId: "MOD-02", unitId: "MOD-02-U1", status: "completed" },
+          { moduleId: "MOD-02", unitId: "MOD-02-U1", status: "completed" },
+        ],
+      }),
+    ).toEqual({
+      progressKind: "in_progress",
+      progressLabel: "Sedang Dipelajari 1/4",
+    });
+
+    expect(
+      resolveProgressForModule({
+        moduleId: "MOD-02",
+        hasProfile: true,
+        isExecutive: false,
+        moduleProgress: [
+          { moduleId: "MOD-02", unitId: "MOD-02-U1", status: "completed" },
+          { moduleId: "MOD-02", unitId: "MOD-02-U2", status: "done" },
+          { moduleId: "MOD-02", unitId: "MOD-02-U3", status: "completed" },
+          { moduleId: "MOD-02", unitId: "MOD-02-U4", status: "completed" },
+        ],
+      }),
+    ).toEqual({
+      progressKind: "done",
+      progressLabel: "Selesai",
+    });
   });
 });
