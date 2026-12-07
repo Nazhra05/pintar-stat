@@ -98,7 +98,7 @@ export function SimbatikAdjudicatorLab({
       <div
         className="lui-ip04-tabs"
         role="tablist"
-        aria-label="Simulator Adjudikasi SIMBATIK dan Persiapan TPB (IP-07)"
+        aria-label="Simulator Penilaian Bukti SIMBATIK dan Persiapan Wawancara"
       >
         <button
           type="button"
@@ -143,7 +143,7 @@ export function SimbatikAdjudicatorLab({
           <div className="lui-sim-head">
             <div className="lui-sim-title-wrap">
               <span className="lui-sim-kicker lui-sim-kicker--yellow">
-                IP-07 Bagian 1 (PerBPS 3/2022)
+                Tahap 1: Kurasi Kegiatan Unggulan
               </span>
               <h3 className="lui-sim-title">
                 Kurasi Portofolio 2 Kegiatan Statistik N-2{" "}
@@ -255,7 +255,7 @@ export function SimbatikAdjudicatorLab({
           <div className="lui-sim-head">
             <div className="lui-sim-title-wrap">
               <span className="lui-sim-kicker lui-sim-kicker--magenta">
-                IP-07 Bagian 2 (Anti-Downgrade M-13)
+                Tahap 2: Verifikasi Bukti Dukung
               </span>
               <h3 className="lui-sim-title">
                 Audit Klaim Mandiri SIMBATIK vs Verifikasi TPB (
@@ -263,8 +263,8 @@ export function SimbatikAdjudicatorLab({
               </h3>
             </div>
             <span className="lui-lamp-pill is-yellow">
-              Klaim Awal Pemda: {activeDossier.indicatorCode} Level{" "}
-              {activeDossier.pemdaSelfClaimLevel}
+              Klaim Awal Pemda: {activeDossier.indicatorTitle} (Level{" "}
+              {activeDossier.pemdaSelfClaimLevel})
             </span>
           </div>
 
@@ -280,14 +280,14 @@ export function SimbatikAdjudicatorLab({
                 }`}
                 onClick={() => handleSelectDossier(dossier.dossierId)}
               >
-                {dossier.indicatorCode} (Klaim Level {dossier.pemdaSelfClaimLevel})
+                {dossier.indicatorTitle} (Klaim Level {dossier.pemdaSelfClaimLevel})
               </button>
             ))}
           </div>
 
           <div className="lui-sim-subbox">
             <span className="lui-verdict-code">
-              {activeDossier.indicatorCode}: {activeDossier.indicatorTitle}
+              {activeDossier.indicatorTitle}
             </span>
             <p className="lui-verdict-text">{activeDossier.scenarioContext}</p>
           </div>
@@ -402,7 +402,7 @@ export function SimbatikAdjudicatorLab({
               <strong>Prediksi Skor Realistis TPB (Level 1 sampai Level 5)</strong>
               <span>Pilih tingkat kematangan yang sah dipertahankan saat wawancara TPB.</span>
             </div>
-            <div className="lui-bool-group" role="group" aria-label="Pilih Level EPSS 1 sampai 5">
+            <div className="lui-bool-group" role="group" aria-label="Pilih tingkat kematangan Level 1 sampai 5">
               {LEVELS.map((lvl) => (
                 <button
                   key={lvl}
@@ -459,7 +459,7 @@ export function SimbatikAdjudicatorLab({
           <div className="lui-sim-head">
             <div className="lui-sim-title-wrap">
               <span className="lui-sim-kicker lui-sim-kicker--lime">
-                IP-07 Bagian 3 (Interviu TPB)
+                Tahap 3: Persiapan Wawancara
               </span>
               <h3 className="lui-sim-title">
                 Kartu Pertahanan Juru Bicara TPI &amp; Walidata

@@ -637,7 +637,7 @@ export function evaluateCapstone3A(
   const summaryFeedback = passed
     ? makeFeedback(
         "correct",
-        `Lulus Ujian Audit Berkas dengan skor ${totalScore} dari ${CAPSTONE_MAX_SCORE} poin (ambang batas >= ${CAPSTONE_PASS_SCORE}). Anda siap menyusun Bundel Karya Nyata OPD pada tahap Tier 3B (20 JP).`,
+        `Lulus Ujian Audit Berkas dengan skor ${totalScore} dari ${CAPSTONE_MAX_SCORE} poin (ambang batas >= ${CAPSTONE_PASS_SCORE}). Anda siap menyusun Bundel Karya Nyata OPD pada tahap penyusunan portofolio 20 JP.`,
         "Lanjutkan ke menu Alat Bantu (/alat-bantu) untuk mengemas berkas kerja aktif OPD Anda dengan standar data, tabel rapi, metadata, dan bebas bocor privasi.",
         "Pilih satu dataset aktif di unit Anda minggu ini untuk diterapkan langsung sebagai Bundel Karya Nyata OPD.",
       )

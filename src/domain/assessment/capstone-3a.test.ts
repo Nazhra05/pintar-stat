@@ -108,6 +108,8 @@ describe("CAPSTONE_3A_DOSSIER & evaluateCapstone3A", () => {
     const score100 = evaluateCapstone3A(makeCorrectSubmissions(10, false));
     expect(score100.score).toBe(100);
     expect(score100.passed).toBe(true);
-    expect(score100.summaryFeedback.task_correction_ft).toContain("Tier 3B");
+    expect(score100.summaryFeedback.task_correction_ft).toContain(
+      "penyusunan portofolio 20 JP",
+    );
   });
 });

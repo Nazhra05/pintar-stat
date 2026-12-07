@@ -386,10 +386,10 @@ export function DefectSpotterLab({
         >
           <div className="lab-panel-head">
             <span className="lab-kicker lab-kicker--magenta">
-              Langkah Diagnosis (IP-03)
+              Langkah Pemeriksaan Data
             </span>
             <span className="lab-kicker lab-kicker--sky">
-              {selectedTarget ? selectedTarget.jobAidCode : "Pilih Sel"}
+              {selectedTarget ? "Butir Terpilih" : "Pilih Sel"}
             </span>
           </div>
 
@@ -402,7 +402,7 @@ export function DefectSpotterLab({
 
               <div>
                 <p className="lab-lead">
-                  Pilih kategori pelanggaran SDI atau EPSS yang paling tepat:
+                  Pilih kategori pelanggaran standar data yang paling tepat:
                 </p>
                 <div className="lab-tag-grid">
                   {DEFECT_VIOLATION_OPTIONS.map((option) => (

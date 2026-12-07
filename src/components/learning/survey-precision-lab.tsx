@@ -125,7 +125,7 @@ export function SurveyPrecisionLab({
       <div
         className="lui-ip04-tabs"
         role="tablist"
-        aria-label="Lab Cabang Survei dan Big Data 5.3.3"
+        aria-label="Lab Desain Survei dan Kelayakan Data Besar (Big Data)"
       >
         <button
           type="button"
@@ -143,23 +143,23 @@ export function SurveyPrecisionLab({
           className={`lui-ip04-tab${activeTab === "bigdata" ? " is-active" : ""}`}
           onClick={() => setActiveTab("bigdata")}
         >
-          2. Audit 5 Syarat Big Data (5.3.3)
+          2. Kelayakan Data Besar (Big Data)
         </button>
       </div>
 
       {activeTab === "yamane-rse" ? (
         <section
           className="lui-sim-card"
-          aria-label="Kalkulator Yamane 1967 dan Klasifikasi RSE (IP-04 Sub-Pola C)"
+          aria-label="Kalkulator Sampel Yamane dan Keandalan Estimasi Survei"
         >
           <div className="lui-sim-head">
             <div className="lui-sim-title-wrap">
               <span className="lui-sim-kicker lui-sim-kicker--sky">
-                IP-04 Sub-Pola C (Khusus Survei)
+                Materi Tambahan (Khusus Survei)
               </span>
               <h3 className="lui-sim-title">
                 Ukuran Sampel Yamane (1967) & Presisi{" "}
-                <GlossaryTermTrigger termId="GLOSS-03" term="Metadata Statistik" /> (2.2.1)
+                <GlossaryTermTrigger termId="GLOSS-03" term="Metadata Statistik" />
               </h3>
             </div>
             {rseResult.ok ? (
@@ -361,19 +361,19 @@ export function SurveyPrecisionLab({
 
           {yamaneVerifyStatus === "passed" && initialTab !== "yamane-rse" ? (
             <p className="lui-status-msg" role="status">
-              Simulasi Yamane &amp; RSE berhasil diverifikasi sebagai latihan tambahan. Untuk menyelesaikan unit ini, buka dan selesaikan tab 2. Audit 5 Syarat Big Data (5.3.3).
+              Simulasi Yamane &amp; RSE berhasil diverifikasi sebagai latihan tambahan. Untuk menyelesaikan unit ini, buka dan selesaikan tab 2. Kelayakan Data Besar (Big Data).
             </p>
           ) : null}
         </section>
       ) : (
         <section
           className="lui-sim-card"
-          aria-label="Audit 5 Syarat Kumulatif Big Data Indikator 5.3.3"
+          aria-label="Audit 5 Syarat Kelayakan Data Besar (Big Data)"
         >
           <div className="lui-sim-head">
             <div className="lui-sim-title-wrap">
               <span className="lui-sim-kicker lui-sim-kicker--yellow">
-                EPSS 5.3.3 Big Data
+                Kelayakan Data Besar (Big Data)
               </span>
               <h3 className="lui-sim-title">
                 Pemeriksa 5 Syarat Kumulatif Kesiapan Big Data

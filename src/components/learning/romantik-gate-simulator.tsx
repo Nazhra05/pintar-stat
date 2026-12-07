@@ -55,16 +55,16 @@ export function RomantikSimulator({
   return (
     <section
       className={`lui-sim-card${className ? ` ${className}` : ""}`}
-      aria-label="Simulator Keputusan ROMANTIK (IP-04 Sub-Pola A)"
+      aria-label="Simulator Keputusan Rekomendasi Kegiatan Statistik"
     >
       <div className="lui-sim-head">
         <div className="lui-sim-title-wrap">
           <span className="lui-sim-kicker lui-sim-kicker--yellow">
-            IP-04 Sub-Pola A
+            Alur Perencanaan
           </span>
           <h3 className="lui-sim-title">
             Pohon Keputusan{" "}
-            <GlossaryTermTrigger termId="GLOSS-14" term="ROMANTIK" /> (DEC-012)
+            <GlossaryTermTrigger termId="GLOSS-14" term="ROMANTIK" />
           </h3>
         </div>
         <span
@@ -120,7 +120,7 @@ export function RomantikSimulator({
           <div className="lui-toggle-copy">
             <strong>2. Apakah termasuk indikator strategis (RKPD, LPPD, PP 18/2016, atau unggulan EPSS)?</strong>
             <span>
-              Menentukan apakah pengajuan sukarela ROMANTIK sangat dianjurkan untuk bukti EPSS 5.2.1.
+              Menentukan apakah pengajuan rekomendasi kegiatan statistik sangat dianjurkan untuk memperkuat tata kelola data daerah.
             </span>
           </div>
           <div className="lui-bool-group" role="group" aria-label="Indikator strategis">
@@ -162,7 +162,7 @@ export function RomantikSimulator({
               <GlossaryTermTrigger termId="GLOSS-15" term="INDAH" /> dan Portal SDI?
             </strong>
             <span>
-              Langkah wajib GSBPM 3.1.5 untuk mencegah pengumpulan ulang atas data yang sudah diproduksi BPS atau OPD lain.
+              Langkah wajib tahap perancangan untuk mencegah pengumpulan ulang atas data yang sudah diproduksi BPS atau OPD lain.
             </span>
           </div>
           <div className="lui-bool-group" role="group" aria-label="Sudah cek INDAH">
@@ -315,12 +315,12 @@ export function Gate1ToleranceSimulator({
   return (
     <section
       className={`lui-sim-card${className ? ` ${className}` : ""}`}
-      aria-label="Inspektor Toleransi Quality Gate 1 (IP-04 Sub-Pola B)"
+      aria-label="Inspektor Pemeriksaan Kualitas Tahap 1"
     >
       <div className="lui-sim-head">
         <div className="lui-sim-title-wrap">
           <span className="lui-sim-kicker lui-sim-kicker--lime">
-            IP-04 Sub-Pola B
+            Pemeriksaan Kualitas
           </span>
           <h3 className="lui-sim-title">
             Inspektor Toleransi{" "}
@@ -430,11 +430,11 @@ export function Gate1ToleranceSimulator({
 
         <aside
           className="lui-quarantine-box"
-          aria-label="Catatan Karantina Erratum Modul 2"
+          aria-label="Catatan Koreksi Aturan Pemeriksaan"
         >
           <div className="lui-quarantine-head">
             <span className="lui-sim-kicker lui-sim-kicker--magenta">
-              {result.erratumQuarantineNote.defectId}
+              Koreksi Pedoman
             </span>
             <strong>{result.erratumQuarantineNote.warningTitle}</strong>
           </div>
@@ -488,7 +488,7 @@ export function RomantikGateSimulator({
 
   return (
     <div className={`lui-ip04-shell${className ? ` ${className}` : ""}`}>
-      <div className="lui-ip04-tabs" role="tablist" aria-label="Simulator IP-04">
+      <div className="lui-ip04-tabs" role="tablist" aria-label="Simulator Perencanaan dan Pemeriksaan Kualitas Data">
         <button
           type="button"
           role="tab"
@@ -496,7 +496,7 @@ export function RomantikGateSimulator({
           className={`lui-ip04-tab${activeTab === "romantik" ? " is-active" : ""}`}
           onClick={() => setActiveTab("romantik")}
         >
-          Sub-Pola A: Pohon Keputusan ROMANTIK
+          1. Pohon Keputusan ROMANTIK
         </button>
         <button
           type="button"
@@ -505,7 +505,7 @@ export function RomantikGateSimulator({
           className={`lui-ip04-tab${activeTab === "gate1" ? " is-active" : ""}`}
           onClick={() => setActiveTab("gate1")}
         >
-          Sub-Pola B: Toleransi Gate 1 (M-14)
+          2. Toleransi Pemeriksaan Kualitas
         </button>
       </div>
 

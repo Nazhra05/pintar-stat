@@ -779,7 +779,7 @@ export function computePersonalMasterySummary(
   }
   if (mod06Status !== "Selesai") {
     missingRequirements.push(
-      "Modul wajib penutup MOD-06 (Integritas, Privasi, dan Budaya Anti-Amnesia) belum berstatus Selesai (minimal 20 JP).",
+      "Modul wajib penutup MOD-06 (Tata Kelola & Kesiapan Audit) belum berstatus Selesai (minimal 20 JP).",
     );
   }
 

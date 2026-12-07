@@ -2,10 +2,10 @@
 
 .lab-shell {
   --lab-pad: 16px;
-  --lab-radius: 20px;
+  --lab-radius: 24px;
   --lab-inner-radius: max(8px, calc(var(--lab-radius) - var(--lab-pad)));
   --lab-sub-pad: 12px;
-  --lab-sub-radius: 14px;
+  --lab-sub-radius: 16px;
   --lab-cell-radius: max(6px, calc(var(--lab-sub-radius) - var(--lab-sub-pad)));
 
   display: flex;
@@ -27,7 +27,7 @@
   border-radius: var(--lab-sub-radius);
   border: 1.5px solid var(--ink);
   box-shadow: 0 3px 0 var(--ink);
-  background: var(--accent-yellow);
+  background: var(--wash-yellow, #fefce0);
   color: var(--ink);
 }
 
@@ -186,6 +186,7 @@
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: var(--lab-inner-radius);
   border: 1.5px solid var(--ink);
   background: var(--bg-card);
@@ -204,8 +205,8 @@
 .lab-data-table th,
 .lab-data-table td {
   padding: 9px 10px;
-  border-bottom: 1px solid var(--ink-16);
-  border-right: 1px solid var(--ink-16);
+  border-bottom: 1px solid var(--border-soft, #e7e0f0);
+  border-right: 1px solid var(--border-soft, #e7e0f0);
   vertical-align: top;
 }
 
@@ -484,14 +485,14 @@
   min-height: 44px;
   padding: 10px 12px;
   border-radius: var(--lab-inner-radius);
-  border: 1.5px solid var(--ink-24);
+  border: 1.5px solid var(--border-soft, #e7e0f0);
   background: var(--bg-card);
   cursor: pointer;
 }
 
 .lab-checklist-item input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   margin-top: 2px;
   flex-shrink: 0;
   accent-color: var(--ink);
@@ -507,7 +508,7 @@
 .lab-msvar-item {
   padding: 10px 12px;
   border-radius: var(--lab-inner-radius);
-  border: 1.5px solid var(--ink-24);
+  border: 1.5px solid var(--border-soft, #e7e0f0);
   background: var(--bg-card);
 }
 
@@ -567,7 +568,7 @@
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(22, 19, 33, 0.56);
+  background: rgba(21, 6, 33, 0.56);
 }
 
 .lab-modal-dialog {
@@ -634,7 +635,18 @@
   .lab-pill-btn,
   .lab-action-btn {
     width: 100%;
+    min-width: 44px;
+    min-height: 44px;
     justify-content: center;
+  }
+
+  .lab-pin-btn,
+  .lab-cell-btn,
+  .lab-msvar-btn,
+  .lab-checklist-item,
+  .lab-select {
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .lab-modal-dialog {
@@ -646,8 +658,8 @@
 /* ---------- Progressive G2 Curve Enhancement (only inside @supports) ---------- */
 @supports (corner-shape: squircle) {
   .lab-shell {
-    --lab-radius: 30px;
-    --lab-sub-radius: 21px;
+    --lab-radius: 36px;
+    --lab-sub-radius: 24px;
   }
 
   .lab-modal-dialog {
@@ -681,8 +693,13 @@
   .lab-pill-btn,
   .lab-cell-btn,
   .lab-pin-btn,
-  .lab-action-btn {
+  .lab-action-btn,
+  .lab-msvar-btn,
+  .lab-checklist-item,
+  .lab-modal-dialog {
+    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     transform: none !important;
+    scroll-behavior: auto !important;
   }
 }

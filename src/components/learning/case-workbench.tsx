@@ -172,7 +172,7 @@ export function CaseWorkbench({
   return (
     <section
       className={`lab-shell${className ? ` ${className}` : ""}`}
-      aria-label="Meja Kerja Studi Kasus OPD 4C/ID"
+      aria-label="Meja Kerja Studi Kasus OPD"
     >
       <div className="lab-privacy-banner" role="note">
         <div>
@@ -302,9 +302,6 @@ export function CaseWorkbench({
               <div className="lab-panel-head">
                 <span className="lab-kicker">
                   4 Pin Inspeksi Before -&gt; After
-                </span>
-                <span className="lab-kicker lab-kicker--sky">
-                  EPSS: {activePin.epssCodes.join(", ")}
                 </span>
               </div>
 
@@ -470,8 +467,8 @@ export function CaseWorkbench({
                           }
                         >
                           {isHintOpen
-                            ? `Tutup Aturan ${slot.jobAidCode}`
-                            : `Buka Aturan ${slot.jobAidCode}`}
+                            ? "Tutup Panduan Kerja"
+                            : "Buka Panduan Kerja"}
                         </button>
 
                         <button
@@ -509,7 +506,7 @@ export function CaseWorkbench({
 
                       {isHintOpen ? (
                         <div className="lab-drawer-box">
-                          <strong>Aturan {slot.jobAidCode}:</strong>{" "}
+                          <strong>Panduan Kerja:</strong>{" "}
                           {slot.jobAidRuleSummary}
                         </div>
                       ) : null}
@@ -543,11 +540,11 @@ export function CaseWorkbench({
               </div>
 
               <h3 className="lab-heading">
-                Audit Mandiri dan Nota Pengembalian Walidata (Modul 1 Gambar 5)
+                Audit Mandiri &amp; Catatan Perbaikan Walidata
               </h3>
               <p className="lab-lead">{activeCase.auditPrompt}</p>
 
-              <div className="lab-slot-list" role="group" aria-label="Daftar pelanggaran EPSS">
+              <div className="lab-slot-list" role="group" aria-label="Daftar temuan pelanggaran standar data">
                 {(activeCase.auditEpssOptions ?? []).map((opt) => {
                   const checked = selectedCodesForCase.includes(opt.code);
                   return (
@@ -569,7 +566,7 @@ export function CaseWorkbench({
                 </strong>
                 <textarea
                   className="lab-textarea"
-                  placeholder="Tuliskan alasan penolakan teknis, indikator EPSS yang terdampak, dan langkah wajib perbaikan sebelum rilis ulang..."
+                  placeholder="Tulis alasan perbaikan, temuan yang terdampak, dan langkah wajib sebelum rilis ulang..."
                   value={auditReturnNotes[activeCase.caseId] ?? ""}
                   onChange={(event) =>
                     setAuditReturnNotes((prev) => ({
