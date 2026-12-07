@@ -3319,3 +3319,662 @@
     corner-shape: squircle;
   }
 }
+
+/* ---------- 12. Visual Microlearning Primitives (L-08) ---------- */
+.ps-pandu-inline {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-stage);
+  color: var(--ink);
+  min-width: 0;
+}
+
+.ps-pandu-inline--info {
+  background: var(--wash-sky);
+}
+
+.ps-pandu-inline--success {
+  background: var(--wash-lime);
+}
+
+.ps-pandu-inline--warn {
+  background: var(--wash-yellow);
+}
+
+.ps-pandu-inline-pod {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--ink);
+  background: var(--accent-sky);
+  padding: 3px 3px 0;
+}
+
+.ps-pandu-inline--success .ps-pandu-inline-pod {
+  background: var(--accent-lime);
+}
+
+.ps-pandu-inline--warn .ps-pandu-inline-pod {
+  background: var(--accent-yellow);
+}
+
+.ps-pandu-inline-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.ps-pandu-inline-msg {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.52;
+  color: var(--ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ps-vp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  padding: 18px;
+  border-radius: var(--r-lg);
+  border: var(--border-ink);
+  box-shadow: var(--shadow-ink-sm);
+  background: var(--bg-card);
+  color: var(--ink);
+}
+
+.ps-vp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ps-vp-head-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ps-vp-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.ps-vp-prompt {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: var(--ink-secondary);
+}
+
+/* Before / After Compare Card */
+.ps-ba-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-stage);
+}
+
+.ps-ba-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.14s var(--ease),
+    color 0.14s var(--ease),
+    border-color 0.14s var(--ease);
+}
+
+.ps-ba-switch-btn.is-active {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+
+.ps-ba-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ps-ba-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-card-muted);
+}
+
+.ps-ba-col.is-focused {
+  border-color: var(--ink);
+  background: var(--bg-card);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.ps-ba-col--before.is-focused {
+  background: var(--wash-orange);
+}
+
+.ps-ba-col--after.is-focused {
+  background: var(--wash-lime);
+}
+
+.ps-ba-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ps-ba-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ps-ba-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card);
+}
+
+.ps-ba-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+}
+
+.ps-ba-value {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.ps-ba-note {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ps-ba-note.is-issue {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.ps-ba-note.is-benefit {
+  color: var(--success-ink);
+  font-weight: 600;
+}
+
+/* Live Rule Toggle Card */
+.ps-rule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ps-rule-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-card-muted);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.14s var(--ease),
+    border-color 0.14s var(--ease),
+    box-shadow 0.14s var(--ease);
+}
+
+.ps-rule-switch:hover {
+  border-color: var(--ink);
+}
+
+.ps-rule-switch.is-on {
+  border-color: var(--ink);
+  background: var(--wash-lime);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.ps-rule-label {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+}
+
+.ps-rule-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ps-rule-state-text {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.ps-rule-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 24px;
+  padding: 2px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-stage);
+}
+
+.ps-rule-switch.is-on .ps-rule-track {
+  background: var(--accent-lime);
+}
+
+.ps-rule-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  transform: translateX(0);
+  transition: transform 0.15s var(--ease-out);
+}
+
+.ps-rule-switch.is-on .ps-rule-thumb {
+  transform: translateX(20px);
+}
+
+.ps-live-result {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-stage);
+}
+
+.ps-live-result.is-bermasalah {
+  background: var(--danger-soft);
+}
+
+.ps-live-result.is-perlu-perbaikan {
+  background: var(--wash-yellow);
+}
+
+.ps-live-result.is-rapi {
+  background: var(--wash-lime);
+}
+
+.ps-live-result-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.ps-live-headline {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ps-live-metric {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card);
+}
+
+.ps-live-metric-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.ps-live-metric-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Mini Role / Bucket Sort Exercise */
+.ps-sort-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ps-sort-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.ps-sort-legend-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-card);
+}
+
+.ps-sort-legend-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ps-sort-legend-hint {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.ps-sort-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ps-sort-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-card);
+}
+
+.ps-sort-card.is-correct {
+  background: var(--wash-lime);
+}
+
+.ps-sort-card.is-wrong {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+
+.ps-sort-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ps-sort-card-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  border-radius: var(--r-sm);
+  background: var(--ink);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ps-sort-card-text {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.ps-sort-buckets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ps-sort-bucket-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-stage);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background-color 0.14s var(--ease),
+    color 0.14s var(--ease),
+    transform 0.12s var(--ease-out);
+}
+
+.ps-sort-bucket-btn:hover {
+  background: var(--accent-yellow);
+}
+
+.ps-sort-bucket-btn.is-selected {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.ps-sort-item-fb {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+}
+
+.ps-sort-item-fb.is-correct {
+  color: var(--success-ink);
+  border-color: var(--ink-16);
+}
+
+.ps-sort-item-fb.is-wrong {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.ps-sort-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ps-sort-progress {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+/* Beat 4 Coach Reference Disclosure (Collapsed by Default) */
+.ps-coach-disclosure {
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-stage);
+  padding: 4px 14px;
+}
+
+.ps-coach-disclosure > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  list-style: none;
+}
+
+.ps-coach-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ps-coach-disclosure > summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ps-coach-disclosure[open] > summary::after {
+  content: "-";
+}
+
+.ps-coach-disclosure[open] > summary {
+  color: var(--ink);
+}
+
+.ps-coach-disclosure-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 0 12px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.ps-coach-disclosure-body p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 760px) {
+  .ps-vp-card {
+    padding: 14px;
+  }
+
+  .ps-ba-switch {
+    width: 100%;
+  }
+
+  .ps-ba-switch-btn {
+    flex: 1 1 0;
+  }
+
+  .ps-ba-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ps-ba-col.is-mobile-hidden {
+    display: none;
+  }
+
+  .ps-sort-actions .ps-btn {
+    width: 100%;
+  }
+
+  .ps-sort-bucket-btn {
+    flex: 1 1 auto;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .ps-pandu-inline,
+  .ps-pandu-inline-pod,
+  .ps-vp-card,
+  .ps-ba-switch,
+  .ps-ba-switch-btn,
+  .ps-ba-col,
+  .ps-ba-row,
+  .ps-rule-switch,
+  .ps-live-result,
+  .ps-live-metric,
+  .ps-sort-legend-item,
+  .ps-sort-card,
+  .ps-sort-item-fb,
+  .ps-coach-disclosure {
+    corner-shape: squircle;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-ba-switch-btn,
+  .ps-rule-switch,
+  .ps-rule-thumb,
+  .ps-sort-bucket-btn {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}

@@ -6,6 +6,11 @@ import type {
   SDIStageTag,
 } from "@/domain/curriculum/types";
 import type { CaseId } from "@/domain/learning/case-bank";
+import type {
+  MiniRoleSortSpec,
+  UnitCoachReference,
+  UnitVisualCue,
+} from "@/domain/learning/visual-primitives";
 
 export type MicroSessionEmbed =
   | {
@@ -26,6 +31,10 @@ export type MicroSessionEmbed =
     }
   | {
       kind: "defect-spotter";
+    }
+  | {
+      kind: "mini-role-sort";
+      sortSpec: MiniRoleSortSpec;
     }
   | {
       kind: "quick-check";
@@ -53,6 +62,8 @@ export interface MicroSessionUnit {
   activeRail: GsbpmRailMode;
   epssCodes: readonly string[];
   glossaryTerms: readonly GlossaryReference[];
+  visualCue?: UnitVisualCue;
+  coachReference?: UnitCoachReference;
   masalahNyata: {
     headline: string;
     narrative: string;

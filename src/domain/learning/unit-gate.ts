@@ -5,7 +5,8 @@ export type UnitPracticeKind =
   | "romantik-simulator"
   | "gate1-simulator"
   | "survey-precision-lab"
-  | "simbatik-adjudicator-lab";
+  | "simbatik-adjudicator-lab"
+  | "mini-role-sort";
 
 export type UnitPracticeGateStatus =
   | "locked-unanswered"

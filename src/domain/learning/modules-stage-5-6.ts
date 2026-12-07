@@ -8,6 +8,10 @@ import type {
   GlossaryReference,
   MicroSessionEmbed,
 } from "@/domain/learning/modules-stage-1-2";
+import type {
+  UnitCoachReference,
+  UnitVisualCue,
+} from "@/domain/learning/visual-primitives";
 
 export type Stage56MicroSessionEmbed =
   | MicroSessionEmbed
@@ -29,6 +33,8 @@ export interface Stage56MicroSessionUnit {
   activeRail: GsbpmRailMode;
   epssCodes: readonly string[];
   glossaryTerms: readonly GlossaryReference[];
+  visualCue?: UnitVisualCue;
+  coachReference?: UnitCoachReference;
   masalahNyata: {
     headline: string;
     narrative: string;

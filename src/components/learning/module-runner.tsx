@@ -14,6 +14,11 @@ import {
 } from "@/components/learning/romantik-gate-simulator";
 import { SimbatikAdjudicatorLab } from "@/components/learning/simbatik-adjudicator-lab";
 import { SurveyPrecisionLab } from "@/components/learning/survey-precision-lab";
+import {
+  BeforeAfterCard,
+  LiveRuleToggle,
+  MiniRoleSort,
+} from "@/components/learning/visual-primitives";
 import { FocusHeader } from "@/components/shell/focus-header";
 import type { DiagnosticPathwayMode } from "@/domain/assessment/diagnostic-router";
 import {
@@ -224,12 +229,19 @@ export function ModuleRunner({
     : null;
 
   const isWideLab =
-    activeBeat === 2 && activeUnit.terapanLab.embed.kind !== "quick-check";
+    activeBeat === 2 &&
+    activeUnit.terapanLab.embed.kind !== "quick-check" &&
+    activeUnit.terapanLab.embed.kind !== "mini-role-sort";
   const beatInfo = BEAT_META[activeBeat];
   const jobAidShortTitle = getPlainJobAidTitle(activeUnit.aksiJa.jobAidCode);
-  const allEpssCodes = Array.from(
-    new Set([...activeUnit.epssCodes, ...moduleDef.epssCodes]),
-  );
+  const coachEpssIndicators = activeUnit.coachReference?.epssIndicators.length
+    ? activeUnit.coachReference.epssIndicators
+    : activeUnit.epssCodes;
+  const coachNote = activeUnit.coachReference?.coachNote;
+  const hasCoachDisclosure =
+    Boolean(coachNote) ||
+    coachEpssIndicators.length > 0 ||
+    moduleDef.epssCodes.length > 0;
 
   const practiceEmbed = activeUnit.terapanLab.embed;
   let selectedOptionIsCorrect: boolean | null = null;
@@ -405,6 +417,16 @@ export function ModuleRunner({
       return (
         <DefectSpotterLab
           key={unit.unitId}
+          onSolved={() => markUnitLabSolved(unit.unitId)}
+        />
+      );
+    }
+
+    if (embed.kind === "mini-role-sort") {
+      return (
+        <MiniRoleSort
+          key={unit.unitId}
+          spec={embed.sortSpec}
           onSolved={() => markUnitLabSolved(unit.unitId)}
         />
       );
@@ -676,6 +698,20 @@ export function ModuleRunner({
                       <p className="ps-adapt-detail">{adaptiveHint}</p>
                     </div>
 
+                    {activeUnit.visualCue ? (
+                      activeUnit.visualCue.kind === "before-after" ? (
+                        <BeforeAfterCard
+                          key={activeUnit.unitId}
+                          spec={activeUnit.visualCue}
+                        />
+                      ) : (
+                        <LiveRuleToggle
+                          key={activeUnit.unitId}
+                          spec={activeUnit.visualCue}
+                        />
+                      )
+                    ) : null}
+
                     <ol className="ps-keypoint-list">
                       {activeUnit.contohTerpandu.keyPoints.map((point, idx) => (
                         <li key={point} className="ps-keypoint-item">
@@ -686,22 +722,6 @@ export function ModuleRunner({
                         </li>
                       ))}
                     </ol>
-
-                    {allEpssCodes.length > 0 ? (
-                      <details className="ps-tech-ref">
-                        <summary>Referensi Teknis &amp; Kode EPSS</summary>
-                        <div className="ps-tech-ref-body">
-                          <p>
-                            Indikator EPSS terkait unit ini:{" "}
-                            {activeUnit.epssCodes.join(", ")}
-                          </p>
-                          <p>
-                            Cakupan indikator topik:{" "}
-                            {moduleDef.epssCodes.join(", ")}
-                          </p>
-                        </div>
-                      </details>
-                    ) : null}
                   </div>
                 ) : null}
 
@@ -796,6 +816,27 @@ export function ModuleRunner({
                           .
                         </p>
                       </div>
+                    ) : null}
+
+                    {hasCoachDisclosure ? (
+                      <details className="ps-coach-disclosure">
+                        <summary>Referensi Pembina (Opsional)</summary>
+                        <div className="ps-coach-disclosure-body">
+                          {coachNote ? <p>{coachNote}</p> : null}
+                          {coachEpssIndicators.length > 0 ? (
+                            <p>
+                              Indikator EPSS terkait unit ini:{" "}
+                              {coachEpssIndicators.join(", ")}
+                            </p>
+                          ) : null}
+                          {moduleDef.epssCodes.length > 0 ? (
+                            <p>
+                              Cakupan indikator topik:{" "}
+                              {moduleDef.epssCodes.join(", ")}
+                            </p>
+                          ) : null}
+                        </div>
+                      </details>
                     ) : null}
 
                     {saveError ? (
