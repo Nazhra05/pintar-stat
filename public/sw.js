@@ -1,5 +1,5 @@
 const CACHE_NAME = "pintar-stat-v2-offline";
-const CORE_SHELL_URLS = ["/", "/alat-bantu", "/saya", "/kesiapan"];
+const CORE_SHELL_URLS = ["/", "/beranda", "/belajar", "/alat-bantu", "/saya", "/kesiapan"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

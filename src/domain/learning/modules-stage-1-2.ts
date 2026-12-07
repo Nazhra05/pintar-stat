@@ -1,7 +1,11 @@
 import { assertValidFeedbackPayload } from "@/domain/assessment/feedback-validator";
-import type { FeedbackPayload, ModuleId, SDIStageTag } from "@/domain/curriculum/types";
+import type {
+  FeedbackPayload,
+  GsbpmRailMode,
+  ModuleId,
+  SDIStageTag,
+} from "@/domain/curriculum/types";
 import type { CaseId } from "@/domain/learning/case-bank";
-import type { GsbpmRailMode } from "@/components/learning/sdi-workflow-ribbon";
 
 export type MicroSessionEmbed =
   | {

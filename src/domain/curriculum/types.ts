@@ -13,6 +13,8 @@ export type SDIStageTag =
   | "Survey Branch"
   | "Governance";
 
+export type GsbpmRailMode = "quality" | "metadata" | "both";
+
 export type PathwayMode =
   | "Kompromin-Default"
   | "Survey-Branch"

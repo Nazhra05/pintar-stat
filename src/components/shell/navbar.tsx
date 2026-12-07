@@ -3,12 +3,37 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { initialsOf, NAV_ITEMS, type NavKey, SAYA_HREF, shortOpdName } from "./nav-items";
+import { useState, useSyncExternalStore } from "react";
+import {
+  getNavItemsForRole,
+  initialsOf,
+  type NavKey,
+  SAYA_HREF,
+  shortOpdName,
+} from "./nav-items";
 
 export function isNavHrefActive(pathname: string | null, href: string): boolean {
   if (!pathname) return false;
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function subscribeOnlineStatus(callback: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  window.addEventListener("online", callback);
+  window.addEventListener("offline", callback);
+  return () => {
+    window.removeEventListener("online", callback);
+    window.removeEventListener("offline", callback);
+  };
+}
+
+function getIsOfflineSnapshot(): boolean {
+  return typeof navigator !== "undefined" ? !navigator.onLine : false;
+}
+
+function getIsOfflineServerSnapshot(): boolean {
+  return false;
 }
 
 export function RailIcon({
@@ -88,24 +113,37 @@ export function RailIcon({
 export interface NavbarProps {
   fullName: string;
   opdName?: string;
-  /** @deprecated Legacy compat prop retained until U-24 updates callers. */
+  roleTier?: number | null;
+  /** @deprecated Legacy compat prop retained until remaining callers are updated. */
   title?: string | null;
-  /** @deprecated Legacy compat prop retained until U-24 updates callers. */
+  /** @deprecated Legacy compat prop retained until remaining callers are updated. */
   monthName?: string;
-  /** @deprecated Legacy compat prop retained until U-24 updates callers. */
+  /** @deprecated Legacy compat prop retained until remaining callers are updated. */
   daysLeft?: number;
 }
 
-// Floating top navbar adapted from the Stormlikes reference; brand left, 4 primary areas center, Saya right.
-export function Navbar({ fullName, opdName }: NavbarProps) {
+// Mode B: Floating pill App Workspace Navbar with role-aware links and offline status pill.
+export function Navbar({ fullName, opdName, roleTier }: NavbarProps) {
   const pathname = usePathname();
+  const isOffline = useSyncExternalStore(
+    subscribeOnlineStatus,
+    getIsOfflineSnapshot,
+    getIsOfflineServerSnapshot,
+  );
+  const navItems = getNavItemsForRole(roleTier);
   const sayaActive = isNavHrefActive(pathname, SAYA_HREF);
-  const avatarTitle = opdName ? `${fullName} (${shortOpdName(opdName)})` : fullName;
+  const shortOpd = opdName ? shortOpdName(opdName) : null;
+  const avatarTitle = shortOpd ? `${fullName} (${shortOpd})` : fullName;
 
   return (
     <header className="topbar" aria-label="Navigasi utama">
       <div className="topbar-inner">
-        <Link className="topbar-brand" href="/" aria-label="PINTAR-STAT BPS Kabupaten Solok Selatan">
+        <Link
+          className="topbar-brand"
+          href="/beranda"
+          aria-label="Beranda PINTAR-STAT BPS Kabupaten Solok Selatan"
+          title="Kembali ke Beranda"
+        >
           <span className="topbar-brand-tile" aria-hidden="true">
             <Image src="/brand/logo-bps.png" alt="" width={24} height={24} priority unoptimized />
           </span>
@@ -113,7 +151,7 @@ export function Navbar({ fullName, opdName }: NavbarProps) {
         </Link>
 
         <nav className="topbar-nav" aria-label="Menu utama">
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const active = isNavHrefActive(pathname, item.href);
             return (
               <Link
@@ -130,6 +168,19 @@ export function Navbar({ fullName, opdName }: NavbarProps) {
         </nav>
 
         <div className="topbar-actions">
+          {isOffline ? (
+            <span className="topbar-offline-pill" role="status" aria-live="polite">
+              <span className="topbar-offline-dot" aria-hidden="true" />
+              Mode Luring
+            </span>
+          ) : null}
+
+          {shortOpd ? (
+            <span className="topbar-opd-pill" title={opdName}>
+              {shortOpd}
+            </span>
+          ) : null}
+
           <Link
             className="topbar-avatar"
             href={SAYA_HREF}
@@ -141,6 +192,117 @@ export function Navbar({ fullName, opdName }: NavbarProps) {
           </Link>
         </div>
       </div>
+    </header>
+  );
+}
+
+export interface LandingNavbarProps {
+  hasProfile?: boolean;
+}
+
+const LANDING_ANCHORS = [
+  { label: "Cara Kerja", href: "#cara-kerja" },
+  { label: "Untuk Siapa", href: "#untuk-siapa" },
+  { label: "Tanya Jawab", href: "#tanya-jawab" },
+] as const;
+
+// Mode A: Public / First-Time Entry Landing Navbar.
+export function LandingNavbar({ hasProfile = false }: LandingNavbarProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const berandaLabel = hasProfile ? "Lanjutkan di Beranda" : "Buka Beranda";
+
+  return (
+    <header className="ps-landing-nav" aria-label="Navigasi halaman utama">
+      <div className="ps-landing-nav-inner">
+        <Link className="topbar-brand" href="/" aria-label="PINTAR-STAT BPS Kabupaten Solok Selatan">
+          <span className="topbar-brand-tile" aria-hidden="true">
+            <Image src="/brand/logo-bps.png" alt="" width={24} height={24} priority unoptimized />
+          </span>
+          <span className="topbar-brand-name">PINTAR-STAT</span>
+        </Link>
+
+        <nav className="ps-landing-links" aria-label="Bagian halaman utama">
+          {LANDING_ANCHORS.map((item) => (
+            <a key={item.href} className="ps-landing-link" href={item.href}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="ps-landing-actions">
+          <Link className="ps-btn ps-btn--secondary ps-btn--sm" href="/beranda">
+            {berandaLabel}
+          </Link>
+          <Link className="ps-btn ps-btn--sm" href="/mulai">
+            Mulai Sekarang
+            <span className="ps-btn-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </Link>
+        </div>
+
+        <div className="ps-landing-mobile-controls">
+          <Link className="ps-btn ps-btn--sm" href="/mulai">
+            Mulai
+            <span className="ps-btn-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </Link>
+          <button
+            type="button"
+            className="ps-landing-menu-btn"
+            aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+            aria-expanded={menuOpen}
+            aria-controls="landing-mobile-sheet"
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              {menuOpen ? (
+                <path
+                  d="M6 6l12 12M18 6 6 18"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+              ) : (
+                <path
+                  d="M4 7h16M4 12h16M4 17h16"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {menuOpen ? (
+        <nav
+          id="landing-mobile-sheet"
+          className="ps-landing-sheet"
+          aria-label="Menu seluler halaman utama"
+        >
+          {LANDING_ANCHORS.map((item) => (
+            <a
+              key={item.href}
+              className="ps-landing-sheet-link"
+              href={item.href}
+              onClick={() => setMenuOpen(false)}
+            >
+              <span>{item.label}</span>
+            </a>
+          ))}
+          <Link
+            className="ps-landing-sheet-link"
+            href="/beranda"
+            onClick={() => setMenuOpen(false)}
+          >
+            <span>{berandaLabel}</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </nav>
+      ) : null}
     </header>
   );
 }

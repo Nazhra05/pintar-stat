@@ -36,7 +36,7 @@ export function FtFpFrFeedbackCard({
         role="alert"
       >
         <p className="lui-feedback-guard">
-          Umpan balik ditahan karena belum memenuhi standar validasi IP-05.
+          Penjelasan umpan balik belum dapat ditampilkan saat ini.
         </p>
       </section>
     );
@@ -49,7 +49,7 @@ export function FtFpFrFeedbackCard({
   return (
     <section
       className={`lui-feedback is-${payload.correctness_state}${className ? ` ${className}` : ""}`}
-      aria-label="Umpan balik pemeriksaan tugas"
+      aria-label="Penjelasan hasil jawaban"
     >
       <div className="lui-feedback-head">
         <span className={`lui-feedback-state is-${payload.correctness_state}`}>
@@ -59,17 +59,17 @@ export function FtFpFrFeedbackCard({
 
       <div className="lui-feedback-slots">
         <div className="lui-feedback-slot" data-slot="ft">
-          <h3 className="lui-slot-title">Koreksi Tugas (FT)</h3>
+          <h3 className="lui-slot-title">Ringkasan Jawaban</h3>
           <p className="lui-slot-body">{payload.task_correction_ft}</p>
         </div>
 
         <div className="lui-feedback-slot" data-slot="fp">
-          <h3 className="lui-slot-title">Panduan Proses (FP)</h3>
+          <h3 className="lui-slot-title">Cara Mengerjakannya</h3>
           <p className="lui-slot-body">{payload.process_guidance_fp}</p>
           {showJobAidLink ? (
             <div className="lui-slot-action">
               <Link className="lui-ja-link" href={resolvedHref}>
-                <span>{jobAidCode ? `Buka ${jobAidCode} di Alat Bantu` : "Buka Alat Bantu"}</span>
+                <span>Buka Panduan di Alat Kerja</span>
                 <svg width={15} height={15} viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path
                     d="M7 17 17 7M9 7h8v8"
@@ -85,7 +85,7 @@ export function FtFpFrFeedbackCard({
         </div>
 
         <div className="lui-feedback-slot" data-slot="fr">
-          <h3 className="lui-slot-title">Cek Meja Kerja Anda (FR)</h3>
+          <h3 className="lui-slot-title">Cek di Data OPD Anda</h3>
           <p className="lui-slot-body">{payload.self_regulation_fr}</p>
         </div>
       </div>

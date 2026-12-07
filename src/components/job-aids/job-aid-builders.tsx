@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import {
+  getJobAidDisplay,
+  PLAIN_UI_COPY,
+} from "@/domain/curriculum/display-copy";
+import {
   exportJa01MutasiMarkdown,
   exportJa02SdsCsv,
   exportJa03MetadataMarkdown,
@@ -27,6 +31,9 @@ export interface JobAidBuildersProps {
   onToggleCheck: (itemId: string) => void;
   onJumpToMatrix: () => void;
 }
+
+const STANDAR_METADATA_GROUP: readonly JobAidId[] = ["JA-02", "JA-03"];
+const CHECKLIST_GROUP: readonly JobAidId[] = ["JA-04", "JA-05", "JA-06", "JA-08"];
 
 function downloadTextFile(filename: string, content: string, mimeType: string): void {
   const blob = new Blob([content], { type: mimeType });
@@ -56,12 +63,13 @@ export function JobAidBuilders({
     date: "2026-12-10",
     indicator: "Cakupan Imunisasi Dasar Lengkap",
     delta: "82.4% menjadi 84.1%",
-    reason: "Susulan laporan 2 Puskesmas sesuai catatan Gate 2 (4.4)",
+    reason: "Susulan laporan 2 Puskesmas sesuai catatan kelengkapan unit",
   });
   const [exportNotice, setExportNotice] = useState<string | null>(null);
 
   const activeTemplate =
     JOB_AIDS.find((item) => item.jaId === selectedJa) ?? JOB_AIDS[0]!;
+  const activeCopy = getJobAidDisplay(activeTemplate.jaId);
 
   const draftScan = scanCitizenMicrodata(
     selectedJa === "JA-01"
@@ -75,88 +83,124 @@ export function JobAidBuilders({
 
   function handleExportJa01() {
     if (!draftScan.clean) {
-      setExportNotice("Ekspor ditahan oleh Guard Privasi JA-06: hapus NIK atau nomor ponsel terlebih dahulu.");
+      setExportNotice(
+        "Ekspor ditahan oleh Penjaga Privasi Data: hapus NIK atau nomor ponsel terlebih dahulu.",
+      );
       return;
     }
     const md = exportJa01MutasiMarkdown(ja01Draft);
-    downloadTextFile("JA-01-paspor-mutasi.md", md, "text/markdown;charset=utf-8");
-    setExportNotice("Berkas JA-01-paspor-mutasi.md berhasil diunduh.");
+    downloadTextFile("kartu-serah-terima-mutasi.md", md, "text/markdown;charset=utf-8");
+    setExportNotice("Berkas kartu-serah-terima-mutasi.md berhasil diunduh.");
   }
 
   function handleExportJa02() {
     if (!draftScan.clean) {
-      setExportNotice("Ekspor ditahan oleh Guard Privasi JA-06: hapus NIK atau nomor ponsel terlebih dahulu.");
+      setExportNotice(
+        "Ekspor ditahan oleh Penjaga Privasi Data: hapus NIK atau nomor ponsel terlebih dahulu.",
+      );
       return;
     }
     const csv = exportJa02SdsCsv(ja02Draft);
-    downloadTextFile("JA-02-standar-data-sds.csv", csv, "text/csv;charset=utf-8");
-    setExportNotice("Berkas JA-02-standar-data-sds.csv (RFC-4180 aman formula) berhasil diunduh.");
+    downloadTextFile("formulir-standar-data.csv", csv, "text/csv;charset=utf-8");
+    setExportNotice("Berkas formulir-standar-data.csv berhasil diunduh.");
   }
 
   function handleExportJa03() {
     if (!draftScan.clean) {
-      setExportNotice("Ekspor ditahan oleh Guard Privasi JA-06: hapus NIK atau nomor ponsel terlebih dahulu.");
+      setExportNotice(
+        "Ekspor ditahan oleh Penjaga Privasi Data: hapus NIK atau nomor ponsel terlebih dahulu.",
+      );
       return;
     }
     const md = exportJa03MetadataMarkdown(ja03Draft);
-    downloadTextFile("JA-03-metadata-ms.md", md, "text/markdown;charset=utf-8");
-    setExportNotice("Berkas JA-03-metadata-ms.md berhasil diunduh.");
+    downloadTextFile("lembar-kerja-metadata.md", md, "text/markdown;charset=utf-8");
+    setExportNotice("Berkas lembar-kerja-metadata.md berhasil diunduh.");
   }
 
+  const showStandarMetadataSwitch = STANDAR_METADATA_GROUP.includes(selectedJa);
+  const showChecklistSwitch = CHECKLIST_GROUP.includes(selectedJa);
+
   return (
-    <div className="ja-panel">
-      <div className="ja-section-head ja-no-print">
-        <h2 className="ja-section-title">Kit Alat Bantu Operasional (JA-01 s.d. JA-08)</h2>
+    <div className="ps-stage ja-panel">
+      <div className="ja-section-head">
+        <div>
+          <span className={`ps-pill ps-pill--${activeCopy.accent}`}>
+            {activeCopy.pillLabel}
+          </span>
+          <h2 className="ja-section-title" style={{ marginTop: "8px" }}>
+            {activeCopy.title}
+          </h2>
+          <p className="ja-subtitle">{activeCopy.summary}</p>
+        </div>
+
         <button
           type="button"
-          className="ja-btn-secondary"
+          className="ps-btn ps-btn--secondary ps-btn--sm ja-no-print"
           onClick={() => window.print()}
         >
-          Cetak / Simpan PDF Lembar Ini
+          Cetak / Simpan PDF
         </button>
       </div>
 
-      <div className="ja-domain-chips ja-no-print" role="tablist" aria-label="Pilih Alat Bantu">
-        {JOB_AIDS.map((ja) => (
-          <button
-            key={ja.jaId}
-            type="button"
-            role="tab"
-            aria-selected={selectedJa === ja.jaId}
-            className="ja-chip-btn"
-            onClick={() => {
-              setExportNotice(null);
-              onSelectJa(ja.jaId);
-            }}
-          >
-            <span>{ja.jaId}</span>
-            {ja.mutasiHandoverFlag ? <span>[Anti-Mutasi]</span> : null}
-          </button>
-        ))}
-      </div>
+      {showStandarMetadataSwitch ? (
+        <div
+          className="ps-seg-tabs ja-no-print"
+          role="tablist"
+          aria-label="Pilih formulir Standar Data atau Metadata"
+        >
+          {STANDAR_METADATA_GROUP.map((jaId) => {
+            const copy = getJobAidDisplay(jaId);
+            return (
+              <button
+                key={jaId}
+                type="button"
+                role="tab"
+                aria-selected={selectedJa === jaId}
+                className="ps-seg-tab"
+                onClick={() => {
+                  setExportNotice(null);
+                  onSelectJa(jaId);
+                }}
+              >
+                {copy.title}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
 
-      <div className="ja-changelog-banner">
-        <div>
-          <p className="ja-changelog-title">
-            {activeTemplate.jaId}: {activeTemplate.title} (Versi {activeTemplate.contentVersion})
-          </p>
-          <p className="ja-changelog-text">
-            Pembaruan versi: {activeTemplate.changelog.join(" ")}
-          </p>
+      {showChecklistSwitch ? (
+        <div
+          className="ja-domain-chips ja-no-print"
+          role="tablist"
+          aria-label="Pilih daftar cek meja kerja"
+        >
+          {CHECKLIST_GROUP.map((jaId) => {
+            const copy = getJobAidDisplay(jaId);
+            return (
+              <button
+                key={jaId}
+                type="button"
+                role="tab"
+                aria-selected={selectedJa === jaId}
+                className="ja-chip-btn"
+                onClick={() => {
+                  setExportNotice(null);
+                  onSelectJa(jaId);
+                }}
+              >
+                {copy.shortTitle}
+              </button>
+            );
+          })}
         </div>
-        <div className="ja-tag-row">
-          <span className="ja-tag">Sasaran: {activeTemplate.targetRoles}</span>
-          <span className="ja-tag">Format: {activeTemplate.exportFormats.join(", ")}</span>
-        </div>
-      </div>
+      ) : null}
 
       {!draftScan.clean ? (
         <div className="ja-guard-status is-blocked" role="alert">
-          <strong>Peringatan Guard Privasi JA-06:</strong>
+          <strong>Peringatan Penjaga Privasi Data Warga:</strong>
           {draftScan.violations.map((v, idx) => (
-            <span key={`${v.code}-${idx}`}>
-              [{v.code}] {v.message}
-            </span>
+            <span key={`${v.code}-${idx}`}>{v.message}</span>
           ))}
         </div>
       ) : null}
@@ -168,14 +212,15 @@ export function JobAidBuilders({
       ) : null}
 
       {selectedJa === "JA-01" ? (
-        <section className="ja-card" aria-label="Pembuat Paspor Mutasi JA-01">
+        <section className="ja-card" aria-label="Formulir Kartu Serah Terima Tugas">
           <div className="ja-section-head">
-            <h3 className="ja-section-title">
-              Paspor Serah Terima 10 Menit dan Pohon Keputusan ROMANTIK
+            <h3 className="ja-sub-heading">
+              Isian Kartu Serah Terima (10 Menit)
             </h3>
             <button
               type="button"
-              className="ja-btn-primary ja-no-print"
+              className="ps-btn ps-btn--sm ja-no-print"
+              disabled={!draftScan.clean}
               onClick={handleExportJa01}
             >
               Unduh Markdown (.md)
@@ -210,7 +255,7 @@ export function JobAidBuilders({
             </div>
             <div className="ja-field">
               <label className="ja-label" htmlFor="ja01-walidata">
-                Walidata Pendukung OPD (Sekretariat / Subbag Program)
+                Pemeriksa Data OPD (Sekretariat / Subbag Program)
               </label>
               <input
                 id="ja01-walidata"
@@ -223,7 +268,7 @@ export function JobAidBuilders({
             </div>
             <div className="ja-field">
               <label className="ja-label" htmlFor="ja01-pic">
-                Kontak PIC Dinas (Gunakan Ekstensi/Jabatan Resmi, bukan No HP Pribadi)
+                Kontak Resmi Dinas (Gunakan Jabatan/Ekstensi, bukan No HP Pribadi)
               </label>
               <input
                 id="ja01-pic"
@@ -236,7 +281,7 @@ export function JobAidBuilders({
             </div>
             <div className="ja-field">
               <label className="ja-label" htmlFor="ja01-method">
-                Cara Pengumpulan Data (UU 16/1997)
+                Cara Pengumpulan Data
               </label>
               <select
                 id="ja01-method"
@@ -247,10 +292,10 @@ export function JobAidBuilders({
                 }
               >
                 <option value="Kompromin (Kompilasi Produk Administrasi)">
-                  Kompromin (Kompilasi Produk Administrasi)
+                  Kompilasi Data Administrasi Rutin (Kompromin)
                 </option>
                 <option value="Survei (Wajib ROMANTIK PP 51/1999 Ps. 26)">
-                  Survei (Wajib ROMANTIK PP 51/1999 Ps. 26)
+                  Survei Sampel Responden (Wajib Rekomendasi ROMANTIK)
                 </option>
                 <option value="Cara Lain (API / Big Data)">
                   Cara Lain (API / Big Data)
@@ -259,7 +304,7 @@ export function JobAidBuilders({
             </div>
             <div className="ja-field">
               <label className="ja-label" htmlFor="ja01-romantic">
-                Status ROMANTIK dan Rujukan BPS
+                Status Rekomendasi ROMANTIK &amp; Rujukan BPS
               </label>
               <input
                 id="ja01-romantic"
@@ -272,7 +317,7 @@ export function JobAidBuilders({
             </div>
             <div className="ja-field">
               <label className="ja-label" htmlFor="ja01-folder">
-                Tautan Folder Bersama Dinas (Berisi Draf MS-Keg/Var/Ind)
+                Tautan Folder Bersama Dinas (Berisi Draf Metadata &amp; Tabel)
               </label>
               <input
                 id="ja01-folder"
@@ -285,7 +330,7 @@ export function JobAidBuilders({
             </div>
             <div className="ja-field">
               <label className="ja-label" htmlFor="ja01-arc">
-                Jadwal Rilis Berikutnya (ARC 2.3.2)
+                Jadwal Rilis Berikutnya
               </label>
               <input
                 id="ja01-arc"
@@ -299,7 +344,7 @@ export function JobAidBuilders({
             </div>
             <div className="ja-field ja-field--full">
               <label className="ja-label" htmlFor="ja01-late">
-                Daftar Unit Penyedia (UPTD/Kecamatan) yang Sering Terlambat (4.4)
+                Daftar Unit Penyedia (UPTD/Kecamatan) yang Sering Terlambat Melapor
               </label>
               <input
                 id="ja01-late"
@@ -312,25 +357,26 @@ export function JobAidBuilders({
             </div>
           </div>
           <div className="ja-annual-highlight">
-            <strong>Aturan ROMANTIK:</strong> Kegiatan Survei wajib hukum mengajukan rekomendasi
-            ROMANTIK ke BPS Kab. Solok Selatan sebelum turun lapangan (PP 51/1999 Ps. 26). Kegiatan
-            Kompromin strategis sangat dianjurkan mendaftar untuk mengamankan nilai EPSS 5.2.1 (3.96% IPS).
+            <strong>Aturan Rekomendasi ROMANTIK:</strong> Kegiatan survei lapangan wajib
+            mengajukan rekomendasi ROMANTIK ke BPS Kab. Solok Selatan sebelum turun lapangan.
+            Kegiatan kompilasi data administrasi strategis juga sangat dianjurkan didaftarkan.
           </div>
         </section>
       ) : null}
 
       {selectedJa === "JA-02" ? (
-        <section className="ja-card" aria-label="Pembuat 5 Komponen SDS JA-02">
+        <section className="ja-card" aria-label="Formulir 5 Komponen Standar Data">
           <div className="ja-section-head">
-            <h3 className="ja-section-title">
-              Pembuat 5 Komponen Standar Data Statistik (SDS) Siap INDAH/KUC-USDS
+            <h3 className="ja-sub-heading">
+              5 Komponen Standar Data Statistik Siap Ekspor CSV
             </h3>
             <button
               type="button"
-              className="ja-btn-primary ja-no-print"
+              className="ps-btn ps-btn--sm ja-no-print"
+              disabled={!draftScan.clean}
               onClick={handleExportJa02}
             >
-              Unduh CSV Aman Formula (.csv)
+              Unduh CSV (.csv)
             </button>
           </div>
           <div className="ja-form-grid">
@@ -349,7 +395,7 @@ export function JobAidBuilders({
             </div>
             <div className="ja-field">
               <label className="ja-label" htmlFor="ja02-sdsn">
-                Kode Rujukan SDSN (INDAH)
+                Kode Rujukan Standar Data Nasional (INDAH)
               </label>
               <input
                 id="ja02-sdsn"
@@ -430,23 +476,24 @@ export function JobAidBuilders({
       ) : null}
 
       {selectedJa === "JA-03" ? (
-        <section className="ja-card" aria-label="Pembuat Metadata JA-03">
+        <section className="ja-card" aria-label="Lembar Kerja 3 Jenis Metadata">
           <div className="ja-section-head">
-            <h3 className="ja-section-title">
-              Lembar Kerja 3 Jenis Metadata (MS-Keg 9, MS-Var 12, MS-Ind 14 Atribut)
+            <h3 className="ja-sub-heading">
+              Metadata Kegiatan, Variabel, dan Indikator
             </h3>
             <button
               type="button"
-              className="ja-btn-primary ja-no-print"
+              className="ps-btn ps-btn--sm ja-no-print"
+              disabled={!draftScan.clean}
               onClick={handleExportJa03}
             >
-              Unduh Lembar Metadata (.md)
+              Unduh Markdown (.md)
             </button>
           </div>
           <div className="ja-form-grid">
             <div className="ja-field">
               <label className="ja-label" htmlFor="ja03-keg">
-                MS-Keg 1: Nama Kegiatan Statistik
+                Metadata Kegiatan: Nama Kegiatan Statistik
               </label>
               <input
                 id="ja03-keg"
@@ -462,7 +509,7 @@ export function JobAidBuilders({
             </div>
             <div className="ja-field">
               <label className="ja-label" htmlFor="ja03-penyelenggara">
-                MS-Keg 2: Penyelenggara (OPD/Bidang)
+                Metadata Kegiatan: Penyelenggara (OPD/Bidang)
               </label>
               <input
                 id="ja03-penyelenggara"
@@ -478,7 +525,7 @@ export function JobAidBuilders({
             </div>
             <div className="ja-field">
               <label className="ja-label" htmlFor="ja03-periode">
-                MS-Keg 4: Periode Pelaksanaan
+                Metadata Kegiatan: Periode Pelaksanaan
               </label>
               <input
                 id="ja03-periode"
@@ -494,7 +541,7 @@ export function JobAidBuilders({
             </div>
             <div className="ja-field">
               <label className="ja-label" htmlFor="ja03-level">
-                MS-Keg 8: Level Estimasi (Hindari Desa Terbuka jika Sel Kecil)
+                Metadata Kegiatan: Tingkat Wilayah Penyajian
               </label>
               <input
                 id="ja03-level"
@@ -510,7 +557,7 @@ export function JobAidBuilders({
             </div>
             <div className="ja-field">
               <label className="ja-label" htmlFor="ja03-var">
-                MS-Var 2: Nama Variabel Utama
+                Metadata Variabel: Nama Variabel Utama
               </label>
               <input
                 id="ja03-var"
@@ -526,7 +573,7 @@ export function JobAidBuilders({
             </div>
             <div className="ja-field">
               <label className="ja-label" htmlFor="ja03-alias">
-                MS-Var 3: Alias Variabel (snake_case)
+                Metadata Variabel: Nama Kolom (snake_case)
               </label>
               <input
                 id="ja03-alias"
@@ -542,7 +589,7 @@ export function JobAidBuilders({
             </div>
             <div className="ja-field">
               <label className="ja-label" htmlFor="ja03-ind">
-                MS-Ind 1: Nama Indikator
+                Metadata Indikator: Nama Indikator
               </label>
               <input
                 id="ja03-ind"
@@ -558,7 +605,7 @@ export function JobAidBuilders({
             </div>
             <div className="ja-field">
               <label className="ja-label" htmlFor="ja03-rumus">
-                MS-Ind 5: Metode / Rumus Penghitungan
+                Metadata Indikator: Rumus Penghitungan
               </label>
               <input
                 id="ja03-rumus"
@@ -577,7 +624,7 @@ export function JobAidBuilders({
             </div>
             <div className="ja-field ja-field--full">
               <label className="ja-label" htmlFor="ja03-note">
-                Catatan Kontinuitas Pasca-Mutasi (Lokasi Skrip/Excel dan Sinkronisasi 6.1.1)
+                Catatan Serah Terima (Lokasi Skrip/Excel dan Cara Sinkronisasi)
               </label>
               <input
                 id="ja03-note"
@@ -597,20 +644,20 @@ export function JobAidBuilders({
       ) : null}
 
       {selectedJa === "JA-05" ? (
-        <section className="ja-card" aria-label="Quality Gate 1-3 dan SOP Revisi Data JA-05">
-          <h3 className="ja-section-title">
-            3 Gerbang Kendali Mutu Kompromin (Koreksi Lampu Merah Gate 1) dan SOP Revisi Data
+        <section className="ja-card" aria-label="Panduan Kendali Mutu dan SOP Revisi Data">
+          <h3 className="ja-sub-heading">
+            3 Titik Kendali Mutu dan Format Catatan Revisi Data
           </h3>
           <div className="ja-table-wrap">
             <table className="ja-table">
               <thead>
                 <tr>
-                  <th>Gerbang</th>
+                  <th>Tahap Periksa</th>
                   <th>Ukuran</th>
                   <th>Hijau (Lolos)</th>
                   <th>Kuning (Catatan)</th>
-                  <th>Merah (Tahan & Perbaiki)</th>
-                  <th>Sign-off</th>
+                  <th>Merah (Tahan &amp; Perbaiki)</th>
+                  <th>Persetujuan</th>
                 </tr>
               </thead>
               <tbody>
@@ -633,7 +680,7 @@ export function JobAidBuilders({
           <div className="ja-form-grid">
             <div className="ja-field">
               <label className="ja-label" htmlFor="sop-ver">
-                Versi Revisi (2.2.1)
+                Nomor Versi Revisi
               </label>
               <input
                 id="sop-ver"
@@ -667,7 +714,7 @@ export function JobAidBuilders({
             </div>
             <div className="ja-field">
               <label className="ja-label" htmlFor="sop-reason">
-                Alasan Revisi / Perubahan Konsep (2.5.1)
+                Alasan Revisi atau Perubahan Definisi
               </label>
               <input
                 id="sop-reason"
@@ -678,9 +725,9 @@ export function JobAidBuilders({
             </div>
           </div>
           <div className="ja-annual-highlight">
-            <strong>Catatan Publikasi Wajib (SOP Revisi):</strong> [{sopDraft.version}] Direvisi
+            <strong>Contoh Catatan Revisi Terbuka:</strong> [{sopDraft.version}] Direvisi
             tanggal {sopDraft.date} untuk {sopDraft.indicator} ({sopDraft.delta}). Alasan:{" "}
-            {sopDraft.reason}. Dilarang menimpa angka terbit secara diam-diam.
+            {sopDraft.reason}. Hindari menimpa angka terbit secara diam-diam.
           </div>
         </section>
       ) : null}
@@ -688,31 +735,28 @@ export function JobAidBuilders({
       {selectedJa === "JA-07" ? (
         <section className="ja-card">
           <div className="ja-section-head">
-            <h3 className="ja-section-title">
-              Matriks 38 Indikator EPSS dan Templat Reviu Tahunan
+            <h3 className="ja-sub-heading">
+              Referensi 38 Indikator EPSS &amp; Reviu Tahunan
             </h3>
             <button
               type="button"
-              className="ja-btn-primary ja-no-print"
+              className="ps-btn ps-btn--sm ja-no-print"
               onClick={onJumpToMatrix}
             >
-              Buka Pencarian 38 Indikator EPSS
+              Buka Tab Referensi 38 Indikator EPSS
             </button>
           </div>
           <p className="ja-subtitle">
-            Gunakan Matriks 38 Indikator untuk mengecek bobot IPS efektif (termasuk 4 indikator
-            Domain 1 masing-masing 7.00% IPS) serta kewajiban reviu dan evaluasi berkala minimal 1
-            (satu) kali dalam setahun pada Domain 2.
+            Gunakan tab Referensi 38 Indikator EPSS untuk memeriksa bobot IPS efektif, syarat bukti
+            dukung, dan kewajiban reviu tahunan pada Domain 2.
           </p>
         </section>
       ) : null}
 
-      <section className="ja-card ja-card--muted" aria-label="Daftar Periksa Interaktif">
+      <section className="ja-card ja-card--muted" aria-label="Daftar periksa interaktif">
         <div className="ja-section-head">
-          <h3 className="ja-section-title">
-            Daftar Periksa Operasional {activeTemplate.jaId}
-          </h3>
-          <span className="ja-status-pill">
+          <h3 className="ja-sub-heading">Daftar Periksa Meja Kerja</h3>
+          <span className="ps-pill ps-pill--lime">
             Tercentang:{" "}
             {
               activeTemplate.checklistItems.filter((item) => checkedIds[item.id])
@@ -739,9 +783,6 @@ export function JobAidBuilders({
                   />
                   <span style={{ flex: 1 }}>
                     <span style={{ display: "block" }}>{item.label}</span>
-                    <small style={{ color: "var(--ink-secondary)", fontWeight: 600 }}>
-                      Rujukan: {item.reference}
-                    </small>
                   </span>
                 </label>
               </li>
@@ -749,6 +790,22 @@ export function JobAidBuilders({
           })}
         </ul>
       </section>
+
+      <details className="ps-tech-ref ja-no-print">
+        <summary>{PLAIN_UI_COPY.techRefSummary}</summary>
+        <div className="ja-tech-ref-body">
+          <p>
+            <strong>Kode Dokumen:</strong> {activeTemplate.jaId} (Versi{" "}
+            {activeTemplate.contentVersion})
+          </p>
+          <p>
+            <strong>Format Ekspor:</strong> {activeTemplate.exportFormats.join(", ")}
+          </p>
+          <p>
+            <strong>Catatan Pembaruan:</strong> {activeTemplate.changelog.join(" ")}
+          </p>
+        </div>
+      </details>
     </div>
   );
 }

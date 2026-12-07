@@ -6,6 +6,11 @@ import {
   type SavedWorkplacePortfolioSummary,
 } from "@/app/alat-bantu/actions";
 import {
+  getRoleTierDisplay,
+  PLAIN_UI_COPY,
+  ROLE_TIER_DISPLAY_MAP,
+} from "@/domain/curriculum/display-copy";
+import {
   buildTier3bDossierJson,
   evaluateTier3bRubric,
   TIER_3B_RUBRIC_CRITERIA,
@@ -19,6 +24,7 @@ export interface Tier3bPackagerProps {
   opdName: string;
   tier3aPassed: boolean;
   initialPortfolios: readonly SavedWorkplacePortfolioSummary[];
+  initialRoleTier?: number | null;
   ja01Draft: Ja01MutasiInput;
   ja02Draft: Ja02SdsInput;
   ja03Draft: Ja03MetadataInput;
@@ -30,6 +36,17 @@ const CLEAN_SYNTHETIC_SAMPLE = [
   "SIM-NIK-002,Pauh Duo,8,Terbuka",
   "SIM-NIK-003,Sungai Pagu,11,Terbuka",
 ].join("\n");
+
+const VERDICT_LABELS: Readonly<Record<string, string>> = {
+  MENUNGGU_KLINIK: "Menunggu Sesi Klinik Data",
+  PERLU_REVISI: "Perlu Perbaikan Catatan Klinik",
+  LULUS_VERIFIKASI_KLINIK: "Terverifikasi di Klinik Data",
+};
+
+function toSafeRoleTier(value: number | null | undefined): 1 | 2 | 3 | 4 | 5 {
+  if (value === 2 || value === 3 || value === 4 || value === 5) return value;
+  return 1;
+}
 
 function parseSampleCsvRows(text: string): Record<string, unknown>[] {
   const lines = text
@@ -96,11 +113,14 @@ export function Tier3bPackager({
   opdName,
   tier3aPassed,
   initialPortfolios,
+  initialRoleTier,
   ja01Draft,
   ja02Draft,
   ja03Draft,
 }: Tier3bPackagerProps) {
-  const [roleTier, setRoleTier] = useState<1 | 2 | 3 | 4 | 5>(1);
+  const [roleTier, setRoleTier] = useState<1 | 2 | 3 | 4 | 5>(() =>
+    toSafeRoleTier(initialRoleTier),
+  );
   const [opdAnonymizedUnit, setOpdAnonymizedUnit] = useState(
     `UNIT-OPD-${opdName.slice(0, 6).toUpperCase().replace(/[^A-Z0-9]/g, "") || "SOLSEL"}`,
   );
@@ -154,13 +174,15 @@ export function Tier3bPackager({
         sampleRows,
         sampleCsvPreview: sampleText,
       });
-      downloadJsonFile("dossier-tier-3b-20jp.json", json);
+      downloadJsonFile("paket-karya-nyata-20jp.json", json);
       setStatusMessage(
-        "Dossier Tier 3B (.json) lolos Guard Privasi JA-06 dan berhasil diunduh.",
+        "Paket dokumen kerja (.json) lolos pemeriksaan privasi dan berhasil diunduh.",
       );
     } catch (err) {
       setErrorMessage(
-        err instanceof Error ? err.message : "Gagal membentuk dossier Tier 3B.",
+        err instanceof Error
+          ? err.message
+          : "Gagal membentuk paket dokumen kerja.",
       );
     }
   }
@@ -170,7 +192,7 @@ export function Tier3bPackager({
     setStatusMessage(null);
     if (!privacyScan.clean) {
       setErrorMessage(
-        "Penyimpanan diblokir oleh Guard Privasi JA-06: bersihkan NIK, identitas pribadi, atau sel kecil (n <= 2) terlebih dahulu.",
+        "Penyimpanan ditahan oleh Penjaga Privasi: bersihkan NIK, identitas pribadi, atau sel kecil (n <= 2) terlebih dahulu.",
       );
       return;
     }
@@ -186,57 +208,62 @@ export function Tier3bPackager({
         });
         setPortfolios((prev) => [...prev, saved]);
         setStatusMessage(
-          "Metadata rubrik Tier 3B anonim tersimpan ke basis data (tanpa mikrodata warga).",
+          "Ringkasan penilaian anonim tersimpan ke basis data tanpa data identitas warga.",
         );
       } catch (err) {
         setErrorMessage(
           err instanceof Error
             ? err.message
-            : "Gagal menyimpan metadata portofolio Tier 3B.",
+            : "Gagal menyimpan ringkasan dokumen kerja.",
         );
       }
     });
   }
 
   return (
-    <div className="ja-panel">
+    <div className="ps-stage ja-panel">
       <div className="ja-section-head ja-no-print">
-        <h2 className="ja-section-title">
-          Pengemas Portofolio Kerja Tier 3B (Skema 20 JP PerLAN 6/2023)
-        </h2>
+        <div>
+          <span className="ps-pill ps-pill--magenta">PORTOFOLIO 20 JP</span>
+          <h2 className="ja-section-title" style={{ marginTop: "8px" }}>
+            {PLAIN_UI_COPY.portfolioTitle}
+          </h2>
+          <p className="ja-subtitle">
+            Periksa privasi berkas kerja, isi penilaian mandiri 5 kriteria, lalu unduh atau simpan
+            ringkasan anonim untuk verifikasi di Klinik Data.
+          </p>
+        </div>
         <button
           type="button"
-          className="ja-btn-secondary"
+          className="ps-btn ps-btn--secondary ps-btn--sm"
           disabled={!canExportOrSave}
           onClick={() => window.print()}
         >
-          Cetak / PDF Dossier Verifikasi
+          Cetak / Simpan PDF
         </button>
       </div>
 
-      <div className="ja-legal-banner" role="note">
-        <strong>
-          Peringatan Hukum Isolasi Mikrodata Warga (UU 16/1997 Ps. 21 dan UU 27/2022 PDP)
-        </strong>
-        <span>
-          Dilarang keras menempel, mengunggah, atau menyimpan NIK 16 digit, No. KK, nama
-          penduduk, alamat rumah, nomor HP pribadi, atau tabulasi silang desa dengan sel kecil
-          (n = 1 atau n = 2) ke server pelatihan. Gunakan data agregat atau placeholder sintetis
-          SIM-NIK-001. Server hanya menyimpan skor rubrik dan kode unit anonim.
-        </span>
+      <div className="ps-notice-box" role="note">
+        <strong>Aturan Privasi Data Warga (UU 16/1997 &amp; UU 27/2022 PDP)</strong>
+        <p style={{ margin: "6px 0 0", fontSize: "13.5px", lineHeight: 1.55 }}>
+          Jangan menempel, mengunggah, atau menyimpan NIK 16 digit, No. KK, nama penduduk, alamat
+          rumah, nomor HP pribadi, atau rincian desa berjumlah 1 atau 2 orang ke aplikasi ini.
+          Gunakan data agregat atau contoh simulasi (misal SIM-NIK-001). Server hanya menyimpan
+          skor penilaian dan kode unit anonim.
+        </p>
       </div>
 
-      <section className="ja-card" aria-label="Pemindai Privasi JA-06">
+      <section className="ja-card" aria-label="Pemindai Privasi Data Warga">
         <div className="ja-section-head">
-          <h3 className="ja-section-title">
-            1. Pemindai Pra-Simpan Guard Privasi JA-06 (Client-Side)
+          <h3 className="ja-sub-heading">
+            1. Pindai Privasi Berkas di Perangkat Anda
           </h3>
           <button
             type="button"
-            className="ja-btn-secondary ja-no-print"
+            className="ps-btn ps-btn--secondary ps-btn--sm ja-no-print"
             onClick={() => setSampleText(CLEAN_SYNTHETIC_SAMPLE)}
           >
-            Muat Contoh Sintetis SIM-NIK Aman
+            Muat Contoh Aman
           </button>
         </div>
 
@@ -254,7 +281,7 @@ export function Tier3bPackager({
           </div>
           <div className="ja-field">
             <label className="ja-label" htmlFor="t3b-tier">
-              Peran Peserta (Role Tier)
+              Peran Peserta
             </label>
             <select
               id="t3b-tier"
@@ -264,23 +291,23 @@ export function Tier3bPackager({
                 setRoleTier(Number(e.target.value) as 1 | 2 | 3 | 4 | 5)
               }
             >
-              <option value={1}>Tier 1: Produsen Data / Agen Statistik OPD</option>
-              <option value={2}>Tier 2: Walidata Pendukung OPD</option>
-              <option value={3}>Tier 3: Walidata Diskominfo / Forum SDI</option>
-              <option value={4}>Tier 4: Tim Penjaminan Kualitas / TPI</option>
-              <option value={5}>Tier 5: Pimpinan Daerah (JA-08)</option>
+              <option value={1}>{ROLE_TIER_DISPLAY_MAP[1].label}</option>
+              <option value={2}>{ROLE_TIER_DISPLAY_MAP[2].label}</option>
+              <option value={3}>{ROLE_TIER_DISPLAY_MAP[3].label}</option>
+              <option value={4}>{ROLE_TIER_DISPLAY_MAP[4].label}</option>
+              <option value={5}>{ROLE_TIER_DISPLAY_MAP[5].label}</option>
             </select>
           </div>
           <div className="ja-field ja-field--full ja-no-print">
             <label className="ja-label" htmlFor="t3b-sample">
-              Tempel Cuplikan CSV / Tabel Uji di Perangkat Lokal (Tidak Pernah Dikirim ke Server)
+              Tempel Cuplikan CSV / Tabel Uji (Dipindai Lokal, Tidak Pernah Dikirim ke Server)
             </label>
             <textarea
               id="t3b-sample"
               className="ja-textarea"
               value={sampleText}
               onChange={(e) => setSampleText(e.target.value)}
-              placeholder="Tempel cuplikan CSV untuk uji NIK, pengenal pribadi, atau sel kecil n <= 2..."
+              placeholder="Tempel cuplikan tabel CSV untuk mengecek keberadaan NIK, identitas pribadi, atau sel kecil..."
             />
           </div>
         </div>
@@ -292,43 +319,41 @@ export function Tier3bPackager({
         >
           {privacyScan.clean ? (
             <strong>
-              LOLOS GUARD PRIVASI JA-06: Nihil NIK 16 digit, nihil pengenal pribadi, dan nihil
-              sel kecil sensitif n &lt;= 2.
+              Lolos Pemeriksaan Privasi: tidak ditemukan NIK 16 digit, identitas pribadi, atau sel
+              kecil sensitif (n &lt;= 2).
             </strong>
           ) : (
             <>
               <strong>
-                DIBLOKIR GUARD PRIVASI JA-06 ({privacyScan.violations.length} temuan):
+                Diblokir Penjaga Privasi ({privacyScan.violations.length} temuan):
               </strong>
               {privacyScan.violations.map((v, idx) => (
-                <span key={`${v.code}-${v.path}-${idx}`}>
-                  [{v.code}] ({v.path}) {v.message}
-                </span>
+                <span key={`${v.code}-${v.path}-${idx}`}>{v.message}</span>
               ))}
             </>
           )}
         </div>
       </section>
 
-      <section className="ja-card" aria-label="Rubrik Tier 3B 20 Poin">
+      <section className="ja-card" aria-label="Rubrik Penilaian 5 Kriteria">
         <div className="ja-section-head">
-          <h3 className="ja-section-title">
-            2. Rubrik Penilaian Karya Nyata 5 Kriteria (20 Poin)
+          <h3 className="ja-sub-heading">
+            2. Penilaian Mandiri 5 Kriteria Dokumen Kerja (20 Poin)
           </h3>
           <div className="ja-tag-row">
             <span
-              className={`ja-status-pill ${rubric.passed ? "is-lime" : "is-yellow"}`}
+              className={`ps-pill ${rubric.passed ? "ps-pill--lime" : "ps-pill--yellow"}`}
             >
               Total Skor: {rubric.total} / {rubric.maxTotal} (
-              {rubric.passed ? "Memenuhi Syarat >= 15" : "Belum Lulus"})
+              {rubric.passed ? "Memenuhi >= 15" : "Belum Lulus"})
             </span>
             <span
-              className={`ja-status-pill ${
-                rubric.privacyFailGatePassed ? "is-lime" : "is-magenta"
+              className={`ps-pill ${
+                rubric.privacyFailGatePassed ? "ps-pill--lime" : "ps-pill--magenta"
               }`}
             >
-              Syarat Gugur Privasi C4: {scores[3]} / 4 (
-              {rubric.privacyFailGatePassed ? "Lolos >= 2" : "GUGUR < 2"})
+              Syarat Privasi: {scores[3]} / 4 (
+              {rubric.privacyFailGatePassed ? "Lolos" : "Wajib >= 2"})
             </span>
           </div>
         </div>
@@ -344,7 +369,9 @@ export function Tier3bPackager({
             >
               <div className="ja-section-head">
                 <strong>{criterion.title}</strong>
-                <span className="ja-tag">EPSS: {criterion.epssRefs}</span>
+                {criterion.isPrivacyFailSafe ? (
+                  <span className="ps-pill ps-pill--orange">SYARAT MUTLAK</span>
+                ) : null}
               </div>
               <div className="ja-score-group" role="group" aria-label={criterion.title}>
                 {[1, 2, 3, 4].map((val) => (
@@ -369,7 +396,7 @@ export function Tier3bPackager({
         <div className="ja-form-grid">
           <div className="ja-field">
             <label className="ja-label" htmlFor="t3b-verdict">
-              Status Verifikasi Coaching Clinic (20% Sosial)
+              Status Verifikasi Klinik Data
             </label>
             <select
               id="t3b-verdict"
@@ -378,29 +405,28 @@ export function Tier3bPackager({
               onChange={(e) => setCoachingClinicVerdict(e.target.value)}
             >
               <option value="MENUNGGU_KLINIK">
-                MENUNGGU_KLINIK (Siap Dibawa ke Coaching Clinic BPS)
+                Menunggu Sesi Klinik Data bersama Walidata dan BPS
               </option>
               <option value="PERLU_REVISI">
-                PERLU_REVISI (Perbaikan Catatan Klinik)
+                Perlu Perbaikan Sesuai Catatan Klinik Data
               </option>
               <option value="LULUS_VERIFIKASI_KLINIK">
-                LULUS_VERIFIKASI_KLINIK (Terverifikasi Walidata dan BPS)
+                Lulus Verifikasi Klinik Data bersama Walidata dan BPS
               </option>
             </select>
           </div>
           <div className="ja-field">
-            <span className="ja-label">Kelayakan Pengakuan 20 JP ASN Corpu (70:20:10)</span>
+            <span className="ja-label">Status Pengakuan 20 JP (PerLAN 6/2023)</span>
             <div className="ja-tag-row">
-              <span className={`ja-status-pill ${tier3aPassed ? "is-lime" : "is-yellow"}`}>
-                Tier 3A Kapston: {tier3aPassed ? "Lulus" : "Belum Lulus"}
+              <span className={`ps-pill ${tier3aPassed ? "ps-pill--lime" : "ps-pill--yellow"}`}>
+                Ujian Audit Kasus: {tier3aPassed ? "Lulus" : "Belum Lulus"}
               </span>
               <span
-                className={`ja-status-pill ${
-                  rubric.jpCreditEligible ? "is-lime" : "is-yellow"
+                className={`ps-pill ${
+                  rubric.jpCreditEligible ? "ps-pill--lime" : "ps-pill--yellow"
                 }`}
               >
-                Formal 6 JP + Sosial 4 JP + Kerja Nyata 10 JP ={" "}
-                {rubric.jpCreditEligible ? "Layak 20 JP" : "Belum Layak"}
+                Dokumen Kerja: {rubric.jpCreditEligible ? "Layak 20 JP" : "Belum Layak"}
               </span>
             </div>
           </div>
@@ -421,58 +447,60 @@ export function Tier3bPackager({
         <div className="ja-actions-bar ja-no-print">
           <button
             type="button"
-            className="ja-btn-primary"
+            className="ps-btn"
             disabled={!canExportOrSave}
             onClick={handleDownloadDossier}
           >
-            Unduh Dossier Tier 3B (.json)
+            Unduh Paket Dokumen (.json)
           </button>
           <button
             type="button"
-            className="ja-btn-secondary"
+            className="ps-btn ps-btn--secondary"
             disabled={!canExportOrSave || isPending}
             onClick={handleSaveMetadata}
           >
             {isPending
-              ? "Menyimpan Metadata..."
-              : "Simpan Metadata Rubrik Anonim ke Server"}
+              ? "Menyimpan Ringkasan..."
+              : "Simpan Ringkasan Penilaian Anonim"}
           </button>
         </div>
       </section>
 
-      <section className="ja-card ja-card--muted" aria-label="Riwayat Portofolio Tersimpan">
-        <h3 className="ja-section-title">
-          Riwayat Metadata Portofolio Tier 3B Tersimpan ({portfolios.length})
+      <section className="ja-card ja-card--muted" aria-label="Riwayat Dokumen Tersimpan">
+        <h3 className="ja-sub-heading">
+          Riwayat Ringkasan Dokumen Kerja ({portfolios.length})
         </h3>
         {portfolios.length === 0 ? (
           <p className="ja-subtitle">
-            Belum ada metadata portofolio Tier 3B yang disimpan pada akun latihan ini.
+            Belum ada ringkasan dokumen kerja yang disimpan pada akun ini.
           </p>
         ) : (
           <div className="ja-table-wrap">
             <table className="ja-table">
               <thead>
                 <tr>
-                  <th>Unit OPD Anonim</th>
-                  <th>Tier</th>
-                  <th>Skor Rubrik</th>
-                  <th>Privasi C4</th>
-                  <th>Verifikasi Klinik</th>
-                  <th>Layak 20 JP</th>
+                  <th>Kode Unit Anonim</th>
+                  <th>Peran</th>
+                  <th>Skor Penilaian</th>
+                  <th>Cek Privasi</th>
+                  <th>Status Klinik Data</th>
+                  <th>Kelayakan 20 JP</th>
                 </tr>
               </thead>
               <tbody>
                 {portfolios.map((item) => {
                   const sum = item.artifactChecklistScores.reduce((a, b) => a + b, 0);
+                  const roleCopy = getRoleTierDisplay(toSafeRoleTier(item.roleTier));
                   return (
                     <tr key={item.id}>
                       <td>{item.opdAnonymizedUnit}</td>
-                      <td>Tier {item.roleTier}</td>
+                      <td>{roleCopy.shortLabel}</td>
+                      <td>{sum}/20</td>
+                      <td>{item.privacyFailGatePassed ? "Lolos" : "Perlu Perbaikan"}</td>
                       <td>
-                        {sum}/20 ({item.artifactChecklistScores.join(", ")})
+                        {VERDICT_LABELS[item.coachingClinicVerdict] ??
+                          item.coachingClinicVerdict}
                       </td>
-                      <td>{item.privacyFailGatePassed ? "Lolos" : "Gugur"}</td>
-                      <td>{item.coachingClinicVerdict}</td>
                       <td>{item.jpCreditEligible ? "Layak 20 JP" : "Belum"}</td>
                     </tr>
                   );

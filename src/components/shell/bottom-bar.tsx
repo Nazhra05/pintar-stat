@@ -2,22 +2,30 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { initialsOf, NAV_ITEMS, SAYA_HREF } from "./nav-items";
+import type { CSSProperties } from "react";
+import { getNavItemsForRole, initialsOf, SAYA_HREF } from "./nav-items";
 import { isNavHrefActive, RailIcon } from "./navbar";
 
 export interface BottomBarProps {
   fullName: string;
-  /** @deprecated Legacy compat prop retained until U-24 updates callers. */
+  roleTier?: number | null;
+  /** @deprecated Legacy compat prop retained until remaining callers are updated. */
   title?: string | null;
 }
 
-export function BottomBar({ fullName }: BottomBarProps) {
+export function BottomBar({ fullName, roleTier }: BottomBarProps) {
   const pathname = usePathname();
+  const navItems = getNavItemsForRole(roleTier);
   const sayaActive = isNavHrefActive(pathname, SAYA_HREF);
+  const tabCount = navItems.length + 1;
 
   return (
-    <nav className="bottom-bar" aria-label="Menu bawah">
-      {NAV_ITEMS.map((item) => {
+    <nav
+      className="bottom-bar"
+      aria-label="Menu bawah"
+      style={{ "--tab-count": tabCount } as CSSProperties}
+    >
+      {navItems.map((item) => {
         const active = isNavHrefActive(pathname, item.href);
         return (
           <Link
@@ -29,7 +37,7 @@ export function BottomBar({ fullName }: BottomBarProps) {
             <span className="tab-indicator">
               <RailIcon kind={item.key} active={active} />
             </span>
-            {item.label}
+            {item.mobileLabel}
           </Link>
         );
       })}

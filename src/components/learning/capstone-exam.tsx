@@ -5,7 +5,7 @@ import { useState, useTransition } from "react";
 import { submitCapstone3AAction } from "@/app/belajar/kapston/actions";
 import { FtFpFrFeedbackCard } from "@/components/learning/ft-fp-fr-feedback";
 import { GlossaryTermTrigger } from "@/components/learning/glossary-term";
-import { SdiWorkflowRibbon } from "@/components/learning/sdi-workflow-ribbon";
+import { FocusHeader } from "@/components/shell/focus-header";
 import {
   CAPSTONE_3A_DOSSIER,
   evaluateCapstone3A,
@@ -22,12 +22,19 @@ export interface CapstoneExamProps {
   opdName: string;
 }
 
+type MobilePane = "dossier" | "audit";
+
 export function CapstoneExam({
   initialPassed,
   initialAttempts,
   initialCompletedAtIso,
   opdName,
 }: CapstoneExamProps) {
+  const defects = CAPSTONE_3A_DOSSIER.defects;
+  const totalDefects = defects.length;
+
+  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [mobilePane, setMobilePane] = useState<MobilePane>("audit");
   const [selectedEpss, setSelectedEpss] = useState<Record<string, string>>({});
   const [selectedRemediation, setSelectedRemediation] = useState<
     Record<string, string>
@@ -43,13 +50,22 @@ export function CapstoneExam({
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  const answeredCount = CAPSTONE_3A_DOSSIER.defects.filter(
+  const answeredCount = defects.filter(
     (d) =>
       Boolean(selectedEpss[d.defectId]) &&
       Boolean(selectedRemediation[d.defectId]),
   ).length;
 
-  function persistOfflineCapstone(passed: boolean, nextAttempts: number, completedIso: string | null) {
+  const activeDefect = defects[activeIndex] ?? defects[0]!;
+  const activeResult = evaluation?.defectResults.find(
+    (r) => r.defectId === activeDefect.defectId,
+  );
+
+  function persistOfflineCapstone(
+    passed: boolean,
+    nextAttempts: number,
+    completedIso: string | null,
+  ) {
     try {
       const store = createLocalLearningStore(window.localStorage);
       const current = store.load();
@@ -73,12 +89,11 @@ export function CapstoneExam({
   }
 
   function handleSubmit() {
-    const submissions: CapstoneDefectSubmission[] =
-      CAPSTONE_3A_DOSSIER.defects.map((defect) => ({
-        defectId: defect.defectId,
-        epssKey: selectedEpss[defect.defectId] ?? "",
-        remediationKey: selectedRemediation[defect.defectId] ?? "",
-      }));
+    const submissions: CapstoneDefectSubmission[] = defects.map((defect) => ({
+      defectId: defect.defectId,
+      epssKey: selectedEpss[defect.defectId] ?? "",
+      remediationKey: selectedRemediation[defect.defectId] ?? "",
+    }));
 
     const localResult = evaluateCapstone3A(submissions);
     setEvaluation(localResult);
@@ -114,110 +129,129 @@ export function CapstoneExam({
         );
         setStatusMessage(
           res.evaluation.passed
-            ? `Status Lulus Tier 3A (${res.evaluation.score}/100) tersimpan. Jalur Karya Nyata Tier 3B (20 JP) terbuka.`
-            : `Skor ${res.evaluation.score}/100 tersimpan (percobaan ke-${res.attempts}). Silakan perbaiki temuan dan kirim ulang.`,
+            ? `Skor ${res.evaluation.score}/100 tersimpan. Ujian Audit Kasus dinyatakan lulus dan siap melanjutkan Paket Dokumen Kerja (20 JP).`
+            : `Skor ${res.evaluation.score}/100 tersimpan (percobaan ke-${res.attempts}). Silakan periksa umpan balik tiap temuan lalu kirim ulang.`,
         );
       } catch {
         setStatusMessage(
-          `Skor ${localResult.score}/100 tersimpan secara luring di peramban ini.`,
+          `Skor ${localResult.score}/100 tersimpan secara luring di perangkat ini.`,
         );
       }
     });
   }
 
   return (
-    <div className="lui-cap-shell">
-      <SdiWorkflowRibbon
-        activeStage="Governance"
-        activeRail="both"
-        activeSubtask="Ujian Kapston Audit Cacat Tier 3A (State C: Tanpa Petunjuk Awal)"
+    <div className="ps-player-shell">
+      <FocusHeader
+        backHref="/belajar"
+        backLabel="Keluar"
+        currentStep={activeIndex + 1}
+        totalSteps={totalDefects}
+        stepLabel={`${answeredCount} dari ${totalDefects} temuan terisi`}
+        rightSlot={
+          passedState ? (
+            <span className="ps-pill ps-pill--lime">LULUS</span>
+          ) : null
+        }
       />
 
-      <section
-        className="lui-cap-panel"
-        aria-label="Ujian Kapston Audit Cacat Data Tier 3A"
-      >
-        <div className="lui-cap-head">
-          <div className="lui-cap-title-block">
-            <div className="lui-catalog-kicker-row">
-              <span className="lui-sim-kicker lui-sim-kicker--magenta">
-                State C: Audit Mandiri Tanpa Petunjuk Awal
-              </span>
-              <span className="lui-meta-chip">{opdName}</span>
-              <span className="lui-progress-pill">
-                10 Cacat Tertanam (100 Poin, Batas Lulus &gt;= 75)
-              </span>
-              {passedState ? (
-                <span className="lui-state-pill is-done">
-                  Lulus Tier 3A
-                </span>
-              ) : null}
+      <main className="ps-audit-main" aria-label="Ujian Audit Kasus">
+        <div className="ps-audit-header">
+          <div className="ps-audit-header-copy">
+            <div className="ps-flashcard-pills">
+              <span className="ps-pill ps-pill--magenta">UJIAN AUDIT KASUS</span>
+              <span className="ps-pill ps-pill--soft">{opdName}</span>
+              <span className="ps-pill ps-pill--soft">Batas Lulus &gt;= 75</span>
             </div>
-            <h1 className="lui-catalog-title">
-              Kapston Audit Cacat Berkas EPSS (Tier 3A)
-            </h1>
-            <p className="lui-catalog-desc">
-              Periksa paket pengajuan Satu Data {CAPSTONE_3A_DOSSIER.opdName} di panel kiri secara
-              mandiri, tentukan kode EPSS atau aturan yang dilanggar serta langkah perbaikannya
-              pada 10 butir audit di panel kanan (referensi terbuka JA-01 sampai JA-07).
+            <h1 className="ps-sr-title">Ujian Audit Kasus Data</h1>
+            <p className="ps-sr-sub">
+              Periksa berkas simulasi pengajuan data OPD, lalu tentukan aturan yang dilanggar serta
+              langkah perbaikan pada 10 temuan secara berurutan.
+              {attemptsCount > 0
+                ? ` Riwayat percobaan: ${attemptsCount}x${
+                    completedAtIso ? " (sudah memenuhi syarat lulus)." : "."
+                  }`
+                : ""}
             </p>
-          </div>
-
-          <div className="lui-quick-actions">
-            <Link className="lui-secondary-btn" href="/belajar">
-              Katalog Modul
-            </Link>
-            <Link className="lui-secondary-btn" href="/alat-bantu">
-              Buka Alat Bantu (JA-01..07)
-            </Link>
           </div>
         </div>
 
-        <div className="lui-sr-calm-note" role="note">
-          <strong>Batas Isolasi Data Warga (UU 16/1997 Ps. 21 &amp; UU 27/2022 PDP):</strong>{" "}
-          {CAPSTONE_3A_DOSSIER.privacyNotice}
-          {attemptsCount > 0
-            ? ` Riwayat percobaan tercatat: ${attemptsCount}x${
-                completedAtIso ? " (sudah memenuhi ambang >= 75/100)." : "."
-              }`
-            : ""}
+        <div className="ps-audit-privacy-bar" role="note">
+          <p className="ps-audit-privacy-text">
+            Data kasus di bawah sepenuhnya simulasi (bukan data warga asli). Anda bebas membuka
+            Alat Kerja sebagai rujukan.
+          </p>
+          <Link
+            className="ps-btn ps-btn--secondary ps-btn--sm"
+            href="/alat-bantu"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Buka Alat Kerja
+            <span className="ps-btn-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </Link>
         </div>
 
         {statusMessage ? (
           <p
-            className={`lui-status-msg ${passedState ? "is-ok" : "is-err"}`}
+            className={`ps-player-status ${passedState ? "is-ok" : "is-err"}`}
             role="status"
           >
             {statusMessage}
           </p>
         ) : null}
 
-        <div className="lui-cap-grid">
-          {/* Left Pane: Raw Synthetic OPD Artifact Dossier (Zero Upfront Hints) */}
+        {/* Mobile Tab Switcher (< 1024px) */}
+        <div className="ps-audit-mobile-tabs" role="tablist" aria-label="Tampilan Ujian Audit">
+          <div className="ps-seg-tabs ps-audit-mobile-track">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobilePane === "dossier"}
+              className="ps-seg-tab"
+              onClick={() => setMobilePane("dossier")}
+            >
+              Lihat Berkas
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mobilePane === "audit"}
+              className="ps-seg-tab"
+              onClick={() => setMobilePane("audit")}
+            >
+              Form Audit ({answeredCount}/{totalDefects})
+            </button>
+          </div>
+        </div>
+
+        <div className="ps-audit-grid">
+          {/* Left Pane: Sticky Synthetic OPD Dossier */}
           <article
-            className="lui-cap-panel lui-cap-panel--card"
-            aria-label="Berkas Dossier Sintetik OPD"
+            className={`ps-audit-dossier${mobilePane === "dossier" ? " is-mobile-active" : ""}`}
+            aria-label="Berkas simulasi pengajuan data OPD"
           >
-            <div className="lui-sr-card-meta">
-              <span className="lui-sim-kicker lui-sim-kicker--yellow">
-                {CAPSTONE_3A_DOSSIER.opdName}
-              </span>
-              <span className="lui-meta-chip">
+            <div className="ps-flashcard-meta">
+              <span className="ps-pill ps-pill--yellow">BERKAS SIMULASI OPD</span>
+              <span className="ps-pill ps-pill--soft">
                 {CAPSTONE_3A_DOSSIER.evaluationYearLabel}
               </span>
             </div>
 
-            <h2 className="lui-sim-title">
-              Paket Pengajuan Persiapan Satu Data ({CAPSTONE_3A_DOSSIER.artifactPreview.fileName})
+            <h2 className="ps-audit-dossier-title">
+              {CAPSTONE_3A_DOSSIER.opdName}
             </h2>
-            <p className="lui-sim-note">
-              Format lampiran: {CAPSTONE_3A_DOSSIER.artifactPreview.formatLabel}
+            <p className="ps-audit-dossier-file">
+              Berkas: <strong>{CAPSTONE_3A_DOSSIER.artifactPreview.fileName}</strong> (
+              {CAPSTONE_3A_DOSSIER.artifactPreview.formatLabel})
             </p>
 
             <div className="lui-cap-table-wrap">
               <table
                 className="lui-cap-table"
-                aria-label="Cuplikan berkas lampiran Dinas Koperasi Kabupaten M"
+                aria-label="Cuplikan berkas lampiran simulasi OPD"
               >
                 <thead>
                   <tr>
@@ -246,174 +280,267 @@ export function CapstoneExam({
               </table>
             </div>
 
-            <ul className="lui-sim-list" aria-label="Catatan proses berkas OPD">
-              {CAPSTONE_3A_DOSSIER.artifactPreview.metadataNotes.map((note) => (
-                <li key={note}>{note}</li>
-              ))}
-            </ul>
+            <div className="ps-audit-notes-box">
+              <h3 className="ps-audit-notes-title">Catatan Proses Berkas</h3>
+              <ul className="lui-sim-list" aria-label="Catatan proses berkas OPD">
+                {CAPSTONE_3A_DOSSIER.artifactPreview.metadataNotes.map((note) => (
+                  <li key={note}>{note}</li>
+                ))}
+              </ul>
+            </div>
 
-            <div className="lui-glossary-strip" aria-label="Rujukan istilah terbuka">
-              <span className="lui-glossary-strip-label">Istilah terkait:</span>
-              <GlossaryTermTrigger termId="GLOSS-02">
-                Standar Data Statistik
-              </GlossaryTermTrigger>
-              <GlossaryTermTrigger termId="GLOSS-12">
-                Quality Gates
-              </GlossaryTermTrigger>
-              <GlossaryTermTrigger termId="GLOSS-13">
-                Statistical Disclosure Control
-              </GlossaryTermTrigger>
+            <div className="ps-glossary-box" aria-label="Rujukan istilah terbuka">
+              <span className="ps-glossary-label">Istilah penting</span>
+              <div className="ps-glossary-chips">
+                <GlossaryTermTrigger termId="GLOSS-02">
+                  Standar Data Statistik
+                </GlossaryTermTrigger>
+                <GlossaryTermTrigger termId="GLOSS-12">
+                  Quality Gates
+                </GlossaryTermTrigger>
+                <GlossaryTermTrigger termId="GLOSS-13">
+                  Statistical Disclosure Control
+                </GlossaryTermTrigger>
+              </div>
             </div>
           </article>
 
-          {/* Right Pane: 10-Defect Independent Audit Form & FT+FP+FR Debrief */}
-          <article
-            className="lui-cap-panel"
-            aria-label="Lembar Audit 10 Butir Cacat"
+          {/* Right Pane: 1-of-10 Numbered Audit Navigator + Active Finding Card */}
+          <section
+            className={`ps-audit-form-pane${mobilePane === "audit" ? " is-mobile-active" : ""}`}
+            aria-label="Lembar audit 10 temuan"
           >
-            <div className="lui-sr-card-meta">
-              <h2 className="lui-sim-title">
-                Lembar Audit Mandiri ({answeredCount}/10 butir terisi)
-              </h2>
-              <span className="lui-meta-chip">10 Poin per Butir</span>
-            </div>
-
             {evaluation ? (
-              <div
-                className={`lui-cap-score-banner${evaluation.passed ? "" : " is-fail"}`}
-                role="status"
-              >
-                <strong>
-                  Skor Akhir Tier 3A: {evaluation.score} / {evaluation.maxScore} (
-                  {evaluation.passed
-                    ? "Lulus Batas Terampil >= 75"
-                    : "Belum Memenuhi Batas 75"}
-                  )
-                </strong>
-                {evaluation.passed ? (
-                  <Link className="lui-primary-btn" href="/alat-bantu">
-                    Lanjut ke Bundel Karya Nyata Tier 3B (20 JP)
-                  </Link>
-                ) : null}
+              <div className="ps-audit-result-stack">
+                <div
+                  className={`ps-audit-score-banner${evaluation.passed ? " is-pass" : " is-fail"}`}
+                  role="status"
+                >
+                  <div className="ps-audit-score-copy">
+                    <span
+                      className={`ps-pill ${
+                        evaluation.passed ? "ps-pill--lime" : "ps-pill--dark"
+                      }`}
+                    >
+                      {evaluation.passed ? "MEMENUHI SYARAT LULUS" : "PERLU DIPERBAIKI"}
+                    </span>
+                    <strong className="ps-audit-score-headline">
+                      Skor Audit Anda: {evaluation.score} dari {evaluation.maxScore}
+                    </strong>
+                    <span className="ps-audit-score-sub">
+                      {evaluation.passed
+                        ? "Skor memenuhi batas lulus (>= 75). Anda siap mengemas Paket Dokumen Kerja (20 JP)."
+                        : "Ambang lulus adalah 75 dari 100. Klik nomor temuan 01 sampai 10 di bawah untuk melihat rincian perbaikan."}
+                    </span>
+                  </div>
+                  {evaluation.passed ? (
+                    <Link className="ps-btn" href="/alat-bantu">
+                      Lanjut ke Paket Dokumen Kerja (20 JP)
+                      <span className="ps-btn-arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </Link>
+                  ) : null}
+                </div>
+
+                <FtFpFrFeedbackCard
+                  payload={evaluation.summaryFeedback}
+                  jobAidHref="/alat-bantu"
+                />
               </div>
             ) : null}
 
-            {evaluation ? (
-              <FtFpFrFeedbackCard
-                payload={evaluation.summaryFeedback}
-                jobAidCode="JA-07"
-                jobAidHref="/alat-bantu"
-              />
-            ) : null}
-
-            <div className="lui-slot-list">
-              {CAPSTONE_3A_DOSSIER.defects.map((defect) => {
-                const defectResult = evaluation?.defectResults.find(
+            {/* 1..10 Numbered Navigator Strip */}
+            <nav
+              className="ps-audit-nav-strip"
+              aria-label="Navigasi temuan audit 01 sampai 10"
+            >
+              {defects.map((defect, index) => {
+                const isActive = index === activeIndex;
+                const isFilled =
+                  Boolean(selectedEpss[defect.defectId]) &&
+                  Boolean(selectedRemediation[defect.defectId]);
+                const result = evaluation?.defectResults.find(
                   (r) => r.defectId === defect.defectId,
                 );
+
+                let stateClass = "";
+                if (isActive) {
+                  stateClass = " is-active";
+                } else if (result) {
+                  if (result.pointsEarned === 10) {
+                    stateClass = " is-correct";
+                  } else if (result.pointsEarned > 0) {
+                    stateClass = " is-partial";
+                  } else {
+                    stateClass = " is-wrong";
+                  }
+                } else if (isFilled) {
+                  stateClass = " is-answered";
+                }
+
                 return (
-                  <div key={defect.defectId} className="lui-cap-defect-card">
-                    <div className="lui-cap-defect-head">
-                      <span className="lui-sim-kicker lui-sim-kicker--sky">
-                        {defect.artifactSection}
-                      </span>
-                      {defectResult ? (
-                        <span
-                          className={`lui-state-pill ${
-                            defectResult.pointsEarned === 10
-                              ? "is-done"
-                              : "is-in_progress"
-                          }`}
-                        >
-                          {defectResult.pointsEarned}/{defectResult.maxPoints} poin
-                        </span>
-                      ) : null}
-                    </div>
-
-                    <p className="lui-cap-statement">{defect.rawStatement}</p>
-
-                    <div className="lui-cap-select-row">
-                      <label className="lui-cap-field">
-                        <span className="lui-cap-field-label">
-                          1. Identifikasi Kode EPSS / Aturan (5 poin)
-                        </span>
-                        <select
-                          className="lui-cap-select"
-                          value={selectedEpss[defect.defectId] ?? ""}
-                          onChange={(event) => {
-                            const val = event.target.value;
-                            setSelectedEpss((prev) => ({
-                              ...prev,
-                              [defect.defectId]: val,
-                            }));
-                          }}
-                        >
-                          <option value="">-- Pilih indikator / aturan --</option>
-                          {defect.epssOptions.map((opt) => (
-                            <option key={opt.key} value={opt.key}>
-                              {opt.label}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-
-                      <label className="lui-cap-field">
-                        <span className="lui-cap-field-label">
-                          2. Langkah Perbaikan Konkret (5 poin)
-                        </span>
-                        <select
-                          className="lui-cap-select"
-                          value={selectedRemediation[defect.defectId] ?? ""}
-                          onChange={(event) => {
-                            const val = event.target.value;
-                            setSelectedRemediation((prev) => ({
-                              ...prev,
-                              [defect.defectId]: val,
-                            }));
-                          }}
-                        >
-                          <option value="">-- Pilih langkah perbaikan --</option>
-                          {defect.remediationOptions.map((opt) => (
-                            <option key={opt.key} value={opt.key}>
-                              {opt.label}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                    </div>
-
-                    {defectResult ? (
-                      <FtFpFrFeedbackCard
-                        payload={defectResult.feedback}
-                        jobAidCode={defectResult.linkedJobAid}
-                        jobAidHref="/alat-bantu"
-                      />
-                    ) : null}
-                  </div>
+                  <button
+                    key={defect.defectId}
+                    type="button"
+                    className={`ps-audit-nav-pill${stateClass}`}
+                    aria-current={isActive ? "step" : undefined}
+                    aria-label={`Temuan ${index + 1}${isFilled ? " sudah diisi" : " belum diisi"}`}
+                    onClick={() => setActiveIndex(index)}
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </button>
                 );
               })}
-            </div>
+            </nav>
 
-            <div className="lui-quick-actions">
-              <button
-                type="button"
-                className="lui-primary-btn"
-                disabled={answeredCount < 10 || isPending}
-                onClick={handleSubmit}
-              >
-                {isPending
-                  ? "Memeriksa Audit..."
-                  : "Kirim Audit Kapston Tier 3A"}
-              </button>
-              {passedState ? (
-                <Link className="lui-secondary-btn" href="/alat-bantu">
-                  Menuju Bundel Karya Nyata Tier 3B
-                </Link>
+            {/* Single Active Finding Card */}
+            <article className="ps-audit-card" aria-label={`Temuan ${activeIndex + 1} dari ${totalDefects}`}>
+              <div className="ps-flashcard-meta">
+                <div className="ps-flashcard-pills">
+                  <span className="ps-pill ps-pill--sky">
+                    TEMUAN {String(activeIndex + 1).padStart(2, "0")} DARI {totalDefects}
+                  </span>
+                  <span className="ps-pill ps-pill--soft">
+                    {activeDefect.artifactSection}
+                  </span>
+                </div>
+                {activeResult ? (
+                  <span
+                    className={`ps-pill ${
+                      activeResult.pointsEarned === 10
+                        ? "ps-pill--lime"
+                        : activeResult.pointsEarned > 0
+                          ? "ps-pill--yellow"
+                          : "ps-pill--dark"
+                    }`}
+                  >
+                    {activeResult.pointsEarned}/{activeResult.maxPoints} poin
+                  </span>
+                ) : (
+                  <span className="ps-audit-points-hint">10 poin</span>
+                )}
+              </div>
+
+              <p className="ps-audit-statement">{activeDefect.rawStatement}</p>
+
+              <div className="ps-audit-fields">
+                <label className="ps-audit-field">
+                  <span className="ps-audit-field-label">
+                    1. Aturan atau prinsip apa yang dilanggar? (5 poin)
+                  </span>
+                  <select
+                    className="ps-audit-select"
+                    value={selectedEpss[activeDefect.defectId] ?? ""}
+                    onChange={(event) => {
+                      const val = event.target.value;
+                      setSelectedEpss((prev) => ({
+                        ...prev,
+                        [activeDefect.defectId]: val,
+                      }));
+                    }}
+                  >
+                    <option value="">-- Pilih indikator EPSS atau aturan --</option>
+                    {activeDefect.epssOptions.map((opt) => (
+                      <option key={opt.key} value={opt.key}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="ps-audit-field">
+                  <span className="ps-audit-field-label">
+                    2. Langkah perbaikan apa yang paling tepat? (5 poin)
+                  </span>
+                  <select
+                    className="ps-audit-select"
+                    value={selectedRemediation[activeDefect.defectId] ?? ""}
+                    onChange={(event) => {
+                      const val = event.target.value;
+                      setSelectedRemediation((prev) => ({
+                        ...prev,
+                        [activeDefect.defectId]: val,
+                      }));
+                    }}
+                  >
+                    <option value="">-- Pilih langkah perbaikan --</option>
+                    {activeDefect.remediationOptions.map((opt) => (
+                      <option key={opt.key} value={opt.key}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              {activeResult ? (
+                <FtFpFrFeedbackCard
+                  payload={activeResult.feedback}
+                  jobAidHref="/alat-bantu"
+                />
               ) : null}
-            </div>
-          </article>
+
+              <div className="ps-audit-card-foot">
+                <button
+                  type="button"
+                  className="ps-btn ps-btn--secondary"
+                  disabled={activeIndex === 0}
+                  onClick={() => setActiveIndex((prev) => Math.max(0, prev - 1))}
+                >
+                  ← Temuan Sebelumnya
+                </button>
+
+                {activeIndex + 1 < totalDefects ? (
+                  <button
+                    type="button"
+                    className="ps-btn"
+                    onClick={() =>
+                      setActiveIndex((prev) => Math.min(totalDefects - 1, prev + 1))
+                    }
+                  >
+                    Temuan Berikutnya →
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="ps-btn"
+                    disabled={answeredCount < totalDefects || isPending}
+                    onClick={handleSubmit}
+                  >
+                    {isPending
+                      ? "Memeriksa Audit..."
+                      : `Kirim Hasil Audit (${answeredCount}/${totalDefects})`}
+                  </button>
+                )}
+              </div>
+
+              {answeredCount === totalDefects && activeIndex + 1 < totalDefects ? (
+                <div className="ps-audit-ready-bar">
+                  <span>Semua 10 temuan sudah terisi dan siap diperiksa.</span>
+                  <button
+                    type="button"
+                    className="ps-btn ps-btn--sm"
+                    disabled={isPending}
+                    onClick={handleSubmit}
+                  >
+                    {isPending
+                      ? "Memeriksa Audit..."
+                      : `Kirim Hasil Audit (${answeredCount}/${totalDefects})`}
+                  </button>
+                </div>
+              ) : null}
+
+              {activeIndex + 1 === totalDefects && answeredCount < totalDefects ? (
+                <p className="ps-audit-missing-hint">
+                  Lengkapi seluruh 10 temuan terlebih dahulu ({totalDefects - answeredCount} temuan
+                  belum terisi). Klik nomor yang belum berwarna hijau di atas.
+                </p>
+              ) : null}
+            </article>
+          </section>
         </div>
-      </section>
+      </main>
     </div>
   );
 }

@@ -34,7 +34,7 @@ const ALL_PATHWAYS: readonly DiagnosticPathwayMode[] = [
 ];
 
 describe("resolveTrackForModule", () => {
-  it("never labels any module Rekomendasi for Tier 5 across all pathway modes and survey flags", () => {
+  it("never labels any module Jalur Utama for Pimpinan (roleTier 5) across all pathway modes and survey flags", () => {
     for (const pathwayMode of ALL_PATHWAYS) {
       for (const runsSurvey of [false, true]) {
         for (const moduleId of NON_SURVEY_MODULES) {
@@ -46,9 +46,9 @@ describe("resolveTrackForModule", () => {
           });
           expect(track).toEqual({
             trackKind: "reference",
-            trackLabel: "Referensi Eksekutif",
+            trackLabel: "Referensi Pimpinan",
           });
-          expect(track.trackLabel).not.toBe("Rekomendasi");
+          expect(track.trackLabel).not.toBe("Jalur Utama");
         }
 
         const surveyTrack = resolveTrackForModule({
@@ -59,9 +59,9 @@ describe("resolveTrackForModule", () => {
         });
         expect(surveyTrack).toEqual({
           trackKind: "survey",
-          trackLabel: "Cabang Survei",
+          trackLabel: "Topik Tambahan",
         });
-        expect(surveyTrack.trackLabel).not.toBe("Rekomendasi");
+        expect(surveyTrack.trackLabel).not.toBe("Jalur Utama");
       }
     }
   });
@@ -77,16 +77,16 @@ describe("resolveTrackForModule", () => {
             runsSurvey,
           });
           expect(track.trackKind).not.toBe("recommended");
-          expect(track.trackLabel).not.toBe("Rekomendasi");
+          expect(track.trackLabel).not.toBe("Jalur Utama");
           if (moduleId === "MOD-05") {
             expect(track).toEqual({
               trackKind: "survey",
-              trackLabel: "Cabang Survei",
+              trackLabel: "Topik Tambahan",
             });
           } else {
             expect(track).toEqual({
               trackKind: "reference",
-              trackLabel: "Referensi Eksekutif",
+              trackLabel: "Referensi Pimpinan",
             });
           }
         }
@@ -94,7 +94,7 @@ describe("resolveTrackForModule", () => {
     }
   });
 
-  it("differentiates MOD-05 survey branch labels by runsSurvey for Tiers 1..4", () => {
+  it("differentiates survey topic labels by runsSurvey for roles 1..4", () => {
     for (const roleTier of [1, 2, 3, 4] as const) {
       for (const pathwayMode of ["novice", "intermediate", "bypass"] as const) {
         expect(
@@ -106,7 +106,7 @@ describe("resolveTrackForModule", () => {
           }),
         ).toEqual({
           trackKind: "survey",
-          trackLabel: "Cabang Survei (Aktif)",
+          trackLabel: "Topik Survei (Aktif)",
         });
 
         expect(
@@ -118,15 +118,15 @@ describe("resolveTrackForModule", () => {
           }),
         ).toEqual({
           trackKind: "survey",
-          trackLabel: "Cabang Survei (Opsional)",
+          trackLabel: "Topik Tambahan",
         });
       }
     }
   });
 
-  it("maps novice, intermediate, and bypass tracks accurately across Tiers 1..4", () => {
+  it("maps novice, intermediate, and bypass tracks with plain Bahasa Indonesia labels across roles 1..4", () => {
     for (const roleTier of [1, 2, 3, 4] as const) {
-      // novice: MOD-00..04 recommended; MOD-06 reference for Tier 1 only
+      // novice: core 1..4 recommended; governance optional for role 1 only
       for (const moduleId of ["MOD-00", "MOD-01", "MOD-02", "MOD-03", "MOD-04"] as const) {
         expect(
           resolveTrackForModule({
@@ -137,7 +137,7 @@ describe("resolveTrackForModule", () => {
           }),
         ).toEqual({
           trackKind: "recommended",
-          trackLabel: "Rekomendasi",
+          trackLabel: "Jalur Utama",
         });
       }
       expect(
@@ -149,11 +149,11 @@ describe("resolveTrackForModule", () => {
         }),
       ).toEqual(
         roleTier === 1
-          ? { trackKind: "reference", trackLabel: "Referensi (Bypass)" }
-          : { trackKind: "recommended", trackLabel: "Rekomendasi" },
+          ? { trackKind: "reference", trackLabel: "Referensi Opsional" }
+          : { trackKind: "recommended", trackLabel: "Jalur Utama" },
       );
 
-      // intermediate: MOD-00 bypassed; MOD-01..04 recommended; MOD-06 reference for Tier 1 only
+      // intermediate: onboarding optional; core 1..4 recommended; governance optional for role 1 only
       expect(
         resolveTrackForModule({
           moduleId: "MOD-00",
@@ -163,7 +163,7 @@ describe("resolveTrackForModule", () => {
         }),
       ).toEqual({
         trackKind: "reference",
-        trackLabel: "Referensi (Bypass)",
+        trackLabel: "Referensi Opsional",
       });
       for (const moduleId of ["MOD-01", "MOD-02", "MOD-03", "MOD-04"] as const) {
         expect(
@@ -175,7 +175,7 @@ describe("resolveTrackForModule", () => {
           }),
         ).toEqual({
           trackKind: "recommended",
-          trackLabel: "Rekomendasi",
+          trackLabel: "Jalur Utama",
         });
       }
       expect(
@@ -187,11 +187,11 @@ describe("resolveTrackForModule", () => {
         }),
       ).toEqual(
         roleTier === 1
-          ? { trackKind: "reference", trackLabel: "Referensi (Bypass)" }
-          : { trackKind: "recommended", trackLabel: "Rekomendasi" },
+          ? { trackKind: "reference", trackLabel: "Referensi Opsional" }
+          : { trackKind: "recommended", trackLabel: "Jalur Utama" },
       );
 
-      // bypass: MOD-00..04 bypassed as reference; MOD-06 recommended for Tiers 1..4
+      // bypass: core 1..4 optional reference; governance primary for roles 1..4
       for (const moduleId of ["MOD-00", "MOD-01", "MOD-02", "MOD-03", "MOD-04"] as const) {
         expect(
           resolveTrackForModule({
@@ -202,7 +202,7 @@ describe("resolveTrackForModule", () => {
           }),
         ).toEqual({
           trackKind: "reference",
-          trackLabel: "Referensi (Bypass)",
+          trackLabel: "Referensi Opsional",
         });
       }
       expect(
@@ -214,7 +214,7 @@ describe("resolveTrackForModule", () => {
         }),
       ).toEqual({
         trackKind: "recommended",
-        trackLabel: "Rekomendasi",
+        trackLabel: "Jalur Utama",
       });
     }
   });

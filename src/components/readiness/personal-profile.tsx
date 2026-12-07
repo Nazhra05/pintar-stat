@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -11,9 +12,15 @@ import {
 import { updatePersonalProfileAction } from "@/app/saya/actions";
 import {
   moduleHrefFor,
-  ROLE_TIERS,
   type RoleTierNumber,
 } from "@/domain/assessment/diagnostic-router";
+import {
+  getDiagnosticPathwayDisplay,
+  getModuleDisplay,
+  getRoleTierDisplay,
+  PLAIN_UI_COPY,
+  ROLE_TIER_DISPLAY_MAP,
+} from "@/domain/curriculum/display-copy";
 import type {
   PersonalMasterySummary,
   PersonalModuleStatusLabel,
@@ -39,6 +46,8 @@ export interface PersonalProfileProps {
 }
 
 const STORAGE_KEY = "pintar-stat:offline-learning:v1";
+
+const ROLE_ORDER: readonly RoleTierNumber[] = [1, 2, 3, 4, 5];
 
 const EMPTY_OFFLINE_STATE: OfflineLearningState = {
   profile: null,
@@ -103,18 +112,34 @@ function writeLocalStore(nextState: OfflineLearningState): void {
   }
 }
 
-function statusBadgeClass(status: PersonalModuleStatusLabel): string {
-  if (status === "Selesai") return "rd-code-badge rd-code-badge--lime";
-  if (status === "Dilewati via Bypass") return "rd-code-badge rd-code-badge--sky";
-  if (status === "Perlu Tinjau") return "rd-code-badge rd-code-badge--yellow";
-  return "rd-code-badge";
+function plainStatusLabel(status: PersonalModuleStatusLabel): string {
+  if (status === "Selesai") return "Selesai";
+  if (status === "Dilewati via Bypass") return "Dilewati Otomatis";
+  if (status === "Perlu Tinjau") return "Sedang Dipelajari";
+  return "Belum Mulai";
 }
 
-function pathwayLabel(mode: PersonalMasterySummary["pathwayMode"]): string {
-  if (mode === "bypass") return "Akselerasi Bypass (State C)";
-  if (mode === "intermediate") return "Jalur Pelengkapan (State B)";
-  if (mode === "executive") return "Ringkasan Eksekutif (JA-08)";
-  return "Jalur Kompromin Penuh (State A)";
+function statusPillClass(status: PersonalModuleStatusLabel): string {
+  if (status === "Selesai") return "ps-pill ps-pill--lime";
+  if (status === "Dilewati via Bypass") return "ps-pill ps-pill--sky";
+  if (status === "Perlu Tinjau") return "ps-pill ps-pill--yellow";
+  return "ps-pill ps-pill--soft";
+}
+
+function buildPlainNextSteps(summary: PersonalMasterySummary): string[] {
+  const steps: string[] = [];
+  if (!summary.tier3APassed) {
+    steps.push("Selesaikan Ujian Studi Kasus dengan nilai minimal 75 dari 100.");
+  }
+  if (!summary.coachingClinicPassed) {
+    steps.push("Ikuti 2 kali sesi Klinik Data bersama Walidata dan Pembina Data BPS.");
+  }
+  if (!summary.privacyGatePassed) {
+    steps.push("Pastikan dokumen kerja OPD bebas dari NIK 16 digit dan rincian sel kecil terbuka.");
+  } else if (!summary.tier3BPassed) {
+    steps.push("Lengkapi paket dokumen kerja nyata OPD di menu Alat Kerja hingga memenuhi skor kelayakan.");
+  }
+  return steps;
 }
 
 export function PersonalProfile({
@@ -152,6 +177,10 @@ export function PersonalProfile({
   } | null>(null);
   const [isPending, startTransition] = useTransition();
 
+  const currentRoleCopy = getRoleTierDisplay(roleTier);
+  const pathwayCopy = getDiagnosticPathwayDisplay(summary.pathwayMode);
+  const plainNextSteps = buildPlainNextSteps(summary);
+
   function handleSaveProfile() {
     setProfileFeedback(null);
     startTransition(async () => {
@@ -183,9 +212,10 @@ export function PersonalProfile({
           // Local storage sync is best-effort alongside PostgreSQL.
         }
 
+        const savedRoleCopy = getRoleTierDisplay(result.roleTier);
         setProfileFeedback({
           kind: "ok",
-          message: `Preferensi peran Tier ${result.roleTier} tersimpan ke basis data dan penyimpanan luring.`,
+          message: `Pengaturan peran ${savedRoleCopy.label} tersimpan ke akun dan penyimpanan perangkat.`,
         });
         router.refresh();
       } catch (err) {
@@ -194,7 +224,7 @@ export function PersonalProfile({
           message:
             err instanceof Error
               ? err.message
-              : "Gagal menyimpan pembaruan profil.",
+              : "Gagal menyimpan pengaturan profil.",
         });
       }
     });
@@ -229,7 +259,7 @@ export function PersonalProfile({
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
-      anchor.download = `pintar-stat-verifikasi-${userId.slice(0, 8)}.json`;
+      anchor.download = `pintar-stat-cadangan-${userId.slice(0, 8)}.json`;
       document.body.appendChild(anchor);
       anchor.click();
       anchor.remove();
@@ -242,7 +272,7 @@ export function PersonalProfile({
       setPacketFeedback({
         kind: "ok",
         message:
-          "Paket verifikasi luring (.json) tervalidasi SHA-256 dan bebas NIK berhasil diekspor.",
+          "Berkas cadangan (.json) lolos pemeriksaan keutuhan data serta bebas NIK dan berhasil disimpan ke perangkat.",
       });
     } catch (err) {
       setPacketFeedback({
@@ -250,7 +280,7 @@ export function PersonalProfile({
         message:
           err instanceof Error
             ? err.message
-            : "Gagal mengekspor paket verifikasi luring.",
+            : "Gagal menyimpan berkas cadangan offline.",
       });
     }
   }
@@ -267,7 +297,7 @@ export function PersonalProfile({
       writeLocalStore(verified.payload);
       setPacketFeedback({
         kind: "ok",
-        message: `Paket terverifikasi (SHA-256 cocok, diekspor ${verified.exportedAt.slice(0, 10)}) dimuat ke penyimpanan luring (${verified.payload.moduleProgress.length} unit modul, ${verified.payload.spacedRetrievalQueue.length} jadwal jeda).`,
+        message: `Berkas cadangan valid (dibuat ${verified.exportedAt.slice(0, 10)}) berhasil dimuat ke perangkat (${verified.payload.moduleProgress.length} unit belajar dan ${verified.payload.spacedRetrievalQueue.length} jadwal pengingat).`,
       });
     } catch (err) {
       setPacketFeedback({
@@ -275,8 +305,8 @@ export function PersonalProfile({
         message:
           err instanceof Error
             ? err.message
-            : "Paket verifikasi tidak valid atau ditolak penjaga NIK.",
-        });
+            : "Berkas cadangan tidak valid atau ditolak penjaga privasi NIK.",
+      });
     }
   }
 
@@ -290,63 +320,219 @@ export function PersonalProfile({
 
   return (
     <div className="rd-shell">
-      <section className="rd-hero" aria-label="Profil pribadi pengelola data">
+      {/* Personal Header Banner */}
+      <section className="ps-stage rd-hero" aria-label="Profil pribadi pengelola data">
         <div className="rd-hero-copy">
-          <span className="rd-kicker rd-kicker--sky">
-            Ruang Pribadi | Tidak Ditampilkan di Papan Publik
+          <span className="ps-pill ps-pill--sky">
+            RUANG PRIBADI - TIDAK DITAMPILKAN DI PAPAN PUBLIK
           </span>
-          <h1 className="rd-title">Profil &amp; Sinkronisasi Luring: {fullName}</h1>
+          <h1 className="rd-title">{fullName}</h1>
           <p className="rd-subtitle">
-            {opdName} — Jalur aktif: {pathwayLabel(summary.pathwayMode)} (Skor
-            diagnostik MOD-00: {diagnosticScore}%).
+            {opdName} | Peran: {currentRoleCopy.label} | Jalur aktif:{" "}
+            {pathwayCopy.shortLabel}
+            {diagnosticScore > 0 ? ` (Hasil cek awal: ${diagnosticScore}%)` : ""}
           </p>
         </div>
 
         <div className="rd-hero-actions">
-          <Link href="/mulai" className="rd-btn-secondary">
-            Ulangi Diagnostik MOD-00
+          <Link href="/mulai" className="ps-btn ps-btn--secondary ps-btn--sm">
+            Ulangi Cek Awal
+          </Link>
+          <Link href="/" className="ps-btn ps-btn--ghost ps-btn--sm">
+            Buka Halaman Utama
           </Link>
         </div>
       </section>
 
+      {/* Block 1 & Block 2: 2-Column Priority Workspace */}
       <div className="rd-two-col">
-        <section className="rd-panel" aria-label="Pengaturan peran, survei, dan mutasi">
+        {/* Block 1: Progres Sertifikat 20 JP Saya */}
+        <section
+          className="rd-card"
+          aria-label="Progres Sertifikat 20 JP Saya"
+        >
           <div className="rd-panel-head">
-            <h2 className="rd-section-title">Pengaturan Peran &amp; Konteks OPD</h2>
-            <span className="rd-code-badge">Tier {roleTier}</span>
+            <h2 className="rd-section-title">Progres Sertifikat 20 JP Saya</h2>
+            <span
+              className={`ps-pill ${
+                summary.jp20Eligible ? "ps-pill--lime" : "ps-pill--yellow"
+              }`}
+            >
+              {summary.jp20Eligible ? "Memenuhi 20 JP" : "Dalam Progres"}
+            </span>
+          </div>
+
+          <div className="rd-jp-summary-box">
+            <div className="rd-row-top">
+              <span className="rd-stat-label">
+                Capaian Pengakuan 20 JP (PerLAN 6/2023)
+              </span>
+              <strong className="rd-jp-count">
+                {summary.jpBreakdown.totalJpEarned} dari{" "}
+                {summary.jpBreakdown.targetTotalJp} JP tercapai
+              </strong>
+            </div>
+            <div className="rd-bar-track" aria-hidden="true">
+              <div
+                className="rd-bar-fill rd-bar-fill--lime"
+                style={{ width: `${jpPercent}%` }}
+              />
+            </div>
+          </div>
+
+          <ol className="rd-jp-steps" aria-label="Tiga langkah syarat 20 JP">
+            <li className={`rd-jp-step${summary.tier3APassed ? " is-done" : ""}`}>
+              <div className="rd-jp-step-main">
+                <span className="rd-jp-step-num" aria-hidden="true">
+                  {summary.tier3APassed ? "✓" : "1"}
+                </span>
+                <div>
+                  <strong className="rd-jp-step-title">
+                    Lulus Ujian Studi Kasus
+                  </strong>
+                  <p className="rd-muted">
+                    {summary.jpBreakdown.formal10PercentJp} dari 6 JP (nilai minimal 75)
+                  </p>
+                </div>
+              </div>
+              <div className="rd-jp-step-right">
+                <span
+                  className={`ps-pill ${
+                    summary.tier3APassed ? "ps-pill--lime" : "ps-pill--soft"
+                  }`}
+                >
+                  {summary.tier3APassed ? "Lulus" : "Belum"}
+                </span>
+                <Link href="/belajar/kapston" className="rd-module-link">
+                  Buka ↗
+                </Link>
+              </div>
+            </li>
+
+            <li
+              className={`rd-jp-step${summary.coachingClinicPassed ? " is-done" : ""}`}
+            >
+              <div className="rd-jp-step-main">
+                <span className="rd-jp-step-num" aria-hidden="true">
+                  {summary.coachingClinicPassed ? "✓" : "2"}
+                </span>
+                <div>
+                  <strong className="rd-jp-step-title">Ikut 2x Klinik Data</strong>
+                  <p className="rd-muted">
+                    {summary.jpBreakdown.social20PercentJp} dari 4 JP (pendampingan
+                    Walidata &amp; BPS)
+                  </p>
+                </div>
+              </div>
+              <div className="rd-jp-step-right">
+                <span
+                  className={`ps-pill ${
+                    summary.coachingClinicPassed ? "ps-pill--lime" : "ps-pill--soft"
+                  }`}
+                >
+                  {summary.coachingClinicPassed ? "Tuntas" : "Belum Tuntas"}
+                </span>
+              </div>
+            </li>
+
+            <li className={`rd-jp-step${summary.tier3BPassed ? " is-done" : ""}`}>
+              <div className="rd-jp-step-main">
+                <span className="rd-jp-step-num" aria-hidden="true">
+                  {summary.tier3BPassed ? "✓" : "3"}
+                </span>
+                <div>
+                  <strong className="rd-jp-step-title">
+                    Karya Nyata OPD Lolos Cek Privasi
+                  </strong>
+                  <p className="rd-muted">
+                    {summary.jpBreakdown.workplace70PercentJp} dari 10 JP (dokumen
+                    kerja bebas NIK)
+                  </p>
+                </div>
+              </div>
+              <div className="rd-jp-step-right">
+                <span
+                  className={`ps-pill ${
+                    summary.tier3BPassed
+                      ? "ps-pill--lime"
+                      : !summary.privacyGatePassed
+                        ? "ps-pill--orange"
+                        : "ps-pill--soft"
+                  }`}
+                >
+                  {summary.tier3BPassed
+                    ? "Lulus"
+                    : !summary.privacyGatePassed
+                      ? "Tertahan Privasi"
+                      : "Belum"}
+                </span>
+                <Link href="/alat-bantu" className="rd-module-link">
+                  Buka ↗
+                </Link>
+              </div>
+            </li>
+          </ol>
+
+          {plainNextSteps.length > 0 ? (
+            <div className="rd-next-steps-box">
+              <strong className="rd-next-steps-title">
+                Yang masih perlu dilengkapi:
+              </strong>
+              <ul className="rd-next-steps-list">
+                {plainNextSteps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </section>
+
+        {/* Block 2: Peran & Pengaturan Belajar */}
+        <section
+          className="rd-card"
+          aria-label="Peran dan Pengaturan Belajar"
+        >
+          <div className="rd-panel-head">
+            <h2 className="rd-section-title">Peran &amp; Pengaturan Belajar</h2>
+            <span className="ps-pill ps-pill--soft">
+              {currentRoleCopy.shortLabel}
+            </span>
           </div>
 
           <p className="rd-muted">
-            Sesuaikan peran Tier 1 sampai Tier 5, keikutsertaan survei
-            (membuka cabang MOD-05), atau status pasca-mutasi untuk memicu
-            protokol serah terima JA-01.
+            Pilih peran utama Anda di OPD agar topik belajar dan tampilan menu sesuai
+            tugas harian.
           </p>
 
           <div
-            className="rd-tier-selector"
+            className="rd-role-list"
             role="group"
-            aria-label="Pilih Role Tier 1 sampai 5"
+            aria-label="Pilih peran utama di OPD"
           >
-            {ROLE_TIERS.map((meta) => (
-              <button
-                key={meta.tier}
-                type="button"
-                className="rd-tier-option"
-                aria-pressed={roleTier === meta.tier}
-                onClick={() => setRoleTier(meta.tier)}
-              >
-                <span>{meta.shortTitle}</span>
-                <span className="rd-stat-sub">{meta.label}</span>
-              </button>
-            ))}
+            {ROLE_ORDER.map((tierNum) => {
+              const roleCopy = ROLE_TIER_DISPLAY_MAP[tierNum];
+              const isSelected = roleTier === tierNum;
+              return (
+                <button
+                  key={tierNum}
+                  type="button"
+                  className="rd-role-option"
+                  aria-pressed={isSelected}
+                  onClick={() => setRoleTier(tierNum)}
+                >
+                  <span className="rd-role-option-title">{roleCopy.label}</span>
+                  <span className="rd-role-option-sub">{roleCopy.summary}</span>
+                </button>
+              );
+            })}
           </div>
 
           <label className="rd-switch-row">
             <span>
-              <strong>OPD Menjalankan Survei / Big Data</strong>
+              <strong>OPD menjalankan survei lapangan</strong>
               <br />
               <span className="rd-muted">
-                Aktifkan cabang MOD-05 (sampel, penimbang, SE/RSE, wajib ROMANTIK).
+                Aktifkan jika OPD Anda mengambil sampel responden warga atau rumah tangga.
               </span>
             </span>
             <input
@@ -358,10 +544,10 @@ export function PersonalProfile({
 
           <label className="rd-switch-row">
             <span>
-              <strong>Status Pasca-Mutasi / Rotasi (&lt;= 30 Hari)</strong>
+              <strong>Baru ditugaskan atau pasca mutasi (&lt;= 30 hari)</strong>
               <br />
               <span className="rd-muted">
-                Aktifkan protokol cepat H+1..H+30, Kartu JA-01, dan triase ulang.
+                Menonjolkan Kartu Serah Terima 10 Menit dan alur cepat pengenalan data OPD.
               </span>
             </span>
             <input
@@ -374,15 +560,18 @@ export function PersonalProfile({
           <div className="rd-hero-actions">
             <button
               type="button"
-              className="rd-btn-primary"
+              className="ps-btn"
               disabled={isPending}
               onClick={handleSaveProfile}
             >
-              {isPending ? "Menyimpan..." : "Simpan Pengaturan Profil"}
+              {isPending ? "Menyimpan..." : "Simpan Pengaturan"}
             </button>
+            <Link href="/kesiapan" className="ps-btn ps-btn--ghost ps-btn--sm">
+              Lihat Kesiapan Tim
+            </Link>
           </div>
 
-          {profileFeedback && (
+          {profileFeedback ? (
             <div
               className={
                 profileFeedback.kind === "ok"
@@ -393,172 +582,98 @@ export function PersonalProfile({
             >
               {profileFeedback.message}
             </div>
-          )}
-        </section>
-
-        <section
-          className="rd-panel"
-          aria-label="Progres pengakuan 20 JP PerLAN 6/2023"
-        >
-          <div className="rd-panel-head">
-            <h2 className="rd-section-title">Verifikasi 20 JP (PerLAN 6/2023)</h2>
-            <span
-              className={
-                summary.jp20Eligible
-                  ? "rd-code-badge rd-code-badge--lime"
-                  : "rd-code-badge rd-code-badge--yellow"
-              }
-            >
-              {summary.jp20Eligible ? "Memenuhi Syarat 20 JP" : "Belum Lengkap"}
-            </span>
-          </div>
-
-          <div className="rd-stat-box">
-            <div className="rd-row-top">
-              <span className="rd-stat-label">
-                Skema 70:20:10 ASN Corpu (3-Bukti Nyata)
-              </span>
-              <span className="rd-stat-value">
-                {summary.jpBreakdown.totalJpEarned}/{summary.jpBreakdown.targetTotalJp} JP
-              </span>
-            </div>
-            <div className="rd-bar-track" aria-hidden="true">
-              <div
-                className="rd-bar-fill rd-bar-fill--lime"
-                style={{ width: `${jpPercent}%` }}
-              />
-            </div>
-          </div>
-
-          <div className="rd-stat-grid">
-            <div className="rd-stat-box">
-              <span className="rd-stat-label">10% Formal (Tier 3A &gt;= 75)</span>
-              <span className="rd-stat-value">
-                {summary.jpBreakdown.formal10PercentJp} JP
-              </span>
-              <span className="rd-stat-sub">
-                {summary.tier3APassed ? "Lulus Ujian Kapston" : "Belum lulus Tier 3A"}
-              </span>
-            </div>
-            <div className="rd-stat-box">
-              <span className="rd-stat-label">20% Sosial (2x Coaching Clinic)</span>
-              <span className="rd-stat-value">
-                {summary.jpBreakdown.social20PercentJp} JP
-              </span>
-              <span className="rd-stat-sub">
-                {summary.coachingClinicPassed
-                  ? "Verifikasi klinik tuntas"
-                  : "Butuh 2 sesi Format C"}
-              </span>
-            </div>
-            <div className="rd-stat-box">
-              <span className="rd-stat-label">70% Tempat Kerja (Tier 3B)</span>
-              <span className="rd-stat-value">
-                {summary.jpBreakdown.workplace70PercentJp} JP
-              </span>
-              <span className="rd-stat-sub">
-                {summary.tier3BPassed
-                  ? "Skor >= 15/20 dan Privasi Lolos"
-                  : summary.privacyGatePassed
-                    ? "Skor karya nyata < 15/20"
-                    : "Tertahan Kriteria 4 Privasi"}
-              </span>
-            </div>
-            <div className="rd-stat-box">
-              <span className="rd-stat-label">Aksi Penuntasan</span>
-              <div className="rd-hero-actions">
-                <Link href="/belajar/kapston" className="rd-module-link">
-                  Kapston 3A
-                </Link>
-                <Link href="/alat-bantu" className="rd-module-link">
-                  Bundel 3B
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {summary.missingRequirements.length > 0 && (
-            <ul className="rd-checklist">
-              {summary.missingRequirements.map((req) => (
-                <li key={req} className="rd-check-row">
-                  <span className="rd-muted">{req}</span>
-                </li>
-              ))}
-            </ul>
-          )}
+          ) : null}
         </section>
       </div>
 
-      <section className="rd-panel" aria-label="Daftar periksa penguasaan modul pribadi">
+      {/* Daftar Progres Topik Pribadi */}
+      <section
+        className="ps-stage rd-panel"
+        aria-label="Daftar Progres Topik Pribadi"
+      >
         <div className="rd-panel-head">
-          <h2 className="rd-section-title">
-            Daftar Penguasaan Modul Pribadi (MOD-00 s.d. MOD-06)
-          </h2>
-          <span className="rd-code-badge">Privat</span>
+          <div>
+            <h2 className="rd-section-title">Daftar Progres Topik Pribadi</h2>
+            <p className="rd-muted">
+              Catatan kemajuan pribadi Anda. Tidak dibagikan ke papan peringkat atau
+              peserta lain.
+            </p>
+          </div>
+          <span className="ps-pill ps-pill--soft">Privat</span>
         </div>
 
         <ul className="rd-checklist">
-          {summary.modules.map((mod) => (
-            <li key={mod.moduleId} className="rd-check-row">
-              <div className="rd-row-top">
-                <div className="rd-hero-actions">
-                  <span className="rd-code-badge rd-code-badge--dark">
-                    {mod.moduleId} ({mod.estJp} JP)
-                  </span>
-                  <strong>{mod.title}</strong>
-                </div>
+          {summary.modules.map((mod) => {
+            const display = getModuleDisplay(mod.moduleId);
+            return (
+              <li key={mod.moduleId} className="rd-topic-row">
+                <div className="rd-row-top">
+                  <div className="rd-topic-title-wrap">
+                    <span className={`ps-pill ps-pill--${display.accent}`}>
+                      {display.pillLabel}
+                    </span>
+                    <strong className="rd-topic-title">{display.title}</strong>
+                  </div>
 
-                <div className="rd-hero-actions">
-                  <span className={statusBadgeClass(mod.status)}>
-                    {mod.status}
-                  </span>
-                  <Link href={moduleHrefFor(mod.moduleId)} className="rd-module-link">
-                    Buka
-                  </Link>
+                  <div className="rd-hero-actions">
+                    <span className={statusPillClass(mod.status)}>
+                      {plainStatusLabel(mod.status)}
+                    </span>
+                    <Link
+                      href={moduleHrefFor(mod.moduleId)}
+                      className="rd-module-link"
+                    >
+                      Buka
+                    </Link>
+                  </div>
                 </div>
-              </div>
-              {mod.isSurveyBranch && !summary.runsSurvey && (
-                <span className="rd-muted">
-                  Cabang khusus Survei dan Big Data (opsional jika OPD tidak
-                  menjalankan survei).
-                </span>
-              )}
-            </li>
-          ))}
+                {mod.isSurveyBranch && !summary.runsSurvey ? (
+                  <span className="rd-muted">
+                    Topik tambahan opsional khusus OPD yang menjalankan survei sampel.
+                  </span>
+                ) : null}
+              </li>
+            );
+          })}
         </ul>
       </section>
 
-      <section
-        className="rd-panel"
-        aria-label="Ekspor dan impor paket verifikasi luring JSON"
-      >
-        <div className="rd-panel-head">
-          <h2 className="rd-section-title">
-            Paket Verifikasi Luring (.json) untuk Daerah 3T
-          </h2>
-          <span className="rd-code-badge rd-code-badge--sky">
-            SHA-256 + Penjaga NIK 16 Digit
-          </span>
-        </div>
+      {/* Block 3: Cadangan Offline */}
+      <section className="rd-card rd-offline-card" aria-label="Cadangan Offline">
+        <div className="rd-offline-head">
+          <div className="rd-offline-copy">
+            <span className="ps-pill ps-pill--lime">SIAP JARINGAN TERBATAS</span>
+            <h2 className="rd-section-title">Cadangan Offline</h2>
+            <p className="rd-muted">
+              Simpan progres belajar dan draf formulir kerja Anda menjadi satu berkas
+              cadangan (.json) agar aman dipindahkan saat koneksi internet kantor
+              terbatas. Setiap berkas diperiksa keutuhannya otomatis dan langsung
+              menolak data yang memuat NIK 16 digit.
+            </p>
+          </div>
 
-        <p className="rd-muted">
-          Gunakan ekspor dan impor berkas .json bertanda tangan checksum SHA-256
-          untuk memindahkan bukti belajar dan draf Job Aid lewat flashdisk atau
-          email berkala saat jaringan internet OPD terputus. Berkas yang memuat
-          NIK 16 digit ditolak otomatis.
-        </p>
+          <div className="rd-jojo-pod" aria-hidden="true">
+            <Image
+              src="/karakter/jojo-tablet.webp"
+              alt=""
+              width={76}
+              height={95}
+              className="rd-jojo-img"
+              unoptimized
+            />
+          </div>
+        </div>
 
         <div className="rd-stat-grid">
           <div className="rd-stat-box">
-            <span className="rd-stat-label">Unit Modul Tersimpan Luring</span>
+            <span className="rd-stat-label">Unit tersimpan di perangkat</span>
             <span className="rd-stat-value">
               {localState.moduleProgress.length}
             </span>
           </div>
           <div className="rd-stat-box">
-            <span className="rd-stat-label">Antrean Jeda &amp; Draf Alat Bantu</span>
+            <span className="rd-stat-label">Draf alat kerja tersimpan</span>
             <span className="rd-stat-value">
-              {localState.spacedRetrievalQueue.length} /{" "}
               {Object.keys(localState.jobAidDrafts).length}
             </span>
           </div>
@@ -567,14 +682,14 @@ export function PersonalProfile({
         <div className="rd-hero-actions">
           <button
             type="button"
-            className="rd-btn-primary"
+            className="ps-btn"
             onClick={handleExportPacket}
           >
-            Ekspor Paket Verifikasi (.json)
+            Simpan Cadangan ke Perangkat
           </button>
 
           <label className="rd-file-label">
-            <span>Impor Paket Verifikasi (.json)</span>
+            <span>Muat Cadangan</span>
             <input
               type="file"
               accept=".json,application/json"
@@ -584,7 +699,7 @@ export function PersonalProfile({
           </label>
         </div>
 
-        {packetFeedback && (
+        {packetFeedback ? (
           <div
             className={
               packetFeedback.kind === "ok"
@@ -595,13 +710,16 @@ export function PersonalProfile({
           >
             {packetFeedback.message}
           </div>
-        )}
+        ) : null}
 
-        {lastExportMeta && (
-          <pre className="rd-pre">
-            {`Checksum SHA-256: ${lastExportMeta.checksum}\nDiekspor pada: ${lastExportMeta.exportedAt}`}
-          </pre>
-        )}
+        {lastExportMeta ? (
+          <details className="ps-tech-ref">
+            <summary>{PLAIN_UI_COPY.techRefSummary}</summary>
+            <pre className="rd-pre" style={{ marginTop: "8px" }}>
+              {`Kode Verifikasi Keutuhan: ${lastExportMeta.checksum}\nWaktu Ekspor: ${lastExportMeta.exportedAt}`}
+            </pre>
+          </details>
+        ) : null}
       </section>
     </div>
   );

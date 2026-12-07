@@ -83,7 +83,7 @@ describe("MOD-00 Diagnostic Router (IP-01)", () => {
     expect(route.recommendedModules).toEqual([]);
     expect(route.referenceModules).toEqual([]);
     expect(route.flaggedMisconceptions).toEqual([]);
-    expect(route.directTargetHref).toBe("/");
+    expect(route.directTargetHref).toBe("/beranda");
   });
 
   it("routes < 60% score to novice State A Worked Examples and gates MOD-05 by runsSurvey", () => {

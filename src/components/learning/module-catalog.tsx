@@ -1,13 +1,15 @@
 import Link from "next/link";
-import { SdiWorkflowRibbon } from "@/components/learning/sdi-workflow-ribbon";
 import {
   moduleHrefFor,
-  roleTierMetaFor,
   type DiagnosticPathwayMode,
   type RoleTierNumber,
 } from "@/domain/assessment/diagnostic-router";
-import { LEARNING_MODULES } from "@/domain/curriculum/registry";
-import type { ModuleId, SDIStageTag } from "@/domain/curriculum/types";
+import {
+  getModuleDisplay,
+  getRoleTierDisplay,
+  type AccentTone,
+} from "@/domain/curriculum/display-copy";
+import type { ModuleId } from "@/domain/curriculum/types";
 import { STAGE_1_2_MODULES } from "@/domain/learning/modules-stage-1-2";
 import { STAGE_3_4_MODULES } from "@/domain/learning/modules-stage-3-4";
 import { STAGE_5_6_MODULES } from "@/domain/learning/modules-stage-5-6";
@@ -27,29 +29,23 @@ export interface ModuleCatalogProps {
 type TrackBadgeKind = "recommended" | "reference" | "survey";
 type ProgressStateKind = "done" | "in_progress" | "pending";
 
-interface CatalogModuleItem {
+interface CatalogTopicItem {
   moduleId: ModuleId;
-  codeNum: string;
   title: string;
-  sdiStageTag: SDIStageTag;
-  estJp: number;
+  shortTitle: string;
+  pillLabel: string;
+  accent: AccentTone;
+  durationLabel: string;
+  unitCount: number | null;
+  summary: string;
   trackKind: TrackBadgeKind;
   trackLabel: string;
   progressKind: ProgressStateKind;
   progressLabel: string;
-  href: string | null;
-  isLive: boolean;
-  toneClass: string;
+  href: string;
 }
 
-const STAGE_LABELS: Record<SDIStageTag, string> = {
-  Governance: "Fondasi & Tata Kelola",
-  "Stage 1": "Tahap 1 SDI",
-  "Stage 2": "Tahap 2 SDI",
-  "Stage 3": "Tahap 3 SDI",
-  "Stage 4": "Tahap 4 SDI",
-  "Survey Branch": "Cabang Survei",
-};
+const CORE_ORDER: readonly ModuleId[] = ["MOD-01", "MOD-02", "MOD-03", "MOD-04"];
 
 const TOTAL_UNITS_BY_MODULE: Partial<Record<ModuleId, number>> = {
   "MOD-01": STAGE_1_2_MODULES["MOD-01"]?.units.length,
@@ -91,12 +87,12 @@ export function resolveTrackForModule(params: {
     if (moduleId === "MOD-05") {
       return {
         trackKind: "survey",
-        trackLabel: "Cabang Survei",
+        trackLabel: "Topik Tambahan",
       };
     }
     return {
       trackKind: "reference",
-      trackLabel: "Referensi Eksekutif",
+      trackLabel: "Referensi Pimpinan",
     };
   }
 
@@ -104,33 +100,33 @@ export function resolveTrackForModule(params: {
     return {
       trackKind: "survey",
       trackLabel: runsSurvey
-        ? "Cabang Survei (Aktif)"
-        : "Cabang Survei (Opsional)",
+        ? "Topik Survei (Aktif)"
+        : "Topik Tambahan",
     };
   }
 
   if (pathwayMode === "bypass") {
     if (moduleId === "MOD-06") {
-      return { trackKind: "recommended", trackLabel: "Rekomendasi" };
+      return { trackKind: "recommended", trackLabel: "Jalur Utama" };
     }
-    return { trackKind: "reference", trackLabel: "Referensi (Bypass)" };
+    return { trackKind: "reference", trackLabel: "Referensi Opsional" };
   }
 
   if (pathwayMode === "intermediate") {
     if (moduleId === "MOD-00") {
-      return { trackKind: "reference", trackLabel: "Referensi (Bypass)" };
+      return { trackKind: "reference", trackLabel: "Referensi Opsional" };
     }
     if (moduleId === "MOD-06" && roleTier < 2) {
-      return { trackKind: "reference", trackLabel: "Referensi (Bypass)" };
+      return { trackKind: "reference", trackLabel: "Referensi Opsional" };
     }
-    return { trackKind: "recommended", trackLabel: "Rekomendasi" };
+    return { trackKind: "recommended", trackLabel: "Jalur Utama" };
   }
 
   if (moduleId === "MOD-06" && roleTier === 1) {
-    return { trackKind: "reference", trackLabel: "Referensi (Bypass)" };
+    return { trackKind: "reference", trackLabel: "Referensi Opsional" };
   }
 
-  return { trackKind: "recommended", trackLabel: "Rekomendasi" };
+  return { trackKind: "recommended", trackLabel: "Jalur Utama" };
 }
 
 function resolveProgressForModule(params: {
@@ -143,7 +139,7 @@ function resolveProgressForModule(params: {
 
   if (moduleId === "MOD-00") {
     if (isExecutive) {
-      return { progressKind: "pending", progressLabel: "Opsional (Non-Kursus)" };
+      return { progressKind: "pending", progressLabel: "Opsional" };
     }
     return hasProfile
       ? { progressKind: "done", progressLabel: "Selesai" }
@@ -160,18 +156,18 @@ function resolveProgressForModule(params: {
     if (completedRows.length >= totalUnits) {
       return {
         progressKind: "done",
-        progressLabel: `Selesai (${totalUnits}/${totalUnits} unit)`,
+        progressLabel: "Selesai",
       };
     }
     if (completedRows.length > 0 || rows.length > 0) {
       return {
         progressKind: "in_progress",
-        progressLabel: `Sedang Jalan (${completedRows.length}/${totalUnits} unit)`,
+        progressLabel: `Sedang Dipelajari ${completedRows.length}/${totalUnits}`,
       };
     }
     return {
       progressKind: "pending",
-      progressLabel: `Belum Mulai (0/${totalUnits} unit)`,
+      progressLabel: "Belum Mulai",
     };
   }
 
@@ -179,9 +175,91 @@ function resolveProgressForModule(params: {
     return { progressKind: "done", progressLabel: "Selesai" };
   }
   if (rows.length > 0) {
-    return { progressKind: "in_progress", progressLabel: "Sedang Jalan" };
+    return { progressKind: "in_progress", progressLabel: "Sedang Dipelajari" };
   }
-  return { progressKind: "pending", progressLabel: "Segera Hadir" };
+  return { progressKind: "pending", progressLabel: "Belum Mulai" };
+}
+
+function buildTopicItem(params: {
+  moduleId: ModuleId;
+  roleTier: RoleTierNumber;
+  pathwayMode: DiagnosticPathwayMode;
+  runsSurvey: boolean;
+  hasProfile: boolean;
+  isExecutive: boolean;
+  moduleProgress: readonly ModuleProgressRecord[];
+}): CatalogTopicItem {
+  const display = getModuleDisplay(params.moduleId);
+  const track = resolveTrackForModule(params);
+  const progress = resolveProgressForModule(params);
+  const unitCount = TOTAL_UNITS_BY_MODULE[params.moduleId] ?? null;
+
+  return {
+    moduleId: params.moduleId,
+    title: display.title,
+    shortTitle: display.shortTitle,
+    pillLabel: display.pillLabel,
+    accent: display.accent,
+    durationLabel: display.durationLabel,
+    unitCount,
+    summary: display.summary,
+    trackKind: track.trackKind,
+    trackLabel: track.trackLabel,
+    progressKind: progress.progressKind,
+    progressLabel: progress.progressLabel,
+    href: moduleHrefFor(params.moduleId),
+  };
+}
+
+function renderTopicCard(item: CatalogTopicItem, subtle = false) {
+  const actionLabel =
+    item.progressKind === "done"
+      ? "Buka Kembali"
+      : item.progressKind === "in_progress"
+        ? "Lanjutkan"
+        : "Mulai Topik";
+
+  return (
+    <article
+      key={item.moduleId}
+      className={`ps-step-card ps-cat-card${subtle ? " is-subtle" : ""}${
+        item.progressKind === "done" ? " is-done" : ""
+      }`}
+    >
+      <div className="ps-cat-card-top">
+        <span className={`ps-pill ps-pill--${item.accent}`}>
+          {item.pillLabel}
+        </span>
+        <span className={`ps-cat-status is-${item.progressKind}`}>
+          {item.progressLabel}
+        </span>
+      </div>
+
+      <div className="ps-cat-card-body">
+        <h3 className="ps-cat-card-title">{item.title}</h3>
+        <p className="ps-cat-card-desc">{item.summary}</p>
+      </div>
+
+      <div className="ps-cat-card-foot">
+        <span className="ps-cat-duration">
+          {item.unitCount
+            ? `${item.durationLabel} (${item.unitCount} unit singkat)`
+            : item.durationLabel}
+        </span>
+        <Link
+          className={`ps-btn ps-btn--sm${
+            item.progressKind === "done" || subtle ? " ps-btn--secondary" : ""
+          }`}
+          href={item.href}
+        >
+          <span>{actionLabel}</span>
+          <span className="ps-btn-arrow" aria-hidden="true">
+            ↗
+          </span>
+        </Link>
+      </div>
+    </article>
+  );
 }
 
 export function ModuleCatalog({
@@ -191,262 +269,238 @@ export function ModuleCatalog({
   dueRetrievalCount,
 }: ModuleCatalogProps) {
   const roleTier = toRoleTier(profile?.roleTier);
-  const tierMeta = roleTierMetaFor(roleTier);
+  const roleDisplay = getRoleTierDisplay(roleTier);
   const runsSurvey = profile?.runsSurvey ?? false;
   const pathwayMode = toPathwayMode(profile?.pathwayMode);
   const hasProfile = Boolean(profile);
   const isExecutive = roleTier === 5 || pathwayMode === "executive";
 
-  const liveModuleIds = new Set<ModuleId>([
-    "MOD-00",
-    "MOD-01",
-    "MOD-02",
-    "MOD-03",
-    "MOD-04",
-    "MOD-05",
-    "MOD-06",
-  ]);
-
-  const items: CatalogModuleItem[] = LEARNING_MODULES.map((mod, idx) => {
-    const track = resolveTrackForModule({
-      moduleId: mod.module_id,
+  const makeItem = (moduleId: ModuleId) =>
+    buildTopicItem({
+      moduleId,
       roleTier,
       pathwayMode,
       runsSurvey,
-    });
-    const progress = resolveProgressForModule({
-      moduleId: mod.module_id,
       hasProfile,
       isExecutive,
       moduleProgress,
     });
-    const isLive = liveModuleIds.has(mod.module_id);
-    const toneClasses = ["tone-0", "tone-1", "tone-2", "tone-3"];
 
-    return {
-      moduleId: mod.module_id,
-      codeNum: mod.module_id.replace("MOD-", ""),
-      title: mod.title_id,
-      sdiStageTag: mod.sdi_stage_tag,
-      estJp: mod.est_jp,
-      trackKind: track.trackKind,
-      trackLabel: track.trackLabel,
-      progressKind: progress.progressKind,
-      progressLabel: progress.progressLabel,
-      href: isLive ? moduleHrefFor(mod.module_id) : null,
-      isLive,
-      toneClass: toneClasses[idx % toneClasses.length] ?? "tone-0",
-    };
-  });
+  const coreItems = CORE_ORDER.map(makeItem);
+  const governanceItem = makeItem("MOD-06");
+  const surveyItem = makeItem("MOD-05");
+  const onboardingItem = makeItem("MOD-00");
 
-  const hideMod05ByDefault = roleTier === 1 && !runsSurvey && !isExecutive;
-  const gridItems = hideMod05ByDefault
-    ? items.filter((item) => item.moduleId !== "MOD-05")
-    : items;
-  const conditionalSurveyItem = hideMod05ByDefault
-    ? (items.find((item) => item.moduleId === "MOD-05") ?? null)
-    : null;
+  // Group 1: Jalur Utama Anda (1..4 ordered, plus Tata Kelola for Tier 2..4; or Tata Kelola for fast-track bypass)
+  let primaryItems: CatalogTopicItem[];
+  let optionalCardItems: CatalogTopicItem[];
 
-  const activeFocusItem = isExecutive
-    ? null
-    : (gridItems.find(
-        (item) =>
-          item.isLive &&
-          item.trackKind === "recommended" &&
-          item.progressKind !== "done",
-      ) ?? gridItems[1]);
+  if (pathwayMode === "bypass" && !isExecutive) {
+    primaryItems = [governanceItem];
+    optionalCardItems = [...coreItems];
+  } else if (!isExecutive && roleTier >= 2) {
+    primaryItems = [...coreItems, governanceItem];
+    optionalCardItems = [];
+  } else {
+    primaryItems = [...coreItems];
+    optionalCardItems = [governanceItem];
+  }
 
-  const totalVisibleLiveCount = gridItems.filter((item) => item.isLive).length;
-  const completedLiveCount = gridItems.filter(
-    (item) => item.isLive && item.progressKind === "done",
+  if (runsSurvey) {
+    optionalCardItems = [surveyItem, ...optionalCardItems];
+  }
+
+  const completedPrimaryCount = primaryItems.filter(
+    (item) => item.progressKind === "done",
   ).length;
 
   return (
-    <div className="lui-catalog">
-      <SdiWorkflowRibbon
-        activeStage={
-          isExecutive
-            ? "Governance"
-            : (activeFocusItem?.sdiStageTag ?? "Governance")
-        }
-        activeRail="both"
-        activeSubtask={
-          isExecutive
-            ? undefined
-            : activeFocusItem
-              ? `Peta Kurikulum: ${activeFocusItem.moduleId} (${STAGE_LABELS[activeFocusItem.sdiStageTag]})`
-              : undefined
-        }
-      />
-
+    <div className="ps-catalog">
+      {/* Compact Header Banner */}
       <section
-        className="lui-catalog-stage"
-        aria-label="Katalog Modul Pembelajaran Statistik Sektoral"
+        className="ps-stage ps-cat-header"
+        aria-label="Peta Topik Belajar Statistik Sektoral"
       >
-        <div className="lui-catalog-header">
-          <div className="lui-catalog-intro">
-            <div className="lui-catalog-kicker-row">
-              <span className="lui-module-badge">
-                {profile ? `${tierMeta.shortTitle} Aktif` : "Diagnostik MOD-00 Belum Diisi"}
-              </span>
-              <span className="lui-meta-chip">
-                {runsSurvey ? "Survei Sektor: Aktif" : "Jalur Kompromin Standar"}
-              </span>
-              <span className="lui-meta-chip">{opdName}</span>
-            </div>
-            <h1 className="lui-catalog-title">Katalog Modul MOD-00 sampai MOD-06</h1>
-            <p className="lui-catalog-desc">
-              Peta utuh pembelajaran 4 Tahap Satu Data Indonesia (Kompromin), Cabang Survei
-              kondisional, dan Tata Kelola EPSS. Modul yang sudah Anda kuasai diberi penanda
-              Referensi (Bypass) agar waktu belajar fokus pada celah prioritas peran Anda.
-            </p>
-          </div>
-
-          <div className="lui-catalog-summary">
-            <span className="lui-progress-pill">
-              {isExecutive
-                ? "Jalur Eksekutif JA-08 (Non-Kursus)"
-                : `${completedLiveCount} dari ${totalVisibleLiveCount} modul aktif selesai`}
+        <div className="ps-cat-header-copy">
+          <div className="ps-cat-meta-row">
+            <span className="ps-pill ps-pill--soft">
+              {profile ? roleDisplay.label : "Peran Belum Diatur"}
             </span>
-            <div className="lui-catalog-shortcuts">
-              <Link
-                className={`lui-shortcut-pill${dueRetrievalCount > 0 ? " is-due" : ""}`}
-                href="/belajar/penyegaran"
-                prefetch={false}
-              >
-                <span>
-                  {dueRetrievalCount > 0
-                    ? `Penyegaran Hari +7/+21/+60 (${dueRetrievalCount} kartu siap)`
-                    : "Penyegaran Hari +7/+21/+60 (Jadwal Tenang)"}
+            <span className="ps-pill ps-pill--soft">{opdName}</span>
+          </div>
+          <h1 className="ps-cat-h1">PETA TOPIK BELAJAR</h1>
+          <p className="ps-cat-sub">
+            Pilih topik sesuai kebutuhan kerja Anda. Setiap unit selesai dalam 5
+            sampai 10 menit dan dapat dilanjutkan kapan saja.
+          </p>
+        </div>
+
+        <div className="ps-cat-header-side">
+          <span className="ps-pill ps-pill--lime">
+            {isExecutive
+              ? "Ringkasan Kebijakan Pimpinan"
+              : `${completedPrimaryCount} dari ${primaryItems.length} topik utama selesai`}
+          </span>
+          <div className="ps-cat-header-actions">
+            {isExecutive ? (
+              <Link className="ps-btn ps-btn--sm" href="/beranda">
+                <span>Buka Ringkasan Pimpinan</span>
+                <span className="ps-btn-arrow" aria-hidden="true">
+                  ↗
                 </span>
               </Link>
-              <Link
-                className="lui-shortcut-pill"
-                href="/belajar/kapston"
-                prefetch={false}
-              >
-                <span>Audit Kapston Tier 3A</span>
-              </Link>
-              <Link className="lui-secondary-btn" href="/mulai">
-                {profile ? "Sesuaikan Peran & Survei" : "Mulai Diagnostik MOD-00"}
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {isExecutive ? (
-          <div className="lui-return-loop" role="note">
-            <div className="lui-return-loop-copy">
-              <span className="lui-sim-kicker lui-sim-kicker--yellow">
-                Ringkasan Eksekutif Tier 5
-              </span>
-              <p className="lui-return-loop-text">
-                Peran Pimpinan Daerah berfokus pada keputusan kebijakan non-kursus di JA-08. Anda
-                tetap dapat meninjau seluruh peta modul di bawah sebagai referensi pembinaan OPD.
-              </p>
-            </div>
-            <Link className="lui-secondary-btn" href="/">
-              Buka Ringkasan Eksekutif JA-08
+            ) : null}
+            <Link className="ps-btn ps-btn--secondary ps-btn--sm" href="/mulai">
+              <span>Atur Peran Saya</span>
             </Link>
           </div>
-        ) : null}
+        </div>
+      </section>
 
-        <div className="lui-catalog-grid">
-          {gridItems.map((item) => (
-            <article
-              key={item.moduleId}
-              className={`lui-cat-card ${item.toneClass} track-${item.trackKind} progress-${item.progressKind}${
-                !item.isLive ? " is-upcoming" : ""
-              }`}
-            >
-              <div className="lui-cat-card-top">
-                <span className={`lui-cat-num ${item.toneClass}`}>{item.codeNum}</span>
-                <div className="lui-cat-badges">
-                  <span className={`lui-track-pill is-${item.trackKind}`}>
-                    {item.trackLabel}
-                  </span>
-                  <span className={`lui-state-pill is-${item.progressKind}`}>
-                    {item.progressLabel}
-                  </span>
-                </div>
-              </div>
-
-              <div className="lui-cat-meta-row">
-                <span className="lui-cat-stage">{STAGE_LABELS[item.sdiStageTag]}</span>
-                <span className="lui-cat-jp">{item.estJp} JP</span>
-              </div>
-
-              <h2 className="lui-cat-title">{item.title}</h2>
-
-              <div className="lui-cat-foot">
-                {item.href ? (
-                  <Link className="lui-primary-btn" href={item.href}>
-                    {item.progressKind === "done"
-                      ? `Tinjau ${item.moduleId}`
-                      : item.progressKind === "in_progress"
-                        ? `Lanjutkan ${item.moduleId}`
-                        : `Buka ${item.moduleId}`}
-                  </Link>
-                ) : (
-                  <span className="lui-upcoming-tag">
-                    Disiapkan pada tahap L-05
-                  </span>
-                )}
-              </div>
-            </article>
-          ))}
+      {/* Section 1: Jalur Utama Anda */}
+      <section className="ps-cat-section" aria-labelledby="cat-primary-heading">
+        <div className="ps-cat-section-head">
+          <div>
+            <h2 id="cat-primary-heading" className="ps-cat-h2">
+              Jalur Utama Anda
+            </h2>
+            <p className="ps-cat-section-sub">
+              {isExecutive
+                ? "Seluruh topik di bawah terbuka sebagai bahan rujukan pembinaan OPD."
+                : "Ikuti urutan topik utama ini untuk menguasai alur data sektoral dari perencanaan hingga rilis."}
+            </p>
+          </div>
         </div>
 
-        {conditionalSurveyItem ? (
-          <details className="lui-conditional-details">
-            <summary className="lui-conditional-summary">
+        <div className="ps-cat-grid">
+          {primaryItems.map((item) => renderTopicCard(item, false))}
+        </div>
+      </section>
+
+      {/* Section 2: Topik Tambahan (Opsional) */}
+      <section
+        className="ps-stage ps-cat-optional"
+        aria-labelledby="cat-optional-heading"
+      >
+        <div className="ps-cat-section-head">
+          <div>
+            <h2 id="cat-optional-heading" className="ps-cat-h2">
+              Topik Tambahan (Opsional)
+            </h2>
+            <p className="ps-cat-section-sub">
+              Materi pendalaman dan referensi yang dapat dibuka kapan saja sesuai
+              kebutuhan OPD Anda.
+            </p>
+          </div>
+        </div>
+
+        <div className="ps-cat-grid">
+          {optionalCardItems.map((item) => renderTopicCard(item, true))}
+          {renderTopicCard(onboardingItem, true)}
+        </div>
+
+        {!runsSurvey ? (
+          <details className="ps-tech-ref ps-cat-survey-accordion">
+            <summary>
               <span>
-                Cabang Khusus Opsional: MOD-05 Survei &amp; Big Data (Disembunyikan pada jalur
-                Kompromin Tier 1 sesuai DEC-009)
+                {surveyItem.title} ({surveyItem.durationLabel})
               </span>
-              <span className="lui-track-pill is-survey">
-                {conditionalSurveyItem.trackLabel}
-              </span>
+              <span className="ps-pill ps-pill--orange">Opsional</span>
             </summary>
-            <div className="lui-conditional-body">
-              <p className="lui-return-loop-text">
-                {conditionalSurveyItem.title} ({conditionalSurveyItem.estJp} JP). Modul ini
-                tidak wajib bagi OPD yang 100% menjalankan Kompromin, namun dapat dibuka
-                sewaktu-waktu atau diaktifkan melalui penanda survei di MOD-00.
-              </p>
-              <div className="lui-quick-actions">
+            <div className="ps-cat-survey-body">
+              <p>{surveyItem.summary}</p>
+              <div className="ps-cat-survey-actions">
                 <Link
-                  className="lui-secondary-btn"
-                  href={conditionalSurveyItem.href ?? "/belajar/MOD-05"}
+                  className="ps-btn ps-btn--secondary ps-btn--sm"
+                  href={surveyItem.href}
                 >
-                  Buka MOD-05 (Opsional)
+                  <span>Buka Topik Survei &amp; Big Data</span>
+                  <span className="ps-btn-arrow" aria-hidden="true">
+                    ↗
+                  </span>
                 </Link>
-                <Link className="lui-catalog-back" href="/mulai">
-                  Aktifkan Jalur Survei di MOD-00
+                <Link className="ps-btn ps-btn--ghost ps-btn--sm" href="/mulai">
+                  <span>Aktifkan di Pengaturan Peran</span>
                 </Link>
               </div>
             </div>
           </details>
         ) : null}
+      </section>
 
-        <aside
-          className="lui-return-loop"
-          aria-label="Siklus Non-Linear Tahap 4 Kembali ke Tahap 2"
-        >
-          <div className="lui-return-loop-copy">
-            <span className="lui-sim-kicker lui-sim-kicker--sky">
-              Siklus Umpan Balik Non-Linear SDI (M-12)
-            </span>
-            <p className="lui-return-loop-text">
-              Dari Tahap 4 (MOD-04), jika verifikasi rilis menemukan unit pelapor tertinggal atau
-              anomali cakupan, alur memutar kembali ke Tahap 2 (MOD-02 Audit Kelengkapan 4.4)
-              sebelum tabel resmi diterbitkan ke Portal SDI.
+      {/* Section 3: Latihan & Evaluasi */}
+      <section className="ps-cat-section" aria-labelledby="cat-eval-heading">
+        <div className="ps-cat-section-head">
+          <div>
+            <h2 id="cat-eval-heading" className="ps-cat-h2">
+              Latihan &amp; Evaluasi
+            </h2>
+            <p className="ps-cat-section-sub">
+              Perkuat pemahaman lewat latihan singkat atau uji ketelitian Anda
+              pada simulasi berkas OPD.
             </p>
           </div>
-          <Link className="lui-secondary-btn" href="/belajar/MOD-02">
-            Buka Tahap 2 (MOD-02)
-          </Link>
-        </aside>
+        </div>
+
+        <div className="ps-cat-grid">
+          <article className="ps-step-card ps-cat-eval-card">
+            <div className="ps-cat-card-top">
+              <span className="ps-pill ps-pill--sky">Latihan 2 Menit</span>
+              {dueRetrievalCount > 0 ? (
+                <span className="ps-pill ps-pill--yellow">
+                  {dueRetrievalCount} kartu siap
+                </span>
+              ) : (
+                <span className="ps-cat-status is-pending">Tanpa batas waktu</span>
+              )}
+            </div>
+            <div className="ps-cat-card-body">
+              <h3 className="ps-cat-card-title">Latihan Pengingat 2 Menit</h3>
+              <p className="ps-cat-card-desc">
+                Jawab kartu kasus singkat agar materi tetap melekat tanpa
+                tekanan waktu atau pengurangan progres.
+              </p>
+            </div>
+            <div className="ps-cat-card-foot">
+              <Link
+                className="ps-btn ps-btn--sm"
+                href="/belajar/penyegaran"
+                prefetch={false}
+              >
+                <span>Buka Latihan Pengingat</span>
+                <span className="ps-btn-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </Link>
+            </div>
+          </article>
+
+          <article className="ps-step-card ps-cat-eval-card">
+            <div className="ps-cat-card-top">
+              <span className="ps-pill ps-pill--magenta">Evaluasi Mandiri</span>
+              <span className="ps-cat-status is-pending">Syarat 20 JP</span>
+            </div>
+            <div className="ps-cat-card-body">
+              <h3 className="ps-cat-card-title">Ujian Studi Kasus</h3>
+              <p className="ps-cat-card-desc">
+                Periksa 10 temuan pada contoh berkas simulasi OPD sebagai salah
+                satu syarat kelulusan 20 JP.
+              </p>
+            </div>
+            <div className="ps-cat-card-foot">
+              <Link
+                className="ps-btn ps-btn--sm"
+                href="/belajar/kapston"
+                prefetch={false}
+              >
+                <span>Buka Ujian Studi Kasus</span>
+                <span className="ps-btn-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </Link>
+            </div>
+          </article>
+        </div>
       </section>
     </div>
   );

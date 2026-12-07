@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import {
@@ -7,19 +8,22 @@ import {
   type SerializedSpacedScheduleEntry,
 } from "@/app/belajar/penyegaran/actions";
 import { FtFpFrFeedbackCard } from "@/components/learning/ft-fp-fr-feedback";
-import { SdiWorkflowRibbon } from "@/components/learning/sdi-workflow-ribbon";
+import { FocusHeader } from "@/components/shell/focus-header";
 import {
   evaluateSpacedDrillAnswer,
   getSpacedDrillById,
   selectPendingSpacedTray,
-  SPACED_DRILLS,
-  WAVE_LABELS,
   WAVE_ORDER,
+  type DrillDomainFocus,
   type DrillOptionKey,
   type SpacedDrillEvaluation,
   type SpacedScheduleEntry,
   type SpacedWave,
 } from "@/domain/assessment/spaced-retrieval";
+import {
+  getMisconceptionDisplay,
+  PLAIN_UI_COPY,
+} from "@/domain/curriculum/display-copy";
 import {
   createLocalLearningStore,
   type OfflineSpacedRetrievalEntry,
@@ -32,7 +36,21 @@ export interface SpacedRetrievalRunnerProps {
   opdName: string;
 }
 
-type WaveFilter = "DUE" | SpacedWave;
+type DeckMode = "due" | "all";
+type IntervalFilter = "ALL" | SpacedWave;
+
+const PLAIN_WAVE_LABELS: Readonly<Record<SpacedWave, string>> = {
+  H0: "Penguatan Awal",
+  H7: "Pengingat Hari +7",
+  H21: "Pengingat Hari +21",
+  H60: "Pengingat Hari +60",
+};
+
+const PLAIN_FOCUS_LABELS: Readonly<Record<DrillDomainFocus, string>> = {
+  Production: "Tabel & Standar Data",
+  Privacy: "Privasi Data",
+  Governance: "Tata Kelola Data",
+};
 
 function toDomainEntry(entry: SerializedSpacedScheduleEntry): SpacedScheduleEntry {
   return {
@@ -73,7 +91,9 @@ export function SpacedRetrievalRunner({
   opdName,
 }: SpacedRetrievalRunnerProps) {
   const [entries, setEntries] = useState<SerializedSpacedScheduleEntry[]>(initialSchedule);
-  const [waveFilter, setWaveFilter] = useState<WaveFilter>("DUE");
+  const [deckMode, setDeckMode] = useState<DeckMode>("due");
+  const [intervalFilter, setIntervalFilter] = useState<IntervalFilter>("ALL");
+  const [activeIndex, setActiveIndex] = useState<number>(0);
   const [selectedOptions, setSelectedOptions] = useState<Record<string, DrillOptionKey>>({});
   const [evaluations, setEvaluations] = useState<Record<string, SpacedDrillEvaluation>>({});
   const [dismissedIds, setDismissedIds] = useState<Record<string, true>>({});
@@ -101,39 +121,42 @@ export function SpacedRetrievalRunner({
     [domainEntries],
   );
 
-  const visibleEntries = useMemo(() => {
-    if (waveFilter === "DUE") {
-      const dueIds = new Set(tray.dueItems.map((item) => item.itemId));
-      const pinnedEntries = domainEntries.filter(
-        (item) =>
-          !dueIds.has(item.itemId) &&
-          item.itemId in evaluations &&
-          !dismissedIds[item.itemId],
-      );
-      const activeDueEntries = [...pinnedEntries, ...tray.dueItems];
-      if (activeDueEntries.length > 0) {
-        return activeDueEntries;
-      }
+  const dueQueue = useMemo(() => {
+    const dueIds = new Set(tray.dueItems.map((item) => item.itemId));
+    const pinnedEntries = domainEntries.filter(
+      (item) =>
+        !dueIds.has(item.itemId) &&
+        item.itemId in evaluations &&
+        !dismissedIds[item.itemId],
+    );
+    return [...pinnedEntries, ...tray.dueItems];
+  }, [dismissedIds, domainEntries, evaluations, tray.dueItems]);
+
+  const browseDeck = useMemo(() => {
+    if (intervalFilter === "ALL") {
       return domainEntries;
     }
-    return domainEntries.filter((item) => item.wave === waveFilter);
-  }, [dismissedIds, domainEntries, evaluations, tray.dueItems, waveFilter]);
+    return domainEntries.filter((item) => item.wave === intervalFilter);
+  }, [domainEntries, intervalFilter]);
 
-  function handleWaveFilterChange(nextFilter: WaveFilter) {
-    if (nextFilter !== waveFilter) {
-      const evalIds = Object.keys(evaluations);
-      if (evalIds.length > 0) {
-        setDismissedIds((prev) => {
-          const next = { ...prev };
-          for (const id of evalIds) {
-            next[id] = true;
-          }
-          return next;
-        });
-      }
-      setWaveFilter(nextFilter);
-    }
-  }
+  const activeDeck = deckMode === "due" ? dueQueue : browseDeck;
+  const safeIndex =
+    activeDeck.length > 0 ? Math.min(activeIndex, activeDeck.length - 1) : 0;
+  const activeEntry = activeDeck[safeIndex] ?? null;
+  const activeDrill = activeEntry ? getSpacedDrillById(activeEntry.itemId) : null;
+  const activeChosen = activeEntry ? selectedOptions[activeEntry.itemId] : undefined;
+  const activeEval =
+    activeEntry && !dismissedIds[activeEntry.itemId]
+      ? evaluations[activeEntry.itemId]
+      : undefined;
+
+  const priorityTopics = useMemo(
+    () =>
+      flaggedMisconceptions
+        .slice(0, 2)
+        .map((code) => getMisconceptionDisplay(code).topicLabel),
+    [flaggedMisconceptions],
+  );
 
   function persistOfflineEntry(updated: SerializedSpacedScheduleEntry) {
     try {
@@ -150,6 +173,30 @@ export function SpacedRetrievalRunner({
     } catch {
       // Ignore storage errors
     }
+  }
+
+  function handleSwitchDeckMode(nextMode: DeckMode) {
+    if (nextMode === deckMode) return;
+    if (nextMode === "due") {
+      const evalIds = Object.keys(evaluations);
+      if (evalIds.length > 0) {
+        setDismissedIds((prev) => {
+          const next = { ...prev };
+          for (const id of evalIds) {
+            next[id] = true;
+          }
+          return next;
+        });
+      }
+    }
+    setDeckMode(nextMode);
+    setActiveIndex(0);
+    setSyncNotice(null);
+  }
+
+  function handleIntervalFilterChange(nextFilter: IntervalFilter) {
+    setIntervalFilter(nextFilter);
+    setActiveIndex(0);
   }
 
   function handleSubmitDrill(entry: SpacedScheduleEntry) {
@@ -194,220 +241,298 @@ export function SpacedRetrievalRunner({
         persistOfflineEntry(res.updatedItem);
         setSyncNotice(
           res.isCorrect
-            ? `Butir ${entry.itemId} tersimpan selesai tanpa mengubah progres sebelumnya.`
-            : `Butir ${entry.itemId} dijadwalkan ulang ke gelombang berikutnya bersama rujukan ${res.linkedJobAid}.`,
+            ? "Jawaban tersimpan. Progres yang sudah selesai tetap utuh."
+            : "Kartu ini dijadwalkan ulang pada pengingat berikutnya agar semakin mantap.",
         );
       } catch {
         setSyncNotice(
-          `Jawaban ${entry.itemId} tersimpan di peramban (mode luring) dan akan sinkron saat terhubung kembali.`,
+          "Jawaban tersimpan di perangkat ini (mode luring) dan akan sinkron saat terhubung kembali.",
         );
       }
     });
   }
 
+  function handleNextCard() {
+    if (!activeEntry) return;
+    setSyncNotice(null);
+
+    if (deckMode === "due") {
+      setDismissedIds((prev) => ({
+        ...prev,
+        [activeEntry.itemId]: true,
+      }));
+      setActiveIndex(0);
+      return;
+    }
+
+    if (safeIndex + 1 < activeDeck.length) {
+      setActiveIndex(safeIndex + 1);
+    } else {
+      setActiveIndex(0);
+    }
+  }
+
+  function handlePrevCard() {
+    setSyncNotice(null);
+    setActiveIndex((prev) => Math.max(0, prev - 1));
+  }
+
+  const isDueDone = deckMode === "due" && activeDeck.length === 0;
+  const focusStepLabel = isDueDone
+    ? "Semua pengingat selesai"
+    : `Kartu ${safeIndex + 1} dari ${activeDeck.length}`;
+
   return (
-    <div className="lui-sr-shell">
-      <SdiWorkflowRibbon
-        activeStage="Stage 4"
-        activeRail="both"
-        activeSubtask="Penyegaran Berjarak IP-06 (Hari 0, +7, +21, +60)"
+    <div className="ps-player-shell">
+      <FocusHeader
+        backHref="/beranda"
+        backLabel="Keluar"
+        currentStep={isDueDone ? 1 : safeIndex + 1}
+        totalSteps={isDueDone ? 1 : activeDeck.length}
+        stepLabel={focusStepLabel}
       />
 
-      <section
-        className="lui-sr-stage"
-        aria-label="Antrean Penyegaran Berjarak Non-Punitif"
-      >
-        <div className="lui-sr-head">
-          <div className="lui-sr-title-block">
-            <div className="lui-catalog-kicker-row">
-              <span className="lui-module-badge">{tray.trayLabel}</span>
-              <span className="lui-meta-chip">{opdName}</span>
-              <span className="lui-progress-pill">
-                {tray.completedCount} dari {tray.totalCount} butir tuntas
-              </span>
-            </div>
-            <h1 className="lui-catalog-title">
-              Penyegaran Terapan 24 Butir (IP-06)
-            </h1>
-            <p className="lui-catalog-desc">
-              Latihan singkat lintas Kompromin, Survei, Produksi, Privasi, dan Tata Kelola untuk
-              menjaga ketahanan ingatan kerja pada Hari 0, +7, +21, dan +60 tanpa tekanan waktu.
+      <main className="ps-sr-main" aria-label={PLAIN_UI_COPY.refresherTitle}>
+        <div className="ps-sr-top-bar">
+          <div className="ps-sr-heading">
+            <span className="ps-pill ps-pill--sky">LATIHAN 2 MENIT</span>
+            <h1 className="ps-sr-title">Latihan Singkat Pengingat</h1>
+            <p className="ps-sr-sub">
+              {opdName}. Jawab satu kartu kasus tanpa batas waktu dan tanpa pengurangan progres
+              jika ada hari yang terlewat.
             </p>
           </div>
 
-          <div className="lui-quick-actions">
-            <Link className="lui-secondary-btn" href="/belajar">
-              Kembali ke Katalog
-            </Link>
-            <Link className="lui-primary-btn" href="/belajar/kapston">
-              Buka Audit Kapston Tier 3A
-            </Link>
+          <div
+            className="ps-seg-tabs"
+            role="tablist"
+            aria-label="Mode kartu latihan pengingat"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={deckMode === "due"}
+              className="ps-seg-tab"
+              onClick={() => handleSwitchDeckMode("due")}
+            >
+              Siap Dijawab ({dueQueue.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={deckMode === "all"}
+              className="ps-seg-tab"
+              onClick={() => handleSwitchDeckMode("all")}
+            >
+              Semua Kartu ({domainEntries.length})
+            </button>
           </div>
         </div>
 
-        <p className="lui-sr-calm-note" role="note">
-          Aturan Non-Punitif Anti-Rangkap Tugas: apabila ada hari terlewat ({tray.overdueCount}{" "}
-          kartu menunggu), progres yang sudah selesai tetap utuh, modul tidak pernah dikunci, dan
-          tidak ada hitungan beruntun atau jam hitung mundur.
-          {flaggedMisconceptions.length > 0
-            ? ` Miskonsepsi prioritas dari MOD-00 (${flaggedMisconceptions.join(", ")}) ditempatkan di awal antrean.`
-            : ""}
-        </p>
+        {deckMode === "all" ? (
+          <div
+            className="ps-sr-wave-chips"
+            role="group"
+            aria-label="Pilih kelompok jadwal pengingat"
+          >
+            <button
+              type="button"
+              className={`ps-sr-chip${intervalFilter === "ALL" ? " is-active" : ""}`}
+              aria-pressed={intervalFilter === "ALL"}
+              onClick={() => handleIntervalFilterChange("ALL")}
+            >
+              Semua ({domainEntries.length})
+            </button>
+            {WAVE_ORDER.map((wave) => {
+              const count = domainEntries.filter((d) => d.wave === wave).length;
+              return (
+                <button
+                  key={wave}
+                  type="button"
+                  className={`ps-sr-chip${intervalFilter === wave ? " is-active" : ""}`}
+                  aria-pressed={intervalFilter === wave}
+                  onClick={() => handleIntervalFilterChange(wave)}
+                >
+                  {PLAIN_WAVE_LABELS[wave]} ({count})
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
+
+        {priorityTopics.length > 0 && !isDueDone ? (
+          <p className="ps-sr-priority-note" role="note">
+            Kartu prioritas yang ditempatkan di awal: {priorityTopics.join(" dan ")}.
+          </p>
+        ) : null}
 
         {syncNotice ? (
-          <p className="lui-status-msg is-ok" role="status">
+          <p className="ps-player-status is-ok" role="status">
             {syncNotice}
           </p>
         ) : null}
 
-        <div
-          className="lui-sr-filter-row"
-          role="tablist"
-          aria-label="Filter gelombang penyegaran"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={waveFilter === "DUE"}
-            className={`lui-sr-filter-pill${waveFilter === "DUE" ? " is-active" : ""}`}
-            onClick={() => handleWaveFilterChange("DUE")}
-          >
-            {tray.dueItems.length > 0
-              ? `Penyegaran Menunggu (${tray.dueItems.length})`
-              : "Semua 24 Butir"}
-          </button>
+        <section className="ps-stage ps-sr-stage">
+          {isDueDone ? (
+            <div className="ps-complete-card ps-sr-done-card">
+              <div className="ps-sr-jojo-pod">
+                <Image
+                  src="/karakter/jojo-tablet.webp"
+                  alt=""
+                  width={120}
+                  height={150}
+                  className="ps-sr-jojo-img"
+                  unoptimized
+                />
+              </div>
 
-          {WAVE_ORDER.map((wave) => {
-            const count = SPACED_DRILLS.filter((d) => d.wave === wave).length;
-            return (
-              <button
-                key={wave}
-                type="button"
-                role="tab"
-                aria-selected={waveFilter === wave}
-                className={`lui-sr-filter-pill${waveFilter === wave ? " is-active" : ""}`}
-                onClick={() => handleWaveFilterChange(wave)}
-              >
-                {WAVE_LABELS[wave]} ({count})
-              </button>
-            );
-          })}
-        </div>
+              <span className="ps-pill ps-pill--lime">ANTREAN SELESAI</span>
+              <h2 className="ps-sr-done-title">SEMUA PENGINGAT SUDAH SELESAI</h2>
+              <p className="ps-complete-summary">
+                Tidak ada kartu yang menunggu hari ini. Jadwal berikutnya akan muncul otomatis
+                tanpa denda atau pengurangan progres jika Anda sedang sibuk.
+              </p>
+              <p className="ps-complete-meta">
+                {tray.completedCount} dari {tray.totalCount} kartu tercatat tuntas pada perangkat ini.
+              </p>
 
-        <div className="lui-slot-list">
-          {visibleEntries.map((entry) => {
-            const drill = getSpacedDrillById(entry.itemId);
-            if (!drill) return null;
-            const chosen = selectedOptions[entry.itemId];
-            const latestEval = evaluations[entry.itemId];
-            const isRemediated = entry.remediatedAt !== null;
-
-            return (
-              <article
-                key={entry.itemId}
-                className="lui-sr-card"
-                aria-label={`${drill.drillId} ${drill.title}`}
-              >
-                <div className="lui-sr-card-meta">
-                  <div className="lui-catalog-kicker-row">
-                    <span className="lui-sim-kicker lui-sim-kicker--yellow">
-                      {drill.drillId}
-                    </span>
-                    <span className="lui-meta-chip">{WAVE_LABELS[entry.wave]}</span>
-                    <span className="lui-meta-chip">
-                      {drill.category.workflow} / {drill.category.focus}
-                    </span>
-                    <span className="lui-meta-chip">
-                      {drill.misconceptionTag} ({drill.epssCodes.join(", ")})
-                    </span>
-                  </div>
-                  <div className="lui-catalog-kicker-row">
-                    {entry.requeueCount > 0 ? (
-                      <span className="lui-track-pill is-survey">
-                        Diulang ke gelombang berikutnya ({entry.requeueCount}x)
-                      </span>
-                    ) : null}
-                    <span
-                      className={`lui-state-pill ${isRemediated ? "is-done" : "is-pending"}`}
-                    >
-                      {isRemediated ? "Tuntas" : "Menunggu"}
-                    </span>
-                  </div>
-                </div>
-
-                <h2 className="lui-sim-title">{drill.title}</h2>
-                <p className="lui-sr-prompt">{drill.prompt}</p>
-
-                <div
-                  className="lui-quick-options"
-                  role="radiogroup"
-                  aria-label={`Pilihan jawaban ${drill.drillId}`}
+              <div className="ps-complete-actions">
+                <Link className="ps-btn" href="/beranda">
+                  Kembali ke Beranda
+                </Link>
+                <button
+                  type="button"
+                  className="ps-btn ps-btn--secondary"
+                  onClick={() => handleSwitchDeckMode("all")}
                 >
-                  {drill.options.map((opt) => {
-                    const isSelected = chosen === opt.key;
-                    return (
-                      <button
-                        key={opt.key}
-                        type="button"
-                        role="radio"
-                        aria-checked={isSelected}
-                        className={`lui-quick-option${isSelected ? " is-selected" : ""}`}
-                        onClick={() =>
-                          setSelectedOptions((prev) => ({
-                            ...prev,
-                            [entry.itemId]: opt.key,
-                          }))
-                        }
-                      >
-                        <strong>{opt.key}.</strong>
-                        <span>{opt.label}</span>
-                      </button>
-                    );
-                  })}
+                  Lihat Semua {domainEntries.length} Kartu
+                </button>
+              </div>
+            </div>
+          ) : activeEntry && activeDrill ? (
+            <article
+              key={activeEntry.itemId}
+              className="ps-flashcard"
+              aria-label={activeDrill.title}
+            >
+              <div className="ps-flashcard-meta">
+                <div className="ps-flashcard-pills">
+                  <span className="ps-pill ps-pill--sky">
+                    {PLAIN_FOCUS_LABELS[activeDrill.category.focus]}
+                  </span>
+                  <span className="ps-pill ps-pill--soft">
+                    {PLAIN_WAVE_LABELS[activeEntry.wave]}
+                  </span>
                 </div>
 
-                <div className="lui-quick-actions">
+                <span
+                  className={`ps-pill ${
+                    activeEntry.remediatedAt !== null ? "ps-pill--lime" : "ps-pill--soft"
+                  }`}
+                >
+                  {activeEntry.remediatedAt !== null ? "Selesai" : `Kartu ${safeIndex + 1}/${activeDeck.length}`}
+                </span>
+              </div>
+
+              <h2 className="ps-flashcard-title">{activeDrill.title}</h2>
+              <p className="ps-flashcard-prompt">{activeDrill.prompt}</p>
+
+              <div
+                className="ps-quick-options"
+                role="radiogroup"
+                aria-label={`Pilihan jawaban ${activeDrill.title}`}
+              >
+                {activeDrill.options.map((opt) => {
+                  const isSelected = activeChosen === opt.key;
+                  return (
+                    <button
+                      key={opt.key}
+                      type="button"
+                      role="radio"
+                      aria-checked={isSelected}
+                      className={`ps-player-option${isSelected ? " is-selected" : ""}`}
+                      onClick={() =>
+                        setSelectedOptions((prev) => ({
+                          ...prev,
+                          [activeEntry.itemId]: opt.key,
+                        }))
+                      }
+                    >
+                      <span className="ps-player-option-key">{opt.key}</span>
+                      <span className="ps-player-option-label">{opt.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {!activeEval ? (
+                <div className="ps-flashcard-actions">
+                  {deckMode === "all" && safeIndex > 0 ? (
+                    <button
+                      type="button"
+                      className="ps-btn ps-btn--secondary"
+                      onClick={handlePrevCard}
+                    >
+                      ← Sebelumnya
+                    </button>
+                  ) : null}
                   <button
                     type="button"
-                    className="lui-primary-btn"
-                    disabled={!chosen || isPending}
-                    onClick={() => handleSubmitDrill(entry)}
+                    className="ps-btn ps-flashcard-submit"
+                    disabled={!activeChosen || isPending}
+                    onClick={() => handleSubmitDrill(activeEntry)}
                   >
-                    Periksa Jawaban
+                    {isPending ? "Memeriksa..." : "Periksa Jawaban"}
                   </button>
-                  <Link className="lui-secondary-btn" href="/alat-bantu">
-                    Rujukan {drill.linkedJobAid}
-                  </Link>
+                  {deckMode === "all" && safeIndex + 1 < activeDeck.length ? (
+                    <button
+                      type="button"
+                      className="ps-btn ps-btn--secondary"
+                      onClick={handleNextCard}
+                    >
+                      Lewati →
+                    </button>
+                  ) : null}
                 </div>
+              ) : (
+                <div className="ps-flashcard-feedback-wrap">
+                  <FtFpFrFeedbackCard
+                    payload={activeEval.feedback}
+                    jobAidHref="/alat-bantu"
+                  />
+                  <div className="ps-flashcard-actions">
+                    <Link className="ps-btn ps-btn--secondary" href="/alat-bantu">
+                      Buka Panduan Terkait
+                    </Link>
+                    <button
+                      type="button"
+                      className="ps-btn ps-flashcard-submit"
+                      onClick={handleNextCard}
+                    >
+                      {deckMode === "due" && activeDeck.length <= 1
+                        ? "Selesaikan Antrean →"
+                        : "Kartu Berikutnya →"}
+                    </button>
+                  </div>
+                </div>
+              )}
 
-                {latestEval && !dismissedIds[entry.itemId] ? (
-                  <>
-                    <FtFpFrFeedbackCard
-                      payload={latestEval.feedback}
-                      jobAidCode={latestEval.linkedJobAid}
-                      jobAidHref="/alat-bantu"
-                    />
-                    <div className="lui-quick-actions">
-                      <button
-                        type="button"
-                        className="lui-secondary-btn"
-                        onClick={() =>
-                          setDismissedIds((prev) => ({
-                            ...prev,
-                            [entry.itemId]: true,
-                          }))
-                        }
-                      >
-                        Lanjut / Sembunyikan
-                      </button>
-                    </div>
-                  </>
-                ) : null}
-              </article>
-            );
-          })}
-        </div>
-      </section>
+              <details className="ps-tech-ref">
+                <summary>{PLAIN_UI_COPY.techRefSummary}</summary>
+                <div className="ps-tech-ref-body">
+                  <p>
+                    <strong>Indikator EPSS terkait:</strong> {activeDrill.epssCodes.join(", ")}
+                  </p>
+                  <p>
+                    <strong>Fokus penguatan:</strong>{" "}
+                    {getMisconceptionDisplay(activeDrill.misconceptionTag).topicLabel}
+                  </p>
+                </div>
+              </details>
+            </article>
+          ) : null}
+        </section>
+      </main>
     </div>
   );
 }

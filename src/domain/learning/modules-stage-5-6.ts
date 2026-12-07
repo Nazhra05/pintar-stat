@@ -1,6 +1,9 @@
 import { assertValidFeedbackPayload } from "@/domain/assessment/feedback-validator";
-import type { GsbpmRailMode } from "@/components/learning/sdi-workflow-ribbon";
-import type { ModuleId, SDIStageTag } from "@/domain/curriculum/types";
+import type {
+  GsbpmRailMode,
+  ModuleId,
+  SDIStageTag,
+} from "@/domain/curriculum/types";
 import type {
   GlossaryReference,
   MicroSessionEmbed,

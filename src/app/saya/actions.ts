@@ -98,6 +98,7 @@ export async function updatePersonalProfileAction(
   });
 
   revalidatePath("/");
+  revalidatePath("/beranda");
   revalidatePath("/belajar");
   revalidatePath("/mulai");
   revalidatePath("/kesiapan");

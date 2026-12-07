@@ -1,22 +1,30 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { saveDiagnosticTriageAction } from "@/app/mulai/actions";
-import { ArrowRight, CheckIcon } from "@/components/home/dv-icons";
+import { CheckIcon } from "@/components/home/dv-icons";
 import { ExecutiveJa08View } from "@/components/home/executive-ja08-view";
 import { FtFpFrFeedbackCard } from "@/components/learning/ft-fp-fr-feedback";
+import { FocusHeader } from "@/components/shell/focus-header";
 import {
   evaluateDiagnosticAnswer,
   getDiagnosticScenarios,
   moduleHrefFor,
-  ROLE_TIERS,
   type DiagnosticAnswerEvaluation,
   type DiagnosticOptionKey,
-  type DiagnosticPathwayMode,
   type DiagnosticRouteResult,
   type RoleTierNumber,
 } from "@/domain/assessment/diagnostic-router";
+import {
+  getDiagnosticPathwayDisplay,
+  getMisconceptionDisplay,
+  getModuleDisplay,
+  ROLE_TIER_DISPLAY_MAP,
+} from "@/domain/curriculum/display-copy";
+import type { ModuleId } from "@/domain/curriculum/types";
 import type { LearnerProfileRecord } from "@/infrastructure/db/learning-repository";
 import { createLocalLearningStore } from "@/infrastructure/offline/local-store";
 import "@/components/home/dashboard.css";
@@ -27,14 +35,9 @@ export interface DiagnosticTriageProps {
   opdName: string;
 }
 
-type TriagePhase = "setup" | "questions" | "executive" | "summary";
+type OnboardingPhase = "role" | "context" | "questions" | "executive" | "summary";
 
-const PATHWAY_LABELS: Record<DiagnosticPathwayMode, string> = {
-  executive: "Jalur Eksekutif JA-08 (Non-Kursus)",
-  novice: "Jalur Penuh State A (Contoh Terpandu Lengkap)",
-  intermediate: "Jalur Menengah State B (Tugas Pelengkapan)",
-  bypass: "Jalur Akselerasi Bypass State C (Expertise Reversal)",
-};
+const ROLE_ORDER: readonly RoleTierNumber[] = [1, 2, 3, 4, 5];
 
 function toRoleTier(value: number | undefined): RoleTierNumber {
   if (value === 2 || value === 3 || value === 4 || value === 5) {
@@ -65,11 +68,22 @@ function persistProfileOffline(userId: string, route: DiagnosticRouteResult): vo
   }
 }
 
+function resolveFirstTopicId(route: DiagnosticRouteResult): ModuleId | null {
+  if (route.directTargetHref.startsWith("/belajar/")) {
+    const candidate = route.directTargetHref.slice("/belajar/".length) as ModuleId;
+    if (candidate in { "MOD-01": 1, "MOD-02": 1, "MOD-03": 1, "MOD-04": 1, "MOD-05": 1, "MOD-06": 1 }) {
+      return candidate;
+    }
+  }
+  return route.recommendedModules[0] ?? null;
+}
+
 export function DiagnosticTriage({
   initialProfile,
   userId,
   opdName,
 }: DiagnosticTriageProps) {
+  const router = useRouter();
   const [roleTier, setRoleTier] = useState<RoleTierNumber>(() =>
     toRoleTier(initialProfile?.roleTier),
   );
@@ -79,7 +93,7 @@ export function DiagnosticTriage({
   const [isPostMutasi, setIsPostMutasi] = useState<boolean>(
     initialProfile?.isPostMutasi ?? false,
   );
-  const [phase, setPhase] = useState<TriagePhase>("setup");
+  const [phase, setPhase] = useState<OnboardingPhase>("role");
   const [stepIndex, setStepIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, DiagnosticOptionKey>>({});
   const [currentEval, setCurrentEval] = useState<DiagnosticAnswerEvaluation | null>(
@@ -109,19 +123,19 @@ export function DiagnosticTriage({
         setSaveError(
           err instanceof Error
             ? err.message
-            : "Gagal menyimpan profil peran Tier 5.",
+            : "Gagal menyimpan pilihan peran pimpinan.",
         );
       }
     });
   }
 
-  function handleSelectTier(tier: RoleTierNumber) {
-    setRoleTier(tier);
+  function handleContinueFromRole() {
     setSaveError(null);
-
-    if (tier === 5) {
+    if (roleTier === 5) {
       enterExecutiveMode();
+      return;
     }
+    setPhase("context");
   }
 
   function handleStartQuestions() {
@@ -129,7 +143,6 @@ export function DiagnosticTriage({
       enterExecutiveMode();
       return;
     }
-
     setSaveError(null);
     setAnswers({});
     setCurrentEval(null);
@@ -137,11 +150,52 @@ export function DiagnosticTriage({
     setPhase("questions");
   }
 
+  function handleSkipDiagnostic() {
+    setSaveError(null);
+    startTransition(async () => {
+      try {
+        const saved = await saveDiagnosticTriageAction({
+          roleTier,
+          runsSurvey,
+          isPostMutasi,
+          answers: {},
+        });
+        persistProfileOffline(userId, saved);
+        setRouteResult(saved);
+        router.push("/beranda");
+        router.refresh();
+      } catch (err) {
+        setSaveError(
+          err instanceof Error
+            ? err.message
+            : "Gagal menyimpan jalur belajar dasar.",
+        );
+      }
+    });
+  }
+
   function handlePickOption(key: DiagnosticOptionKey) {
     if (!activeScenario) return;
     setAnswers((prev) => ({ ...prev, [activeScenario.id]: key }));
     const evaluated = evaluateDiagnosticAnswer(activeScenario.id, key);
     setCurrentEval(evaluated);
+  }
+
+  function handleBackInQuestions() {
+    setSaveError(null);
+    if (stepIndex > 0) {
+      const prevIdx = stepIndex - 1;
+      setStepIndex(prevIdx);
+      const prevScenario = scenarios[prevIdx];
+      const existing = prevScenario ? answers[prevScenario.id] : undefined;
+      setCurrentEval(
+        prevScenario && existing
+          ? evaluateDiagnosticAnswer(prevScenario.id, existing)
+          : null,
+      );
+      return;
+    }
+    setPhase("context");
   }
 
   function handleAdvanceScenario() {
@@ -174,7 +228,7 @@ export function DiagnosticTriage({
         setSaveError(
           err instanceof Error
             ? err.message
-            : "Gagal menyimpan hasil diagnostik MOD-00.",
+            : "Gagal menyimpan hasil cek awal Anda.",
         );
       }
     });
@@ -182,110 +236,162 @@ export function DiagnosticTriage({
 
   if (phase === "executive") {
     return (
-      <ExecutiveJa08View
-        opdName={opdName}
-        onSwitchRole={() => {
-          setRoleTier(1);
-          setPhase("setup");
-        }}
-      />
+      <div className="ps-focus-shell">
+        <FocusHeader
+          backHref="/beranda"
+          backLabel="Buka Beranda"
+          currentStep={3}
+          totalSteps={3}
+          stepLabel="Ringkasan Kebijakan Pimpinan"
+        />
+        <main className="ps-focus-main ps-focus-main--wide">
+          <ExecutiveJa08View
+            opdName={opdName}
+            onSwitchRole={() => {
+              setRoleTier(1);
+              setPhase("role");
+            }}
+          />
+        </main>
+      </div>
     );
   }
 
   if (phase === "summary" && routeResult) {
-    const directTargetModule = routeResult.directTargetHref.startsWith("/belajar/")
-      ? routeResult.directTargetHref.slice("/belajar/".length)
-      : null;
+    const pathwayCopy = getDiagnosticPathwayDisplay(routeResult.pathwayMode);
+    const firstTopicId = resolveFirstTopicId(routeResult);
+    const firstTopicCopy = firstTopicId ? getModuleDisplay(firstTopicId) : null;
+
     return (
-      <div className="triage-wrap">
-        <section className="stage-panel triage-stage" aria-label="Hasil Penempatan Jalur Belajar">
-          <div className="triage-head">
-            <div className="hero-meta-row">
-              <span className="hero-inst-tag">MOD-00 Selesai</span>
-              <span className="hero-kelas-badge">
-                Skor {routeResult.scorePercent}% ({routeResult.correctCount}/
-                {routeResult.totalQuestions})
-              </span>
-            </div>
-            <h1 className="hero-title triage-title">
-              {PATHWAY_LABELS[routeResult.pathwayMode]}
-            </h1>
-            <p className="hero-desc triage-desc">
-              {routeResult.pathwayMode === "bypass"
-                ? "Anda menguasai fondasi produksi data sektoral. MOD-01 sampai MOD-04 tetap terbuka sebagai referensi opsional sementara fokus utama diarahkan ke MOD-06 dan Alat Bantu JA-01 sampai JA-07."
-                : routeResult.pathwayMode === "intermediate"
-                  ? "Anda melewati pengantar dasar MOD-00 dan langsung memulai tugas pelengkapan (State B) sesuai peran Anda."
-                  : "Anda memulai alur penuh State A dengan contoh kerja terpandu langkah demi langkah agar konsep Kompromin tertata utuh."}
-            </p>
-          </div>
-
-          <div className="triage-summary-grid">
-            <div className="triage-summary-card">
-              <h2 className="triage-card-heading">Modul Utama Jalur Anda</h2>
-              <ul className="triage-mod-list">
-                {routeResult.recommendedModules.map((modId) => (
-                  <li key={modId} className="triage-mod-pill is-primary">
-                    <Link href={moduleHrefFor(modId)}>{modId}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {routeResult.referenceModules.length > 0 ? (
-              <div className="triage-summary-card">
-                <h2 className="triage-card-heading">Referensi Opsional Terbuka</h2>
-                <ul className="triage-mod-list">
-                  {routeResult.referenceModules.map((modId) => (
-                    <li key={modId} className="triage-mod-pill">
-                      <Link href={moduleHrefFor(modId)}>{modId}</Link>
-                    </li>
-                  ))}
-                </ul>
+      <div className="ps-focus-shell">
+        <FocusHeader
+          backHref="/beranda"
+          backLabel="Keluar"
+          currentStep={3}
+          totalSteps={3}
+          stepLabel="Rencana Belajar Siap"
+        />
+        <main className="ps-focus-main">
+          <section
+            className="ps-stage ps-onboard-stage"
+            aria-label="Rencana Belajar Anda"
+          >
+            <div className="ps-focus-card ps-onboard-card">
+              <div className="ps-onboard-result-hero">
+                <div className="ps-onboard-pandu-pod" aria-hidden="true">
+                  <Image
+                    src="/karakter/pandu-tunjuk.webp"
+                    alt=""
+                    width={84}
+                    height={105}
+                    className="ps-onboard-pandu-img"
+                    unoptimized
+                  />
+                </div>
+                <div className="ps-onboard-result-copy">
+                  <div className="ps-onboard-meta-row">
+                    <span className="ps-pill ps-pill--lime">Rencana Siap</span>
+                    <span className="ps-pill ps-pill--soft">
+                      {pathwayCopy.shortLabel}
+                    </span>
+                  </div>
+                  <h1 className="ps-onboard-h1">Rencana Belajar Anda Sudah Siap!</h1>
+                  <p className="ps-onboard-sub">{pathwayCopy.summary}</p>
+                </div>
               </div>
-            ) : null}
 
-            <div className="triage-summary-card">
-              <h2 className="triage-card-heading">Catatan Miskonsepsi untuk Penyegaran</h2>
+              <div className="ps-onboard-plan-grid">
+                <div className="ps-onboard-plan-box">
+                  <h2 className="ps-onboard-box-title">Topik Utama Anda</h2>
+                  <ul className="ps-onboard-topic-list">
+                    {routeResult.recommendedModules.map((modId) => {
+                      const modCopy = getModuleDisplay(modId);
+                      return (
+                        <li key={modId}>
+                          <Link
+                            className="ps-onboard-topic-link"
+                            href={moduleHrefFor(modId)}
+                          >
+                            <span className={`ps-pill ps-pill--${modCopy.accent}`}>
+                              {modCopy.pillLabel}
+                            </span>
+                            <span className="ps-onboard-topic-text">
+                              <strong>{modCopy.title}</strong>
+                              <small>{modCopy.durationLabel}</small>
+                            </span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+
+                {routeResult.referenceModules.length > 0 ? (
+                  <div className="ps-onboard-plan-box">
+                    <h2 className="ps-onboard-box-title">
+                      Topik Referensi Opsional
+                    </h2>
+                    <ul className="ps-onboard-topic-list">
+                      {routeResult.referenceModules.map((modId) => {
+                        const modCopy = getModuleDisplay(modId);
+                        return (
+                          <li key={modId}>
+                            <Link
+                              className="ps-onboard-topic-link is-subtle"
+                              href={moduleHrefFor(modId)}
+                            >
+                              <span className="ps-onboard-topic-text">
+                                <strong>{modCopy.title}</strong>
+                                <small>{modCopy.durationLabel}</small>
+                              </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ) : null}
+              </div>
+
               {routeResult.flaggedMisconceptions.length > 0 ? (
-                <ul className="triage-mod-list">
-                  {routeResult.flaggedMisconceptions.map((mId) => (
-                    <li key={mId} className="triage-mod-pill is-warn">
-                      {mId}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="triage-muted">
-                  Tidak ada miskonsepsi yang tertandai dari skenario diagnostik.
-                </p>
-              )}
-            </div>
-          </div>
+                <div className="ps-onboard-notes-box">
+                  <h2 className="ps-onboard-box-title">
+                    Fokus Penguatan untuk Meja Kerja Anda
+                  </h2>
+                  <ul className="ps-onboard-notes-list">
+                    {routeResult.flaggedMisconceptions.map((code) => {
+                      const info = getMisconceptionDisplay(code);
+                      return <li key={code}>{info.attentionNote}</li>;
+                    })}
+                  </ul>
+                </div>
+              ) : null}
 
-          <div className="hero-actions">
-            <Link className="hero-btn hero-btn--primary" href="/">
-              <span>Buka Beranda Jalur Saya</span>
-              <ArrowRight size={15} />
-            </Link>
-            <Link
-              className="hero-btn hero-btn--secondary"
-              href={routeResult.directTargetHref}
-            >
-              <span>
-                {directTargetModule
-                  ? `Langsung ke ${directTargetModule}`
-                  : "Lanjut Belajar"}
-              </span>
-            </Link>
-            <button
-              type="button"
-              className="hero-btn hero-btn--secondary"
-              onClick={() => setPhase("setup")}
-            >
-              <span>Ubah Konfigurasi</span>
-            </button>
-          </div>
-        </section>
+              <div className="ps-onboard-actions">
+                <Link className="ps-btn" href={routeResult.directTargetHref}>
+                  <span>
+                    {firstTopicCopy
+                      ? `Mulai: ${firstTopicCopy.shortTitle}`
+                      : "Mulai Topik Pertama"}
+                  </span>
+                  <span className="ps-btn-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </Link>
+                <Link className="ps-btn ps-btn--secondary" href="/beranda">
+                  <span>Buka Beranda</span>
+                </Link>
+                <button
+                  type="button"
+                  className="ps-btn ps-btn--ghost"
+                  onClick={() => setPhase("role")}
+                >
+                  Ubah Peran
+                </button>
+              </div>
+            </div>
+          </section>
+        </main>
       </div>
     );
   }
@@ -295,189 +401,357 @@ export function DiagnosticTriage({
     const isLast = stepIndex + 1 === scenarios.length;
 
     return (
-      <div className="triage-wrap">
-        <section
-          className="stage-panel triage-stage"
-          aria-label={`Diagnostik MOD-00 Skenario ${stepIndex + 1} dari ${scenarios.length}`}
-        >
-          <div className="triage-head">
-            <div className="hero-meta-row">
-              <span className="hero-inst-tag">
-                {isPostMutasi ? "Jalur Pasca-Mutasi (D-Alt)" : "Diagnostik Penempatan MOD-00"}
-              </span>
-              <span className="hero-kelas-badge">
-                Skenario {stepIndex + 1} dari {scenarios.length}
-              </span>
-            </div>
-            <h1 className="hero-title triage-title">{activeScenario.title}</h1>
-          </div>
-
-          <div className="triage-question-box">
-            <p className="triage-prompt">{activeScenario.prompt}</p>
-
-            <div className="triage-options" role="radiogroup" aria-label={activeScenario.title}>
-              {activeScenario.options.map((option) => {
-                const isSelected = selectedKey === option.key;
-                return (
-                  <button
-                    key={option.key}
-                    type="button"
-                    role="radio"
-                    aria-checked={isSelected}
-                    className={`triage-option${isSelected ? " is-selected" : ""}`}
-                    onClick={() => handlePickOption(option.key)}
-                  >
-                    <span className="triage-option-key">{option.key}</span>
-                    <span className="triage-option-label">{option.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {currentEval ? (
-            <FtFpFrFeedbackCard
-              payload={currentEval.feedback}
-              jobAidCode={currentEval.jobAidCode}
-              jobAidHref="/alat-bantu"
-            />
-          ) : null}
-
-          {saveError ? (
-            <p className="triage-error" role="alert">
-              {saveError}
-            </p>
-          ) : null}
-
-          <div className="hero-actions">
-            {currentEval ? (
-              <button
-                type="button"
-                className="hero-btn hero-btn--primary"
-                disabled={isPending}
-                onClick={handleAdvanceScenario}
-              >
-                <span>
-                  {isPending
-                    ? "Menyimpan..."
-                    : isLast
-                      ? "Simpan dan Lihat Jalur Saya"
-                      : "Lanjut ke Skenario Berikutnya"}
+      <div className="ps-focus-shell">
+        <FocusHeader
+          backHref="/beranda"
+          backLabel="Keluar"
+          currentStep={3}
+          totalSteps={3}
+          stepLabel={`Langkah 3 dari 3: Kasus ${stepIndex + 1} dari ${scenarios.length}`}
+        />
+        <main className="ps-focus-main">
+          <section
+            className="ps-stage ps-onboard-stage"
+            aria-label={`Cek Awal Kasus ${stepIndex + 1} dari ${scenarios.length}`}
+          >
+            <div className="ps-focus-card ps-onboard-card">
+              <div className="ps-onboard-meta-row">
+                <span className="ps-pill ps-pill--sky">
+                  Kasus {stepIndex + 1} dari {scenarios.length}
                 </span>
-                <ArrowRight size={15} />
-              </button>
-            ) : null}
-            <button
-              type="button"
-              className="hero-btn hero-btn--secondary"
-              disabled={isPending}
-              onClick={() => setPhase("setup")}
-            >
-              <span>Kembali ke Pilihan Peran</span>
-            </button>
-          </div>
-        </section>
+                {isPostMutasi ? (
+                  <span className="ps-pill ps-pill--lime">Ringkasan Cepat</span>
+                ) : null}
+              </div>
+
+              <h1 className="ps-onboard-q-title">{activeScenario.title}</h1>
+              <p className="ps-onboard-q-prompt">{activeScenario.prompt}</p>
+
+              <div
+                className="ps-option-list"
+                role="radiogroup"
+                aria-label={activeScenario.title}
+              >
+                {activeScenario.options.map((option) => {
+                  const isSelected = selectedKey === option.key;
+                  return (
+                    <button
+                      key={option.key}
+                      type="button"
+                      role="radio"
+                      aria-checked={isSelected}
+                      className={`ps-option-tile${isSelected ? " is-selected" : ""}`}
+                      onClick={() => handlePickOption(option.key)}
+                    >
+                      <span className="ps-option-key" aria-hidden="true">
+                        {option.key}
+                      </span>
+                      <span className="ps-option-label">{option.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {currentEval ? (
+                <FtFpFrFeedbackCard
+                  payload={currentEval.feedback}
+                  jobAidCode={currentEval.jobAidCode}
+                  jobAidHref="/alat-bantu"
+                />
+              ) : null}
+
+              {saveError ? (
+                <p className="ps-onboard-error" role="alert">
+                  {saveError}
+                </p>
+              ) : null}
+
+              <div className="ps-onboard-actions ps-onboard-actions--split">
+                <button
+                  type="button"
+                  className="ps-btn ps-btn--secondary"
+                  disabled={isPending}
+                  onClick={handleBackInQuestions}
+                >
+                  <span>← Kembali</span>
+                </button>
+                <button
+                  type="button"
+                  className="ps-btn"
+                  disabled={!currentEval || isPending}
+                  onClick={handleAdvanceScenario}
+                >
+                  <span>
+                    {isPending
+                      ? "Menyimpan..."
+                      : isLast
+                        ? "Lihat Rencana Belajar →"
+                        : "Lanjut →"}
+                  </span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    );
+  }
+
+  if (phase === "context") {
+    const selectedRoleCopy = ROLE_TIER_DISPLAY_MAP[roleTier];
+
+    return (
+      <div className="ps-focus-shell">
+        <FocusHeader
+          backHref="/beranda"
+          backLabel="Keluar"
+          currentStep={2}
+          totalSteps={3}
+          stepLabel="Langkah 2 dari 3: Kondisi Tugas"
+        />
+        <main className="ps-focus-main">
+          <section
+            className="ps-stage ps-onboard-stage"
+            aria-label="Dua Pertanyaan Singkat Kondisi Kerja"
+          >
+            <div className="ps-focus-card ps-onboard-card">
+              <div className="ps-onboard-meta-row">
+                <span className="ps-pill ps-pill--yellow">Langkah 2</span>
+                <span className="ps-pill ps-pill--soft">
+                  {selectedRoleCopy.shortLabel}
+                </span>
+              </div>
+
+              <h1 className="ps-onboard-h1">
+                DUA PERTANYAAN SINGKAT TENTANG TUGAS ANDA
+              </h1>
+              <p className="ps-onboard-sub">
+                Jawaban ini membantu menyesuaikan daftar topik dan jumlah contoh
+                kasus awal. Anda juga dapat langsung melewati cek awal.
+              </p>
+
+              <div className="ps-toggle-stack">
+                <label
+                  className={`ps-toggle-card${runsSurvey ? " is-active" : ""}`}
+                >
+                  <input
+                    type="checkbox"
+                    className="ps-toggle-input"
+                    checked={runsSurvey}
+                    onChange={(e) => setRunsSurvey(e.target.checked)}
+                  />
+                  <span className="ps-toggle-copy">
+                    <strong>
+                      Apakah OPD Anda menjalankan survei lapangan dengan sampel
+                      responden?
+                    </strong>
+                    <small>
+                      Aktifkan jika OPD mengambil sampel warga atau rumah tangga.
+                      Jika data berasal dari rekap rutin atau aplikasi, biarkan
+                      mati.
+                    </small>
+                  </span>
+                  <span className="ps-toggle-state" aria-hidden="true">
+                    {runsSurvey ? "Ya" : "Tidak"}
+                  </span>
+                </label>
+
+                <label
+                  className={`ps-toggle-card${isPostMutasi ? " is-active" : ""}`}
+                >
+                  <input
+                    type="checkbox"
+                    className="ps-toggle-input"
+                    checked={isPostMutasi}
+                    onChange={(e) => setIsPostMutasi(e.target.checked)}
+                  />
+                  <span className="ps-toggle-copy">
+                    <strong>
+                      Apakah Anda baru ditugaskan atau baru mutasi mengurus data
+                      (kurang dari 30 hari)?
+                    </strong>
+                    <small>
+                      Kami akan menonjolkan Kartu Serah Terima 10 Menit dan
+                      memakai 3 contoh cepat.
+                    </small>
+                  </span>
+                  <span className="ps-toggle-state" aria-hidden="true">
+                    {isPostMutasi ? "Ya" : "Tidak"}
+                  </span>
+                </label>
+              </div>
+
+              {isPostMutasi ? (
+                <div className="ps-mutasi-callout" role="note">
+                  <div className="ps-mutasi-avatar" aria-hidden="true">
+                    <Image
+                      src="/karakter/jojo-tablet.webp"
+                      alt=""
+                      width={44}
+                      height={55}
+                      className="ps-mutasi-img"
+                      unoptimized
+                    />
+                  </div>
+                  <p className="ps-mutasi-text">
+                    Kartu Serah Terima Tugas (10 Menit) akan diprioritaskan di
+                    Alat Kerja untuk membantu mencatat kontak dan folder kerja
+                    OPD Anda.
+                  </p>
+                </div>
+              ) : null}
+
+              {saveError ? (
+                <p className="ps-onboard-error" role="alert">
+                  {saveError}
+                </p>
+              ) : null}
+
+              <div className="ps-onboard-actions ps-onboard-actions--context">
+                <button
+                  type="button"
+                  className="ps-btn"
+                  disabled={isPending}
+                  onClick={handleStartQuestions}
+                >
+                  <span>Lanjut Cek Cepat (3 Menit) →</span>
+                </button>
+                <button
+                  type="button"
+                  className="ps-btn ps-btn--secondary"
+                  disabled={isPending}
+                  onClick={handleSkipDiagnostic}
+                >
+                  <span>
+                    {isPending
+                      ? "Menyimpan..."
+                      : "Lewati Cek Awal, Mulai dari Dasar"}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  className="ps-btn ps-btn--ghost"
+                  disabled={isPending}
+                  onClick={() => setPhase("role")}
+                >
+                  <span>← Ubah Peran</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </main>
       </div>
     );
   }
 
   return (
-    <div className="triage-wrap">
-      <section className="stage-panel triage-stage" aria-label="Konfigurasi Peran dan Diagnostik MOD-00">
-        <div className="triage-head">
-          <div className="hero-meta-row">
-            <span className="hero-inst-tag">{opdName}</span>
-            <span className="hero-kelas-badge">MOD-00 Triage IP-01</span>
-          </div>
-          <h1 className="hero-title triage-title">
-            Pilih Peran dan Jalur Kerja Anda
-          </h1>
-          <p className="hero-desc triage-desc">
-            Penempatan singkat maksimal 10 menit agar Anda tidak mengulang materi
-            yang sudah dikuasai. Pimpinan Daerah (Tier 5) langsung diarahkan ke
-            Ringkasan Eksekutif JA-08 tanpa kuis.
-          </p>
-        </div>
-
-        <div className="triage-tier-grid" role="radiogroup" aria-label="Pilih Peran Tier 1 sampai 5">
-          {ROLE_TIERS.map((item) => {
-            const isActive = roleTier === item.tier;
-            return (
-              <button
-                key={item.tier}
-                type="button"
-                role="radio"
-                aria-checked={isActive}
-                disabled={isPending}
-                className={`triage-tier-card${isActive ? " is-selected" : ""}`}
-                onClick={() => handleSelectTier(item.tier)}
-              >
-                <div className="triage-tier-top">
-                  <span className="triage-tier-badge">{item.shortTitle}</span>
-                  {isActive ? <CheckIcon size={15} /> : null}
+    <div className="ps-focus-shell">
+      <FocusHeader
+        backHref="/beranda"
+        backLabel="Keluar"
+        currentStep={1}
+        totalSteps={3}
+        stepLabel="Langkah 1 dari 3: Pilih Peran"
+      />
+      <main className="ps-focus-main">
+        <section
+          className="ps-stage ps-onboard-stage"
+          aria-label="Pilih Peran Anda di OPD"
+        >
+          <div className="ps-focus-card ps-onboard-card">
+            <div className="ps-onboard-intro">
+              <div className="ps-onboard-pandu-pod" aria-hidden="true">
+                <Image
+                  src="/karakter/pandu-sambut.webp"
+                  alt=""
+                  width={68}
+                  height={85}
+                  className="ps-onboard-pandu-img"
+                  priority
+                  unoptimized
+                />
+              </div>
+              <div className="ps-onboard-intro-copy">
+                <div className="ps-onboard-meta-row">
+                  <span className="ps-pill ps-pill--lime">Langkah 1</span>
+                  <span className="ps-pill ps-pill--soft">{opdName}</span>
                 </div>
-                <strong className="triage-tier-name">{item.label}</strong>
-                <span className="triage-tier-summary">{item.summary}</span>
+                <h1 className="ps-onboard-h1">
+                  PERAN APA YANG ANDA JALANKAN DI OPD?
+                </h1>
+                <p className="ps-onboard-sub">
+                  Pilih satu peran utama agar materi langsung sesuai pekerjaan
+                  harian Anda.
+                </p>
+              </div>
+            </div>
+
+            <div
+              className="ps-role-grid"
+              role="radiogroup"
+              aria-label="Daftar peran di OPD"
+            >
+              {ROLE_ORDER.map((tier) => {
+                const roleCopy = ROLE_TIER_DISPLAY_MAP[tier];
+                const isSelected = roleTier === tier;
+                const isExecutiveRole = tier === 5;
+                return (
+                  <button
+                    key={tier}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    disabled={isPending}
+                    className={`ps-option-tile ps-role-tile${isSelected ? " is-selected" : ""}${
+                      isExecutiveRole ? " ps-role-tile--full" : ""
+                    }`}
+                    onClick={() => {
+                      setRoleTier(tier);
+                      setSaveError(null);
+                    }}
+                  >
+                    <div className="ps-role-tile-head">
+                      <strong className="ps-role-tile-name">
+                        {roleCopy.label}
+                      </strong>
+                      <span
+                        className={`ps-role-check${isSelected ? " is-selected" : ""}`}
+                        aria-hidden="true"
+                      >
+                        {isSelected ? <CheckIcon size={14} /> : null}
+                      </span>
+                    </div>
+                    <span className="ps-role-tile-desc">{roleCopy.summary}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {saveError ? (
+              <p className="ps-onboard-error" role="alert">
+                {saveError}
+              </p>
+            ) : null}
+
+            <div className="ps-onboard-actions ps-onboard-actions--end">
+              <button
+                type="button"
+                className="ps-btn"
+                disabled={isPending}
+                onClick={handleContinueFromRole}
+              >
+                <span>
+                  {isPending
+                    ? "Membuka..."
+                    : roleTier === 5
+                      ? "Buka Ringkasan Pimpinan →"
+                      : "Lanjut ke Langkah 2 →"}
+                </span>
               </button>
-            );
-          })}
-        </div>
-
-        <div className="triage-toggles">
-          <label className="triage-toggle-row">
-            <input
-              type="checkbox"
-              checked={runsSurvey}
-              onChange={(e) => setRunsSurvey(e.target.checked)}
-            />
-            <span>
-              <strong>OPD menjalankan Survei sampel atau Big Data</strong>
-              <small>
-                Aktifkan untuk menampilkan cabang khusus MOD-05 (Yamane, RSE, ROMANTIK wajib, dan 5 syarat Big Data 5.3.3). Jika hanya Kompromin, biarkan nonaktif.
-              </small>
-            </span>
-          </label>
-
-          <label className="triage-toggle-row">
-            <input
-              type="checkbox"
-              checked={isPostMutasi}
-              onChange={(e) => setIsPostMutasi(e.target.checked)}
-            />
-            <span>
-              <strong>Saya staf baru atau baru mengalami mutasi posisi data</strong>
-              <small>
-                Menggunakan 3 skenario paralel D-Alt-01 sampai D-Alt-03 serta memprioritaskan paket serah terima JA-01.
-              </small>
-            </span>
-          </label>
-        </div>
-
-        {saveError ? (
-          <p className="triage-error" role="alert">
-            {saveError}
-          </p>
-        ) : null}
-
-        <div className="hero-actions">
-          <button
-            type="button"
-            className="hero-btn hero-btn--primary"
-            disabled={isPending}
-            onClick={handleStartQuestions}
-          >
-            <span>
-              {roleTier === 5
-                ? "Buka Ringkasan Eksekutif JA-08"
-                : `Mulai Diagnostik (${isPostMutasi ? "3 Skenario D-Alt" : "5 Skenario MOD-00"})`}
-            </span>
-            <ArrowRight size={15} />
-          </button>
-          <Link className="hero-btn hero-btn--secondary" href="/">
-            <span>Kembali ke Beranda</span>
-          </Link>
-        </div>
-      </section>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
   );
 }

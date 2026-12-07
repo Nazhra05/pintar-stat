@@ -1,7 +1,14 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { SavedWorkplacePortfolioSummary } from "@/app/alat-bantu/actions";
+import { JobAidBuilders } from "@/components/job-aids/job-aid-builders";
+import { Tier3bPackager } from "@/components/job-aids/tier-3b-packager";
+import {
+  getJobAidDisplay,
+  ROLE_TIER_DISPLAY_MAP,
+} from "@/domain/curriculum/display-copy";
 import type { RoleTier } from "@/domain/curriculum/types";
 import {
   CURRENT_JOB_AID_VERSION,
@@ -13,17 +20,17 @@ import {
 } from "@/domain/job-aids/job-aids";
 import { scanCitizenMicrodata } from "@/domain/job-aids/privacy-guard";
 import { createLocalLearningStore } from "@/infrastructure/offline/local-store";
-import { JobAidBuilders } from "@/components/job-aids/job-aid-builders";
-import { Tier3bPackager } from "@/components/job-aids/tier-3b-packager";
 import "@/components/job-aids/job-aids.css";
 
 export interface JobAidCompanionProps {
   opdName: string;
   tier3aPassed: boolean;
   initialPortfolios: readonly SavedWorkplacePortfolioSummary[];
+  initialRoleTier?: number | null;
 }
 
-type CompanionTab = "matrix" | "builders" | "tier3b";
+type CompanionTab = "tools" | "matrix";
+type WorkspaceSelection = JobAidId | "portfolio";
 
 const COMPANION_DRAFT_KEY = "b07-companion";
 const EMPTY_CHECKED_IDS: Record<string, boolean> = {};
@@ -35,6 +42,71 @@ type CompanionDraftBundle = {
   ja03: Ja03MetadataInput;
   checkedIds: Record<string, boolean>;
 };
+
+interface QuickWorkCardSpec {
+  id: string;
+  pill: string;
+  accent: "lime" | "yellow" | "sky" | "magenta";
+  title: string;
+  description: string;
+  actionLabel: string;
+  target: WorkspaceSelection;
+  matches: readonly WorkspaceSelection[];
+}
+
+const QUICK_WORK_CARDS: readonly QuickWorkCardSpec[] = [
+  {
+    id: "mutasi",
+    pill: "SERAH TERIMA",
+    accent: "lime",
+    title: "Serah Terima Mutasi",
+    description:
+      "Simpan tautan folder bersama, kontak Walidata, dan catatan rutin agar pekerjaan aman saat mutasi.",
+    actionLabel: "Buka Kartu 10 Menit",
+    target: "JA-01",
+    matches: ["JA-01"],
+  },
+  {
+    id: "standar-metadata",
+    pill: "STANDAR & METADATA",
+    accent: "yellow",
+    title: "Definisi & Metadata",
+    description:
+      "Susun 5 komponen Standar Data siap ekspor CSV atau lengkapi Lembar Kerja 3 Jenis Metadata.",
+    actionLabel: "Buka Formulir",
+    target: "JA-02",
+    matches: ["JA-02", "JA-03"],
+  },
+  {
+    id: "tabel-privasi",
+    pill: "TABEL & PRIVASI",
+    accent: "sky",
+    title: "Cek Tabel & Privasi",
+    description:
+      "Periksa kerapian tabel tanpa gabungan sel, gerbang kendali mutu, dan keamanan data warga bebas NIK.",
+    actionLabel: "Buka Daftar Cek",
+    target: "JA-04",
+    matches: ["JA-04", "JA-05", "JA-06", "JA-08"],
+  },
+  {
+    id: "portofolio",
+    pill: "PORTOFOLIO 20 JP",
+    accent: "magenta",
+    title: "Kumpulkan Karya 20 JP",
+    description:
+      "Nilai kelayakan dokumen OPD Anda, pindai privasi NIK, dan kemas berkas bukti untuk Klinik Data.",
+    actionLabel: "Buka Pengemas 20 JP",
+    target: "portfolio",
+    matches: ["portfolio"],
+  },
+];
+
+const PRINTABLE_CHECKLIST_IDS: readonly JobAidId[] = [
+  "JA-04",
+  "JA-05",
+  "JA-06",
+  "JA-08",
+];
 
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -94,7 +166,7 @@ function createDefaultJa01(opdName: string): Ja01MutasiInput {
     folderUrl: "https://portal.solsel.go.id/arsip/opd/dataset-prioritas",
     romanticStatus: "Terdaftar (Rekomendasi BPS Kab. Solok Selatan)",
     arcReleaseDate: "2026-12-15",
-    lateUnits: "Belum ada unit terlambat (Pantau Gate 2 GSBPM 4.4)",
+    lateUnits: "Belum ada unit terlambat (Pantau kelengkapan laporan unit)",
     contentVersion: CURRENT_JOB_AID_VERSION,
   };
 }
@@ -124,7 +196,7 @@ function createDefaultJa03(opdName: string): Ja03MetadataInput {
       periode: "Triwulanan (Januari s.d. Desember 2026)",
       cakupanWilayah: "7 Kecamatan di Kabupaten Solok Selatan",
       metodologiPengumpulan: "Kompilasi Produk Administrasi (Kompromin) lintas unit",
-      rancanganPengolahan: "Audit kelengkapan 4.4, kode referensi seragam, dan Gate 1-3",
+      rancanganPengolahan: "Pemeriksaan kelengkapan unit, kode referensi seragam, dan kendali mutu",
       levelEstimasi: "Kecamatan",
       analisis: "Analisis deskriptif capaian antar-kecamatan dan perbandingan tahunan",
     },
@@ -165,9 +237,13 @@ export function JobAidCompanion({
   opdName,
   tier3aPassed,
   initialPortfolios,
+  initialRoleTier,
 }: JobAidCompanionProps) {
-  const [activeTab, setActiveTab] = useState<CompanionTab>("matrix");
-  const [selectedJa, setSelectedJa] = useState<JobAidId>("JA-01");
+  const [activeTab, setActiveTab] = useState<CompanionTab>("tools");
+  const [workspaceSelection, setWorkspaceSelection] =
+    useState<WorkspaceSelection>("JA-01");
+  const workspaceRef = useRef<HTMLDivElement>(null);
+  const quickCardsRef = useRef<HTMLDivElement>(null);
 
   // EPSS Matrix filters
   const [query, setQuery] = useState("");
@@ -175,7 +251,6 @@ export function JobAidCompanion({
   const [roleTier, setRoleTier] = useState<RoleTier | "all">("all");
   const [sortByWeight, setSortByWeight] = useState<"desc" | "asc" | "code">("desc");
 
-  // Offline-cached drafts for JA-01..08 (client-only snapshot avoids SSR mismatch and effect setState)
   const isClient = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -210,6 +285,16 @@ export function JobAidCompanion({
       }),
     [query, domainId, roleTier, sortByWeight],
   );
+
+  function selectWorkspace(next: WorkspaceSelection, shouldScroll = false) {
+    setWorkspaceSelection(next);
+    setActiveTab("tools");
+    if (shouldScroll) {
+      requestAnimationFrame(() => {
+        workspaceRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }
 
   function handleChangeJa01(next: Ja01MutasiInput) {
     setJa01Override(next);
@@ -257,77 +342,205 @@ export function JobAidCompanion({
 
   return (
     <div className="ja-shell">
-      <header className="ja-hero">
+      <header className="ps-stage ja-hero">
         <div className="ja-hero-copy">
-          <span className="ja-kicker">IP-08 Pendamping Meja Kerja Luring</span>
-          <h1 className="ja-title">Alat Bantu Kerja dan Portofolio Tier 3B</h1>
+          <div className="ja-hero-pills">
+            <span className="ps-pill ps-pill--orange">SIAP CETAK &amp; OFFLINE</span>
+            <span className="ps-pill ps-pill--soft">{opdName}</span>
+            <span className={`ps-pill ${tier3aPassed ? "ps-pill--lime" : "ps-pill--yellow"}`}>
+              Ujian Audit Kasus: {tier3aPassed ? "Lulus" : "Belum Lulus"}
+            </span>
+          </div>
+          <h1 className="ja-title">ALAT KERJA HARIAN OPD</h1>
           <p className="ja-subtitle">
-            Kit operasional tahan-mutasi (JA-01 s.d. JA-08), matriks audit mandiri 38
-            indikator EPSS, dan pengemas karya nyata Tier 3B untuk {opdName}.
+            Formulir siap isi, daftar cek meja kerja, dan pengemas dokumen 20 JP yang dapat
+            diunduh ke CSV, PDF, atau Markdown.
           </p>
         </div>
-        <div className="ja-hero-meta">
-          <span className="ja-status-pill is-lime">
-            Versi Konten {CURRENT_JOB_AID_VERSION}
-          </span>
-          <span className="ja-status-pill is-sky">Siap Offline dan Cetak PDF</span>
-          <span
-            className={`ja-status-pill ${tier3aPassed ? "is-lime" : "is-yellow"}`}
-          >
-            Tier 3A: {tier3aPassed ? "Lulus" : "Belum Lulus"}
-          </span>
+
+        <div className="ja-susi-pod ja-no-print" aria-hidden="true">
+          <Image
+            src="/karakter/susi-buku.webp"
+            alt=""
+            width={116}
+            height={145}
+            className="ja-susi-img"
+            unoptimized
+          />
         </div>
       </header>
 
-      <nav className="ja-tabs ja-no-print" role="tablist" aria-label="Area Kerja Alat Bantu">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "matrix"}
-          className="ja-tab-btn"
-          onClick={() => setActiveTab("matrix")}
-        >
-          Matriks 38 Indikator EPSS (JA-07)
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "builders"}
-          className="ja-tab-btn"
-          onClick={() => setActiveTab("builders")}
-        >
-          Pembuat Alat Bantu (JA-01 s.d. JA-08)
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "tier3b"}
-          className="ja-tab-btn"
-          onClick={() => setActiveTab("tier3b")}
-        >
-          Pengemas Portofolio Tier 3B (20 JP)
-        </button>
+      <nav
+        className="ja-tabs-wrap ja-no-print"
+        aria-label="Pilihan ruang alat kerja"
+      >
+        <div className="ps-seg-tabs" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "tools"}
+            className="ps-seg-tab"
+            onClick={() => setActiveTab("tools")}
+          >
+            Alat Kerja &amp; Formulir
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "matrix"}
+            className="ps-seg-tab"
+            onClick={() => setActiveTab("matrix")}
+          >
+            Referensi 38 Indikator EPSS
+          </button>
+        </div>
       </nav>
 
+      {activeTab === "tools" ? (
+        <div className="ja-tools-flow">
+          {/* 4 Quick Work Cards */}
+          <section
+            ref={quickCardsRef}
+            className="ja-quick-section ja-no-print"
+            aria-label="Empat alat kerja cepat"
+          >
+            <div className="ja-quick-grid">
+              {QUICK_WORK_CARDS.map((card) => {
+                const isSelected = card.matches.includes(workspaceSelection);
+                return (
+                  <button
+                    key={card.id}
+                    type="button"
+                    className={`ps-step-card ja-quick-card${isSelected ? " is-active" : ""}`}
+                    aria-pressed={isSelected}
+                    onClick={() => selectWorkspace(card.target, true)}
+                  >
+                    <div className="ja-quick-card-top">
+                      <span className={`ps-pill ps-pill--${card.accent}`}>
+                        {card.pill}
+                      </span>
+                      {isSelected ? (
+                        <span className="ps-pill ps-pill--dark">AKTIF</span>
+                      ) : null}
+                    </div>
+                    <h2 className="ja-quick-card-title">{card.title}</h2>
+                    <p className="ja-quick-card-desc">{card.description}</p>
+                    <span className="ja-quick-card-cta">
+                      {card.actionLabel} <span aria-hidden="true">↗</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* 4 Compact Printable Checklists Row */}
+          <section
+            className="ps-stage ja-checklists-stage ja-no-print"
+            aria-label="Daftar cek siap cetak"
+          >
+            <div className="ja-section-head">
+              <div>
+                <h2 className="ja-sub-heading">Daftar Cek Siap Cetak</h2>
+                <p className="ja-subtitle">
+                  Pilih panduan ringkas untuk memeriksa tabel, mutu, privasi warga, atau ringkasan pimpinan.
+                </p>
+              </div>
+            </div>
+
+            <div className="ja-checklist-cards">
+              {PRINTABLE_CHECKLIST_IDS.map((jaId) => {
+                const copy = getJobAidDisplay(jaId);
+                const isSelected = workspaceSelection === jaId;
+                return (
+                  <button
+                    key={jaId}
+                    type="button"
+                    className={`ja-mini-card${isSelected ? " is-active" : ""}`}
+                    aria-pressed={isSelected}
+                    onClick={() => selectWorkspace(jaId, true)}
+                  >
+                    <span className={`ps-pill ps-pill--${copy.accent}`}>
+                      {copy.pillLabel}
+                    </span>
+                    <strong className="ja-mini-card-title">{copy.title}</strong>
+                    <span className="ja-mini-card-desc">{copy.summary}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Active Workspace Panel */}
+          <div ref={workspaceRef} className="ja-workspace-anchor">
+            <div className="ja-mobile-back-row ja-no-print">
+              <button
+                type="button"
+                className="ps-btn ps-btn--secondary ps-btn--sm"
+                onClick={() =>
+                  quickCardsRef.current?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                  })
+                }
+              >
+                ← Pilih Alat Kerja Lain
+              </button>
+            </div>
+
+            {workspaceSelection === "portfolio" ? (
+              <Tier3bPackager
+                opdName={opdName}
+                tier3aPassed={tier3aPassed}
+                initialPortfolios={initialPortfolios}
+                initialRoleTier={initialRoleTier}
+                ja01Draft={ja01Draft}
+                ja02Draft={ja02Draft}
+                ja03Draft={ja03Draft}
+              />
+            ) : (
+              <JobAidBuilders
+                selectedJa={workspaceSelection}
+                onSelectJa={(jaId) => setWorkspaceSelection(jaId)}
+                ja01Draft={ja01Draft}
+                onChangeJa01={handleChangeJa01}
+                ja02Draft={ja02Draft}
+                onChangeJa02={handleChangeJa02}
+                ja03Draft={ja03Draft}
+                onChangeJa03={handleChangeJa03}
+                checkedIds={checkedIds}
+                onToggleCheck={handleToggleCheck}
+                onJumpToMatrix={() => setActiveTab("matrix")}
+              />
+            )}
+          </div>
+        </div>
+      ) : null}
+
       {activeTab === "matrix" ? (
-        <div className="ja-panel">
+        <div className="ps-stage ja-panel">
           <div className="ja-section-head">
-            <h2 className="ja-section-title">
-              Matriks Audit Mandiri 38 Indikator EPSS ({filteredIndicators.length} tampil)
-            </h2>
+            <div>
+              <h2 className="ja-section-title">
+                Referensi 38 Indikator EPSS ({filteredIndicators.length} tampil)
+              </h2>
+              <p className="ja-subtitle">
+                Direktori pencarian indikator penilaian EPSS, syarat bukti dukung, dan bobot IPS untuk pemeriksaan tim dan auditor.
+              </p>
+            </div>
             <button
               type="button"
-              className="ja-btn-secondary ja-no-print"
+              className="ps-btn ps-btn--secondary ps-btn--sm ja-no-print"
               onClick={() => window.print()}
             >
-              Cetak Matriks PDF
+              Cetak Daftar PDF
             </button>
           </div>
 
           <div className="ja-filter-grid ja-no-print">
             <div className="ja-field">
               <label className="ja-label" htmlFor="epss-search">
-                Cari Kode, Nama Indikator, Eviden, atau Regulasi (Contoh: ROMANTIK)
+                Cari nama indikator, bukti dukung, atau aturan
               </label>
               <input
                 id="epss-search"
@@ -335,12 +548,12 @@ export function JobAidCompanion({
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Ketik kata kunci, misal ROMANTIK, SDS, 1.1.1, DAMA..."
+                placeholder="Ketik kata kunci, misal ROMANTIK, Standar Data, Metadata, 1.1.1..."
               />
             </div>
             <div className="ja-field">
               <label className="ja-label" htmlFor="epss-tier">
-                Filter Peran (Role Tier)
+                Filter Peran Kerja
               </label>
               <select
                 id="epss-tier"
@@ -348,17 +561,17 @@ export function JobAidCompanion({
                 value={roleTier}
                 onChange={(e) => setRoleTier(e.target.value as RoleTier | "all")}
               >
-                <option value="all">Semua Role Tier</option>
-                <option value="Tier 1">Tier 1 (Produsen Data OPD)</option>
-                <option value="Tier 2">Tier 2 (Walidata Pendukung)</option>
-                <option value="Tier 3">Tier 3 (Walidata Diskominfo)</option>
-                <option value="Tier 4">Tier 4 (TPI / Tim QA)</option>
-                <option value="Tier 5">Tier 5 (Pimpinan Daerah)</option>
+                <option value="all">Semua Peran</option>
+                <option value="Tier 1">{ROLE_TIER_DISPLAY_MAP[1].label}</option>
+                <option value="Tier 2">{ROLE_TIER_DISPLAY_MAP[2].label}</option>
+                <option value="Tier 3">{ROLE_TIER_DISPLAY_MAP[3].label}</option>
+                <option value="Tier 4">{ROLE_TIER_DISPLAY_MAP[4].label}</option>
+                <option value="Tier 5">{ROLE_TIER_DISPLAY_MAP[5].label}</option>
               </select>
             </div>
             <div className="ja-field">
               <label className="ja-label" htmlFor="epss-sort">
-                Urutkan Bobot IPS
+                Urutkan Daftar
               </label>
               <select
                 id="epss-sort"
@@ -368,9 +581,9 @@ export function JobAidCompanion({
                   setSortByWeight(e.target.value as "desc" | "asc" | "code")
                 }
               >
-                <option value="desc">Dampak IPS Tertinggi (7.00% D1 dulu)</option>
-                <option value="asc">Dampak IPS Terendah</option>
-                <option value="code">Kode Indikator (1.1.1 s.d. 5.3.3)</option>
+                <option value="desc">Dampak IPS Tertinggi dulu</option>
+                <option value="asc">Dampak IPS Terendah dulu</option>
+                <option value="code">Urutan Kode Indikator</option>
               </select>
             </div>
           </div>
@@ -378,12 +591,12 @@ export function JobAidCompanion({
           <div className="ja-domain-chips ja-no-print" aria-label="Filter Domain EPSS">
             {(
               [
-                ["all", "Semua Domain (38)"],
-                [1, "D1: Prinsip SDI (4)"],
-                [2, "D2: Kualitas Data (10)"],
-                [3, "D3: Proses Bisnis (7)"],
-                [4, "D4: Kelembagaan (10)"],
-                [5, "D5: Statistik Nasional (7)"],
+                ["all", "Semua (38)"],
+                [1, "Prinsip SDI (4)"],
+                [2, "Kualitas Data (10)"],
+                [3, "Proses Bisnis (7)"],
+                [4, "Kelembagaan (10)"],
+                [5, "Statistik Nasional (7)"],
               ] as const
             ).map(([id, label]) => (
               <button
@@ -415,7 +628,7 @@ export function JobAidCompanion({
 
                 {ind.domain_id === 2 ? (
                   <div className="ja-annual-highlight">
-                    Wajib Domain 2 Level 4: Reviu dan evaluasi berkala minimal 1
+                    Pengingat Domain 2 Level 4: Reviu dan evaluasi berkala minimal 1
                     (satu) kali dalam setahun dengan berita acara, notulen, dan daftar
                     hadir.
                   </div>
@@ -436,7 +649,7 @@ export function JobAidCompanion({
                 <div className="ja-tag-row">
                   {ind.required_eviden.map((ev) => (
                     <span key={ev} className="ja-tag">
-                      Eviden: {ev}
+                      Bukti: {ev}
                     </span>
                   ))}
                 </div>
@@ -447,52 +660,29 @@ export function JobAidCompanion({
                       {ref}
                     </span>
                   ))}
-                  {ind.linkedJobAids.map((ja) => (
-                    <button
-                      key={ja}
-                      type="button"
-                      className="ja-tag ja-no-print"
-                      style={{ cursor: "pointer", background: "var(--accent-yellow)" }}
-                      onClick={() => {
-                        setSelectedJa(ja as JobAidId);
-                        setActiveTab("builders");
-                      }}
-                    >
-                      Buka {ja}
-                    </button>
-                  ))}
                 </div>
+
+                {ind.linkedJobAids.length > 0 ? (
+                  <div className="ja-tag-row ja-no-print">
+                    {ind.linkedJobAids.map((ja) => {
+                      const jaCopy = getJobAidDisplay(ja as JobAidId);
+                      return (
+                        <button
+                          key={ja}
+                          type="button"
+                          className="ps-btn ps-btn--secondary ps-btn--sm"
+                          onClick={() => selectWorkspace(ja as JobAidId, true)}
+                        >
+                          Buka Alat Kerja: {jaCopy.shortTitle}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : null}
               </article>
             ))}
           </div>
         </div>
-      ) : null}
-
-      {activeTab === "builders" ? (
-        <JobAidBuilders
-          selectedJa={selectedJa}
-          onSelectJa={setSelectedJa}
-          ja01Draft={ja01Draft}
-          onChangeJa01={handleChangeJa01}
-          ja02Draft={ja02Draft}
-          onChangeJa02={handleChangeJa02}
-          ja03Draft={ja03Draft}
-          onChangeJa03={handleChangeJa03}
-          checkedIds={checkedIds}
-          onToggleCheck={handleToggleCheck}
-          onJumpToMatrix={() => setActiveTab("matrix")}
-        />
-      ) : null}
-
-      {activeTab === "tier3b" ? (
-        <Tier3bPackager
-          opdName={opdName}
-          tier3aPassed={tier3aPassed}
-          initialPortfolios={initialPortfolios}
-          ja01Draft={ja01Draft}
-          ja02Draft={ja02Draft}
-          ja03Draft={ja03Draft}
-        />
       ) : null}
     </div>
   );

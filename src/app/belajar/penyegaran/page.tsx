@@ -2,8 +2,6 @@ import { eq } from "drizzle-orm";
 import { connection } from "next/server";
 import type { SerializedSpacedScheduleEntry } from "@/app/belajar/penyegaran/actions";
 import { SpacedRetrievalRunner } from "@/components/learning/spaced-retrieval-runner";
-import { BottomBar } from "@/components/shell/bottom-bar";
-import { Navbar } from "@/components/shell/navbar";
 import {
   buildInitialSpacedSchedule,
   type SpacedWave,
@@ -89,17 +87,11 @@ export default async function PenyegaranPage() {
 
   return (
     <div className="screen">
-      <div className="app-frame">
-        <Navbar fullName={account.fullName} opdName={account.opdName} />
-        <main className="board-panel">
-          <SpacedRetrievalRunner
-            initialSchedule={mergedSchedule}
-            flaggedMisconceptions={flaggedMisconceptions}
-            opdName={account.opdName}
-          />
-        </main>
-      </div>
-      <BottomBar fullName={account.fullName} />
+      <SpacedRetrievalRunner
+        initialSchedule={mergedSchedule}
+        flaggedMisconceptions={flaggedMisconceptions}
+        opdName={account.opdName}
+      />
     </div>
   );
 }

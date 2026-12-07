@@ -551,7 +551,7 @@ export function evaluateDiagnosticRoute(
       recommendedModules: [],
       referenceModules: [],
       flaggedMisconceptions: [],
-      directTargetHref: "/",
+      directTargetHref: "/beranda",
     };
   }
 

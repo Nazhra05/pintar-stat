@@ -26,7 +26,11 @@ export default async function BelajarCatalogPage() {
   return (
     <div className="screen">
       <div className="app-frame">
-        <Navbar fullName={account.fullName} opdName={account.opdName} />
+        <Navbar
+          fullName={account.fullName}
+          opdName={account.opdName}
+          roleTier={profile?.roleTier}
+        />
         <main className="board-panel">
           <ModuleCatalog
             opdName={account.opdName}
@@ -36,7 +40,7 @@ export default async function BelajarCatalogPage() {
           />
         </main>
       </div>
-      <BottomBar fullName={account.fullName} />
+      <BottomBar fullName={account.fullName} roleTier={profile?.roleTier} />
     </div>
   );
 }

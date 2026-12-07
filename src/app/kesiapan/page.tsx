@@ -45,12 +45,16 @@ export default async function KesiapanPage() {
   const profileRows = await db
     .select({
       userId: learnerProfiles.userId,
+      roleTier: learnerProfiles.roleTier,
       pathwayMode: learnerProfiles.pathwayMode,
       flaggedMisconceptions: learnerProfiles.flaggedMisconceptions,
     })
     .from(learnerProfiles)
     .innerJoin(users, eq(learnerProfiles.userId, users.id))
     .where(eq(users.opdId, account.opdId));
+
+  const currentUserRoleTier =
+    profileRows.find((row) => row.userId === account.id)?.roleTier ?? null;
 
   const userIds = profileRows.map((row) => row.userId);
 
@@ -201,12 +205,16 @@ export default async function KesiapanPage() {
   return (
     <div className="screen">
       <div className="app-frame">
-        <Navbar fullName={account.fullName} opdName={account.opdName} />
+        <Navbar
+          fullName={account.fullName}
+          opdName={account.opdName}
+          roleTier={currentUserRoleTier}
+        />
         <main className="board-panel">
           <ReadinessDashboard snapshot={snapshot} agenda={agenda} />
         </main>
       </div>
-      <BottomBar fullName={account.fullName} />
+      <BottomBar fullName={account.fullName} roleTier={currentUserRoleTier} />
     </div>
   );
 }

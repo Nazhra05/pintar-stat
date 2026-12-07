@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { saveModuleUnitProgressAction } from "@/app/belajar/[moduleId]/actions";
 import { CaseWorkbench } from "@/components/learning/case-workbench";
 import { DefectSpotterLab } from "@/components/learning/defect-spotter-lab";
@@ -11,9 +12,16 @@ import {
   Gate1ToleranceSimulator,
   RomantikSimulator,
 } from "@/components/learning/romantik-gate-simulator";
-import { SdiWorkflowRibbon } from "@/components/learning/sdi-workflow-ribbon";
 import { SimbatikAdjudicatorLab } from "@/components/learning/simbatik-adjudicator-lab";
 import { SurveyPrecisionLab } from "@/components/learning/survey-precision-lab";
+import { FocusHeader } from "@/components/shell/focus-header";
+import type { DiagnosticPathwayMode } from "@/domain/assessment/diagnostic-router";
+import {
+  getDiagnosticPathwayDisplay,
+  getJobAidDisplay,
+  getModuleDisplay,
+} from "@/domain/curriculum/display-copy";
+import type { JobAidId } from "@/domain/job-aids/job-aids";
 import { getCaseById } from "@/domain/learning/case-bank";
 import type {
   InteractiveModuleDefinition,
@@ -39,31 +47,82 @@ export interface ModuleRunnerProps {
   className?: string;
 }
 
-interface ScaffoldingNotice {
-  badge: string;
-  hint: string;
+type BeatIndex = 0 | 1 | 2 | 3;
+
+const BEAT_META: Readonly<
+  Record<
+    BeatIndex,
+    {
+      stepText: string;
+      pillText: string;
+      pillTone: "sky" | "yellow" | "orange" | "lime";
+      nextLabel: string;
+    }
+  >
+> = {
+  0: {
+    stepText: "Langkah 1 dari 4: Situasi Nyata",
+    pillText: "Situasi Nyata",
+    pillTone: "sky",
+    nextLabel: "Lanjut ke Cara yang Benar →",
+  },
+  1: {
+    stepText: "Langkah 2 dari 4: Cara yang Benar",
+    pillText: "Cara yang Benar",
+    pillTone: "yellow",
+    nextLabel: "Lanjut ke Praktik Langsung →",
+  },
+  2: {
+    stepText: "Langkah 3 dari 4: Praktik Langsung",
+    pillText: "Praktik Langsung",
+    pillTone: "orange",
+    nextLabel: "Lanjut ke Meja Kerja →",
+  },
+  3: {
+    stepText: "Langkah 4 dari 4: Terapkan di Meja Kerja",
+    pillText: "Terapkan di Meja Kerja",
+    pillTone: "lime",
+    nextLabel: "Simpan & Lanjut →",
+  },
+};
+
+const OPTION_LETTERS = ["A", "B", "C", "D", "E"] as const;
+
+function toPathwayMode(value: string): DiagnosticPathwayMode {
+  if (value === "intermediate" || value === "bypass" || value === "executive") {
+    return value;
+  }
+  return "novice";
 }
 
-function getScaffoldingForPathway(
-  pathwayMode: string,
+function getAdaptiveHint(
+  pathwayMode: DiagnosticPathwayMode,
   unit: RunnerMicroSessionUnit,
-): ScaffoldingNotice {
+): string {
   if (pathwayMode === "intermediate") {
-    return {
-      badge: "Adaptasi State B: Tugas Pelengkapan",
-      hint: unit.contohTerpandu.stateBHint,
-    };
+    return unit.contohTerpandu.stateBHint;
   }
   if (pathwayMode === "bypass") {
-    return {
-      badge: "Adaptasi State C: Jalur Audit & Referensi",
-      hint: unit.contohTerpandu.stateCHint,
-    };
+    return unit.contohTerpandu.stateCHint;
   }
-  return {
-    badge: "Adaptasi State A: Contoh Terpandu Lengkap",
-    hint: unit.contohTerpandu.stateAHint,
-  };
+  return unit.contohTerpandu.stateAHint;
+}
+
+function getPlainJobAidTitle(jobAidCode: string): string {
+  const validIds: ReadonlySet<string> = new Set([
+    "JA-01",
+    "JA-02",
+    "JA-03",
+    "JA-04",
+    "JA-05",
+    "JA-06",
+    "JA-07",
+    "JA-08",
+  ]);
+  if (validIds.has(jobAidCode)) {
+    return getJobAidDisplay(jobAidCode as JobAidId).shortTitle;
+  }
+  return "Panduan Kerja OPD";
 }
 
 function persistUnitOffline(
@@ -110,6 +169,9 @@ export function ModuleRunner({
   const [activeIndex, setActiveIndex] = useState(
     firstPendingIndex === -1 ? 0 : firstPendingIndex,
   );
+  const [activeBeat, setActiveBeat] = useState<BeatIndex>(0);
+  const [isModuleComplete, setIsModuleComplete] = useState(false);
+  const [unitDrawerOpen, setUnitDrawerOpen] = useState(false);
   const [completedUnitIds, setCompletedUnitIds] = useState<string[]>([
     ...initialCompletedUnitIds,
   ]);
@@ -119,29 +181,91 @@ export function ModuleRunner({
   const [checkedQuickUnits, setCheckedQuickUnits] = useState<
     Record<string, boolean>
   >({});
+  const [checkedDeskSteps, setCheckedDeskSteps] = useState<
+    Record<string, boolean>
+  >({});
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
+  useEffect(() => {
+    if (!unitDrawerOpen) return;
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setUnitDrawerOpen(false);
+      }
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [unitDrawerOpen]);
+
   const activeUnit = moduleDef.units[activeIndex] ?? moduleDef.units[0];
-  const isActiveCompleted = completedUnitIds.includes(activeUnit.unitId);
+  const totalUnits = moduleDef.units.length;
   const completedCount = moduleDef.units.filter((unit) =>
     completedUnitIds.includes(unit.unitId),
   ).length;
-  const totalUnits = moduleDef.units.length;
-  const scaffolding = getScaffoldingForPathway(pathwayMode, activeUnit);
   const hasNextUnit = activeIndex < totalUnits - 1;
+
+  const moduleDisplay = getModuleDisplay(moduleDef.moduleId);
+  const resolvedPathway = toPathwayMode(pathwayMode);
+  const pathwayDisplay = getDiagnosticPathwayDisplay(resolvedPathway);
+  const adaptiveHint = getAdaptiveHint(resolvedPathway, activeUnit);
   const effectiveNextModuleId =
     moduleDef.nextModuleId ??
     (moduleDef.moduleId === "MOD-02" ? "MOD-03" : undefined);
+  const nextModuleDisplay = effectiveNextModuleId
+    ? getModuleDisplay(effectiveNextModuleId)
+    : null;
+
+  const isWideLab =
+    activeBeat === 2 && activeUnit.terapanLab.embed.kind !== "quick-check";
+  const beatInfo = BEAT_META[activeBeat];
+  const jobAidShortTitle = getPlainJobAidTitle(activeUnit.aksiJa.jobAidCode);
+  const allEpssCodes = Array.from(
+    new Set([...activeUnit.epssCodes, ...moduleDef.epssCodes]),
+  );
+
+  function scrollTopSmooth() {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
 
   function handleSelectUnit(index: number) {
     setActiveIndex(index);
+    setActiveBeat(0);
+    setIsModuleComplete(false);
+    setUnitDrawerOpen(false);
     setSaveMessage(null);
     setSaveError(null);
+    scrollTopSmooth();
   }
 
-  function handleCompleteUnit() {
+  function handleStepBack() {
+    setSaveError(null);
+    setSaveMessage(null);
+    if (activeBeat > 0) {
+      setActiveBeat((prev) => (prev - 1) as BeatIndex);
+      scrollTopSmooth();
+      return;
+    }
+    if (activeIndex > 0) {
+      setActiveIndex(activeIndex - 1);
+      setActiveBeat(3);
+      scrollTopSmooth();
+    }
+  }
+
+  function handleStepForward() {
+    setSaveError(null);
+    setSaveMessage(null);
+    if (activeBeat < 3) {
+      setActiveBeat((prev) => (prev + 1) as BeatIndex);
+      scrollTopSmooth();
+    }
+  }
+
+  function handleCompleteUnitAndProceed() {
     setSaveMessage(null);
     setSaveError(null);
 
@@ -162,19 +286,37 @@ export function ModuleRunner({
         );
 
         setCompletedUnitIds((prev) =>
-          prev.includes(activeUnit.unitId) ? prev : [...prev, activeUnit.unitId],
+          prev.includes(activeUnit.unitId)
+            ? prev
+            : [...prev, activeUnit.unitId],
         );
-        setSaveMessage(
-          `Unit ${activeUnit.unitNumber} tersimpan ke progres modul dan cadangan luring.`,
-        );
+
+        if (hasNextUnit) {
+          setActiveIndex((prev) => prev + 1);
+          setActiveBeat(0);
+          setSaveMessage(
+            `Unit ${activeUnit.unitNumber} tersimpan. Melanjutkan ke Unit ${activeUnit.unitNumber + 1}.`,
+          );
+          scrollTopSmooth();
+        } else {
+          setIsModuleComplete(true);
+          scrollTopSmooth();
+        }
       } catch (err) {
         setSaveError(
           err instanceof Error
             ? err.message
-            : "Gagal menyimpan progres unit ke server.",
+            : "Gagal menyimpan progres unit. Silakan coba lagi.",
         );
       }
     });
+  }
+
+  function toggleDeskStep(stepKey: string) {
+    setCheckedDeskSteps((prev) => ({
+      ...prev,
+      [stepKey]: !prev[stepKey],
+    }));
   }
 
   function renderInteractiveEmbed(unit: RunnerMicroSessionUnit) {
@@ -230,11 +372,15 @@ export function ModuleRunner({
       : embed.incorrectFeedback;
 
     return (
-      <div className="lui-quick-box">
-        <p className="lui-quick-question">{embed.question}</p>
+      <div className="ps-quick-check">
+        <p className="ps-quick-question">{embed.question}</p>
 
-        <div className="lui-quick-options" role="radiogroup" aria-label={embed.question}>
-          {embed.options.map((opt) => {
+        <div
+          className="ps-quick-options"
+          role="radiogroup"
+          aria-label={embed.question}
+        >
+          {embed.options.map((opt, idx) => {
             const isSelected = chosenOptionId === opt.id;
             return (
               <button
@@ -242,7 +388,7 @@ export function ModuleRunner({
                 type="button"
                 role="radio"
                 aria-checked={isSelected}
-                className={`lui-quick-option${isSelected ? " is-selected" : ""}`}
+                className={`ps-option-tile ps-player-option${isSelected ? " is-selected" : ""}`}
                 onClick={() => {
                   setSelectedQuickOptions((prev) => ({
                     ...prev,
@@ -254,16 +400,19 @@ export function ModuleRunner({
                   }));
                 }}
               >
-                {opt.label}
+                <span className="ps-player-option-key" aria-hidden="true">
+                  {OPTION_LETTERS[idx] ?? idx + 1}
+                </span>
+                <span className="ps-player-option-label">{opt.label}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="lui-quick-actions">
+        <div className="ps-quick-actions">
           <button
             type="button"
-            className="lui-primary-btn"
+            className="ps-btn ps-btn--sm"
             disabled={!chosenOptionId}
             onClick={() =>
               setCheckedQuickUnits((prev) => ({
@@ -286,237 +435,413 @@ export function ModuleRunner({
     );
   }
 
+  const unitSwitcherButton = (
+    <button
+      type="button"
+      className="ps-unit-drawer-trigger"
+      aria-expanded={unitDrawerOpen}
+      aria-controls="ps-unit-switcher-drawer"
+      onClick={() => setUnitDrawerOpen(true)}
+    >
+      <span>
+        Unit {activeUnit.unitNumber}/{totalUnits}
+      </span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M4 7h16M4 12h16M4 17h16"
+          stroke="currentColor"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+        />
+      </svg>
+    </button>
+  );
+
   return (
-    <div className={`lui-runner${className ? ` ${className}` : ""}`}>
-      <SdiWorkflowRibbon
-        activeStage={moduleDef.sdiStageTag}
-        activeRail={activeUnit.activeRail}
-        activeSubtask={activeUnit.sdiSubtask}
+    <div className={`ps-player-shell${className ? ` ${className}` : ""}`}>
+      <FocusHeader
+        backHref="/belajar"
+        backLabel="Semua Topik"
+        currentStep={isModuleComplete ? 4 : activeBeat + 1}
+        totalSteps={4}
+        stepLabel={isModuleComplete ? "Topik Selesai" : beatInfo.stepText}
+        sdiStage={moduleDef.sdiStageTag}
+        sdiRail={activeUnit.activeRail}
+        rightSlot={unitSwitcherButton}
       />
 
-      <header className="lui-module-hero">
-        <div className="lui-module-hero-top">
-          <div className="lui-module-hero-badges">
-            <span className="lui-module-badge">
-              {moduleDef.moduleId} ({moduleDef.estJp} JP)
-            </span>
-            <Link className="lui-catalog-back" href="/belajar">
-              Katalog Modul
-            </Link>
-          </div>
-          <span className="lui-progress-pill">
-            Progres: {completedCount} dari {totalUnits} unit selesai
-          </span>
-        </div>
-
-        <h1 className="lui-module-title">{moduleDef.title}</h1>
-        <p className="lui-module-subtitle">{moduleDef.subtitle}</p>
-
-        <div className="lui-meta-chips" aria-label="Indikator EPSS terkait">
-          {moduleDef.epssCodes.map((code) => (
-            <span key={code} className="lui-meta-chip">
-              EPSS {code}
-            </span>
-          ))}
-        </div>
-
-        <nav className="lui-unit-nav" aria-label="Daftar unit mikropembelajaran">
-          {moduleDef.units.map((unit, index) => {
-            const isActive = index === activeIndex;
-            const isDone = completedUnitIds.includes(unit.unitId);
-            return (
-              <button
-                key={unit.unitId}
-                type="button"
-                aria-current={isActive ? "step" : undefined}
-                className={`lui-unit-tab${isActive ? " is-active" : ""}${
-                  isDone ? " is-done" : ""
-                }`}
-                onClick={() => handleSelectUnit(index)}
-              >
-                <span className="lui-unit-tab-num">Unit {unit.unitNumber}</span>
-                <span className="lui-unit-tab-title">{unit.title}</span>
-                <span className="lui-unit-tab-meta">
-                  {isDone ? "Selesai" : `${unit.estMinutes} menit`}
-                </span>
-              </button>
-            );
-          })}
-        </nav>
-      </header>
-
-      <article
-        className="lui-unit-article"
-        aria-label={`Unit ${activeUnit.unitNumber}: ${activeUnit.title}`}
-      >
-        <div className="lui-unit-head">
-          <div>
-            <span className="lui-sim-kicker lui-sim-kicker--sky">
-              Sesi Mikro {activeUnit.unitNumber} ({activeUnit.estMinutes} Menit)
-            </span>
-            <h2 className="lui-unit-title">{activeUnit.title}</h2>
-          </div>
-          <span className="lui-scaffold-pill">{scaffolding.badge}</span>
-        </div>
-
-        {/* Beat 1: Masalah Nyata */}
-        <section className="lui-beat-card" aria-label="1. Masalah Nyata">
-          <div className="lui-beat-head">
-            <span className="lui-beat-step">Langkah 1: Masalah Nyata</span>
-            <h3 className="lui-beat-title">{activeUnit.masalahNyata.headline}</h3>
-          </div>
-          <p className="lui-beat-body">{activeUnit.masalahNyata.narrative}</p>
-
-          {activeUnit.glossaryTerms.length > 0 ? (
-            <div className="lui-glossary-strip" aria-label="Istilah kunci sesi ini">
-              <span className="lui-glossary-strip-label">Istilah kunci:</span>
-              {activeUnit.glossaryTerms.map((item) => (
-                <GlossaryTermTrigger
-                  key={item.term}
-                  termId={item.termId}
-                  term={item.term}
+      {isModuleComplete ? (
+        <main className="ps-player-main">
+          <section
+            className="ps-stage ps-complete-stage"
+            aria-label="Ringkasan penyelesaian topik"
+          >
+            <div className="ps-focus-card ps-complete-card">
+              <div className="ps-complete-pandu-pod" aria-hidden="true">
+                <Image
+                  src="/karakter/pandu-tunjuk.webp"
+                  alt=""
+                  width={120}
+                  height={150}
+                  className="ps-complete-pandu-img"
+                  unoptimized
                 />
-              ))}
-            </div>
-          ) : null}
-        </section>
+              </div>
 
-        {/* Beat 2: Contoh Terpandu */}
-        <section className="lui-beat-card" aria-label="2. Contoh Terpandu">
-          <div className="lui-beat-head">
-            <span className="lui-beat-step">Langkah 2: Contoh Terpandu</span>
-            <h3 className="lui-beat-title">{activeUnit.contohTerpandu.title}</h3>
-          </div>
-          <p className="lui-scaffold-note">{scaffolding.hint}</p>
-          <ul className="lui-sim-list">
-            {activeUnit.contohTerpandu.keyPoints.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
-        </section>
+              <span className="ps-pill ps-pill--lime">Topik Selesai</span>
 
-        {/* Beat 3: Deteksi Cacat / Terapan */}
-        <section
-          className="lui-beat-card lui-beat-card--lab"
-          aria-label="3. Deteksi Cacat dan Terapan"
-        >
-          <div className="lui-beat-head">
-            <span className="lui-beat-step">Langkah 3: Deteksi Cacat & Terapan</span>
-            <h3 className="lui-beat-title">{activeUnit.terapanLab.title}</h3>
-          </div>
-          <p className="lui-beat-body">{activeUnit.terapanLab.instruction}</p>
-          {renderInteractiveEmbed(activeUnit)}
-        </section>
+              <h1 className="ps-complete-title">{moduleDisplay.shortTitle}</h1>
 
-        {/* Beat 4: Aksi JA */}
-        {moduleDef.moduleId === "MOD-04" ? (
-          <aside className="lui-return-loop" aria-label="Siklus Umpan Balik Non-Linear ke Tahap 2">
-            <div className="lui-return-loop-copy">
-              <span className="lui-sim-kicker lui-sim-kicker--yellow">
-                Alur Non-Linear GSBPM (Cegah M-12)
-              </span>
-              <p className="lui-return-loop-text">
-                Jika verifikasi Tahap 4 menemukan unit pelapor masih kosong atau berstatus
-                SUSULAN_TERTUNDA, tahan rilis dan putar kembali ke Tahap 2 untuk menutup audit
-                kelengkapan unit 4.4.
+              <p className="ps-complete-summary">{moduleDisplay.summary}</p>
+
+              <p className="ps-complete-meta">
+                {completedCount} dari {totalUnits} unit telah tersimpan di akun
+                dan penyimpanan offline perangkat Anda.
               </p>
+
+              <div className="ps-complete-actions">
+                {effectiveNextModuleId && nextModuleDisplay ? (
+                  <Link
+                    className="ps-btn"
+                    href={`/belajar/${effectiveNextModuleId}`}
+                  >
+                    <span>Lanjut: {nextModuleDisplay.shortTitle}</span>
+                    <span className="ps-btn-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </Link>
+                ) : (
+                  <Link className="ps-btn" href="/beranda">
+                    <span>Kembali ke Beranda</span>
+                    <span className="ps-btn-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                  </Link>
+                )}
+
+                <Link className="ps-btn ps-btn--secondary" href="/beranda">
+                  <span>Buka Beranda</span>
+                </Link>
+
+                <Link className="ps-btn ps-btn--ghost" href="/alat-bantu">
+                  <span>Buka Alat Kerja Terkait</span>
+                </Link>
+              </div>
             </div>
-            <Link className="lui-secondary-btn" href="/belajar/MOD-02">
-              <svg width={16} height={16} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span>Putar Kembali ke Tahap 2 (MOD-02)</span>
-            </Link>
-          </aside>
-        ) : null}
+          </section>
+        </main>
+      ) : (
+        <>
+          <main
+            className={`ps-player-main${isWideLab ? " ps-player-main--wide" : ""}`}
+          >
+            <div className="ps-player-context">
+              <span className="ps-player-topic-name">
+                {moduleDisplay.shortTitle}
+              </span>
+              <span className="ps-player-unit-meta">
+                Unit {activeUnit.unitNumber} dari {totalUnits} ({activeUnit.estMinutes} menit)
+              </span>
+            </div>
 
-        <section
-          className="lui-beat-card lui-beat-card--ja"
-          aria-label="4. Aksi Alat Bantu Kerja"
-        >
-          <div className="lui-beat-head">
-            <span className="lui-beat-step">
-              Langkah 4: Aksi {activeUnit.aksiJa.jobAidCode}
-            </span>
-            <h3 className="lui-beat-title">{activeUnit.aksiJa.title}</h3>
-          </div>
-          <ul className="lui-sim-list">
-            {activeUnit.aksiJa.checklistSteps.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ul>
-          <p className="lui-sim-note">
-            <strong>Penamaan arsip OPD:</strong>{" "}
-            <code>{activeUnit.aksiJa.archiveNameTemplate}</code>
-          </p>
+            {saveMessage ? (
+              <p className="ps-player-status is-ok" role="status">
+                {saveMessage}
+              </p>
+            ) : null}
 
-          <div className="lui-unit-footer">
-            <Link className="lui-ja-link" href="/alat-bantu">
-              <span>Buka {activeUnit.aksiJa.jobAidCode} di Alat Bantu</span>
-              <svg width={15} height={15} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M7 17 17 7M9 7h8v8"
-                  stroke="currentColor"
-                  strokeWidth={2.1}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </Link>
-
-            <button
-              type="button"
-              className={`lui-primary-btn${isActiveCompleted ? " is-completed" : ""}`}
-              disabled={isPending}
-              onClick={handleCompleteUnit}
+            <section
+              className={`ps-stage ps-player-stage${isWideLab ? " is-wide" : ""}`}
+              aria-label={`Unit ${activeUnit.unitNumber}: ${beatInfo.stepText}`}
             >
-              {isPending
-                ? "Menyimpan..."
-                : isActiveCompleted
-                  ? "Unit Sudah Selesai (Simpan Ulang)"
-                  : "Tandai Unit Selesai"}
-            </button>
+              <article
+                className={`ps-focus-card ps-beat-focus${isWideLab ? " is-wide" : ""}`}
+              >
+                <div className="ps-beat-top">
+                  <span className={`ps-pill ps-pill--${beatInfo.pillTone}`}>
+                    {beatInfo.pillText}
+                  </span>
+                  <span className="ps-beat-unit-title">{activeUnit.title}</span>
+                </div>
 
-            {hasNextUnit ? (
+                {/* Beat 0: Situasi Nyata */}
+                {activeBeat === 0 ? (
+                  <div className="ps-beat-content">
+                    <h1 className="ps-beat-h1">
+                      {activeUnit.masalahNyata.headline}
+                    </h1>
+                    <p className="ps-beat-narrative">
+                      {activeUnit.masalahNyata.narrative}
+                    </p>
+
+                    {activeUnit.glossaryTerms.length > 0 ? (
+                      <div
+                        className="ps-glossary-box"
+                        aria-label="Istilah penting sesi ini"
+                      >
+                        <span className="ps-glossary-label">
+                          Istilah penting:
+                        </span>
+                        <div className="ps-glossary-chips">
+                          {activeUnit.glossaryTerms.map((item) => (
+                            <GlossaryTermTrigger
+                              key={item.term}
+                              termId={item.termId}
+                              term={item.term}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
+
+                {/* Beat 1: Cara yang Benar */}
+                {activeBeat === 1 ? (
+                  <div className="ps-beat-content">
+                    <h1 className="ps-beat-h1">
+                      {activeUnit.contohTerpandu.title}
+                    </h1>
+
+                    <div className="ps-adapt-strip" role="note">
+                      <p className="ps-adapt-lead">
+                        {pathwayDisplay.adaptationNote}
+                      </p>
+                      <p className="ps-adapt-detail">{adaptiveHint}</p>
+                    </div>
+
+                    <ol className="ps-keypoint-list">
+                      {activeUnit.contohTerpandu.keyPoints.map((point, idx) => (
+                        <li key={point} className="ps-keypoint-item">
+                          <span className="ps-keypoint-num" aria-hidden="true">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          <span className="ps-keypoint-text">{point}</span>
+                        </li>
+                      ))}
+                    </ol>
+
+                    {allEpssCodes.length > 0 ? (
+                      <details className="ps-tech-ref">
+                        <summary>Referensi Teknis &amp; Kode EPSS</summary>
+                        <div className="ps-tech-ref-body">
+                          <p>
+                            Indikator EPSS terkait unit ini:{" "}
+                            {activeUnit.epssCodes.join(", ")}
+                          </p>
+                          <p>
+                            Cakupan indikator topik:{" "}
+                            {moduleDef.epssCodes.join(", ")}
+                          </p>
+                        </div>
+                      </details>
+                    ) : null}
+                  </div>
+                ) : null}
+
+                {/* Beat 2: Praktik Langsung */}
+                {activeBeat === 2 ? (
+                  <div className="ps-beat-content">
+                    <h1 className="ps-beat-h1">{activeUnit.terapanLab.title}</h1>
+                    <p className="ps-beat-instruction">
+                      {activeUnit.terapanLab.instruction}
+                    </p>
+                    <div className="ps-lab-frame">
+                      {renderInteractiveEmbed(activeUnit)}
+                    </div>
+                  </div>
+                ) : null}
+
+                {/* Beat 3: Terapkan di Meja Kerja */}
+                {activeBeat === 3 ? (
+                  <div className="ps-beat-content">
+                    <h1 className="ps-beat-h1">{activeUnit.aksiJa.title}</h1>
+                    <p className="ps-beat-instruction">
+                      Tandai langkah kerja yang siap Anda terapkan langsung di
+                      meja kerja OPD Anda.
+                    </p>
+
+                    <ul className="ps-desk-checklist">
+                      {activeUnit.aksiJa.checklistSteps.map((step, idx) => {
+                        const stepKey = `${activeUnit.unitId}-step-${idx}`;
+                        const isChecked = Boolean(checkedDeskSteps[stepKey]);
+                        return (
+                          <li key={stepKey}>
+                            <label
+                              className={`ps-desk-check-item${isChecked ? " is-checked" : ""}`}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={isChecked}
+                                onChange={() => toggleDeskStep(stepKey)}
+                              />
+                              <span>{step}</span>
+                            </label>
+                          </li>
+                        );
+                      })}
+                    </ul>
+
+                    <div className="ps-archive-box">
+                      <span className="ps-archive-label">
+                        Contoh penamaan arsip OPD
+                      </span>
+                      <code className="ps-archive-code">
+                        {activeUnit.aksiJa.archiveNameTemplate}
+                      </code>
+                    </div>
+
+                    <div className="ps-desk-tool-row">
+                      <Link
+                        className="ps-btn ps-btn--secondary ps-btn--sm"
+                        href="/alat-bantu"
+                      >
+                        <span>Buka {jobAidShortTitle} di Alat Kerja</span>
+                        <span className="ps-btn-arrow" aria-hidden="true">
+                          ↗
+                        </span>
+                      </Link>
+                    </div>
+
+                    {moduleDef.moduleId === "MOD-04" ? (
+                      <div className="ps-revisit-note" role="note">
+                        <p>
+                          Jika saat pemeriksaan akhir ditemukan unit kerja yang
+                          belum mengirim laporan, tahan publikasi sejenak dan
+                          tinjau kembali topik{" "}
+                          <Link
+                            className="ps-revisit-link"
+                            href="/belajar/MOD-02"
+                          >
+                            Menyiapkan Tabel Rapi &amp; Kelengkapan Data
+                          </Link>
+                          .
+                        </p>
+                      </div>
+                    ) : null}
+
+                    {saveError ? (
+                      <p className="ps-player-status is-err" role="alert">
+                        {saveError}
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
+              </article>
+            </section>
+          </main>
+
+          {/* Anchored Bottom Action Bar */}
+          <footer className="ps-player-footer" aria-label="Navigasi langkah belajar">
+            <div className="ps-player-footer-inner">
               <button
                 type="button"
-                className="lui-secondary-btn"
-                onClick={() => handleSelectUnit(activeIndex + 1)}
+                className="ps-btn ps-btn--secondary ps-btn--sm"
+                disabled={isPending || (activeBeat === 0 && activeIndex === 0)}
+                onClick={handleStepBack}
               >
-                Lanjut ke Unit {activeUnit.unitNumber + 1}
+                <span>← Kembali</span>
               </button>
-            ) : effectiveNextModuleId ? (
-              <Link
-                className="lui-secondary-btn"
-                href={`/belajar/${effectiveNextModuleId}`}
-              >
-                Lanjut ke {effectiveNextModuleId}
-              </Link>
-            ) : (
-              <Link className="lui-secondary-btn" href="/belajar">
-                Kembali ke Katalog Modul
-              </Link>
-            )}
-          </div>
 
-          {saveMessage ? (
-            <p className="lui-status-msg is-ok" role="status">
-              {saveMessage}
-            </p>
-          ) : null}
-          {saveError ? (
-            <p className="lui-status-msg is-err" role="alert">
-              {saveError}
-            </p>
-          ) : null}
-        </section>
-      </article>
+              {activeBeat < 3 ? (
+                <button
+                  type="button"
+                  className="ps-btn ps-btn--sm"
+                  onClick={handleStepForward}
+                >
+                  <span>{beatInfo.nextLabel}</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="ps-btn ps-btn--sm"
+                  disabled={isPending}
+                  onClick={handleCompleteUnitAndProceed}
+                >
+                  <span>
+                    {isPending
+                      ? "Menyimpan..."
+                      : hasNextUnit
+                        ? "Simpan & Lanjut Unit Berikutnya →"
+                        : "Selesaikan Topik Ini →"}
+                  </span>
+                </button>
+              )}
+            </div>
+          </footer>
+        </>
+      )}
+
+      {/* Unit Switcher Slide-Over Drawer */}
+      {unitDrawerOpen ? (
+        <div className="ps-drawer-layer" role="dialog" aria-modal="true" aria-label="Daftar unit topik ini">
+          <button
+            type="button"
+            className="ps-drawer-backdrop"
+            aria-label="Tutup daftar unit"
+            onClick={() => setUnitDrawerOpen(false)}
+          />
+          <aside id="ps-unit-switcher-drawer" className="ps-unit-drawer">
+            <div className="ps-drawer-head">
+              <div>
+                <p className="ps-drawer-kicker">{moduleDisplay.shortTitle}</p>
+                <h2 className="ps-drawer-title">
+                  Daftar Unit ({completedCount}/{totalUnits} selesai)
+                </h2>
+              </div>
+              <button
+                type="button"
+                className="ps-drawer-close"
+                onClick={() => setUnitDrawerOpen(false)}
+              >
+                Tutup
+              </button>
+            </div>
+
+            <nav className="ps-drawer-list" aria-label="Pilih unit belajar">
+              {moduleDef.units.map((unit, index) => {
+                const isCurrent = index === activeIndex && !isModuleComplete;
+                const isDone = completedUnitIds.includes(unit.unitId);
+                return (
+                  <button
+                    key={unit.unitId}
+                    type="button"
+                    aria-current={isCurrent ? "step" : undefined}
+                    className={`ps-drawer-item${isCurrent ? " is-current" : ""}${
+                      isDone ? " is-done" : ""
+                    }`}
+                    onClick={() => handleSelectUnit(index)}
+                  >
+                    <div className="ps-drawer-item-top">
+                      <span className="ps-drawer-unit-num">
+                        Unit {unit.unitNumber}
+                      </span>
+                      <span
+                        className={`ps-drawer-badge${
+                          isDone
+                            ? " is-done"
+                            : isCurrent
+                              ? " is-current"
+                              : ""
+                        }`}
+                      >
+                        {isDone
+                          ? "Selesai"
+                          : isCurrent
+                            ? "Sedang dibuka"
+                            : `${unit.estMinutes} menit`}
+                      </span>
+                    </div>
+                    <strong className="ps-drawer-unit-title">
+                      {unit.title}
+                    </strong>
+                  </button>
+                );
+              })}
+            </nav>
+          </aside>
+        </div>
+      ) : null}
     </div>
   );
 }

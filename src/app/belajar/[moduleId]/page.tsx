@@ -1,8 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { ModuleRunner } from "@/components/learning/module-runner";
-import { BottomBar } from "@/components/shell/bottom-bar";
-import { Navbar } from "@/components/shell/navbar";
 import { getStage12Module } from "@/domain/learning/modules-stage-1-2";
 import { getStage34Module } from "@/domain/learning/modules-stage-3-4";
 import { getStage56Module } from "@/domain/learning/modules-stage-5-6";
@@ -58,17 +56,11 @@ export default async function BelajarModulePage({
 
   return (
     <div className="screen">
-      <div className="app-frame">
-        <Navbar fullName={account.fullName} opdName={account.opdName} />
-        <main className="board-panel">
-          <ModuleRunner
-            moduleDef={moduleDef}
-            pathwayMode={pathwayMode}
-            initialCompletedUnitIds={initialCompletedUnitIds}
-          />
-        </main>
-      </div>
-      <BottomBar fullName={account.fullName} />
+      <ModuleRunner
+        moduleDef={moduleDef}
+        pathwayMode={pathwayMode}
+        initialCompletedUnitIds={initialCompletedUnitIds}
+      />
     </div>
   );
 }

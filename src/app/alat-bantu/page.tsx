@@ -6,6 +6,7 @@ import { Navbar } from "@/components/shell/navbar";
 import { db } from "@/infrastructure/db/client";
 import { getDevAccount } from "@/infrastructure/db/dev-account";
 import {
+  getLearnerProfile,
   listModuleProgress,
   listWorkplacePortfolios,
 } from "@/infrastructure/db/learning-repository";
@@ -19,7 +20,8 @@ export default async function AlatBantuPage() {
     );
   }
 
-  const [portfolioRows, progressRows] = await Promise.all([
+  const [profile, portfolioRows, progressRows] = await Promise.all([
+    getLearnerProfile(db, account.id),
     listWorkplacePortfolios(db, account.id),
     listModuleProgress(db, account.id),
   ]);
@@ -47,16 +49,21 @@ export default async function AlatBantuPage() {
   return (
     <div className="screen">
       <div className="app-frame">
-        <Navbar fullName={account.fullName} opdName={account.opdName} />
+        <Navbar
+          fullName={account.fullName}
+          opdName={account.opdName}
+          roleTier={profile?.roleTier}
+        />
         <main className="board-panel">
           <JobAidCompanion
             opdName={account.opdName}
             tier3aPassed={tier3aPassed}
             initialPortfolios={initialPortfolios}
+            initialRoleTier={profile?.roleTier}
           />
         </main>
       </div>
-      <BottomBar fullName={account.fullName} />
+      <BottomBar fullName={account.fullName} roleTier={profile?.roleTier} />
     </div>
   );
 }

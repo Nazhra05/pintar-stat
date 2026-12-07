@@ -83,6 +83,7 @@ export async function saveDiagnosticTriageAction(
   });
 
   revalidatePath("/");
+  revalidatePath("/beranda");
   revalidatePath("/mulai");
 
   return route;

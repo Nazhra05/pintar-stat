@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "@/components/home/dv-icons";
+import { PLAIN_UI_COPY } from "@/domain/curriculum/display-copy";
 import "./dashboard.css";
 
 export interface ExecutiveJa08ViewProps {
@@ -9,82 +9,90 @@ export interface ExecutiveJa08ViewProps {
   onSwitchRole?: () => void;
 }
 
-const STRUCTURAL_DECISIONS = [
+const LEADERSHIP_DECISIONS = [
   {
     num: "01",
-    tone: "tone-0",
-    title: "Perkada SDI dan SK Penunjukan Peran",
+    pillTone: "ps-pill--lime",
+    pillLabel: "01 PERKADA & SK TIM DATA",
+    title: "Perkada & SK Tim Data",
     problem:
-      "Mengatasi ego sektoral dan lemahnya otoritas Diskominfo Walidata saat mengembalikan tabel rusak antar-instansi sejajar.",
+      "Mengatasi ego sektoral dan memperkuat kewenangan Diskominfo sebagai Walidata saat mengembalikan tabel OPD yang belum sesuai standar.",
     evidence:
-      "Perkada Satu Data Daerah, SK Forum SDI, SK Tim Penjaminan Kualitas (4.1.3), SK Walidata Pendukung, dan SK Agen Statistik OPD.",
+      "Perkada Satu Data Daerah, SK Forum Satu Data, SK Tim Penjaminan Kualitas, SK Walidata Pendukung, dan SK pengelola data tiap OPD.",
+    techRef: "Rujukan: Perpres 39/2019 Pasal 18-24, indikator EPSS 4.1.3.",
   },
   {
     num: "02",
-    tone: "tone-1",
-    title: "Sub-Kegiatan Anggaran Statistik di APBD",
+    pillTone: "ps-pill--yellow",
+    pillLabel: "02 ANGGARAN STATISTIK APBD",
+    title: "Anggaran Statistik APBD",
     problem:
-      "Menghapus ketergantungan pada anggaran sekretariat sisa yang menghambat verifikasi data dan audit keamanan.",
+      "Menghapus ketergantungan pada sisa anggaran sekretariat yang menghambat pemeriksaan data, survei layanan, dan audit keamanan.",
     evidence:
-      "Alokasi APBD untuk verifikasi Diskominfo/Bappeda/OPD prioritas, survei kepuasan pengguna (4.1.2), audit TI (4.1.4), dan rapat reviu minimal 1 (satu) kali dalam setahun.",
+      "Sub-kegiatan APBD untuk verifikasi Diskominfo, Bappeda, dan OPD prioritas, survei kepuasan pengguna, audit keamanan TI, serta reviu tahunan minimal 1 kali setahun.",
+    techRef: "Rujukan: Indikator EPSS 4.1.2, 4.1.4, dan evaluasi tahunan Domain 2.",
   },
   {
     num: "03",
-    tone: "tone-2",
-    title: "Formasi ABK JF Statistisi (PermenPANRB 12/2022)",
+    pillTone: "ps-pill--sky",
+    pillLabel: "03 USULAN FORMASI JF STATISTISI",
+    title: "Usulan Formasi JF Statistisi",
     problem:
-      "Menutup kelangkaan tenaga ahli statistik tetap di Pemerintah Daerah dan Diskominfo.",
+      "Menutup kelangkaan tenaga ahli statistik tetap di Pemerintah Daerah dan Diskominfo agar pembinaan data berjalan berkesinambungan.",
     evidence:
-      "Dokumen Anjab dan ABK Jabatan Fungsional Statistisi bersama BPS sebagai Instansi Pembina untuk mendongkrak indikator EPSS 4.2.1.",
+      "Dokumen analisis jabatan dan analisis beban kerja (Anjab dan ABK) Jabatan Fungsional Statistisi yang disusun bersama BPS selaku Instansi Pembina.",
+    techRef: "Rujukan: PermenPANRB 12/2022 dan indikator EPSS 4.2.1.",
   },
   {
     num: "04",
-    tone: "tone-3",
-    title: "Protokol Wajib Serah Terima Mutasi (JA-01)",
+    pillTone: "ps-pill--magenta",
+    pillLabel: "04 ATURAN SERAH TERIMA MUTASI",
+    title: "Aturan Serah Terima Mutasi",
     problem:
-      "Mencegah hilangnya pengetahuan kerja saat staf pengelola data mengalami mutasi mendadak.",
+      "Mencegah hilangnya catatan definisi, rumus tabel, dan akses folder kerja setiap kali staf pengelola data mengalami rotasi atau mutasi.",
     evidence:
-      "Klausul SK mutasi yang mewajibkan pengisian Kartu Serah Terima JA-01 dan Metadata JA-03 serta penugasan Coaching Clinic BPS (PerLAN 6/2023).",
+      "Klausul wajib serah terima di nota dinas atau SK mutasi agar petugas mengisi Kartu Serah Terima 10 Menit, memperbarui metadata, dan mengikuti Klinik Data BPS.",
+    techRef: "Rujukan: Pengembangan kompetensi 20 JP PerLAN 6/2023.",
   },
 ] as const;
 
-function buildJa08MarkdownBundle(opdLabel: string): string {
+function buildExecutiveMarkdownBundle(opdLabel: string): string {
   return [
-    "# JA-08: RINGKASAN EKSEKUTIF PIMPINAN DAERAH (TIER 5)",
+    "# RINGKASAN KEBIJAKAN STRATEGIS PIMPINAN DAERAH",
     `Instansi: ${opdLabel}`,
-    "Rujukan: Perpres 39/2019, PermenPANRB 3/2023 & 9/2023 (RB General), Permendagri 5/2024 (SIPD-RI e-Walidata), PerLAN 6/2023",
+    "Rujukan: Perpres 39/2019, PermenPANRB 3/2023 & 9/2023 (Reformasi Birokrasi General), Permendagri 5/2024 (SIPD-RI e-Walidata), PerLAN 6/2023",
     "",
-    "## 1. Mengapa IPS Mempengaruhi Reformasi Birokrasi (RB General)",
-    "- Indeks Pembangunan Statistik (IPS 1.00 - 5.00) dari BPS adalah komponen evaluasi RB General bersama SAKIP, SPIP, dan SPBE.",
-    "- Data sektoral OPD yang terstandar menopang keabsahan perencanaan pembangunan daerah pada SIPD-RI e-Walidata.",
-    "- Rata-rata IPS Pemerintah Kabupaten masih tertahan di predikat Cukup (2.25 pada 2024, naik dari 1.66 pada 2023) akibat celah bukti kelembagaan (Domain 4: 17%) dan tata kelola produksi data (Domain 1-3: 71%).",
+    "## 1. Mengapa IPS Berpengaruh pada Reformasi Birokrasi Daerah",
+    "- Indeks Pembangunan Statistik (IPS 1.00 sampai 5.00) dari BPS merupakan komponen penilaian Reformasi Birokrasi General bersama SAKIP, SPIP, dan SPBE.",
+    "- Data sektoral OPD yang rapi dan terstandar menopang keabsahan perencanaan pembangunan daerah di SIPD-RI e-Walidata.",
+    "- Rata-rata IPS Pemerintah Kabupaten masih tertahan di predikat Cukup (2.25 pada 2024, naik dari 1.66 pada 2023) karena celah bukti kelembagaan dan tata kelola produksi data.",
     "",
-    "## 2. Empat Keputusan Struktural Pimpinan (Di Luar Jangkauan Pelatihan Staf)",
-    "1. Terbitkan dan tegakkan Perkada SDI serta SK Penunjukan Peran (Forum SDI, Tim QA 4.1.3, Walidata Pendukung, Agen Statistik OPD).",
-    "2. Sediakan sub-kegiatan anggaran statistik sektoral di APBD (verifikasi, SKM layanan 4.1.2, audit keamanan TI 4.1.4, reviu tahunan minimal 1 (satu) kali dalam setahun).",
-    "3. Susun Anjab dan ABK JF Statistisi (PermenPANRB 12/2022) bersama BPS selaku Instansi Pembina (EPSS 4.2.1).",
-    "4. Tetapkan klausul wajib serah terima JA-01 dan Metadata JA-03 sebelum mutasi staf data berlaku, dipadukan Coaching Clinic BPS (PerLAN 6/2023).",
+    "## 2. Empat Keputusan Strategis Pimpinan Daerah",
+    "1. Terbitkan dan tegakkan Perkada Satu Data Daerah serta SK Tim Data (Forum Satu Data, Tim Penjaminan Kualitas, Walidata Pendukung, dan pengelola data OPD).",
+    "2. Sediakan sub-kegiatan anggaran statistik sektoral di APBD untuk verifikasi data, survei kepuasan layanan, audit keamanan TI, dan rapat reviu minimal 1 kali setahun.",
+    "3. Susun usulan Anjab dan ABK Jabatan Fungsional Statistisi (PermenPANRB 12/2022) bersama BPS selaku Instansi Pembina.",
+    "4. Tetapkan klausul wajib serah terima sebelum mutasi staf data berlaku (Kartu Serah Terima 10 Menit, pembaruan metadata, dan penugasan Klinik Data BPS).",
     "",
-    "## 3. Pemberitahuan Akuntabilitas Struktural (DEC-008)",
-    "Kesiapan modul dan bukti dukung teknis di platform ini mengukur peningkatan kapabilitas staf serta kerapian dokumen kerja OPD (Kirkpatrick Level 2-3). Kenaikan skor Indeks Pembangunan Statistik (IPS) Daerah secara menyeluruh (Level 4) tetap mensyaratkan keputusan struktural di luar jangkauan diklat: penegakan Perkada SDI / SK Tim, perlindungan anggaran APBD, pemenuhan formasi JF Statistisi, kendali serah terima saat mutasi (JA-01), dan keselarasan sistem pusat (INDAH <-> SIPD-RI e-Walidata).",
+    `## 3. ${PLAIN_UI_COPY.structuralNoticeShortTitle}`,
+    PLAIN_UI_COPY.structuralNoticeBody,
     "",
     "---",
     "## 4. Draf Ringkas Kerangka Dokumen Struktural (Siap Diadaptasi Bagian Hukum / Sekretariat)",
     "",
-    "### A. Draf Pokok Perkada SDI / SK Tim Penyelenggara Data Daerah",
+    "### A. Draf Pokok Perkada Satu Data Daerah / SK Tim Penyelenggara Data",
     "- Menimbang: Pasal 18-24 Perpres 39/2019 dan Permendagri 5/2024.",
     "- Menetapkan Diskominfo sebagai Walidata Daerah berwenang memeriksa dan mengembalikan data yang belum memenuhi Standar Data, Metadata, Interoperabilitas, dan Kode Referensi.",
-    "- Menetapkan Bappeda sebagai koordinator Forum SDI / Sekretariat SDI serta TPI EPSS.",
+    "- Menetapkan Bappeda sebagai koordinator Forum Satu Data serta Tim Penilai Internal EPSS.",
     "- Menetapkan Sekretaris OPD / Subbag Program & Data sebagai Walidata Pendukung dan staf pengelola data bidang sebagai Produsen Data OPD.",
-    "- Menetapkan Tim Penjaminan Kualitas (4.1.3) dengan mandat evaluasi minimal 1 (satu) kali dalam setahun.",
+    "- Menetapkan Tim Penjaminan Kualitas dengan mandat evaluasi minimal 1 (satu) kali dalam setahun.",
     "",
     "### B. Draf Klausul Serah Terima Mutasi Data OPD (Lampiran SK / Nota Dinas)",
-    "- Setiap pejabat atau pelaksana yang membidangi pengelolaan data statistik sektoral yang mengalami rotasi atau mutasi wajib menyelesaikan Kartu Serah Terima JA-01 (10 menit), memperbarui MS-Keg/Var/Ind (JA-03), dan menyerahkan folder eviden aktif kepada pengganti dan Walidata Pendukung sebelum melaksanakan tugas di unit baru.",
+    "- Setiap pejabat atau pelaksana yang membidangi pengelolaan data statistik sektoral yang mengalami rotasi atau mutasi wajib menyelesaikan Kartu Serah Terima 10 Menit, memperbarui 3 jenis metadata, dan menyerahkan folder bukti aktif kepada pengganti dan Walidata Pendukung sebelum bertugas di unit baru.",
     "",
     "### C. Draf Ringkas Usulan ABK Jabatan Fungsional Statistisi",
     "- Unit Kerja Pengusul: Diskominfo / Bappeda / OPD Penghasil Data Prioritas.",
     "- Dasar Hukum: PermenPANRB Nomor 12 Tahun 2022 tentang Jabatan Fungsional Statistisi.",
-    "- Kebutuhan Beban Kerja: Pengelolaan Daftar Data, Standar Data & Metadata (INDAH), pemeriksaan Quality Gate 1-3, pengendalian kerahasiaan (6.4), serta evaluasi tahunan EPSS.",
+    "- Kebutuhan Beban Kerja: Pengelolaan Daftar Data, Standar Data & Metadata (INDAH), pemeriksaan kualitas tabel, pengendalian kerahasiaan data warga, serta evaluasi tahunan EPSS.",
   ].join("\n");
 }
 
@@ -97,12 +105,12 @@ export function ExecutiveJa08View({
   }
 
   function handleDownloadBundle() {
-    const content = buildJa08MarkdownBundle(opdName);
+    const content = buildExecutiveMarkdownBundle(opdName);
     const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "JA-08-ringkasan-eksekutif-dan-draf-perkada-abk.md";
+    anchor.download = "ringkasan-kebijakan-pimpinan-dan-draf-perkada-abk.md";
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
@@ -112,89 +120,83 @@ export function ExecutiveJa08View({
   return (
     <div className="ps-exec-shell">
       <section
-        className="stage-panel stage-panel--exec"
-        aria-label="Ringkasan Eksekutif Pimpinan Daerah JA-08"
+        className="ps-stage exec-stage"
+        aria-label="Ringkasan Kebijakan Strategis Pimpinan Daerah"
       >
         <div className="exec-header">
-          <div className="hero-meta-row">
-            <span className="hero-inst-tag">BPS Kabupaten Solok Selatan</span>
-            <span className="hero-kelas-badge">Tier 5 Eksekutif JA-08</span>
+          <div className="beranda-meta-row">
+            <span className="ps-pill ps-pill--sky">PIMPINAN DAERAH</span>
+            <span className="beranda-opd-pill">{opdName}</span>
           </div>
 
-          <h1 className="hero-title exec-title">
-            Keputusan Struktural Pimpinan Daerah
-          </h1>
+          <h1 className="exec-h1">KEPUTUSAN STRATEGIS PIMPINAN DAERAH</h1>
 
           <p className="exec-lead">
             Nilai <strong>Indeks Pembangunan Statistik (IPS 1.00 sampai 5.00)</strong> merupakan
-            komponen penilaian <strong>Reformasi Birokrasi General (PermenPANRB 3/2023 dan 9/2023)</strong>{" "}
-            sekaligus menopang keabsahan perencanaan daerah di{" "}
-            <strong>SIPD-RI e-Walidata (Permendagri 5/2024)</strong>. Pelatihan staf
-            hanya menutup kecakapan teknis; lonjakan skor daerah dari level rata-rata
-            nasional Cukup (2.25 pada 2024) membutuhkan empat keputusan struktural pimpinan.
+            komponen penilaian{" "}
+            <strong>Reformasi Birokrasi General (PermenPANRB 3/2023 dan 9/2023)</strong>{" "}
+            sekaligus menopang keabsahan perencanaan daerah pada{" "}
+            <strong>SIPD-RI e-Walidata (Permendagri 5/2024)</strong>. Pelatihan staf memperkuat
+            kecakapan teknis harian, sementara kenaikan skor daerah secara menyeluruh memerlukan
+            empat keputusan strategis pimpinan berikut.
           </p>
 
-          <div className="hero-actions no-print">
-            <button
-              type="button"
-              className="hero-btn hero-btn--primary"
-              onClick={handlePrint}
-            >
-              <span>Cetak atau Simpan PDF (JA-08)</span>
-              <ArrowRight size={15} />
+          <div className="beranda-hero-actions no-print">
+            <button type="button" className="ps-btn" onClick={handlePrint}>
+              <span>Cetak / Simpan PDF</span>
+              <span className="ps-btn-arrow" aria-hidden="true">
+                ↗
+              </span>
             </button>
+
             <button
               type="button"
-              className="hero-btn hero-btn--secondary"
+              className="ps-btn ps-btn--secondary"
               onClick={handleDownloadBundle}
             >
-              <span>Unduh Draf Perkada, SK, dan ABK (.md)</span>
+              Unduh Draf Perkada &amp; SK (.md)
             </button>
+
             {onSwitchRole ? (
               <button
                 type="button"
-                className="hero-btn hero-btn--secondary"
+                className="ps-btn ps-btn--secondary"
                 onClick={onSwitchRole}
               >
-                <span>Ubah Peran</span>
+                Ubah Peran
               </button>
             ) : (
-              <Link className="hero-btn hero-btn--secondary" href="/mulai">
-                <span>Ubah Peran</span>
+              <Link className="ps-btn ps-btn--secondary" href="/mulai">
+                Ubah Peran
               </Link>
             )}
           </div>
         </div>
 
-        <div className="exec-grid" aria-label="Empat keputusan struktural non-pelatihan">
-          {STRUCTURAL_DECISIONS.map((item) => (
-            <article key={item.num} className={`exec-card ${item.tone}`}>
-              <div className="exec-card-head">
-                <span className={`exec-num-pill ${item.tone}`}>{item.num}</span>
-                <h2 className="exec-card-title">{item.title}</h2>
-              </div>
+        <div className="exec-grid" aria-label="Empat keputusan strategis pimpinan daerah">
+          {LEADERSHIP_DECISIONS.map((item) => (
+            <article key={item.num} className="ps-step-card exec-decision-card">
+              <span className={`ps-pill ${item.pillTone}`}>{item.pillLabel}</span>
+              <h2 className="exec-card-title">{item.title}</h2>
               <p className="exec-card-body">{item.problem}</p>
               <p className="exec-card-evidence">
-                <strong>Bukti dukung EPSS:</strong> {item.evidence}
+                <strong>Bukti dukung yang disiapkan:</strong> {item.evidence}
               </p>
+              <details className="ps-tech-ref exec-card-ref">
+                <summary>{PLAIN_UI_COPY.techRefSummary}</summary>
+                <p>{item.techRef}</p>
+              </details>
             </article>
           ))}
         </div>
 
+        {/* Permanent non-dismissible structural accountability notice */}
         <aside
-          className="dec008-banner"
-          aria-label="Pemberitahuan Akuntabilitas Struktural DEC-008"
+          className="ps-notice-box exec-notice"
+          aria-label={PLAIN_UI_COPY.structuralNoticeShortTitle}
         >
-          <span className="dec008-kicker">Batas Akuntabilitas Struktural (DEC-008)</span>
-          <p className="dec008-text">
-            &ldquo;Kesiapan modul dan bukti dukung teknis di platform ini mengukur
-            peningkatan kapabilitas staf serta kerapian dokumen kerja OPD (Kirkpatrick
-            Level 2-3). Kenaikan skor <strong>Indeks Pembangunan Statistik (IPS)</strong>{" "}
-            Daerah secara menyeluruh (Level 4) tetap mensyaratkan keputusan struktural di
-            luar jangkauan diklat: penegakan Perkada SDI / SK Tim, perlindungan anggaran
-            APBD, pemenuhan formasi JF Statistisi, kendali serah terima saat mutasi
-            (JA-01), dan keselarasan sistem pusat (INDAH &lt;-&gt; SIPD-RI e-Walidata).&rdquo;
-          </p>
+          <h2 className="exec-notice-title">{PLAIN_UI_COPY.structuralNoticeShortTitle}</h2>
+          <p className="exec-notice-text">{PLAIN_UI_COPY.structuralNoticeBody}</p>
         </aside>
       </section>
     </div>

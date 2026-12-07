@@ -189,7 +189,11 @@ export default async function SayaPage() {
   return (
     <div className="screen">
       <div className="app-frame">
-        <Navbar fullName={account.fullName} opdName={account.opdName} />
+        <Navbar
+          fullName={account.fullName}
+          opdName={account.opdName}
+          roleTier={roleTier}
+        />
         <main className="board-panel">
           <PersonalProfile
             userId={account.id}
@@ -204,7 +208,7 @@ export default async function SayaPage() {
           />
         </main>
       </div>
-      <BottomBar fullName={account.fullName} />
+      <BottomBar fullName={account.fullName} roleTier={roleTier} />
     </div>
   );
 }
