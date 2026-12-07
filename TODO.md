@@ -14,7 +14,7 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | U-26 | Claude | Final Playwright Microsoft Edge E2E suite (`1440x900` & `390x844`), `<= 5 MB` offline PWA budget, `WCAG 2.1 AA`, progressive G2 fallback check, and anti-pattern audit |
+| - | (Queue empty) | - | All 12 research-v2 app build tickets (`B-05..07`, `U-23..26`, `L-02..06`) are Done on `feat/research-v2-app`; awaiting owner decision on merging to `main` or next track |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -31,7 +31,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | L-06 | Non-punitive Spaced Retrieval Engine (`IP-06`, 24 interleaved drills across `Hari 0/+7/+21/+60`) and `Tier 3A` `10`-defect Capstone Audit Exam (`tickets/L-06.md`) | Claude | Done | L-02, L-04 | Spacing, interleaving, non-punitive overdue, and `>=75/100` capstone unit tests pass; `npm test`, `type-check`, `lint`, `build` exit 0 |
 | B-07 | Offline-first `/alat-bantu` Job Aid Companion (`IP-08`, `JA-01..08` builders, 38-EPSS matrix) and `Tier 3B` Packager with Tier 2 Citizen Microdata Privacy Guard (`tickets/B-07.md`) | Claude | Done | B-06, U-23 | Red-green + mutation check on `NIK` & `n<=2` Privacy Guard pass; open exports & `>=15/20` rubric tests pass; `npm test`, `type-check`, `lint`, `build` exit 0 |
 | U-25 | Privacy-safe `Tier 1-4` Cohort Readiness view (`/kesiapan`, `n >= 3` threshold, verbatim `DEC-008` banner, Coaching Clinic agenda) and `/saya` offline `.json` sync profile (`tickets/U-25.md`) | Claude | Done | U-24, L-06, B-07 | Red-green + mutation check on `n >= 3` masking pass; zero vanity/rank fields; `npm test`, `type-check`, `lint`, `build` exit 0 |
-| U-26 | End-to-End Microsoft Edge Playwright suite (`1440x900` & `390x844`), `3T` offline `<= 5 MB` budget, `WCAG 2.1 AA`, progressive G2 fallback check, and anti-pattern compliance audit (`tickets/U-26.md`) | Claude | Ready | L-05, L-06, B-07, U-25 | Red evidence per new E2E assertion; `npm test`, `type-check`, `lint`, `build`, and `npm run test:e2e` exit 0 |
+| U-26 | End-to-End Microsoft Edge Playwright suite (`1440x900` & `390x844`), `3T` offline `<= 5 MB` budget, `WCAG 2.1 AA`, progressive G2 fallback check, and anti-pattern compliance audit (`tickets/U-26.md`) | Claude | Done | L-05, L-06, B-07, U-25 | Red evidence per new E2E assertion; `npm test`, `type-check`, `lint`, `build`, and `npm run test:e2e` exit 0 |
 | P-02 | Study: EPSS indicators, what an OPD data manager actually does, and a general statistical foundation (`docs/research/epss-foundation.md`); input for P-01 | Claude | In progress | - | Owner agrees or rejects each hypothesis in the study; gaps in its section 6 are closed or recorded |
 | U-01 | Close the design gate (D-14): `designer` locks `DESIGN.md` from `references/mockups/option-1.html` as a living direction and draws custom SVG icons (8 GSBPM phases, states) into `references/assets/icons/` | Claude | Done | - | `DESIGN.md` shows `Status: Locked`; icon files exist and are viewed in a browser |
 | F-01 | Rebuild the UI foundation in `src/` from the locked `DESIGN.md`: tokens, fonts, background, layout shell; remove the old UI it replaces (D-05, W-02) | Claude | Done | - | `npm run type-check`, `npm run lint`, `npm run build` exit 0; shell checked at `1440x900` and `390x844` |
@@ -117,6 +117,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-12-07 · U-26 · Added zero-dependency offline PWA (`public/sw.js`, `manifest.ts`, `offline-register.tsx`, `.next/static` `1.329 MB <= 5 MB`) and Playwright Microsoft Edge E2E suite (`22/22` passed across `1440x900` & `390x844`, red evidence per flow, WCAG 2.1 AA, progressive G2 fallback, anti-pattern audit), Direct Execution on `feat/research-v2-app` · `fdbd2e5`
 - 2026-12-07 · U-25 · Built privacy-safe `/kesiapan` readiness view (full `n < 3` Tier 1-3 masking, verbatim non-dismissible `DEC-008` banner, `90`-min Coaching Clinic agenda) and `/saya` personal mastery + SHA-256/NIK-guarded offline `.json` sync (7/7 mutants killed, round-2 `inherit` APPROVE, build exit 0), Direct Execution on `feat/research-v2-app` · `27897fc`
 - 2026-12-07 · B-07 · Built offline-first `/alat-bantu` Job Aid Companion (`IP-08`, `38`-EPSS matrix `JA-07`, `JA-01..08` builders with formula-safe open exports) and `Tier 3B` Packager with Tier 2 Citizen Microdata Privacy Guard (5/5 mutants killed, red-green verified, round-2 `inherit` review APPROVED, build exit 0), Direct Execution on `feat/research-v2-app` · `0c92382`
 - 2026-12-07 · L-06 · Built non-punitive `IP-06` Spaced Retrieval (`24` interleaved drills `H0/H7/H21/H60`, pinned feedback card) and `Tier 3A` `10`-defect Capstone Audit (`/belajar/penyegaran`, `/belajar/kapston`, mastery preserved on retake, `123` tests passing, build exit 0), Direct Execution on `feat/research-v2-app` · `573b101`
