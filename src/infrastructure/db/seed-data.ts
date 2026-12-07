@@ -3,6 +3,7 @@ import type { Database } from "@/infrastructure/db/client";
 import {
   courses,
   courseSteps,
+  learnerProfiles,
   opds,
   stepCompletions,
   users,
@@ -120,6 +121,20 @@ export async function seedCoreData(db: Database) {
           set: { fullName: agent.fullName, opdId: opd.id, updatedAt: new Date() },
         })
         .returning({ id: users.id });
+      if (agent.email === DEV_USER.email) {
+        await db
+          .insert(learnerProfiles)
+          .values({
+            userId: user.id,
+            roleTier: 2,
+            runsSurvey: false,
+            isPostMutasi: false,
+            diagnosticScore: 0,
+            pathwayMode: "Kompromin-Default",
+            flaggedMisconceptions: [],
+          })
+          .onConflictDoNothing({ target: learnerProfiles.userId });
+      }
       if (agent.done > 0) {
         await db
           .insert(stepCompletions)
@@ -141,12 +156,14 @@ export async function seedCoreData(db: Database) {
   const [courseCount] = await db.select({ n: count() }).from(courses);
   const [stepCount] = await db.select({ n: count() }).from(courseSteps);
   const [completionCount] = await db.select({ n: count() }).from(stepCompletions);
+  const [profileCount] = await db.select({ n: count() }).from(learnerProfiles);
   return {
     opds: opdCount.n,
     users: userCount.n,
     courses: courseCount.n,
     steps: stepCount.n,
     completions: completionCount.n,
+    learnerProfiles: profileCount.n,
   };
 }
 

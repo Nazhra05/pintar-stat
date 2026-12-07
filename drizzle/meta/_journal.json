@@ -15,6 +15,13 @@
       "when": 1795791141879,
       "tag": "0001_cuddly_paibok",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796609552751,
+      "tag": "0002_dark_rawhide_kid",
+      "breakpoints": true
     }
   ]
 }

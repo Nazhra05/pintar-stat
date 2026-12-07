@@ -31,9 +31,14 @@ describe("account and learning data foundation", () => {
     expect(result.rows.map((row) => row.table_name)).toEqual([
       "course_steps",
       "courses",
+      "learner_profiles",
+      "module_progress",
       "opds",
+      "spaced_retrieval_items",
       "step_completions",
+      "transfer_evidence_logs",
       "users",
+      "workplace_portfolios",
     ]);
   });
 
