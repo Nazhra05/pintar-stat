@@ -792,6 +792,71 @@
   flex-shrink: 0;
 }
 
+.lui-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lui-number-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--ink);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lui-number-input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.lui-stub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lui-conditional-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1.5px dashed var(--ink);
+  background: var(--bg-card-muted);
+  color: var(--ink);
+}
+
+.lui-conditional-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.lui-conditional-summary::-webkit-details-marker {
+  display: none;
+}
+
+.lui-conditional-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 6px;
+}
+
 /* ---------- 5. Reusable Merrill Micro-Session ModuleRunner ---------- */
 .lui-runner {
   --lui-run-pad: 18px;
@@ -1077,6 +1142,7 @@
 @media (max-width: 760px) {
   .lui-dual-verdict,
   .lui-gate-split,
+  .lui-stub-grid,
   .lui-unit-nav {
     grid-template-columns: 1fr;
   }
@@ -1450,6 +1516,14 @@
     border-radius: 18px;
   }
 
+  .lui-number-input {
+    border-radius: 18px;
+  }
+
+  .lui-conditional-details {
+    border-radius: 27px;
+  }
+
   .lui-ribbon,
   .lui-stage-item,
   .lui-rail-bar,
@@ -1477,6 +1551,8 @@
   .lui-quarantine-box,
   .lui-sim-subbox,
   .lui-gate-controls,
+  .lui-number-input,
+  .lui-conditional-details,
   .lui-module-hero,
   .lui-unit-article,
   .lui-module-badge,

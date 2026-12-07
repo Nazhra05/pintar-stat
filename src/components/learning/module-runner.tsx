@@ -12,16 +12,28 @@ import {
   RomantikSimulator,
 } from "@/components/learning/romantik-gate-simulator";
 import { SdiWorkflowRibbon } from "@/components/learning/sdi-workflow-ribbon";
+import { SimbatikAdjudicatorLab } from "@/components/learning/simbatik-adjudicator-lab";
+import { SurveyPrecisionLab } from "@/components/learning/survey-precision-lab";
 import { getCaseById } from "@/domain/learning/case-bank";
 import type {
   InteractiveModuleDefinition,
   MicroSessionUnit,
 } from "@/domain/learning/modules-stage-1-2";
+import type {
+  Stage56MicroSessionUnit,
+  Stage56ModuleDefinition,
+} from "@/domain/learning/modules-stage-5-6";
 import { createLocalLearningStore } from "@/infrastructure/offline/local-store";
 import "./learning-ui.css";
 
+export type RunnerModuleDefinition =
+  | InteractiveModuleDefinition
+  | Stage56ModuleDefinition;
+
+export type RunnerMicroSessionUnit = MicroSessionUnit | Stage56MicroSessionUnit;
+
 export interface ModuleRunnerProps {
-  moduleDef: InteractiveModuleDefinition;
+  moduleDef: RunnerModuleDefinition;
   pathwayMode: string;
   initialCompletedUnitIds: readonly string[];
   className?: string;
@@ -34,7 +46,7 @@ interface ScaffoldingNotice {
 
 function getScaffoldingForPathway(
   pathwayMode: string,
-  unit: MicroSessionUnit,
+  unit: RunnerMicroSessionUnit,
 ): ScaffoldingNotice {
   if (pathwayMode === "intermediate") {
     return {
@@ -165,7 +177,7 @@ export function ModuleRunner({
     });
   }
 
-  function renderInteractiveEmbed(unit: MicroSessionUnit) {
+  function renderInteractiveEmbed(unit: RunnerMicroSessionUnit) {
     const embed = unit.terapanLab.embed;
 
     if (embed.kind === "romantik-simulator") {
@@ -200,6 +212,14 @@ export function ModuleRunner({
 
     if (embed.kind === "defect-spotter") {
       return <DefectSpotterLab />;
+    }
+
+    if (embed.kind === "survey-precision-lab") {
+      return <SurveyPrecisionLab initialTab={embed.initialTab} />;
+    }
+
+    if (embed.kind === "simbatik-adjudicator-lab") {
+      return <SimbatikAdjudicatorLab initialPart={embed.initialPart} />;
     }
 
     const chosenOptionId = selectedQuickOptions[unit.unitId] ?? "";

@@ -5,6 +5,7 @@ import { BottomBar } from "@/components/shell/bottom-bar";
 import { Navbar } from "@/components/shell/navbar";
 import { getStage12Module } from "@/domain/learning/modules-stage-1-2";
 import { getStage34Module } from "@/domain/learning/modules-stage-3-4";
+import { getStage56Module } from "@/domain/learning/modules-stage-5-6";
 import { db } from "@/infrastructure/db/client";
 import { getDevAccount } from "@/infrastructure/db/dev-account";
 import {
@@ -27,7 +28,10 @@ export default async function BelajarModulePage({
     redirect("/mulai");
   }
 
-  const moduleDef = getStage12Module(normalizedId) ?? getStage34Module(normalizedId);
+  const moduleDef =
+    getStage12Module(normalizedId) ??
+    getStage34Module(normalizedId) ??
+    getStage56Module(normalizedId);
   if (!moduleDef) {
     notFound();
   }

@@ -9,6 +9,10 @@ import {
   getStage34Module,
   STAGE_3_4_MODULES,
 } from "@/domain/learning/modules-stage-3-4";
+import {
+  getStage56Module,
+  STAGE_5_6_MODULES,
+} from "@/domain/learning/modules-stage-5-6";
 import { db } from "@/infrastructure/db/client";
 import { getDevAccount } from "@/infrastructure/db/dev-account";
 import {
@@ -35,10 +39,15 @@ export interface SaveModuleUnitProgressResult {
 const INTERACTIVE_MODULE_REGISTRY = {
   ...STAGE_1_2_MODULES,
   ...STAGE_3_4_MODULES,
+  ...STAGE_5_6_MODULES,
 } as const;
 
 function getInteractiveModule(moduleId: string) {
-  return getStage12Module(moduleId) ?? getStage34Module(moduleId);
+  return (
+    getStage12Module(moduleId) ??
+    getStage34Module(moduleId) ??
+    getStage56Module(moduleId)
+  );
 }
 
 function isValidStatus(value: unknown): value is ModuleUnitProgressStatus {

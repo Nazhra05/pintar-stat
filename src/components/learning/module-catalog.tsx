@@ -10,6 +10,7 @@ import { LEARNING_MODULES } from "@/domain/curriculum/registry";
 import type { ModuleId, SDIStageTag } from "@/domain/curriculum/types";
 import { STAGE_1_2_MODULES } from "@/domain/learning/modules-stage-1-2";
 import { STAGE_3_4_MODULES } from "@/domain/learning/modules-stage-3-4";
+import { STAGE_5_6_MODULES } from "@/domain/learning/modules-stage-5-6";
 import type {
   LearnerProfileRecord,
   ModuleProgressRecord,
@@ -55,6 +56,8 @@ const TOTAL_UNITS_BY_MODULE: Partial<Record<ModuleId, number>> = {
   "MOD-02": STAGE_1_2_MODULES["MOD-02"]?.units.length,
   "MOD-03": STAGE_3_4_MODULES["MOD-03"]?.units.length,
   "MOD-04": STAGE_3_4_MODULES["MOD-04"]?.units.length,
+  "MOD-05": STAGE_5_6_MODULES["MOD-05"]?.units.length,
+  "MOD-06": STAGE_5_6_MODULES["MOD-06"]?.units.length,
 };
 
 function toRoleTier(value: number | undefined): RoleTierNumber {
@@ -200,6 +203,8 @@ export function ModuleCatalog({
     "MOD-02",
     "MOD-03",
     "MOD-04",
+    "MOD-05",
+    "MOD-06",
   ]);
 
   const items: CatalogModuleItem[] = LEARNING_MODULES.map((mod, idx) => {
@@ -234,16 +239,25 @@ export function ModuleCatalog({
     };
   });
 
+  const hideMod05ByDefault = roleTier === 1 && !runsSurvey && !isExecutive;
+  const gridItems = hideMod05ByDefault
+    ? items.filter((item) => item.moduleId !== "MOD-05")
+    : items;
+  const conditionalSurveyItem = hideMod05ByDefault
+    ? (items.find((item) => item.moduleId === "MOD-05") ?? null)
+    : null;
+
   const activeFocusItem = isExecutive
     ? null
-    : (items.find(
+    : (gridItems.find(
         (item) =>
           item.isLive &&
           item.trackKind === "recommended" &&
           item.progressKind !== "done",
-      ) ?? items[1]);
+      ) ?? gridItems[1]);
 
-  const completedLiveCount = items.filter(
+  const totalVisibleLiveCount = gridItems.filter((item) => item.isLive).length;
+  const completedLiveCount = gridItems.filter(
     (item) => item.isLive && item.progressKind === "done",
   ).length;
 
@@ -292,7 +306,7 @@ export function ModuleCatalog({
             <span className="lui-progress-pill">
               {isExecutive
                 ? "Jalur Eksekutif JA-08 (Non-Kursus)"
-                : `${completedLiveCount} dari 5 modul aktif selesai`}
+                : `${completedLiveCount} dari ${totalVisibleLiveCount} modul aktif selesai`}
             </span>
             <div className="lui-catalog-shortcuts">
               <Link
@@ -338,7 +352,7 @@ export function ModuleCatalog({
         ) : null}
 
         <div className="lui-catalog-grid">
-          {items.map((item) => (
+          {gridItems.map((item) => (
             <article
               key={item.moduleId}
               className={`lui-cat-card ${item.toneClass} track-${item.trackKind} progress-${item.progressKind}${
@@ -382,6 +396,38 @@ export function ModuleCatalog({
             </article>
           ))}
         </div>
+
+        {conditionalSurveyItem ? (
+          <details className="lui-conditional-details">
+            <summary className="lui-conditional-summary">
+              <span>
+                Cabang Khusus Opsional: MOD-05 Survei &amp; Big Data (Disembunyikan pada jalur
+                Kompromin Tier 1 sesuai DEC-009)
+              </span>
+              <span className="lui-track-pill is-survey">
+                {conditionalSurveyItem.trackLabel}
+              </span>
+            </summary>
+            <div className="lui-conditional-body">
+              <p className="lui-return-loop-text">
+                {conditionalSurveyItem.title} ({conditionalSurveyItem.estJp} JP). Modul ini
+                tidak wajib bagi OPD yang 100% menjalankan Kompromin, namun dapat dibuka
+                sewaktu-waktu atau diaktifkan melalui penanda survei di MOD-00.
+              </p>
+              <div className="lui-quick-actions">
+                <Link
+                  className="lui-secondary-btn"
+                  href={conditionalSurveyItem.href ?? "/belajar/MOD-05"}
+                >
+                  Buka MOD-05 (Opsional)
+                </Link>
+                <Link className="lui-catalog-back" href="/mulai">
+                  Aktifkan Jalur Survei di MOD-00
+                </Link>
+              </div>
+            </div>
+          </details>
+        ) : null}
 
         <aside
           className="lui-return-loop"
