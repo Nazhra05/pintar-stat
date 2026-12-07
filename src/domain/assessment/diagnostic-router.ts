@@ -513,6 +513,42 @@ export function evaluateDiagnosticAnswer(
   };
 }
 
+export interface DiagnosticAnswerValidationResult {
+  valid: boolean;
+  missingScenarioIds: string[];
+  answeredCount: number;
+  totalCount: number;
+}
+
+export function validateDiagnosticAnswers(
+  scenarios: readonly DiagnosticScenario[],
+  answers: Record<string, string | undefined>,
+): DiagnosticAnswerValidationResult {
+  const missingScenarioIds: string[] = [];
+
+  for (const scenario of scenarios) {
+    const rawValue = answers[scenario.id];
+    const trimmed = typeof rawValue === "string" ? rawValue.trim() : "";
+    const isValidOption =
+      trimmed.length > 0 &&
+      scenario.options.some((option) => option.key === trimmed);
+
+    if (!isValidOption) {
+      missingScenarioIds.push(scenario.id);
+    }
+  }
+
+  const totalCount = scenarios.length;
+  const answeredCount = totalCount - missingScenarioIds.length;
+
+  return {
+    valid: missingScenarioIds.length === 0,
+    missingScenarioIds,
+    answeredCount,
+    totalCount,
+  };
+}
+
 export interface DiagnosticRouteInput {
   roleTier: RoleTierNumber;
   runsSurvey: boolean;

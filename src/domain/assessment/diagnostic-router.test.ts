@@ -7,8 +7,9 @@ import {
   evaluateDiagnosticRoute,
   getDiagnosticScenarios,
   POST_MUTASI_SCENARIOS,
+  validateDiagnosticAnswers,
   type DiagnosticOptionKey,
-} from "@/domain/assessment/diagnostic-router";
+} from "./diagnostic-router";
 import { assertValidFeedbackPayload } from "@/domain/assessment/feedback-validator";
 
 function buildAnswers(
@@ -346,5 +347,87 @@ describe("MOD-00 Diagnostic Router (IP-01)", () => {
       "MOD-03",
       "MOD-04",
     ]);
+  });
+
+  describe("validateDiagnosticAnswers (L-07)", () => {
+    it("reports missing or empty answers with exact missingScenarioIds and counts", () => {
+      const partialResult = validateDiagnosticAnswers(CORE_DIAGNOSTIC_SCENARIOS, {
+        "D-01": "B",
+        "D-02": undefined,
+        "D-03": "C",
+        "D-04": "",
+      });
+
+      expect(partialResult.valid).toBe(false);
+      expect(partialResult.missingScenarioIds).toEqual(["D-02", "D-04", "D-05"]);
+      expect(partialResult.answeredCount).toBe(2);
+      expect(partialResult.totalCount).toBe(5);
+
+      const emptyPostMutasi = validateDiagnosticAnswers(POST_MUTASI_SCENARIOS, {});
+      expect(emptyPostMutasi.valid).toBe(false);
+      expect(emptyPostMutasi.missingScenarioIds).toEqual([
+        "D-Alt-01",
+        "D-Alt-02",
+        "D-Alt-03",
+      ]);
+      expect(emptyPostMutasi.answeredCount).toBe(0);
+      expect(emptyPostMutasi.totalCount).toBe(3);
+    });
+
+    it("treats unknown/invalid option IDs and whitespace-only values as unanswered", () => {
+      const coreInvalid = validateDiagnosticAnswers(CORE_DIAGNOSTIC_SCENARIOS, {
+        "D-01": "B",
+        "D-02": "Z",
+        "D-03": "   ",
+        "D-04": "B",
+        "D-05": "\t\n",
+      });
+
+      expect(coreInvalid.valid).toBe(false);
+      expect(coreInvalid.missingScenarioIds).toEqual(["D-02", "D-03", "D-05"]);
+      expect(coreInvalid.answeredCount).toBe(2);
+      expect(coreInvalid.totalCount).toBe(5);
+
+      // Post-mutasi scenarios only define options A, B, and C (not D)
+      const postMutasiOutOfRangeOption = validateDiagnosticAnswers(
+        POST_MUTASI_SCENARIOS,
+        {
+          "D-Alt-01": "D",
+          "D-Alt-02": "C",
+          "D-Alt-03": "B",
+        },
+      );
+
+      expect(postMutasiOutOfRangeOption.valid).toBe(false);
+      expect(postMutasiOutOfRangeOption.missingScenarioIds).toEqual(["D-Alt-01"]);
+      expect(postMutasiOutOfRangeOption.answeredCount).toBe(2);
+      expect(postMutasiOutOfRangeOption.totalCount).toBe(3);
+    });
+
+    it("returns valid=true with zero missing IDs when all scenarios have valid option IDs", () => {
+      const coreComplete = validateDiagnosticAnswers(CORE_DIAGNOSTIC_SCENARIOS, {
+        "D-01": "A",
+        "D-02": "C",
+        "D-03": "D",
+        "D-04": "B",
+        "D-05": "B",
+      });
+
+      expect(coreComplete.valid).toBe(true);
+      expect(coreComplete.missingScenarioIds).toEqual([]);
+      expect(coreComplete.answeredCount).toBe(5);
+      expect(coreComplete.totalCount).toBe(5);
+
+      const postMutasiComplete = validateDiagnosticAnswers(POST_MUTASI_SCENARIOS, {
+        "D-Alt-01": "B",
+        "D-Alt-02": "C",
+        "D-Alt-03": "A",
+      });
+
+      expect(postMutasiComplete.valid).toBe(true);
+      expect(postMutasiComplete.missingScenarioIds).toEqual([]);
+      expect(postMutasiComplete.answeredCount).toBe(3);
+      expect(postMutasiComplete.totalCount).toBe(3);
+    });
   });
 });

@@ -42,10 +42,14 @@ export function CaseWorkbench({
   const [submittedAudits, setSubmittedAudits] = useState<
     Record<string, FeedbackPayload>
   >({});
+  const [visitedPinsByCase, setVisitedPinsByCase] = useState<
+    Record<string, number[]>
+  >({});
 
   const caseTabRefs = useRef<Map<CaseId, HTMLButtonElement>>(new Map());
   const pinBtnRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
   const completedRepairCasesRef = useRef<Set<CaseId>>(new Set());
+  const completedWorkedCasesRef = useRef<Set<CaseId>>(new Set());
 
   const activeCase =
     cases.find((item) => item.caseId === activeCaseId) ?? getCaseById(activeCaseId);
@@ -79,8 +83,34 @@ export function CaseWorkbench({
     event.preventDefault();
     const delta = event.key === "ArrowRight" ? 1 : -1;
     const nextPin = ((index + delta + total) % total) + 1;
-    setActivePinNum(nextPin);
+    handleSelectWorkedPin(nextPin);
     pinBtnRefs.current.get(nextPin)?.focus();
+  }
+
+  function handleSelectWorkedPin(pinNumber: number) {
+    setActivePinNum(pinNumber);
+    const pins = activeCase.workedPins ?? [];
+    const defaultPin = pins[0]?.pinNumber;
+    const existing =
+      visitedPinsByCase[activeCase.caseId] ??
+      (defaultPin !== undefined ? [defaultPin] : []);
+    const nextVisited = existing.includes(pinNumber)
+      ? existing
+      : [...existing, pinNumber];
+
+    setVisitedPinsByCase((prev) => ({
+      ...prev,
+      [activeCase.caseId]: nextVisited,
+    }));
+
+    if (
+      pins.length > 0 &&
+      pins.every((pin) => nextVisited.includes(pin.pinNumber)) &&
+      !completedWorkedCasesRef.current.has(activeCase.caseId)
+    ) {
+      completedWorkedCasesRef.current.add(activeCase.caseId);
+      onCompleteCase?.(activeCase.caseId);
+    }
   }
 
   function toggleAuditCode(caseId: CaseId, code: string) {
@@ -111,6 +141,7 @@ export function CaseWorkbench({
 
     let payload: FeedbackPayload | undefined;
     if (
+      expectedBreaches.length > 0 &&
       matchedCount === expectedBreaches.length &&
       falsePositives.length === 0 &&
       noteText.length >= 20
@@ -298,7 +329,7 @@ export function CaseWorkbench({
                       type="button"
                       className={`lab-pin-btn${isActive ? " is-active" : ""}`}
                       aria-pressed={isActive}
-                      onClick={() => setActivePinNum(pin.pinNumber)}
+                      onClick={() => handleSelectWorkedPin(pin.pinNumber)}
                       onKeyDown={(event) =>
                         handlePinKeyDown(event, idx, activePins.length)
                       }
@@ -309,6 +340,23 @@ export function CaseWorkbench({
                   );
                 })}
               </div>
+
+              {(() => {
+                const defaultPin = activePins[0]?.pinNumber;
+                const visited =
+                  visitedPinsByCase[activeCase.caseId] ??
+                  (defaultPin !== undefined ? [defaultPin] : []);
+                const allPinsVisited =
+                  activePins.length > 0 &&
+                  activePins.every((pin) => visited.includes(pin.pinNumber));
+                return (
+                  <p className="lab-lead">
+                    {allPinsVisited
+                      ? `Seluruh ${activePins.length} pin contoh kasus telah ditinjau.`
+                      : `Pin ditinjau: ${visited.length} dari ${activePins.length} (buka semua pin untuk menuntaskan telaah kasus).`}
+                  </p>
+                );
+              })()}
 
               <div className="lab-compare-grid">
                 <div className="lab-compare-card">

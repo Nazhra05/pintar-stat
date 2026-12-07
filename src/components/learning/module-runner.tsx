@@ -23,6 +23,11 @@ import {
 } from "@/domain/curriculum/display-copy";
 import type { JobAidId } from "@/domain/job-aids/job-aids";
 import { getCaseById } from "@/domain/learning/case-bank";
+import {
+  canAdvanceModuleBeat,
+  canCompleteUnit,
+  evaluateUnitPracticeGate,
+} from "@/domain/learning/unit-gate";
 import type {
   InteractiveModuleDefinition,
   MicroSessionUnit,
@@ -181,6 +186,7 @@ export function ModuleRunner({
   const [checkedQuickUnits, setCheckedQuickUnits] = useState<
     Record<string, boolean>
   >({});
+  const [labSolved, setLabSolved] = useState<Record<string, boolean>>({});
   const [checkedDeskSteps, setCheckedDeskSteps] = useState<
     Record<string, boolean>
   >({});
@@ -225,6 +231,32 @@ export function ModuleRunner({
     new Set([...activeUnit.epssCodes, ...moduleDef.epssCodes]),
   );
 
+  const practiceEmbed = activeUnit.terapanLab.embed;
+  let selectedOptionIsCorrect: boolean | null = null;
+  if (practiceEmbed.kind === "quick-check") {
+    const chosenId = selectedQuickOptions[activeUnit.unitId] ?? "";
+    const isChecked = Boolean(checkedQuickUnits[activeUnit.unitId]);
+    if (isChecked && chosenId) {
+      const chosenOption = practiceEmbed.options.find(
+        (opt) => opt.id === chosenId,
+      );
+      selectedOptionIsCorrect = chosenOption
+        ? Boolean(chosenOption.isCorrect)
+        : null;
+    }
+  }
+
+  const practiceGate = evaluateUnitPracticeGate({
+    practiceKind: practiceEmbed.kind,
+    alreadyCompleted: completedUnitIds.includes(activeUnit.unitId),
+    selectedOptionIsCorrect,
+    labSolved: Boolean(labSolved[activeUnit.unitId]),
+  });
+
+  function markUnitLabSolved(unitId: string) {
+    setLabSolved((prev) => (prev[unitId] ? prev : { ...prev, [unitId]: true }));
+  }
+
   function scrollTopSmooth() {
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -250,8 +282,13 @@ export function ModuleRunner({
       return;
     }
     if (activeIndex > 0) {
+      const prevUnit = moduleDef.units[activeIndex - 1];
+      const prevCanOpenSummary =
+        prevUnit !== undefined &&
+        (completedUnitIds.includes(prevUnit.unitId) ||
+          Boolean(labSolved[prevUnit.unitId]));
       setActiveIndex(activeIndex - 1);
-      setActiveBeat(3);
+      setActiveBeat(prevCanOpenSummary ? 3 : 0);
       scrollTopSmooth();
     }
   }
@@ -259,6 +296,9 @@ export function ModuleRunner({
   function handleStepForward() {
     setSaveError(null);
     setSaveMessage(null);
+    if (!canAdvanceModuleBeat(activeBeat, practiceGate)) {
+      return;
+    }
     if (activeBeat < 3) {
       setActiveBeat((prev) => (prev + 1) as BeatIndex);
       scrollTopSmooth();
@@ -266,6 +306,9 @@ export function ModuleRunner({
   }
 
   function handleCompleteUnitAndProceed() {
+    if (!canCompleteUnit(practiceGate)) {
+      return;
+    }
     setSaveMessage(null);
     setSaveError(null);
 
@@ -325,9 +368,11 @@ export function ModuleRunner({
     if (embed.kind === "romantik-simulator") {
       return (
         <RomantikSimulator
+          key={unit.unitId}
           initialUsesSampling={embed.initialUsesSampling}
           initialIsStrategicMetric={embed.initialIsStrategicMetric}
           initialCheckedIndah={embed.initialCheckedIndah}
+          onSolved={() => markUnitLabSolved(unit.unitId)}
         />
       );
     }
@@ -335,9 +380,11 @@ export function ModuleRunner({
     if (embed.kind === "gate1-simulator") {
       return (
         <Gate1ToleranceSimulator
+          key={unit.unitId}
           initialMissingRatePercent={embed.initialMissingRatePercent}
           initialInvalidCodePercent={embed.initialInvalidCodePercent}
           initialHasSignOffApproval={embed.initialHasSignOffApproval}
+          onSolved={() => markUnitLabSolved(unit.unitId)}
         />
       );
     }
@@ -346,22 +393,41 @@ export function ModuleRunner({
       const scenario = getCaseById(embed.caseId);
       return (
         <CaseWorkbench
+          key={unit.unitId}
           cases={[scenario]}
           initialCaseId={scenario.caseId}
+          onCompleteCase={() => markUnitLabSolved(unit.unitId)}
         />
       );
     }
 
     if (embed.kind === "defect-spotter") {
-      return <DefectSpotterLab />;
+      return (
+        <DefectSpotterLab
+          key={unit.unitId}
+          onSolved={() => markUnitLabSolved(unit.unitId)}
+        />
+      );
     }
 
     if (embed.kind === "survey-precision-lab") {
-      return <SurveyPrecisionLab initialTab={embed.initialTab} />;
+      return (
+        <SurveyPrecisionLab
+          key={unit.unitId}
+          initialTab={embed.initialTab}
+          onSolved={() => markUnitLabSolved(unit.unitId)}
+        />
+      );
     }
 
     if (embed.kind === "simbatik-adjudicator-lab") {
-      return <SimbatikAdjudicatorLab initialPart={embed.initialPart} />;
+      return (
+        <SimbatikAdjudicatorLab
+          key={unit.unitId}
+          initialPart={embed.initialPart}
+          onSolved={() => markUnitLabSolved(unit.unitId)}
+        />
+      );
     }
 
     const chosenOptionId = selectedQuickOptions[unit.unitId] ?? "";
@@ -649,6 +715,18 @@ export function ModuleRunner({
                     <div className="ps-lab-frame">
                       {renderInteractiveEmbed(activeUnit)}
                     </div>
+                    <p
+                      className={`ps-gate-hint ${
+                        practiceGate.unlocked
+                          ? "is-unlocked"
+                          : practiceGate.status === "locked-retry"
+                            ? "is-retry"
+                            : "is-locked"
+                      }`}
+                      role="status"
+                    >
+                      {practiceGate.helperMessage}
+                    </p>
                   </div>
                 ) : null}
 
@@ -747,6 +825,7 @@ export function ModuleRunner({
                 <button
                   type="button"
                   className="ps-btn ps-btn--sm"
+                  disabled={!canAdvanceModuleBeat(activeBeat, practiceGate)}
                   onClick={handleStepForward}
                 >
                   <span>{beatInfo.nextLabel}</span>
@@ -755,7 +834,7 @@ export function ModuleRunner({
                 <button
                   type="button"
                   className="ps-btn ps-btn--sm"
-                  disabled={isPending}
+                  disabled={isPending || !canCompleteUnit(practiceGate)}
                   onClick={handleCompleteUnitAndProceed}
                 >
                   <span>

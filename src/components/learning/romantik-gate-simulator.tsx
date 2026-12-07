@@ -14,6 +14,7 @@ export interface RomantikSimulatorProps {
   initialUsesSampling?: boolean;
   initialIsStrategicMetric?: boolean;
   initialCheckedIndah?: boolean;
+  onSolved?: () => void;
   className?: string;
 }
 
@@ -21,17 +22,35 @@ export function RomantikSimulator({
   initialUsesSampling = false,
   initialIsStrategicMetric = true,
   initialCheckedIndah = true,
+  onSolved,
   className,
 }: RomantikSimulatorProps) {
   const [usesSampling, setUsesSampling] = useState(initialUsesSampling);
   const [isStrategicMetric, setIsStrategicMetric] = useState(initialIsStrategicMetric);
   const [checkedIndah, setCheckedIndah] = useState(initialCheckedIndah);
+  const [hasInteracted, setHasInteracted] = useState(false);
+  const [decisionStatus, setDecisionStatus] = useState<
+    "passed" | "needs-indah" | "needs-interaction" | null
+  >(null);
 
   const result = evaluateRomantikBranch({
     usesSampling,
     isStrategicMetric,
     checkedIndah,
   });
+
+  function handleVerifyRomantik() {
+    if (!hasInteracted) {
+      setDecisionStatus("needs-interaction");
+      return;
+    }
+    if (result.feedback.correctness_state === "correct") {
+      setDecisionStatus("passed");
+      onSolved?.();
+      return;
+    }
+    setDecisionStatus("needs-indah");
+  }
 
   return (
     <section
@@ -70,7 +89,13 @@ export function RomantikSimulator({
               type="button"
               className={`lui-bool-btn${usesSampling ? " is-selected" : ""}`}
               aria-pressed={usesSampling}
-              onClick={() => setUsesSampling(true)}
+              onClick={() => {
+                if (!usesSampling) {
+                  setUsesSampling(true);
+                  setHasInteracted(true);
+                }
+                setDecisionStatus(null);
+              }}
             >
               Ya (Survei)
             </button>
@@ -78,7 +103,13 @@ export function RomantikSimulator({
               type="button"
               className={`lui-bool-btn${!usesSampling ? " is-selected" : ""}`}
               aria-pressed={!usesSampling}
-              onClick={() => setUsesSampling(false)}
+              onClick={() => {
+                if (usesSampling) {
+                  setUsesSampling(false);
+                  setHasInteracted(true);
+                }
+                setDecisionStatus(null);
+              }}
             >
               Tidak (Kompromin)
             </button>
@@ -97,7 +128,13 @@ export function RomantikSimulator({
               type="button"
               className={`lui-bool-btn${isStrategicMetric ? " is-selected" : ""}`}
               aria-pressed={isStrategicMetric}
-              onClick={() => setIsStrategicMetric(true)}
+              onClick={() => {
+                if (!isStrategicMetric) {
+                  setIsStrategicMetric(true);
+                  setHasInteracted(true);
+                }
+                setDecisionStatus(null);
+              }}
             >
               Ya, Strategis
             </button>
@@ -105,7 +142,13 @@ export function RomantikSimulator({
               type="button"
               className={`lui-bool-btn${!isStrategicMetric ? " is-selected" : ""}`}
               aria-pressed={!isStrategicMetric}
-              onClick={() => setIsStrategicMetric(false)}
+              onClick={() => {
+                if (isStrategicMetric) {
+                  setIsStrategicMetric(false);
+                  setHasInteracted(true);
+                }
+                setDecisionStatus(null);
+              }}
             >
               Rutin Internal
             </button>
@@ -127,7 +170,13 @@ export function RomantikSimulator({
               type="button"
               className={`lui-bool-btn${checkedIndah ? " is-selected" : ""}`}
               aria-pressed={checkedIndah}
-              onClick={() => setCheckedIndah(true)}
+              onClick={() => {
+                if (!checkedIndah) {
+                  setCheckedIndah(true);
+                  setHasInteracted(true);
+                }
+                setDecisionStatus(null);
+              }}
             >
               Sudah Dicek
             </button>
@@ -135,7 +184,13 @@ export function RomantikSimulator({
               type="button"
               className={`lui-bool-btn${!checkedIndah ? " is-selected" : ""}`}
               aria-pressed={!checkedIndah}
-              onClick={() => setCheckedIndah(false)}
+              onClick={() => {
+                if (checkedIndah) {
+                  setCheckedIndah(false);
+                  setHasInteracted(true);
+                }
+                setDecisionStatus(null);
+              }}
             >
               Belum Dicek
             </button>
@@ -180,6 +235,30 @@ export function RomantikSimulator({
       </div>
 
       <FtFpFrFeedbackCard payload={result.feedback} jobAidCode="JA-01" />
+
+      <div className="lui-quick-actions">
+        <button
+          type="button"
+          className={`lui-primary-btn${decisionStatus === "passed" ? " is-completed" : ""}`}
+          onClick={handleVerifyRomantik}
+        >
+          {decisionStatus === "passed"
+            ? "Keputusan ROMANTIK Terverifikasi"
+            : "Verifikasi Keputusan ROMANTIK"}
+        </button>
+      </div>
+
+      {decisionStatus === "needs-interaction" ? (
+        <p className="lui-status-msg" role="status">
+          Uji setidaknya satu sakelar skenario di atas terlebih dahulu untuk melihat perubahan jalur keputusan, lalu klik verifikasi kembali.
+        </p>
+      ) : null}
+
+      {decisionStatus === "needs-indah" ? (
+        <p className="lui-status-msg is-err" role="status">
+          Langkah cek INDAH dan Portal SDI wajib dilakukan terlebih dahulu agar keputusan ROMANTIK lengkap.
+        </p>
+      ) : null}
     </section>
   );
 }
@@ -188,6 +267,7 @@ export interface Gate1ToleranceSimulatorProps {
   initialMissingRatePercent?: number;
   initialInvalidCodePercent?: number;
   initialHasSignOffApproval?: boolean;
+  onSolved?: () => void;
   className?: string;
 }
 
@@ -201,6 +281,7 @@ export function Gate1ToleranceSimulator({
   initialMissingRatePercent = 8,
   initialInvalidCodePercent = 2,
   initialHasSignOffApproval = false,
+  onSolved,
   className,
 }: Gate1ToleranceSimulatorProps) {
   const [missingRatePercent, setMissingRatePercent] = useState(
@@ -212,12 +293,24 @@ export function Gate1ToleranceSimulator({
   const [hasSignOffApproval, setHasSignOffApproval] = useState(
     initialHasSignOffApproval,
   );
+  const [gateVerifyStatus, setGateVerifyStatus] = useState<
+    "passed" | "blocked" | null
+  >(null);
 
   const result = evaluateGate1Tolerance({
     missingRatePercent,
     invalidCodePercent,
     hasSignOffApproval,
   });
+
+  function handleConfirmGate1() {
+    if (result.band === "green") {
+      setGateVerifyStatus("passed");
+      onSolved?.();
+      return;
+    }
+    setGateVerifyStatus("blocked");
+  }
 
   return (
     <section
@@ -247,6 +340,7 @@ export function Gate1ToleranceSimulator({
             setMissingRatePercent(0);
             setInvalidCodePercent(0);
             setHasSignOffApproval(true);
+            setGateVerifyStatus(null);
           }}
         >
           Uji Lampu Hijau (0% / Sign-off Ya)
@@ -258,6 +352,7 @@ export function Gate1ToleranceSimulator({
             setMissingRatePercent(3);
             setInvalidCodePercent(2);
             setHasSignOffApproval(true);
+            setGateVerifyStatus(null);
           }}
         >
           Uji Lampu Kuning (3% / 2%)
@@ -269,6 +364,7 @@ export function Gate1ToleranceSimulator({
             setMissingRatePercent(12);
             setInvalidCodePercent(8);
             setHasSignOffApproval(false);
+            setGateVerifyStatus(null);
           }}
         >
           Uji Lampu Merah (12% / 8%)
@@ -286,7 +382,10 @@ export function Gate1ToleranceSimulator({
             max={30}
             step={1}
             value={result.missingRatePercent}
-            onChange={(event) => setMissingRatePercent(Number(event.target.value))}
+            onChange={(event) => {
+              setMissingRatePercent(Number(event.target.value));
+              setGateVerifyStatus(null);
+            }}
           />
         </label>
 
@@ -301,7 +400,10 @@ export function Gate1ToleranceSimulator({
             max={30}
             step={1}
             value={result.invalidCodePercent}
-            onChange={(event) => setInvalidCodePercent(Number(event.target.value))}
+            onChange={(event) => {
+              setInvalidCodePercent(Number(event.target.value));
+              setGateVerifyStatus(null);
+            }}
           />
         </label>
 
@@ -309,7 +411,10 @@ export function Gate1ToleranceSimulator({
           <input
             type="checkbox"
             checked={hasSignOffApproval}
-            onChange={(event) => setHasSignOffApproval(event.target.checked)}
+            onChange={(event) => {
+              setHasSignOffApproval(event.target.checked);
+              setGateVerifyStatus(null);
+            }}
           />
           <span>
             Sudah ada persetujuan tertulis <strong>Sign-off Person</strong> (Walidata Pendukung)
@@ -346,17 +451,37 @@ export function Gate1ToleranceSimulator({
       </div>
 
       <FtFpFrFeedbackCard payload={result.feedback} jobAidCode="JA-05" />
+
+      <div className="lui-quick-actions">
+        <button
+          type="button"
+          className={`lui-primary-btn${gateVerifyStatus === "passed" ? " is-completed" : ""}`}
+          onClick={handleConfirmGate1}
+        >
+          {gateVerifyStatus === "passed"
+            ? "Gate 1 Lampu Hijau Terverifikasi"
+            : "Kunci & Terapkan Status Gate 1"}
+        </button>
+      </div>
+
+      {gateVerifyStatus === "blocked" ? (
+        <p className="lui-status-msg is-err" role="status">
+          Gate 1 belum memenuhi Lampu Hijau. Nolkan kekosongan dan kode tak baku serta aktifkan persetujuan Sign-off Person sebelum mengunci templat.
+        </p>
+      ) : null}
     </section>
   );
 }
 
 export interface RomantikGateSimulatorProps {
   initialTab?: "romantik" | "gate1";
+  onSolved?: () => void;
   className?: string;
 }
 
 export function RomantikGateSimulator({
   initialTab = "romantik",
+  onSolved,
   className,
 }: RomantikGateSimulatorProps) {
   const [activeTab, setActiveTab] = useState<"romantik" | "gate1">(initialTab);
@@ -385,9 +510,9 @@ export function RomantikGateSimulator({
       </div>
 
       {activeTab === "romantik" ? (
-        <RomantikSimulator />
+        <RomantikSimulator onSolved={onSolved} />
       ) : (
-        <Gate1ToleranceSimulator />
+        <Gate1ToleranceSimulator onSolved={onSolved} />
       )}
     </div>
   );

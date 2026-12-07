@@ -15,19 +15,21 @@ import "./learning-ui.css";
 
 export interface SurveyPrecisionLabProps {
   initialTab?: "yamane-rse" | "bigdata";
+  onSolved?: () => void;
   className?: string;
 }
 
 export function SurveyPrecisionLab({
   initialTab = "yamane-rse",
+  onSolved,
   className,
 }: SurveyPrecisionLabProps) {
   const [activeTab, setActiveTab] = useState<"yamane-rse" | "bigdata">(initialTab);
   const [populationN, setPopulationN] = useState<string>("2400");
-  const [marginOfError, setMarginOfError] = useState<string>("0.05");
+  const [marginOfError, setMarginOfError] = useState<string>("0.15");
   const [responseRate, setResponseRate] = useState<string>("0.90");
   const [estimate, setEstimate] = useState<string>("18500000");
-  const [standardError, setStandardError] = useState<string>("1950000");
+  const [standardError, setStandardError] = useState<string>("7200000");
 
   const [bigDataInput, setBigDataInput] = useState<BigData533Input>({
     hasFormalPolicy: false,
@@ -36,6 +38,12 @@ export function SurveyPrecisionLab({
     hasQualityEvaluation: false,
     hasPublicOutputAndReview: false,
   });
+  const [yamaneVerifyStatus, setYamaneVerifyStatus] = useState<
+    "passed" | "needs-fix" | null
+  >(null);
+  const [bigDataVerifyStatus, setBigDataVerifyStatus] = useState<
+    "passed" | "needs-fix" | null
+  >(null);
 
   const parsedN = populationN.trim() === "" ? Number.NaN : Number(populationN);
   const parsedE = marginOfError.trim() === "" ? Number.NaN : Number(marginOfError);
@@ -64,13 +72,39 @@ export function SurveyPrecisionLab({
     setResponseRate(String(preset.responseRate));
     setEstimate(String(preset.estimate));
     setStandardError(String(preset.standardError));
+    setYamaneVerifyStatus(null);
   }
 
   function toggleBigDataField(key: keyof BigData533Input) {
+    setBigDataVerifyStatus(null);
     setBigDataInput((prev) => ({
       ...prev,
       [key]: !prev[key],
     }));
+  }
+
+  function handleVerifyYamaneRse() {
+    const yamaneValid = yamaneResult.ok && !yamaneResult.isHighMarginWarning;
+    const rseValid = rseResult.ok && rseResult.tier === "aman";
+    if (yamaneValid && rseValid) {
+      setYamaneVerifyStatus("passed");
+      if (initialTab === "yamane-rse") {
+        onSolved?.();
+      }
+      return;
+    }
+    setYamaneVerifyStatus("needs-fix");
+  }
+
+  function handleVerifyBigData() {
+    if (bigDataResult.isEligibleLevel3Plus) {
+      setBigDataVerifyStatus("passed");
+      if (initialTab === "bigdata") {
+        onSolved?.();
+      }
+      return;
+    }
+    setBigDataVerifyStatus("needs-fix");
   }
 
   const bigDataFieldMap: ReadonlyArray<{
@@ -172,7 +206,10 @@ export function SurveyPrecisionLab({
                   step={1}
                   className="lui-number-input"
                   value={populationN}
-                  onChange={(e) => setPopulationN(e.target.value)}
+                  onChange={(e) => {
+                    setPopulationN(e.target.value);
+                    setYamaneVerifyStatus(null);
+                  }}
                 />
               </label>
 
@@ -187,7 +224,10 @@ export function SurveyPrecisionLab({
                   step={0.01}
                   className="lui-number-input"
                   value={marginOfError}
-                  onChange={(e) => setMarginOfError(e.target.value)}
+                  onChange={(e) => {
+                    setMarginOfError(e.target.value);
+                    setYamaneVerifyStatus(null);
+                  }}
                 />
               </label>
 
@@ -202,7 +242,10 @@ export function SurveyPrecisionLab({
                   step={0.05}
                   className="lui-number-input"
                   value={responseRate}
-                  onChange={(e) => setResponseRate(e.target.value)}
+                  onChange={(e) => {
+                    setResponseRate(e.target.value);
+                    setYamaneVerifyStatus(null);
+                  }}
                 />
               </label>
 
@@ -238,7 +281,10 @@ export function SurveyPrecisionLab({
                   step="any"
                   className="lui-number-input"
                   value={estimate}
-                  onChange={(e) => setEstimate(e.target.value)}
+                  onChange={(e) => {
+                    setEstimate(e.target.value);
+                    setYamaneVerifyStatus(null);
+                  }}
                 />
               </label>
 
@@ -252,7 +298,10 @@ export function SurveyPrecisionLab({
                   step="any"
                   className="lui-number-input"
                   value={standardError}
-                  onChange={(e) => setStandardError(e.target.value)}
+                  onChange={(e) => {
+                    setStandardError(e.target.value);
+                    setYamaneVerifyStatus(null);
+                  }}
                 />
               </label>
 
@@ -290,6 +339,30 @@ export function SurveyPrecisionLab({
 
           {rseResult.ok ? (
             <FtFpFrFeedbackCard payload={rseResult.feedback} jobAidCode="JA-03" />
+          ) : null}
+
+          <div className="lui-quick-actions">
+            <button
+              type="button"
+              className={`lui-primary-btn${yamaneVerifyStatus === "passed" ? " is-completed" : ""}`}
+              onClick={handleVerifyYamaneRse}
+            >
+              {yamaneVerifyStatus === "passed"
+                ? "Rancangan Sampel & Presisi Terverifikasi"
+                : "Verifikasi Sampel & Presisi RSE"}
+            </button>
+          </div>
+
+          {yamaneVerifyStatus === "needs-fix" ? (
+            <p className="lui-status-msg is-err" role="status">
+              Pastikan batas kesalahan (e) maksimal 10% dan tingkat RSE berada di kategori Aman (maksimal 25%) sebelum melanjutkan.
+            </p>
+          ) : null}
+
+          {yamaneVerifyStatus === "passed" && initialTab !== "yamane-rse" ? (
+            <p className="lui-status-msg" role="status">
+              Simulasi Yamane &amp; RSE berhasil diverifikasi sebagai latihan tambahan. Untuk menyelesaikan unit ini, buka dan selesaikan tab 2. Audit 5 Syarat Big Data (5.3.3).
+            </p>
           ) : null}
         </section>
       ) : (
@@ -359,6 +432,30 @@ export function SurveyPrecisionLab({
           </div>
 
           <FtFpFrFeedbackCard payload={bigDataResult.feedback} jobAidCode="JA-07" />
+
+          <div className="lui-quick-actions">
+            <button
+              type="button"
+              className={`lui-primary-btn${bigDataVerifyStatus === "passed" ? " is-completed" : ""}`}
+              onClick={handleVerifyBigData}
+            >
+              {bigDataVerifyStatus === "passed"
+                ? "5 Syarat Big Data Terverifikasi"
+                : "Verifikasi 5 Syarat Kesiapan Big Data"}
+            </button>
+          </div>
+
+          {bigDataVerifyStatus === "needs-fix" ? (
+            <p className="lui-status-msg is-err" role="status">
+              Kelima syarat kumulatif Big Data harus berstatus Tersedia sebelum memenuhi ambang verifikasi.
+            </p>
+          ) : null}
+
+          {bigDataVerifyStatus === "passed" && initialTab !== "bigdata" ? (
+            <p className="lui-status-msg" role="status">
+              Audit 5 syarat Big Data berhasil diverifikasi sebagai latihan tambahan. Untuk menyelesaikan unit ini, buka dan selesaikan tab 1. Kalkulator Yamane (1967) &amp; RSE.
+            </p>
+          ) : null}
         </section>
       )}
     </div>

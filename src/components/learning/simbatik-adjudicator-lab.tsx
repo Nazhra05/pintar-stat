@@ -18,32 +18,39 @@ import "./learning-ui.css";
 
 export interface SimbatikAdjudicatorLabProps {
   initialPart?: "n2" | "eviden" | "tpb";
+  onSolved?: () => void;
   className?: string;
 }
 
 const LEVELS: readonly EpssMaturityLevel[] = [1, 2, 3, 4, 5];
 
+const PART_LABELS: Record<"n2" | "eviden" | "tpb", string> = {
+  n2: "Bagian 1: Kurasi 2 Kegiatan N-2",
+  eviden: "Bagian 2: Audit Klaim Eviden (Gate A/B/C)",
+  tpb: "Bagian 3: Kartu Interviu TPB",
+};
+
 export function SimbatikAdjudicatorLab({
   initialPart = "n2",
+  onSolved,
   className,
 }: SimbatikAdjudicatorLabProps) {
   const [activePart, setActivePart] = useState<"n2" | "eviden" | "tpb">(initialPart);
 
   // Part 1: N-2 Portfolio Curation state
   const [scoreBand, setScoreBand] = useState<PemdaScoreBand>("lt_2_6");
-  const [selectedN2Ids, setSelectedN2Ids] = useState<string[]>([
-    "ACT-T2-STUNTING",
-    "ACT-T1-TRADE",
-  ]);
+  const [selectedN2Ids, setSelectedN2Ids] = useState<string[]>([]);
   const [n2Evaluated, setN2Evaluated] = useState(false);
 
   // Part 2: Eviden Judge state
   const [activeDossierId, setActiveDossierId] =
     useState<EvidenDossierId>("CLAIM-2-2-1");
-  const [gateA, setGateA] = useState(true);
-  const [gateB, setGateB] = useState(true);
+  const [gateA, setGateA] = useState(false);
+  const [gateB, setGateB] = useState(false);
   const [gateC, setGateC] = useState(false);
-  const [guessedLevel, setGuessedLevel] = useState<EpssMaturityLevel>(3);
+  const [guessedLevel, setGuessedLevel] = useState<EpssMaturityLevel>(
+    EVIDEN_CLAIM_DOSSIERS[0].pemdaSelfClaimLevel,
+  );
   const [evidenChecked, setEvidenChecked] = useState(false);
 
   // Part 3: TPB Interview Prep Cards state
@@ -51,6 +58,9 @@ export function SimbatikAdjudicatorLab({
     {},
   );
   const [checkedCards, setCheckedCards] = useState<Record<string, boolean>>({});
+  const [extraPartSolved, setExtraPartSolved] = useState<"n2" | "eviden" | "tpb" | null>(
+    null,
+  );
 
   const n2Result = evaluateN2PortfolioSelection(selectedN2Ids, scoreBand);
   const activeDossier =
@@ -64,18 +74,23 @@ export function SimbatikAdjudicatorLab({
 
   function toggleN2Candidate(id: string) {
     setN2Evaluated(false);
+    setExtraPartSolved(null);
     setSelectedN2Ids((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
   }
 
   function handleSelectDossier(dossierId: EvidenDossierId) {
+    const nextDossier =
+      EVIDEN_CLAIM_DOSSIERS.find((item) => item.dossierId === dossierId) ??
+      EVIDEN_CLAIM_DOSSIERS[0];
     setActiveDossierId(dossierId);
     setEvidenChecked(false);
+    setExtraPartSolved(null);
     setGateA(false);
     setGateB(false);
     setGateC(false);
-    setGuessedLevel(2);
+    setGuessedLevel(nextDossier.pemdaSelfClaimLevel);
   }
 
   return (
@@ -90,7 +105,10 @@ export function SimbatikAdjudicatorLab({
           role="tab"
           aria-selected={activePart === "n2"}
           className={`lui-ip04-tab${activePart === "n2" ? " is-active" : ""}`}
-          onClick={() => setActivePart("n2")}
+          onClick={() => {
+            setActivePart("n2");
+            setExtraPartSolved(null);
+          }}
         >
           Bagian 1: Kurasi 2 Kegiatan N-2
         </button>
@@ -99,7 +117,10 @@ export function SimbatikAdjudicatorLab({
           role="tab"
           aria-selected={activePart === "eviden"}
           className={`lui-ip04-tab${activePart === "eviden" ? " is-active" : ""}`}
-          onClick={() => setActivePart("eviden")}
+          onClick={() => {
+            setActivePart("eviden");
+            setExtraPartSolved(null);
+          }}
         >
           Bagian 2: Audit Klaim Eviden (Gate A/B/C)
         </button>
@@ -108,7 +129,10 @@ export function SimbatikAdjudicatorLab({
           role="tab"
           aria-selected={activePart === "tpb"}
           className={`lui-ip04-tab${activePart === "tpb" ? " is-active" : ""}`}
-          onClick={() => setActivePart("tpb")}
+          onClick={() => {
+            setActivePart("tpb");
+            setExtraPartSolved(null);
+          }}
         >
           Bagian 3: Kartu Interviu TPB
         </button>
@@ -196,7 +220,18 @@ export function SimbatikAdjudicatorLab({
             <button
               type="button"
               className="lui-primary-btn"
-              onClick={() => setN2Evaluated(true)}
+              onClick={() => {
+                setN2Evaluated(true);
+                if (n2Result.isCompliant) {
+                  if (initialPart === "n2") {
+                    onSolved?.();
+                  } else {
+                    setExtraPartSolved("n2");
+                  }
+                } else {
+                  setExtraPartSolved(null);
+                }
+              }}
             >
               Uji Kelayakan Portofolio N-2
             </button>
@@ -204,6 +239,12 @@ export function SimbatikAdjudicatorLab({
 
           {n2Evaluated ? (
             <FtFpFrFeedbackCard payload={n2Result.feedback} jobAidCode="JA-07" />
+          ) : null}
+
+          {extraPartSolved === "n2" && initialPart !== "n2" ? (
+            <p className="lui-status-msg" role="status">
+              Bagian ini berhasil diselesaikan sebagai latihan tambahan. Untuk menyelesaikan unit ini, buka dan selesaikan {PART_LABELS[initialPart]}.
+            </p>
           ) : null}
         </section>
       ) : activePart === "eviden" ? (
@@ -383,7 +424,18 @@ export function SimbatikAdjudicatorLab({
             <button
               type="button"
               className="lui-primary-btn"
-              onClick={() => setEvidenChecked(true)}
+              onClick={() => {
+                setEvidenChecked(true);
+                if (evidenResult.isAccurateAssessment) {
+                  if (initialPart === "eviden") {
+                    onSolved?.();
+                  } else {
+                    setExtraPartSolved("eviden");
+                  }
+                } else {
+                  setExtraPartSolved(null);
+                }
+              }}
             >
               Adjudikasi Skor TPB
             </button>
@@ -391,6 +443,12 @@ export function SimbatikAdjudicatorLab({
 
           {evidenChecked ? (
             <FtFpFrFeedbackCard payload={evidenResult.feedback} jobAidCode="JA-07" />
+          ) : null}
+
+          {extraPartSolved === "eviden" && initialPart !== "eviden" ? (
+            <p className="lui-status-msg" role="status">
+              Bagian ini berhasil diselesaikan sebagai latihan tambahan. Untuk menyelesaikan unit ini, buka dan selesaikan {PART_LABELS[initialPart]}.
+            </p>
           ) : null}
         </section>
       ) : (
@@ -457,12 +515,28 @@ export function SimbatikAdjudicatorLab({
                       type="button"
                       className="lui-primary-btn"
                       disabled={!selectedOpt}
-                      onClick={() =>
-                        setCheckedCards((prev) => ({
-                          ...prev,
+                      onClick={() => {
+                        const nextChecked = {
+                          ...checkedCards,
                           [card.cardId]: true,
-                        }))
-                      }
+                        };
+                        setCheckedCards(nextChecked);
+                        const allStrong = TPB_DEFENSE_CARDS.every((item) => {
+                          if (!nextChecked[item.cardId]) return false;
+                          const chosen = selectedCardOptions[item.cardId] ?? "";
+                          return evaluateTpbDefenseAnswer(item.cardId, chosen)
+                            .isStrongDefense;
+                        });
+                        if (allStrong) {
+                          if (initialPart === "tpb") {
+                            onSolved?.();
+                          } else {
+                            setExtraPartSolved("tpb");
+                          }
+                        } else {
+                          setExtraPartSolved(null);
+                        }
+                      }}
                     >
                       Uji Argumen Panel TPB
                     </button>
@@ -475,6 +549,12 @@ export function SimbatikAdjudicatorLab({
               );
             })}
           </div>
+
+          {extraPartSolved === "tpb" && initialPart !== "tpb" ? (
+            <p className="lui-status-msg" role="status">
+              Bagian ini berhasil diselesaikan sebagai latihan tambahan. Untuk menyelesaikan unit ini, buka dan selesaikan {PART_LABELS[initialPart]}.
+            </p>
+          ) : null}
         </section>
       )}
     </div>

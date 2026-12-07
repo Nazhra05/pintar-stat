@@ -13,6 +13,7 @@ import {
   evaluateDiagnosticAnswer,
   getDiagnosticScenarios,
   moduleHrefFor,
+  validateDiagnosticAnswers,
   type DiagnosticAnswerEvaluation,
   type DiagnosticOptionKey,
   type DiagnosticRouteResult,
@@ -212,6 +213,14 @@ export function DiagnosticTriage({
       return;
     }
 
+    const validation = validateDiagnosticAnswers(scenarios, answers);
+    if (!validation.valid) {
+      setSaveError(
+        `Masih ada ${validation.missingScenarioIds.length} kasus yang belum dijawab. Lengkapi seluruh kasus terlebih dahulu.`,
+      );
+      return;
+    }
+
     setSaveError(null);
     startTransition(async () => {
       try {
@@ -261,6 +270,12 @@ export function DiagnosticTriage({
     const pathwayCopy = getDiagnosticPathwayDisplay(routeResult.pathwayMode);
     const firstTopicId = resolveFirstTopicId(routeResult);
     const firstTopicCopy = firstTopicId ? getModuleDisplay(firstTopicId) : null;
+    const solidScenarios = scenarios.filter(
+      (scenario) => answers[scenario.id] === scenario.correctKey,
+    );
+    const strengthenScenarios = scenarios.filter(
+      (scenario) => answers[scenario.id] !== scenario.correctKey,
+    );
 
     return (
       <div className="ps-focus-shell">
@@ -296,9 +311,54 @@ export function DiagnosticTriage({
                     </span>
                   </div>
                   <h1 className="ps-onboard-h1">Rencana Belajar Anda Sudah Siap!</h1>
-                  <p className="ps-onboard-sub">{pathwayCopy.summary}</p>
+                  <p className="ps-onboard-sub">
+                    {pathwayCopy.summary}
+                    {routeResult.totalQuestions > 0
+                      ? ` Dari ${routeResult.totalQuestions} kasus cek awal, ${routeResult.correctCount} kasus sudah tepat.`
+                      : ""}
+                  </p>
                 </div>
               </div>
+
+              {routeResult.totalQuestions > 0 ? (
+                <div className="ps-onboard-plan-grid">
+                  <div className="ps-onboard-plan-box">
+                    <h2 className="ps-onboard-box-title">
+                      Topik yang Sudah Dikuasai
+                    </h2>
+                    {solidScenarios.length > 0 ? (
+                      <ul className="ps-onboard-notes-list">
+                        {solidScenarios.map((scenario) => (
+                          <li key={scenario.id}>{scenario.title}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="ps-onboard-sub">
+                        Seluruh materi akan dipandu bertahap dari dasar agar
+                        langkah kerja terasa lebih mudah diikuti.
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="ps-onboard-notes-box">
+                    <h2 className="ps-onboard-box-title">
+                      Disarankan untuk Diperkuat
+                    </h2>
+                    {strengthenScenarios.length > 0 ? (
+                      <ul className="ps-onboard-notes-list">
+                        {strengthenScenarios.map((scenario) => (
+                          <li key={scenario.id}>{scenario.title}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="ps-onboard-sub">
+                        Seluruh konsep dasar sudah kuat. Fokus berikutnya adalah
+                        tata kelola dan pemeriksaan bukti kerja OPD.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ) : null}
 
               <div className="ps-onboard-plan-grid">
                 <div className="ps-onboard-plan-box">
@@ -398,7 +458,12 @@ export function DiagnosticTriage({
 
   if (phase === "questions" && activeScenario) {
     const selectedKey = answers[activeScenario.id];
+    const validation = validateDiagnosticAnswers(scenarios, answers);
+    const remainingCount = validation.totalCount - validation.answeredCount;
     const isLast = stepIndex + 1 === scenarios.length;
+    const canProceed = isLast
+      ? validation.valid
+      : Boolean(currentEval && selectedKey);
 
     return (
       <div className="ps-focus-shell">
@@ -466,6 +531,12 @@ export function DiagnosticTriage({
                 </p>
               ) : null}
 
+              <p className="ps-onboard-sub" role="status">
+                {validation.valid
+                  ? `Semua ${validation.totalCount} kasus sudah terjawab. Rencana belajar siap disusun.`
+                  : `Terjawab ${validation.answeredCount} dari ${validation.totalCount} kasus (tersisa ${remainingCount} kasus lagi).`}
+              </p>
+
               <div className="ps-onboard-actions ps-onboard-actions--split">
                 <button
                   type="button"
@@ -478,7 +549,7 @@ export function DiagnosticTriage({
                 <button
                   type="button"
                   className="ps-btn"
-                  disabled={!currentEval || isPending}
+                  disabled={!canProceed || isPending}
                   onClick={handleAdvanceScenario}
                 >
                   <span>

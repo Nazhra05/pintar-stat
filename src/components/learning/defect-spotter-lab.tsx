@@ -20,12 +20,14 @@ import "./lab-engines.css";
 export interface DefectSpotterLabProps {
   lab?: DefectLabScenario;
   onScoreChange?: (score: DefectLabScore) => void;
+  onSolved?: () => void;
   className?: string;
 }
 
 export function DefectSpotterLab({
   lab = DEFAULT_DEFECT_LAB,
   onScoreChange,
+  onSolved,
   className,
 }: DefectSpotterLabProps) {
   const [activeTabId, setActiveTabId] = useState<string>(
@@ -46,6 +48,7 @@ export function DefectSpotterLab({
   const closeModalBtnRef = useRef<HTMLButtonElement>(null);
   const tabBtnRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const targetBtnRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
+  const hasNotifiedSolvedRef = useRef(false);
 
   const activeTab =
     lab.tabs.find((tab) => tab.tabId === activeTabId) ?? lab.tabs[0];
@@ -156,7 +159,12 @@ export function DefectSpotterLab({
       payload,
       jobAidCode: selectedTarget.jobAidCode,
     });
-    onScoreChange?.(computeLabScore(lab, nextSubmissions));
+    const nextScore = computeLabScore(lab, nextSubmissions);
+    onScoreChange?.(nextScore);
+    if (nextScore.isReadyForExport && !hasNotifiedSolvedRef.current) {
+      hasNotifiedSolvedRef.current = true;
+      onSolved?.();
+    }
   }
 
   function handleDownloadCsv() {
