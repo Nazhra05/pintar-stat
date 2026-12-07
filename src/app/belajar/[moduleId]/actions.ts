@@ -5,6 +5,10 @@ import {
   getStage12Module,
   STAGE_1_2_MODULES,
 } from "@/domain/learning/modules-stage-1-2";
+import {
+  getStage34Module,
+  STAGE_3_4_MODULES,
+} from "@/domain/learning/modules-stage-3-4";
 import { db } from "@/infrastructure/db/client";
 import { getDevAccount } from "@/infrastructure/db/dev-account";
 import {
@@ -28,6 +32,15 @@ export interface SaveModuleUnitProgressResult {
   completedAt: string | null;
 }
 
+const INTERACTIVE_MODULE_REGISTRY = {
+  ...STAGE_1_2_MODULES,
+  ...STAGE_3_4_MODULES,
+} as const;
+
+function getInteractiveModule(moduleId: string) {
+  return getStage12Module(moduleId) ?? getStage34Module(moduleId);
+}
+
 function isValidStatus(value: unknown): value is ModuleUnitProgressStatus {
   return value === "in_progress" || value === "completed";
 }
@@ -42,12 +55,12 @@ export async function saveModuleUnitProgressAction(
   const rawModuleId = input.moduleId;
   if (
     typeof rawModuleId !== "string" ||
-    !Object.hasOwn(STAGE_1_2_MODULES, rawModuleId)
+    !Object.hasOwn(INTERACTIVE_MODULE_REGISTRY, rawModuleId)
   ) {
-    throw new Error("Unsupported moduleId for Stage 1-2 progress update.");
+    throw new Error("Unsupported moduleId for interactive module progress update.");
   }
 
-  const mod = getStage12Module(rawModuleId);
+  const mod = getInteractiveModule(rawModuleId);
   if (!mod) {
     throw new Error("Module definition not found.");
   }

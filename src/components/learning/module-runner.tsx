@@ -119,6 +119,9 @@ export function ModuleRunner({
   const totalUnits = moduleDef.units.length;
   const scaffolding = getScaffoldingForPathway(pathwayMode, activeUnit);
   const hasNextUnit = activeIndex < totalUnits - 1;
+  const effectiveNextModuleId =
+    moduleDef.nextModuleId ??
+    (moduleDef.moduleId === "MOD-02" ? "MOD-03" : undefined);
 
   function handleSelectUnit(index: number) {
     setActiveIndex(index);
@@ -273,9 +276,14 @@ export function ModuleRunner({
 
       <header className="lui-module-hero">
         <div className="lui-module-hero-top">
-          <span className="lui-module-badge">
-            {moduleDef.moduleId} ({moduleDef.estJp} JP)
-          </span>
+          <div className="lui-module-hero-badges">
+            <span className="lui-module-badge">
+              {moduleDef.moduleId} ({moduleDef.estJp} JP)
+            </span>
+            <Link className="lui-catalog-back" href="/belajar">
+              Katalog Modul
+            </Link>
+          </div>
           <span className="lui-progress-pill">
             Progres: {completedCount} dari {totalUnits} unit selesai
           </span>
@@ -381,6 +389,33 @@ export function ModuleRunner({
         </section>
 
         {/* Beat 4: Aksi JA */}
+        {moduleDef.moduleId === "MOD-04" ? (
+          <aside className="lui-return-loop" aria-label="Siklus Umpan Balik Non-Linear ke Tahap 2">
+            <div className="lui-return-loop-copy">
+              <span className="lui-sim-kicker lui-sim-kicker--yellow">
+                Alur Non-Linear GSBPM (Cegah M-12)
+              </span>
+              <p className="lui-return-loop-text">
+                Jika verifikasi Tahap 4 menemukan unit pelapor masih kosong atau berstatus
+                SUSULAN_TERTUNDA, tahan rilis dan putar kembali ke Tahap 2 untuk menutup audit
+                kelengkapan unit 4.4.
+              </p>
+            </div>
+            <Link className="lui-secondary-btn" href="/belajar/MOD-02">
+              <svg width={16} height={16} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span>Putar Kembali ke Tahap 2 (MOD-02)</span>
+            </Link>
+          </aside>
+        ) : null}
+
         <section
           className="lui-beat-card lui-beat-card--ja"
           aria-label="4. Aksi Alat Bantu Kerja"
@@ -436,16 +471,16 @@ export function ModuleRunner({
               >
                 Lanjut ke Unit {activeUnit.unitNumber + 1}
               </button>
-            ) : moduleDef.nextModuleId ? (
+            ) : effectiveNextModuleId ? (
               <Link
                 className="lui-secondary-btn"
-                href={`/belajar/${moduleDef.nextModuleId}`}
+                href={`/belajar/${effectiveNextModuleId}`}
               >
-                Lanjut ke {moduleDef.nextModuleId}
+                Lanjut ke {effectiveNextModuleId}
               </Link>
             ) : (
-              <Link className="lui-secondary-btn" href="/alat-bantu">
-                Ke Ruang Alat Bantu Kerja
+              <Link className="lui-secondary-btn" href="/belajar">
+                Kembali ke Katalog Modul
               </Link>
             )}
           </div>

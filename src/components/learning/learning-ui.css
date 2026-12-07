@@ -1085,10 +1085,333 @@
   .lui-bool-btn,
   .lui-preset-btn,
   .lui-primary-btn,
-  .lui-secondary-btn {
+  .lui-secondary-btn,
+  .lui-shortcut-pill {
     width: 100%;
     justify-content: center;
   }
+
+  .lui-catalog-stage {
+    --lui-cat-pad: 14px;
+  }
+
+  .lui-catalog-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 6. /belajar Module Catalog & Non-Linear Return Loop ---------- */
+.lui-module-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lui-catalog-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink-24);
+  background: var(--bg-panel);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.14s var(--ease);
+}
+
+.lui-catalog-back:hover {
+  border-color: var(--ink);
+  background: var(--accent-yellow);
+}
+
+.lui-return-loop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  background: var(--bg-card-muted);
+  color: var(--ink);
+}
+
+.lui-return-loop-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.lui-return-loop-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.lui-catalog {
+  --lui-cat-pad: 22px;
+  --lui-cat-radius: 26px;
+  --lui-cat-card-radius: 18px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.lui-catalog-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: var(--lui-cat-pad);
+  border-radius: var(--lui-cat-radius);
+  background: var(--bg-panel);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  min-width: 0;
+}
+
+.lui-catalog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lui-catalog-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 460px;
+  min-width: 0;
+}
+
+.lui-catalog-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lui-catalog-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.lui-catalog-desc {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.lui-catalog-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 0 1 auto;
+}
+
+.lui-catalog-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lui-shortcut-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 15px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  transition:
+    background-color 0.14s var(--ease),
+    transform 0.12s var(--ease-out);
+}
+
+.lui-shortcut-pill.is-due {
+  background: var(--accent-yellow);
+}
+
+.lui-shortcut-pill:hover {
+  background: var(--accent-lime);
+  transform: translateY(-1px);
+}
+
+.lui-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.lui-cat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--lui-cat-card-radius);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  background: var(--bg-card);
+  color: var(--ink);
+  min-width: 0;
+}
+
+.lui-cat-card.track-reference {
+  background: var(--bg-card-muted);
+}
+
+.lui-cat-card.is-upcoming {
+  border-style: dashed;
+  box-shadow: 0 2px 0 var(--ink-24);
+}
+
+.lui-cat-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lui-cat-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--accent-lime);
+}
+
+.lui-cat-num.tone-1 {
+  background: var(--accent-yellow);
+}
+
+.lui-cat-num.tone-2 {
+  background: var(--accent-sky);
+}
+
+.lui-cat-num.tone-3 {
+  background: var(--accent-magenta);
+}
+
+.lui-cat-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.lui-track-pill,
+.lui-state-pill,
+.lui-upcoming-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.lui-track-pill.is-recommended {
+  background: var(--accent-lime);
+}
+
+.lui-track-pill.is-reference {
+  background: var(--bg-panel);
+  border-color: var(--ink-24);
+}
+
+.lui-track-pill.is-survey {
+  background: var(--accent-sky);
+}
+
+.lui-state-pill.is-done {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.lui-state-pill.is-in_progress {
+  background: var(--accent-yellow);
+}
+
+.lui-state-pill.is-pending {
+  background: var(--bg-card);
+  border-color: var(--ink-24);
+  color: var(--ink-secondary);
+}
+
+.lui-cat-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.lui-cat-title {
+  margin: 0;
+  flex: 1;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.lui-cat-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 4px;
+}
+
+.lui-upcoming-tag {
+  background: var(--bg-panel);
+  border-style: dashed;
+  border-color: var(--ink-24);
+  color: var(--ink-secondary);
 }
 
 /* ---------- Progressive G2 Squircle Enhancement (~1.5x optical radius compensation, UI-07 concentric) ---------- */
@@ -1112,6 +1435,19 @@
 
   .lui-runner {
     --lui-run-radius: 33px;
+  }
+
+  .lui-catalog {
+    --lui-cat-radius: 39px;
+    --lui-cat-card-radius: 27px;
+  }
+
+  .lui-return-loop {
+    border-radius: 27px;
+  }
+
+  .lui-cat-num {
+    border-radius: 18px;
   }
 
   .lui-ribbon,
@@ -1150,7 +1486,16 @@
   .lui-unit-tab,
   .lui-beat-card,
   .lui-scaffold-note,
-  .lui-status-msg {
+  .lui-status-msg,
+  .lui-catalog-back,
+  .lui-return-loop,
+  .lui-catalog-stage,
+  .lui-shortcut-pill,
+  .lui-cat-card,
+  .lui-cat-num,
+  .lui-track-pill,
+  .lui-state-pill,
+  .lui-upcoming-tag {
     corner-shape: squircle;
   }
 }
@@ -1164,7 +1509,9 @@
   .lui-primary-btn,
   .lui-secondary-btn,
   .lui-quick-option,
-  .lui-unit-tab {
+  .lui-unit-tab,
+  .lui-catalog-back,
+  .lui-shortcut-pill {
     transition-duration: 0.01ms !important;
     transform: none !important;
   }
