@@ -14,8 +14,7 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | B-05 | Claude | Lock canonical curriculum & 38-EPSS domain model plus deterministic `FT+FP+FR` (`IP-05`) feedback validator first (Tier 2) |
-| 2 | B-06 | Claude | Extend PostgreSQL schema, reversible migration, idempotent seed, and offline-first local storage foundation (Tier 2, unblocks persistence) |
+| 1 | B-06 | Claude | Extend PostgreSQL schema, reversible migration, idempotent seed, and offline-first local storage foundation (Tier 2, unblocks persistence) |
 | 3 | U-23 | Claude | Adapt app shell (replacing `/peringkat` with `/alat-bantu` & `/kesiapan`) and shared UI primitives (`SdiWorkflowRibbon`, glossary, `FtFpFrFeedbackCard`) with Stormlikes ref + progressive G2 curves |
 | 4 | U-24 | Claude | Build `MOD-00` adaptive diagnostic router (`IP-01`), Expertise Reversal bypass (`>=80%`), `Tier 5` zero-quiz `JA-08` Executive View, and role-differentiated Beranda |
 | 5 | L-02 | Claude | Build reusable `4C/ID` Case Workbench (`IP-02`, States A/B/C) and Click-to-Flag Dirty Spreadsheet/Metadata Lab (`IP-03`) with instant clean CSV preview |
@@ -31,7 +30,7 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
 | ID | Task | Owner | Status | Blocked by | Done criteria |
 |---|---|---|---|---|---|
-| B-05 | Canonical curriculum & 38-EPSS domain model plus deterministic `FT+FP+FR` feedback validator (`IP-05`) (`tickets/B-05.md`) | Claude | Ready | - | Red-green unit tests for 38/38 EPSS parity, 19/19 LO, 15/15 misconceptions, `FT+FP+FR` & zero `FS` praise; `npm test`, `type-check`, `lint` exit 0 |
+| B-05 | Canonical curriculum & 38-EPSS domain model plus deterministic `FT+FP+FR` feedback validator (`IP-05`) (`tickets/B-05.md`) | Claude | Done | - | Red-green unit tests for 38/38 EPSS parity, 19/19 LO, 15/15 misconceptions, `FT+FP+FR` & zero `FS` praise; `npm test`, `type-check`, `lint` exit 0 |
 | B-06 | Database schema extension, reversible migration, idempotent seed, and offline-first local storage foundation (`tickets/B-06.md`) | Claude | Ready | B-05 | `db:migrate`, double `db:seed`, integration & offline bundle tests, `type-check`, `lint` exit 0; `ARCHITECTURE.md` updated |
 | U-23 | App shell navigation (replacing `/peringkat` with `/alat-bantu` & `/kesiapan`), 4-stage `SdiWorkflowRibbon`, inline glossary popover, and `FtFpFrFeedbackCard` (Stormlikes ref + progressive G2 curves) (`tickets/U-23.md`) | Claude | Ready | B-05 | `npm test`, `type-check`, `lint`, `build` exit 0; verified at `1440x900` and `390x844` |
 | U-24 | Adaptive `MOD-00` diagnostic router (`IP-01`), Expertise Reversal bypass, `Tier 5` zero-quiz `JA-08` Executive View, and role-differentiated Beranda (`tickets/U-24.md`) | Claude | Ready | B-06, U-23 | Routing unit tests pass (`<60%`, `60-79%`, `>=80%`, `Tier 5`); `npm test`, `type-check`, `lint`, `build` exit 0 |
@@ -79,6 +78,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Done | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
+- **B-05 research/doc consistency notes (2026-12-07):** (1) `PHASE_09/implementation_and_telemetry_requirements.md:18` notes `domain_weight` as `0.28..0.12` while domain code uses integer percentages (`28/24/19/17/12`); (2) `PHASE_07/competency_and_sequencing_matrix.md:5` header writes `LO-01..LO-22` while the table defines 19 LOs (`LO-01..LO-19`); (3) Domain 1 indicators (`1.1.1..1.4.1`) are annotated `A / I` in `epss_38_indicators_rubric_matrix.md` and modeled as `"Activity A"` (agency-wide L3 rule preserved); (4) update `ARCHITECTURE.md:9` `src/domain/` list to include `assessment/` (and `job-aids/`, `readiness/` as added).
 - **U-20 follow-up note (2026-12-02):** Stylesheets outside Beranda/shell (such as uncommitted `src/components/langkah/desk-scene.css`) do not yet consume `--r-*` tokens or apply `corner-shape: squircle`; extend G2 squircles when those routes are finalized.
 - **U-18 follow-up note (2026-12-02):** `.step-empty` in `src/components/home/dashboard.tsx` (`CheckIcon` + `"Selesai"` pill + `"Semua Kelas tuntas"`) can be audited under `UI-04` later if desired.
 - **U-17 follow-up notes (2026-12-02):** `src/components/home/langkah-journey.tsx` is legacy unused code still importing `JourneyScroller`/`LangkahArt` (revisit in U-12); smooth scroll in `dashboard.css:187` and `journey-scroller.tsx:37` does not opt out under `prefers-reduced-motion: reduce`.
@@ -119,6 +119,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-12-07 · B-05 · Added canonical curriculum & 38-EPSS SSOT domain (`MOD-00..06`, `LO-01..19`, `M-01..15`, 16 glossary terms) and deterministic `IP-05` `FT+FP+FR` + `Gate 1` validator with isolated red-green tests (131 total tests passing), Direct Execution on `feat/research-v2-app` · `c0853e5`
 - 2026-12-03 · L-01 · Built Kelas 0 Langkah 1 ("Kenapa Data Tidak Bisa Langsung Jadi?") on reusable `InteractivePipeline` + `PanduFeedback` with active `Susun -> Coba Proses -> Lihat Akibat -> Perbaiki` loop, 4 official SDI stages -> 8 GSBPM phases, and idempotent DB completion (`completeCourseStep`); replaced superseded 3D prototype (`src/components/langkah/`, unused `Inter` font) · `8bacd33`
 - 2026-12-03 · U-22 · Updated Beranda Kelas 0 seed data to 6 Langkah (`Pengenalan GSBPM & Ekosistem`, pruning stale step 7), refreshed `Melek Data` hero description, and replaced `LangkahArt` with 6 matching inked animated SVG icons (`D-28`, `D-31`) · `9d475c8`
 - 2026-12-03 · D-31 · Locked Brilliant-style interactive visual learning pedagogy (5 reusable primitives, inline Pandu avatar), 9-Kelas GSBPM curriculum blueprint (adaptive 3 to 6 Langkah, ecosystem stage, Kompromin-first, recurring governance layer), 6-Langkah Kelas 0 outline, and owner-approved Kelas 0 Langkah 1 storyboard (`PRD.md` v5.2, `docs/curriculum-blueprint.md`, `docs/content/kelas-0/langkah-1.md`) · `6323495`
