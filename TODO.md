@@ -14,22 +14,21 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | L-07 | Claude | Fix core learning business logic first: enforce Beat 3 practice & lab completion gating in `ModuleRunner` and diagnostic scoring integrity |
-| 2 | L-08 | Claude | Build reusable interactive visual microlearning primitives (`BeforeAfterCard`, `LiveRuleToggle`, `MiniRoleSort`, `PanduInlineHint`) to eliminate passive text reading |
-| 3 | L-09 | Claude | Rewrite `MOD-01`, `MOD-02`, and `CASE-01/02` in plain daily OPD Indonesian with visual primitives and an automated EPSS/jargon guard test |
-| 4 | L-10 | Claude | Rewrite `MOD-03`, `MOD-04`, and `CASE-03/04` in plain daily OPD Indonesian with visual primitives and extend the jargon guard test |
-| 5 | L-11 | Claude | Rewrite `MOD-05`, `MOD-06`, diagnostic (`MOD-00`), Spaced Retrieval, and Capstone Audit in plain daily OPD Indonesian with 100% jargon-guard coverage |
-| 6 | U-28 | Claude | Harmonize interactive lab UIs (`lab-engines.css`), mobile `>= 44px` hit targets, Inbox polish items, and safe dead-code cleanup |
-| 7 | U-29 | Claude | Rewrite Playwright Microsoft Edge E2E suite (`e2e/*.spec.ts`) covering Landing, Beranda, practice gating, plain copy, WCAG 2.1 AA, and offline PWA |
-| 8 | U-30 | Claude | Run independent 5-persona black-box `first-time-user-review` in Microsoft Edge as the final product readiness gate |
+| 1 | L-08 | Claude | Build reusable interactive visual microlearning primitives (`BeforeAfterCard`, `LiveRuleToggle`, `MiniRoleSort`, `PanduInlineHint`) to eliminate passive text reading |
+| 2 | L-09 | Claude | Rewrite `MOD-01`, `MOD-02`, and `CASE-01/02` in plain daily OPD Indonesian with visual primitives and an automated EPSS/jargon guard test |
+| 3 | L-10 | Claude | Rewrite `MOD-03`, `MOD-04`, and `CASE-03/04` in plain daily OPD Indonesian with visual primitives and extend the jargon guard test |
+| 4 | L-11 | Claude | Rewrite `MOD-05`, `MOD-06`, diagnostic (`MOD-00`), Spaced Retrieval, and Capstone Audit in plain daily OPD Indonesian with 100% jargon-guard coverage |
+| 5 | U-28 | Claude | Harmonize interactive lab UIs (`lab-engines.css`), mobile `>= 44px` hit targets, Inbox polish items, and safe dead-code cleanup |
+| 6 | U-29 | Claude | Rewrite Playwright Microsoft Edge E2E suite (`e2e/*.spec.ts`) covering Landing, Beranda, practice gating, plain copy, WCAG 2.1 AA, and offline PWA |
+| 7 | U-30 | Claude | Run independent 5-persona black-box `first-time-user-review` in Microsoft Edge as the final product readiness gate |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
 | ID | Task | Owner | Status | Blocked by | Done criteria |
 |---|---|---|---|---|---|
 | U-27 | Review, finalize, and commit Stormlikes UI/UX foundation (`docs/UI_UX_DESIGN_SPEC.md`, 10 routes, 3-mode shell, BPS characters, plain display map) (`tickets/U-27.md`) | Claude | Done | - | `guard.sh`, `verify.sh` (`npm test`, `type-check`, `lint`, `build`), `flash` reviewer clean; committed cleanly on `feat/research-v2-app` |
-| L-07 | Enforce Beat 3 practice & interactive lab completion gating in `ModuleRunner` and diagnostic scoring integrity (`tickets/L-07.md`) | Claude | In progress | U-27 | Red-green + mutation tests prove wrong/skipped Beat 3 answers and incomplete labs block Beat 4 & `completeUnit`; all 6 lab callbacks wired; `npm test`, `type-check`, `lint`, `build` exit 0 |
-| L-08 | Reusable interactive visual microlearning primitives (`BeforeAfterCard`, `LiveRuleToggle`, `MiniRoleSort`, `PanduInlineHint`) and optional collapsed coach EPSS disclosure (`tickets/L-08.md`) | Claude | Ready | L-07 | Unit tests for interactive primitives & Beat 3 gating pass; responsive at `1440x900` & `390x844`; `npm test`, `type-check`, `lint`, `build` exit 0 |
+| L-07 | Enforce Beat 3 practice & interactive lab completion gating in `ModuleRunner` and diagnostic scoring integrity (`tickets/L-07.md`) | Claude | Done | U-27 | Red-green + mutation tests prove wrong/skipped Beat 3 answers and incomplete labs block Beat 4 & `completeUnit`; all 6 lab callbacks wired; `npm test`, `type-check`, `lint`, `build` exit 0 |
+| L-08 | Reusable interactive visual microlearning primitives (`BeforeAfterCard`, `LiveRuleToggle`, `MiniRoleSort`, `PanduInlineHint`) and optional collapsed coach EPSS disclosure (`tickets/L-08.md`) | Claude | In progress | L-07 | Unit tests for interactive primitives & Beat 3 gating pass; responsive at `1440x900` & `390x844`; `npm test`, `type-check`, `lint`, `build` exit 0 |
 | L-09 | Plain-language & visual rewrite of core modules `MOD-01` & `MOD-02` plus `CASE-01/02` and `IP-04` simulators (zero EPSS numeric codes in learner copy + automated jargon guard test) | Claude | Proposed | L-08 | Automated plain-language jargon guard test passes on `MOD-01/02` & `CASE-01/02`; every unit has concrete visual cue + non-spoiler practice; `npm test`, `type-check`, `lint`, `build` exit 0 |
 | L-10 | Plain-language & visual rewrite of core modules `MOD-03` & `MOD-04` plus `CASE-03/04` (zero EPSS numeric codes in learner copy + visual artifacts) | Claude | Proposed | L-09 | Automated plain-language jargon guard test passes on `MOD-03/04` & `CASE-03/04`; every unit has concrete visual cue + non-spoiler practice; `npm test`, `type-check`, `lint`, `build` exit 0 |
 | L-11 | Plain-language & visual rewrite of `MOD-05`, `MOD-06`, `MOD-00` diagnostic, `24` Spaced Retrieval drills, and `10`-defect Capstone Audit | Claude | Proposed | L-10 | Automated plain-language jargon guard test passes across 100% of learner-facing strings; `npm test`, `type-check`, `lint`, `build` exit 0 |
@@ -133,6 +132,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-12-07 · L-07 · Enforced Beat 3 practice & interactive lab completion gating (`unit-gate.ts`, all 6 labs wired with non-passing defaults & active-tab/dossier gating) plus `validateDiagnosticAnswers` (6/6 mutants killed, Tier 2 `inherit` APPROVE, `168` tests, `build` exit 0) · `966098b`
 - 2026-12-07 · U-27 · Reviewed, fixed 4 BPS character pod head-crop bugs + `unoptimized` prop, verified (`159` unit tests, `type-check`, `lint`, `build` exit 0), and committed Stormlikes UI/UX foundation across all 10 routes on `feat/research-v2-app` · `cbee398`
 - 2026-12-07 · U-26 · Added zero-dependency offline PWA (`public/sw.js`, `manifest.ts`, `offline-register.tsx`, `.next/static` `1.329 MB <= 5 MB`) and Playwright Microsoft Edge E2E suite (`22/22` passed across `1440x900` & `390x844`, red evidence per flow, WCAG 2.1 AA, progressive G2 fallback, anti-pattern audit), Direct Execution on `feat/research-v2-app` · `fdbd2e5`
 - 2026-12-07 · U-25 · Built privacy-safe `/kesiapan` readiness view (full `n < 3` Tier 1-3 masking, verbatim non-dismissible `DEC-008` banner, `90`-min Coaching Clinic agenda) and `/saya` personal mastery + SHA-256/NIK-guarded offline `.json` sync (7/7 mutants killed, round-2 `inherit` APPROVE, build exit 0), Direct Execution on `feat/research-v2-app` · `27897fc`
