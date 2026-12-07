@@ -15,7 +15,7 @@ test("serves a valid PWA manifest and reachable PNG icons", async ({
 
   expect(manifest.short_name).toBe("PINTAR-STAT");
   expect(manifest.display).toBe("standalone");
-  expect(manifest.theme_color).toBe("#4A9DE6");
+  expect(manifest.theme_color).toBe("#161321");
   expect(manifest.icons?.length).toBeGreaterThanOrEqual(2);
 
   for (const icon of manifest.icons ?? []) {

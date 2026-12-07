@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Poppins } from "next/font/google";
 import type { ReactNode } from "react";
+import { OfflineRegister } from "@/components/shell/offline-register";
 import "./globals.css";
 
 const anton = Anton({
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFFFFF",
+  themeColor: "#161321",
 };
 
 export default function RootLayout({
@@ -41,7 +42,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id" className={`${anton.variable} ${poppins.variable}`}>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <OfflineRegister />
+        {children}
+      </body>
     </html>
   );
 }

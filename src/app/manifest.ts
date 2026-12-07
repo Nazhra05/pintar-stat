@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Microlearning pembinaan statistik sektoral Kabupaten Solok Selatan",
     start_url: "/",
     display: "standalone",
-    background_color: "#FFFFFF",
-    theme_color: "#4A9DE6",
+    background_color: "#F4F2F8",
+    theme_color: "#161321",
     lang: "id",
     icons: [
       {
