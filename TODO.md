@@ -14,24 +14,23 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | B-06 | Claude | Extend PostgreSQL schema, reversible migration, idempotent seed, and offline-first local storage foundation (Tier 2, unblocks persistence) |
-| 3 | U-23 | Claude | Adapt app shell (replacing `/peringkat` with `/alat-bantu` & `/kesiapan`) and shared UI primitives (`SdiWorkflowRibbon`, glossary, `FtFpFrFeedbackCard`) with Stormlikes ref + progressive G2 curves |
-| 4 | U-24 | Claude | Build `MOD-00` adaptive diagnostic router (`IP-01`), Expertise Reversal bypass (`>=80%`), `Tier 5` zero-quiz `JA-08` Executive View, and role-differentiated Beranda |
-| 5 | L-02 | Claude | Build reusable `4C/ID` Case Workbench (`IP-02`, States A/B/C) and Click-to-Flag Dirty Spreadsheet/Metadata Lab (`IP-03`) with instant clean CSV preview |
-| 6 | L-03 | Claude | Build `ROMANTIK` & `Quality Gate 1-3` simulators (`IP-04` A/B with quarantined `L507` erratum) plus interactive `MOD-01` & `MOD-02` (SDI Stages 1-2) |
-| 7 | L-04 | Claude | Complete `MOD-03` & `MOD-04` (SDI Stages 3-4), `/belajar` catalog, and remove superseded legacy `kelas-0` code (W-02) |
-| 8 | L-05 | Claude | Build conditional `MOD-05` Survei/Big Data (`IP-04C` Yamane/RSE + `5.3.3`) and `MOD-06` Governance + `SIMBATIK`/`N-2` Adjudication Simulator (`IP-07`) |
-| 9 | L-06 | Claude | Build non-punitive `Hari 0/+7/+21/+60` Spaced Retrieval Engine (`IP-06`, 24 interleaved drills) and `Tier 3A` `10`-defect Capstone Audit Exam |
-| 10 | B-07 | Claude | Build offline-first `/alat-bantu` Job Aid Companion (`IP-08`, `JA-01..08` builders, 38-EPSS filter) and `Tier 3B` Packager with Tier 2 `NIK`/small-cell Privacy Guard |
-| 11 | U-25 | Claude | Build privacy-safe `/kesiapan` readiness dashboard (`n >= 3` threshold, verbatim `DEC-008` banner, Coaching Clinic agenda) and `/saya` offline `.json` sync profile (Tier 2) |
-| 12 | U-26 | Claude | Final Playwright Microsoft Edge E2E suite (`1440x900` & `390x844`), `<= 5 MB` offline PWA budget, `WCAG 2.1 AA`, progressive G2 fallback check, and anti-pattern audit |
+| 1 | U-23 | Claude | Adapt app shell (replacing `/peringkat` with `/alat-bantu` & `/kesiapan`) and shared UI primitives (`SdiWorkflowRibbon`, glossary, `FtFpFrFeedbackCard`) with Stormlikes ref + progressive G2 curves |
+| 2 | U-24 | Claude | Build `MOD-00` adaptive diagnostic router (`IP-01`), Expertise Reversal bypass (`>=80%`), `Tier 5` zero-quiz `JA-08` Executive View, and role-differentiated Beranda |
+| 3 | L-02 | Claude | Build reusable `4C/ID` Case Workbench (`IP-02`, States A/B/C) and Click-to-Flag Dirty Spreadsheet/Metadata Lab (`IP-03`) with instant clean CSV preview |
+| 4 | L-03 | Claude | Build `ROMANTIK` & `Quality Gate 1-3` simulators (`IP-04` A/B with quarantined `L507` erratum) plus interactive `MOD-01` & `MOD-02` (SDI Stages 1-2) |
+| 5 | L-04 | Claude | Complete `MOD-03` & `MOD-04` (SDI Stages 3-4), `/belajar` catalog, and remove superseded legacy `kelas-0` code (W-02) |
+| 6 | L-05 | Claude | Build conditional `MOD-05` Survei/Big Data (`IP-04C` Yamane/RSE + `5.3.3`) and `MOD-06` Governance + `SIMBATIK`/`N-2` Adjudication Simulator (`IP-07`) |
+| 7 | L-06 | Claude | Build non-punitive `Hari 0/+7/+21/+60` Spaced Retrieval Engine (`IP-06`, 24 interleaved drills) and `Tier 3A` `10`-defect Capstone Audit Exam |
+| 8 | B-07 | Claude | Build offline-first `/alat-bantu` Job Aid Companion (`IP-08`, `JA-01..08` builders, 38-EPSS filter) and `Tier 3B` Packager with Tier 2 `NIK`/small-cell Privacy Guard |
+| 9 | U-25 | Claude | Build privacy-safe `/kesiapan` readiness dashboard (`n >= 3` threshold, verbatim `DEC-008` banner, Coaching Clinic agenda) and `/saya` offline `.json` sync profile (Tier 2) |
+| 10 | U-26 | Claude | Final Playwright Microsoft Edge E2E suite (`1440x900` & `390x844`), `<= 5 MB` offline PWA budget, `WCAG 2.1 AA`, progressive G2 fallback check, and anti-pattern audit |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
 | ID | Task | Owner | Status | Blocked by | Done criteria |
 |---|---|---|---|---|---|
 | B-05 | Canonical curriculum & 38-EPSS domain model plus deterministic `FT+FP+FR` feedback validator (`IP-05`) (`tickets/B-05.md`) | Claude | Done | - | Red-green unit tests for 38/38 EPSS parity, 19/19 LO, 15/15 misconceptions, `FT+FP+FR` & zero `FS` praise; `npm test`, `type-check`, `lint` exit 0 |
-| B-06 | Database schema extension, reversible migration, idempotent seed, and offline-first local storage foundation (`tickets/B-06.md`) | Claude | Ready | B-05 | `db:migrate`, double `db:seed`, integration & offline bundle tests, `type-check`, `lint` exit 0; `ARCHITECTURE.md` updated |
+| B-06 | Database schema extension, reversible migration, idempotent seed, and offline-first local storage foundation (`tickets/B-06.md`) | Claude | Done | B-05 | `db:migrate`, double `db:seed`, integration & offline bundle tests, `type-check`, `lint` exit 0; `ARCHITECTURE.md` updated |
 | U-23 | App shell navigation (replacing `/peringkat` with `/alat-bantu` & `/kesiapan`), 4-stage `SdiWorkflowRibbon`, inline glossary popover, and `FtFpFrFeedbackCard` (Stormlikes ref + progressive G2 curves) (`tickets/U-23.md`) | Claude | Ready | B-05 | `npm test`, `type-check`, `lint`, `build` exit 0; verified at `1440x900` and `390x844` |
 | U-24 | Adaptive `MOD-00` diagnostic router (`IP-01`), Expertise Reversal bypass, `Tier 5` zero-quiz `JA-08` Executive View, and role-differentiated Beranda (`tickets/U-24.md`) | Claude | Ready | B-06, U-23 | Routing unit tests pass (`<60%`, `60-79%`, `>=80%`, `Tier 5`); `npm test`, `type-check`, `lint`, `build` exit 0 |
 | L-02 | Reusable `4C/ID` Case Workbench (`IP-02`, States A/B/C) and Click-to-Flag Dirty Spreadsheet/Metadata Defect-Spotter Lab (`IP-03`) with clean CSV preview (`tickets/L-02.md`) | Claude | Ready | U-23 | Unit tests for all 6 defect archetypes & tidy CSV output pass; `npm test`, `type-check`, `lint`, `build` exit 0 |
@@ -119,6 +118,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-12-07 · B-06 · Added 5 additive PostgreSQL tables (`learner_profiles`, `module_progress`, `spaced_retrieval_items`, `workplace_portfolios`, `transfer_evidence_logs`), Drizzle migration `0002`, idempotent seed, repository, browser-safe offline store with SHA-256 verification packet & string/numeric 16-digit NIK guard (144 tests passing), Direct Execution on `feat/research-v2-app` · `ab3fde7`
 - 2026-12-07 · B-05 · Added canonical curriculum & 38-EPSS SSOT domain (`MOD-00..06`, `LO-01..19`, `M-01..15`, 16 glossary terms) and deterministic `IP-05` `FT+FP+FR` + `Gate 1` validator with isolated red-green tests (131 total tests passing), Direct Execution on `feat/research-v2-app` · `c0853e5`
 - 2026-12-03 · L-01 · Built Kelas 0 Langkah 1 ("Kenapa Data Tidak Bisa Langsung Jadi?") on reusable `InteractivePipeline` + `PanduFeedback` with active `Susun -> Coba Proses -> Lihat Akibat -> Perbaiki` loop, 4 official SDI stages -> 8 GSBPM phases, and idempotent DB completion (`completeCourseStep`); replaced superseded 3D prototype (`src/components/langkah/`, unused `Inter` font) · `8bacd33`
 - 2026-12-03 · U-22 · Updated Beranda Kelas 0 seed data to 6 Langkah (`Pengenalan GSBPM & Ekosistem`, pruning stale step 7), refreshed `Melek Data` hero description, and replaced `LangkahArt` with 6 matching inked animated SVG icons (`D-28`, `D-31`) · `9d475c8`
