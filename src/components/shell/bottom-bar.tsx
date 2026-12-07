@@ -1,14 +1,24 @@
-import Image from "next/image";
-import Link from "next/link";
-import { initialsOf, NAV_ITEMS, SAYA_HREF } from "./nav-items";
-import { RailIcon } from "./navbar";
-import { emblemFor } from "./title-pill";
+"use client";
 
-export function BottomBar({ fullName, title = null }: { fullName: string; title?: string | null }) {
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { initialsOf, NAV_ITEMS, SAYA_HREF } from "./nav-items";
+import { isNavHrefActive, RailIcon } from "./navbar";
+
+export interface BottomBarProps {
+  fullName: string;
+  /** @deprecated Legacy compat prop retained until U-24 updates callers. */
+  title?: string | null;
+}
+
+export function BottomBar({ fullName }: BottomBarProps) {
+  const pathname = usePathname();
+  const sayaActive = isNavHrefActive(pathname, SAYA_HREF);
+
   return (
     <nav className="bottom-bar" aria-label="Menu bawah">
       {NAV_ITEMS.map((item) => {
-        const active = item.key === "beranda";
+        const active = isNavHrefActive(pathname, item.href);
         return (
           <Link
             key={item.key}
@@ -23,15 +33,14 @@ export function BottomBar({ fullName, title = null }: { fullName: string; title?
           </Link>
         );
       })}
-      <Link className="tab" href={SAYA_HREF}>
+      <Link
+        className="tab"
+        href={SAYA_HREF}
+        aria-current={sayaActive ? "page" : undefined}
+      >
         <span className="tab-indicator">
           <span className="avatar--small" aria-hidden="true">
             {initialsOf(fullName)}
-            {title ? (
-              <span className="topbar-avatar-badge" aria-hidden="true">
-                <Image src={emblemFor(title)} alt="" width={11} height={11} unoptimized />
-              </span>
-            ) : null}
           </span>
         </span>
         Saya

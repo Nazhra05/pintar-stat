@@ -1,12 +1,15 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { initialsOf, NAV_ITEMS, SAYA_HREF, shortOpdName } from "./nav-items";
-import { emblemFor } from "./title-pill";
+import { usePathname } from "next/navigation";
+import { initialsOf, NAV_ITEMS, type NavKey, SAYA_HREF, shortOpdName } from "./nav-items";
 
-type NavKey = (typeof NAV_ITEMS)[number]["key"];
+export function isNavHrefActive(pathname: string | null, href: string): boolean {
+  if (!pathname) return false;
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function RailIcon({
   kind,
@@ -30,7 +33,7 @@ export function RailIcon({
       </svg>
     );
   }
-  if (kind === "belajar") {
+  if (kind === "modul") {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
@@ -42,14 +45,23 @@ export function RailIcon({
       </svg>
     );
   }
-  if (kind === "pustaka") {
+  if (kind === "alat-bantu") {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path
-          d="M6.8 4.8h10.4a1.6 1.6 0 0 1 1.6 1.6v13.2l-6.8-3.8-6.8 3.8V6.4a1.6 1.6 0 0 1 1.6-1.6Z"
+        <rect
+          x="5.2"
+          y="4.8"
+          width="13.6"
+          height="15.2"
+          rx="2.2"
           stroke="currentColor"
           strokeWidth={1.9}
-          strokeLinejoin="round"
+        />
+        <path
+          d="M9 4.8V3.8a1.2 1.2 0 0 1 1.2-1.2h3.6A1.2 1.2 0 0 1 15 3.8v1M8.8 10.2h6.4M8.8 14.4h4.4"
+          stroke="currentColor"
+          strokeWidth={1.9}
+          strokeLinecap="round"
         />
       </svg>
     );
@@ -57,30 +69,38 @@ export function RailIcon({
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
-        d="M5 19.2V12.5m7 6.7V5.5m7 13.7V9.4"
+        d="M12 3.8 5.2 6.6v5.2c0 4.2 2.9 7.8 6.8 8.8 3.9-1 6.8-4.6 6.8-8.8V6.6L12 3.8Z"
         stroke="currentColor"
-        strokeWidth={2.2}
+        strokeWidth={1.9}
+        strokeLinejoin="round"
+      />
+      <path
+        d="m9.2 12.2 2 2 3.8-4"
+        stroke="currentColor"
+        strokeWidth={2}
         strokeLinecap="round"
+        strokeLinejoin="round"
       />
     </svg>
   );
 }
 
-// Floating top navbar adapted from the Stormlikes reference; brand left, 4 main areas center, period bell and Saya right.
-export function Navbar({
-  fullName,
-  opdName,
-  title,
-  monthName,
-  daysLeft,
-}: {
+export interface NavbarProps {
   fullName: string;
-  opdName: string;
-  title: string | null;
-  monthName: string;
-  daysLeft: number;
-}) {
-  const [infoOpen, setInfoOpen] = useState(false);
+  opdName?: string;
+  /** @deprecated Legacy compat prop retained until U-24 updates callers. */
+  title?: string | null;
+  /** @deprecated Legacy compat prop retained until U-24 updates callers. */
+  monthName?: string;
+  /** @deprecated Legacy compat prop retained until U-24 updates callers. */
+  daysLeft?: number;
+}
+
+// Floating top navbar adapted from the Stormlikes reference; brand left, 4 primary areas center, Saya right.
+export function Navbar({ fullName, opdName }: NavbarProps) {
+  const pathname = usePathname();
+  const sayaActive = isNavHrefActive(pathname, SAYA_HREF);
+  const avatarTitle = opdName ? `${fullName} (${shortOpdName(opdName)})` : fullName;
 
   return (
     <header className="topbar" aria-label="Navigasi utama">
@@ -94,7 +114,7 @@ export function Navbar({
 
         <nav className="topbar-nav" aria-label="Menu utama">
           {NAV_ITEMS.map((item) => {
-            const active = item.key === "beranda";
+            const active = isNavHrefActive(pathname, item.href);
             return (
               <Link
                 key={item.key}
@@ -110,65 +130,14 @@ export function Navbar({
         </nav>
 
         <div className="topbar-actions">
-          <div className="topbar-bell-wrap">
-            <button
-              type="button"
-              className="topbar-bell"
-              aria-expanded={infoOpen}
-              aria-label={`Periode peringkat ${monthName}, sisa ${daysLeft} hari`}
-              title={`Sisa ${daysLeft} hari di bulan ${monthName}`}
-              onClick={() => setInfoOpen((prev) => !prev)}
-            >
-              <svg width={20} height={20} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect
-                  x="3.5"
-                  y="5"
-                  width="17"
-                  height="15.5"
-                  rx="3"
-                  stroke="currentColor"
-                  strokeWidth={1.9}
-                />
-                <path
-                  d="M8 3.2v3.2M16 3.2v3.2M3.5 9.8h17"
-                  stroke="currentColor"
-                  strokeWidth={1.9}
-                  strokeLinecap="round"
-                />
-                <circle cx="15.5" cy="15.2" r="3.2" fill="var(--bg-card)" stroke="currentColor" strokeWidth={1.7} />
-                <path
-                  d="M15.5 13.8v1.5l1 .7"
-                  stroke="currentColor"
-                  strokeWidth={1.6}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-
-            {infoOpen ? (
-              <div className="topbar-popover" role="status">
-                <strong>Periode {monthName}</strong>
-                <p>
-                  Sisa {daysLeft} hari sebelum peringkat bulanan diarsipkan.
-                  {title ? ` Gelarmu saat ini: ${title}.` : ""}
-                </p>
-              </div>
-            ) : null}
-          </div>
-
           <Link
             className="topbar-avatar"
             href={SAYA_HREF}
             aria-label={`Saya: ${fullName}`}
-            title={`${fullName} (${title ?? shortOpdName(opdName)})`}
+            aria-current={sayaActive ? "page" : undefined}
+            title={avatarTitle}
           >
             <span aria-hidden="true">{initialsOf(fullName)}</span>
-            {title ? (
-              <span className="topbar-avatar-badge" aria-hidden="true">
-                <Image src={emblemFor(title)} alt="" width={13} height={13} unoptimized />
-              </span>
-            ) : null}
           </Link>
         </div>
       </div>
