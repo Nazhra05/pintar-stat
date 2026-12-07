@@ -26,7 +26,7 @@ describe("IP-04 Sub-Pattern A: evaluateRomantikBranch (DEC-012)", () => {
     expect(result.governanceRecommended).toBe(true);
     expect(result.legalDetermination.ruleCode).toContain("PP 51/1999 Ps. 26(2)");
     expect(result.legalDetermination.statusLabel).toMatch(/WAJIB/i);
-    expect(result.governanceDetermination.ruleCode).toContain("5.2.1");
+    expect(result.governanceDetermination.ruleCode).toContain("PP 18/2016");
     expect(result.feedback.correctness_state).toBe("correct");
     expect(validateFeedbackPayload(result.feedback).ok).toBe(true);
   });
@@ -43,7 +43,7 @@ describe("IP-04 Sub-Pattern A: evaluateRomantikBranch (DEC-012)", () => {
     expect(result.governanceRecommended).toBe(true);
     expect(result.legalDetermination.statusLabel).toMatch(/Tidak Wajib Hukum/i);
     expect(result.governanceDetermination.ruleCode).toContain("PP 18/2016");
-    expect(result.governanceDetermination.ruleCode).toContain("5.2.1");
+    expect(result.governanceDetermination.ruleCode).toContain("Pembinaan");
     expect(result.governanceDetermination.statusLabel).toMatch(/Sukarela/i);
     expect(result.feedback.correctness_state).toBe("correct");
     expect(validateFeedbackPayload(result.feedback).ok).toBe(true);

@@ -23,11 +23,11 @@ export interface DefectTagOption {
 }
 
 export const DEFECT_VIOLATION_OPTIONS: readonly DefectTagOption[] = [
-  { tag: "TABEL_RAPI_1_3_1", label: "Tabel Rapi (1.3.1)", shortCode: "1.3.1" },
-  { tag: "KELENGKAPAN_UNIT_4_4", label: "Kelengkapan Unit (4.4)", shortCode: "4.4" },
-  { tag: "KODE_REFERENSI_1_4_1", label: "Kode Referensi (1.4.1)", shortCode: "1.4.1" },
-  { tag: "RISIKO_PRIVASI_6_4", label: "Risiko Privasi (6.4)", shortCode: "6.4" },
-  { tag: "SINKRON_METADATA_6_1_1", label: "Sinkron Metadata (6.1.1)", shortCode: "6.1.1" },
+  { tag: "TABEL_RAPI_1_3_1", label: "Aturan Tabel Rapi", shortCode: "Tabel" },
+  { tag: "KELENGKAPAN_UNIT_4_4", label: "Kelengkapan Laporan Unit", shortCode: "Kelengkapan" },
+  { tag: "KODE_REFERENSI_1_4_1", label: "Kode Referensi Baku", shortCode: "Kode" },
+  { tag: "RISIKO_PRIVASI_6_4", label: "Perlindungan Privasi", shortCode: "Privasi" },
+  { tag: "SINKRON_METADATA_6_1_1", label: "Kesesuaian Metadata", shortCode: "Metadata" },
 ] as const;
 
 export interface DefectLabCell {
@@ -126,9 +126,9 @@ export interface CleanCsvOutput {
 
 export const DEFAULT_DEFECT_LAB: DefectLabScenario = {
   labId: "LAB-OPD-TERPADU-01",
-  title: "Lab Pembersihan Tabel & Metadata OPD (6 Pola Cacat Inti)",
+  title: "Lab Pembersihan Tabel & Metadata OPD",
   subtitle:
-    "Klik sel, baris subtotal, kode unit, atau bidang MS-Var yang bermasalah pada kedua tab spreadsheet lalu pilih tag pelanggaran yang sesuai.",
+    "Klik sel, baris subtotal, kode unit, atau bidang metadata yang bermasalah pada kedua tab spreadsheet lalu pilih jenis pelanggaran yang sesuai.",
   tabs: [
     {
       tabId: "tab-dinkes",
@@ -248,7 +248,7 @@ export const DEFAULT_DEFECT_LAB: DefectLabScenario = {
       ],
     },
   ],
-  msVarTitle: "Inspektor Metadata Variabel (MS-Var)",
+  msVarTitle: "Inspektor Metadata Variabel",
   msVarFields: [
     {
       fieldId: "msvar-konsep",
@@ -284,9 +284,9 @@ export const DEFAULT_DEFECT_LAB: DefectLabScenario = {
       correctFeedback: {
         correctness_state: "correct",
         task_correction_ft:
-          "Tepat (1.3.1): judul merge 3 baris dan baris subtotal kuning melanggar hukum Tabel Rapi dan Permenkominfo 1/2023 sehingga gagal diolah otomatis oleh Portal SDI.",
+          "Tepat: judul merge 3 baris dan baris subtotal kuning melanggar hukum Tabel Rapi sehingga tabel gagal dibaca otomatis oleh Portal Satu Data.",
         process_guidance_fp:
-          "Jalankan JA-04 Langkah 1: hapus seluruh sel digabung, sisakan tepat satu baris header tunggal, dan pindahkan subtotal ke ringkasan terpisah.",
+          "Hapus seluruh sel yang digabung, sisakan tepat satu baris judul kolom tunggal, dan pindahkan baris subtotal ke ringkasan terpisah.",
         self_regulation_fr:
           "Buka satu file rekap Excel di meja kerja Anda: adakah judul bertingkat atau baris subtotal berwarna di tengah baris transaksi?",
         validator_flag: "NO_FS_PRAISE",
@@ -308,9 +308,9 @@ export const DEFAULT_DEFECT_LAB: DefectLabScenario = {
       correctFeedback: {
         correctness_state: "correct",
         task_correction_ft:
-          "Tepat (1.3.1): menuliskan '14 ton' di dalam sel nilai dan menggabung wilayah dengan nama kios membuat tipe data numerik rusak saat parsing CSV.",
+          "Tepat: menuliskan '14 ton' di dalam sel nilai dan menggabung wilayah dengan nama kios membuat kolom angka rusak saat diimpor sebagai CSV.",
         process_guidance_fp:
-          "Terapkan JA-04 Langkah 2: pisahkan kolom wilayah dari unit kios dan simpan angka murni '14' dengan kolom satuan terpisah 'ton'.",
+          "Pisahkan kolom kecamatan dari nama kios dan simpan angka murni '14' dengan kolom satuan terpisah 'ton'.",
         self_regulation_fr:
           "Periksa kolom volume atau luas di spreadsheet dinas Anda: apakah masih ada satuan seperti 'ton', 'ha', atau '%' yang diketik di dalam sel angka?",
         validator_flag: "NO_FS_PRAISE",
@@ -328,13 +328,13 @@ export const DEFAULT_DEFECT_LAB: DefectLabScenario = {
       epssCode: "2.2.1",
       jobAidCode: "JA-05",
       wrongTagHint:
-        "Mengisi angka 0 untuk unit yang belum melapor mencampuradukkan nihil resmi dengan non-respons unit.",
+        "Mengisi angka 0 untuk unit yang belum melapor mencampuradukkan nihil resmi dengan laporan yang belum masuk.",
       correctFeedback: {
         correctness_state: "correct",
         task_correction_ft:
-          "Tepat (GSBPM 4.4 / EPSS 2.2.1): mengisi 0 bagi Puskesmas Anggrek yang belum melapor memalsukan nilai rata-rata serta menyamarkan non-respons.",
+          "Tepat: mengisi 0 bagi Puskesmas Anggrek yang belum melapor memalsukan nilai rata-rata serta menyamarkan unit yang belum setor.",
         process_guidance_fp:
-          "Jalankan JA-05 Gate 2: pisahkan kolom status_kelengkapan_unit = BELUM_LAPOR dan isi nilai numerik dengan NA hingga bukti setor masuk.",
+          "Pisahkan kolom status kelengkapan unit menjadi BELUM_LAPOR dan isi nilai numerik dengan NA hingga bukti setor masuk.",
         self_regulation_fr:
           "Cek tabel rekap triwulanan di unit kerja Anda: apakah sel bernilai 0 sudah diverifikasi sebagai nihil riil atau berasal dari unit yang terlambat?",
         validator_flag: "NO_FS_PRAISE",
@@ -352,13 +352,13 @@ export const DEFAULT_DEFECT_LAB: DefectLabScenario = {
       epssCode: "1.4.1",
       jobAidCode: "JA-04",
       wrongTagHint:
-        "Kode buatan lokal seperti PKM-01 atau KEC-PEM-09 tidak selaras lintas dinas dan memutus penggabungan tabel.",
+        "Kode buatan lokal seperti PKM-01 atau singkatan internal tidak selaras lintas dinas dan memutus penggabungan tabel.",
       correctFeedback: {
         correctness_state: "correct",
         task_correction_ft:
-          "Tepat (1.4.1): kode internal PKM-01 melanggar kewajiban keseragaman Kode Referensi nasional (Kode Fasyankes Kemenkes dan Kemendagri-Wilkerstat).",
+          "Tepat: kode internal PKM-01 tidak seragam lintas dinas sehingga harus diganti ke Kode Fasyankes Kemenkes dan kode wilayah Kemendagri.",
         process_guidance_fp:
-          "Gunakan JA-04 Langkah Kode Referensi untuk memetakan setiap unit kerja ke kode resmi Fasyankes dan kode kecamatan Kemendagri.",
+          "Petakan setiap unit kerja pada berkas ke kode resmi Fasyankes dan kode kecamatan Kemendagri sebelum digabungkan.",
         self_regulation_fr:
           "Periksa kolom kode pengenal di berkas Excel kerja Anda: apakah dinas memakai kode singkatan buatan sendiri atau kode baku nasional?",
         validator_flag: "NO_FS_PRAISE",
@@ -369,22 +369,22 @@ export const DEFAULT_DEFECT_LAB: DefectLabScenario = {
       archetype: "privacy_nik_and_small_cell",
       locationKind: "cell",
       tabId: "tab-dinkes",
-      label: "Identitas SIM-NIK & kasus disabilitas/kelainan n=1 di tab Open",
-      dirtyPreview: "SIM-NIK-0001 + n=1 kelainan jantung bawaan per dusun di tab Open",
-      cleanPreview: "Kolom identitas dihapus; sel n=1 ditekan/agregasi ke Kecamatan (Open)",
+      label: "Identitas SIM-NIK & kasus langka 1 anak per dusun di tab terbuka",
+      dirtyPreview: "SIM-NIK-0001 + 1 kasus kelainan jantung bawaan per dusun di tab terbuka",
+      cleanPreview: "Kolom identitas dihapus; sel 1 kasus digabung ke Kecamatan (Open)",
       expectedTag: "RISIKO_PRIVASI_6_4",
       epssCode: "4.1.4",
       jobAidCode: "JA-06",
       wrongTagHint:
-        "Menampilkan identitas pribadi atau sel kecil n=1 kondisi langka di tab publik membuka identifikasi langsung maupun tidak langsung.",
+        "Menampilkan identitas pribadi atau sel kecil 1 kasus kondisi langka di tab publik membuka identifikasi langsung maupun tidak langsung.",
       correctFeedback: {
         correctness_state: "correct",
         task_correction_ft:
-          "Tepat (GSBPM 6.4 / EPSS 4.1.4): mencantumkan identitas rujukan serta baris n=1 kondisi langka pada sheet terbuka melanggar UU 16/1997 Ps. 21 dan UU 27/2022.",
+          "Tepat: mencantumkan identitas rujukan serta baris 1 kasus kondisi langka pada sheet terbuka melanggar UU 16/1997 Ps. 21 dan UU 27/2022.",
         process_guidance_fp:
-          "Terapkan JA-06 Disclosure Control: hapus kolom identitas ke berkas Closed dan agregasikan sel n=1..2 ke level Kecamatan pada rilis Open.",
+          "Hapus kolom identitas ke berkas internal tertutup dan gabungkan sel 1 sampai 2 kasus ke tingkat Kecamatan pada rilis terbuka.",
         self_regulation_fr:
-          "Audit file lampiran publik terakhir di unit Anda: masih adakah rincian individu atau kelompok langka n=1 per dusun yang terbaca bebas?",
+          "Audit file lampiran publik terakhir di unit Anda: masih adakah rincian individu atau kelompok langka 1 kasus per dusun yang terbaca bebas?",
         validator_flag: "NO_FS_PRAISE",
       },
     },
@@ -393,22 +393,22 @@ export const DEFAULT_DEFECT_LAB: DefectLabScenario = {
       archetype: "ms_var_denominator_drift",
       locationKind: "metadata",
       tabId: "ms-var",
-      label: "Penyebut MS-Var tidak sinkron & tanpa catatan jeda seri (6.1.1)",
+      label: "Penyebut metadata tidak sinkron & tanpa catatan perubahan definisi",
       dirtyPreview: "Penyebut populasi umum (210.000) tidak cocok dengan pembilang kunjungan fasilitas",
-      cleanPreview: "MS-Var disinkronkan: pembilang = kunjungan Puskesmas, catatan cakupan & jeda seri tertulis",
+      cleanPreview: "Metadata disinkronkan: pembilang = kunjungan Puskesmas, catatan cakupan tertulis",
       expectedTag: "SINKRON_METADATA_6_1_1",
       epssCode: "3.4.1",
       jobAidCode: "JA-03",
       wrongTagHint:
-        "Rumus penyebut pada MS-Var tidak cocok dengan angka tabel dan perubahan definisi dibiarkan tanpa catatan.",
+        "Rumus penyebut pada metadata tidak cocok dengan angka tabel dan perubahan definisi dibiarkan tanpa catatan.",
       correctFeedback: {
         correctness_state: "correct",
         task_correction_ft:
-          "Tepat (GSBPM 6.1.1 / EPSS 3.4.1 & 2.5.1): penyebut populasi total di MS-Var tidak sinkron dengan pembilang kunjungan fasilitas dan menyembunyikan perubahan cakupan.",
+          "Tepat: penyebut populasi total di catatan metadata tidak sinkron dengan pembilang kunjungan fasilitas dan menyembunyikan batas cakupan.",
         process_guidance_fp:
-          "Perbarui MS-Var di JA-03 agar penyebut dan definisi sinkron dengan tabel rilis serta tambahkan catatan keterbatasan cakupan sebelum tayang.",
+          "Perbarui catatan metadata variabel agar penyebut dan definisi sinkron dengan tabel rilis serta tambahkan catatan keterbatasan cakupan sebelum tayang.",
         self_regulation_fr:
-          "Bandingkan berkas tabel terakhir unit Anda dengan lembar MS-Var: apakah rumus pembilang dan penyebutnya merujuk populasi yang sama?",
+          "Bandingkan berkas tabel terakhir unit Anda dengan lembar metadatanya: apakah rumus pembilang dan penyebutnya merujuk populasi yang sama?",
         validator_flag: "NO_FS_PRAISE",
       },
     },
@@ -452,8 +452,8 @@ export function evaluateDefectTag(
 
   const incorrectPayload: FeedbackPayload = {
     correctness_state: "incorrect",
-    task_correction_ft: `Belum tepat: tag '${chosenMeta?.label ?? chosenTag}' belum sesuai untuk temuan '${target.label}'. ${target.wrongTagHint}`,
-    process_guidance_fp: `Periksa kriteria '${expectedMeta?.label ?? target.expectedTag}' pada ${target.jobAidCode} dan sesuaikan dengan indikator EPSS ${target.epssCode}.`,
+    task_correction_ft: `Belum tepat: kategori '${chosenMeta?.label ?? chosenTag}' belum sesuai untuk temuan '${target.label}'. ${target.wrongTagHint}`,
+    process_guidance_fp: `Periksa kriteria '${expectedMeta?.label ?? target.expectedTag}' pada panduan kerja terkait dan cocokkan ulang dengan kondisi sel tersebut.`,
     self_regulation_fr:
       "Cocokkan kembali gejala cacat pada sel atau metadata ini dengan empat kelompok risiko utama: struktur tabel, kelengkapan unit, kode referensi, atau privasi dan metadata.",
     validator_flag: "NO_FS_PRAISE",
@@ -572,27 +572,27 @@ export function buildCleanCsv(
 
   const warnings: string[] = [];
   if (!isMergedFixed) {
-    warnings.push("Judul merge 3 baris dan baris subtotal kuning belum dibersihkan (1.3.1).");
+    warnings.push("Judul merge 3 baris dan baris subtotal kuning belum dibersihkan.");
   }
   if (!isMixedUnitFixed) {
-    warnings.push("Nilai '14 ton' dan nama lokasi gabungan belum dipisah ke kolom tidy (1.3.1).");
+    warnings.push("Nilai '14 ton' dan nama lokasi gabungan belum dipisah ke kolom rapi.");
   }
   if (!isFalseZeroFixed) {
-    warnings.push("Puskesmas Anggrek masih memakai 0 untuk status belum melapor (4.4).");
+    warnings.push("Puskesmas Anggrek masih memakai 0 untuk status belum melapor.");
   }
   if (!isCodeFixed) {
-    warnings.push("Kode internal PKM-01 belum diganti ke kode resmi Fasyankes (1.4.1).");
+    warnings.push("Kode internal PKM-01 belum diganti ke kode resmi Fasyankes.");
   }
   if (!isPrivacyFixed) {
-    warnings.push("Rilis masih berisiko mengungkap identitas rujukan atau sel n=1 (6.4).");
+    warnings.push("Rilis masih berisiko mengungkap identitas rujukan atau sel 1 kasus.");
   }
   if (!isMsVarFixed) {
-    warnings.push("Metadata MS-Var penyebut belum sinkron dengan pembilang tabel (6.1.1).");
+    warnings.push("Catatan metadata penyebut belum sinkron dengan pembilang tabel.");
   }
 
   const msVarNote = isMsVarFixed
-    ? "Sinkron 6.1.1: Kunjungan fasilitas pemerintah (bukan prevalensi populasi); penyebut disesuaikan."
-    : "PERLU REVISI MS-VAR: Penyebut 210.000 penduduk belum sinkron dengan pembilang kunjungan.";
+    ? "Sinkron: Kunjungan fasilitas pemerintah (bukan prevalensi populasi); penyebut disesuaikan."
+    : "PERLU REVISI METADATA: Penyebut 210.000 penduduk belum sinkron dengan pembilang kunjungan.";
 
   const rows: CleanCsvRow[] = [];
 
@@ -646,7 +646,7 @@ export function buildCleanCsv(
       satuan: "anak",
       status_kelengkapan_unit: "LENGKAP_TERVERIFIKASI",
       klasifikasi_akses: isPrivacyFixed
-        ? "Open (Lolos Disclosure 6.4)"
+        ? "Open (Lolos Uji Privasi)"
         : "RISIKO_IDENTIFIKASI_N1",
       catatan_metodologi_6_1_1: msVarNote,
     },

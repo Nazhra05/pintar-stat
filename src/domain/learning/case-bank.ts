@@ -98,7 +98,7 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
     title: "Dinas Pendidikan: Kompromin Data Putus Sekolah & Ruang Kelas SD/SMP",
     shortLabel: "Disdik (Contoh Kerja)",
     scaffoldingLevel: "worked_example",
-    scaffoldingLabel: "State A: Contoh Kerja Lengkap",
+    scaffoldingLabel: "Contoh Kerja Lengkap",
     opdSector: "Disdik",
     opdName: "Dinas Pendidikan dan Kebudayaan",
     workflowType: "Kompromin",
@@ -118,10 +118,10 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
     ],
     misconceptionsAddressed: ["M-03", "M-04", "M-06", "M-07", "M-08", "M-10", "M-11", "M-14"],
     situationSummary:
-      "Rekap 12 Korwil (214 SD) sebelumnya dikirim lewat grup pesan sebagai Excel warna-warni dengan sel digabung, tanpa definisi siswa pindah ke madrasah, dan 2 kecamatan terpencil yang terlambat selalu dibiarkan bernilai 0.",
+      "Rekap 12 Korwil (214 SD) sebelumnya dikirim lewat grup pesan sebagai Excel warna-warni dengan sel digabung, tanpa definisi siswa pindah ke madrasah, dan dua kecamatan terpencil yang terlambat selalu dibiarkan bernilai 0.",
     artifactPreview: {
       fileName: "Rekap_Putus_Sekolah_Disdik_Before_After.xlsx",
-      formatLabel: "Perbandingan Before -> After",
+      formatLabel: "Perbandingan Sebelum & Sesudah",
       headers: [
         "kode_kecamatan",
         "npsn",
@@ -131,57 +131,57 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
       ],
       rows: [
         ["131101", "10303101", "2", "LENGKAP_TERVERIFIKASI", "Open (Agregat Kecamatan)"],
-        ["131102", "10303145", "NA", "SUSULAN_TERTUNDA", "Ditahan Gate 2"],
+        ["131102", "10303145", "NA", "SUSULAN_TERTUNDA", "Ditahan Pemeriksaan Kelengkapan"],
         ["131103", "10303188", "0", "NIHIL_TERVERIFIKASI", "Open (Agregat Kecamatan)"],
       ],
       metadataNotes: [
-        "SDS 5 Komponen: Anak Putus Sekolah Jenjang SD tidak termasuk mutasi resmi ke MI Kemenag.",
-        "MS-Var Rumus: (Jumlah Siswa SD Putus Sekolah t / Jumlah Siswa Terdaftar Awal t) x 100%.",
-        "Disclosure Control 6.4: 4 desa dengan n=1 kasus disabilitas ditekan ke agregat Kecamatan.",
+        "Standar Data: Anak Putus Sekolah Jenjang SD tidak termasuk siswa yang pindah resmi ke MI Kemenag.",
+        "Rumus Variabel: (Jumlah Siswa SD Putus Sekolah / Jumlah Siswa Terdaftar Awal Tahun) x 100%.",
+        "Kontrol Privasi: 4 desa dengan 1 kasus disabilitas digabungkan ke agregat Kecamatan.",
       ],
     },
     workedPins: [
       {
         pinNumber: 1,
-        title: "SDS 5 Komponen, MS-Var, & ROMANTIK Sukarela",
-        sdiStageLabel: "Tahap 1: Perencanaan & Desain",
+        title: "Standar Data, Metadata Variabel, & ROMANTIK Sukarela",
+        sdiStageLabel: "Tahap Perencanaan & Desain",
         jobAidCode: "JA-02",
         epssCodes: ["1.1.1", "1.2.1", "3.1.1", "5.2.1"],
         beforeExcerpt:
-          "Definisi putus sekolah tidak tertulis; draf MS-Var ditunda ke akhir tahun; tidak mengajukan ROMANTIK karena dianggap bukan survei.",
+          "Definisi putus sekolah tidak tertulis; draf metadata variabel ditunda ke akhir tahun; tidak mengajukan ROMANTIK karena dianggap bukan survei.",
         afterExcerpt:
-          "Cek INDAH dan SIPD-RI agar tidak duplikasi BPS; susun 5 komponen SDS (mengecualikan pindah resmi ke MI); isi MS-Keg/Var/Ind sejak awal; ajukan ROMANTIK sukarela demi pembinaan dan poin 5.2.1.",
+          "Cek INDAH dan SIPD-RI agar tidak tumpang tindih dengan data BPS; susun 5 komponen Standar Data (mengecualikan pindah resmi ke MI); isi draf metadata sejak awal; daftar ROMANTIK sukarela demi pendampingan.",
         causalExplanation:
-          "Menurut PP 51/1999 Ps. 26(2), Kompromin memang tidak wajib hukum seperti survei, namun pendaftaran sukarela ROMANTIK melindungi skor indikator 5.2.1 (3,96% IPS) sekaligus membakukan rumus MS-Var sebelum data dikumpulkan.",
+          "Menurut PP 51/1999 Ps. 26(2), kompilasi administrasi memang tidak wajib hukum seperti survei, namun pendaftaran sukarela ROMANTIK membantu pembinaan metadata sekaligus membakukan rumus indikator sebelum data dikumpulkan.",
         feedback: {
           correctness_state: "correct",
           task_correction_ft:
-            "Pin 1 menunjukkan kepatuhan 1.1.1, 1.2.1, dan 5.2.1 sejak Tahap 1 sebelum berkas Korwil masuk.",
+            "Pin 1 menunjukkan pentingnya menyepakati Standar Data, metadata variabel, dan jalur ROMANTIK sejak awal sebelum berkas Korwil masuk.",
           process_guidance_fp:
-            "Gunakan JA-02 untuk mengunci 5 komponen SDS dan JA-03 untuk mendraf MS-Var sebelum pengumpulan.",
+            "Gunakan panduan Standar Data dan templat metadata untuk mengunci definisi serta rumus pembilang-penyebut sebelum pengumpulan dimulai.",
           self_regulation_fr:
-            "Periksa indikator kinerja utama di unit kerja Anda: apakah rumus pembilang dan penyebut sudah tertulis di MS-Var sebelum semester dimulai?",
+            "Periksa indikator kinerja utama di unit kerja Anda: apakah rumus pembilang dan penyebut sudah tertulis di catatan metadata sebelum semester dimulai?",
           validator_flag: "NO_FS_PRAISE",
         },
       },
       {
         pinNumber: 2,
-        title: "Quality Gate 1 Clean & Tabel Rapi NPSN-Kemendagri",
-        sdiStageLabel: "Tahap 1-2: Gate 1 & Akuisisi",
+        title: "Pemeriksaan Awal Templat & Tabel Rapi NPSN-Kemendagri",
+        sdiStageLabel: "Tahap Persiapan & Pengumpulan",
         jobAidCode: "JA-04",
         epssCodes: ["1.3.1", "1.4.1"],
         beforeExcerpt:
-          "File Excel warna-warni memakai merged cells; kode kecamatan diketik bebas; kekhawatiran salah baca Lampu Merah Modul 2.",
+          "File Excel warna-warni memakai sel digabung; kode kecamatan diketik bebas; kekhawatiran salah baca aturan Lampu Merah di buku pedoman lama.",
         afterExcerpt:
-          "Satu baris header tunggal tanpa subtotal tengah; kunci unik NPSN dan Kode Wilayah Kemendagri; Lampu Merah Gate 1 wajib tahan berkas dan eskalasi ke Sign-off Person dalam 2 hari kerja.",
+          "Satu baris judul kolom tunggal tanpa subtotal tengah; kunci unik NPSN dan Kode Wilayah Kemendagri; jika Lampu Merah menyala, tahan berkas dan eskalasi ke Walidata Pendukung dalam 2 hari kerja.",
         causalExplanation:
-          "Mengacu perbaikan erratum Modul 2 (M-14), Lampu Merah berarti ambang toleransi terlampaui sehingga penerimaan berkas wajib ditahan dan dieskalasi ke Kepala Bidang (Sign-off Person), bukan dilanjutkan.",
+          "Sesuai aturan pemeriksaan awal yang sudah dikoreksi, Lampu Merah berarti ambang kesalahan terlampaui sehingga penyebaran berkas wajib ditahan dan dilaporkan ke Kepala Bidang (Sign-off Person), bukan dilanjutkan.",
         feedback: {
           correctness_state: "correct",
           task_correction_ft:
-            "Pin 2 menuntaskan hambatan interoperabilitas 1.3.1, penyeragaman kode 1.4.1, dan proteksi Gate 1.",
+            "Pin 2 menuntaskan hambatan penggabungan tabel, menyeragamkan kode wilayah dan sekolah, serta menegakkan aturan tahan saat pemeriksaan awal bermasalah.",
           process_guidance_fp:
-            "Terapkan aturan Tabel Rapi di JA-04 serta cek ambang Hijau/Kuning/Merah di JA-05 sebelum konsolidasi.",
+            "Terapkan aturan Tabel Rapi dan periksa status Lampu Hijau, Kuning, atau Merah sebelum menyatukan file sekolah.",
           self_regulation_fr:
             "Cek templat Excel pengumpulan rutin dari unit pelapor Anda: adakah baris judul bertingkat atau sel digabung yang masih dipakai?",
           validator_flag: "NO_FS_PRAISE",
@@ -189,22 +189,22 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
       },
       {
         pinNumber: 3,
-        title: "Audit Kelengkapan Unit 4.4 Anti False-Zero",
-        sdiStageLabel: "Tahap 2: Audit Gate 2",
+        title: "Pemeriksaan Kelengkapan Unit Anti Nol Palsu",
+        sdiStageLabel: "Tahap Pengumpulan & Verifikasi",
         jobAidCode: "JA-05",
         epssCodes: ["2.2.1", "2.3.1", "3.2.1"],
         beforeExcerpt:
-          "Kecamatan Rantau Jaya (9 SD) dan Lembah Selatan (7 SD) terlambat kirim karena gangguan jaringan, lalu dibiarkan 0 pada total kabupaten.",
+          "Kecamatan Rantau Jaya (9 SD) dan Lembah Selatan (7 SD) terlambat kirim karena gangguan jaringan, lalu dibiarkan bernilai 0 pada total kabupaten.",
         afterExcerpt:
-          "Kolom status_kelengkapan_unit diisi SUSULAN_TERTUNDA (nilai NA); pengumpulan diperpanjang sesuai SLA 5 hari kerja; agregat hanya dikunci setelah 214 SD lengkap terverifikasi termasuk bukti nihil 0.",
+          "Kolom status kelengkapan unit diisi SUSULAN_TERTUNDA (nilai NA); pengumpulan diperpanjang sesuai kesepakatan 5 hari kerja; agregat hanya dikunci setelah 214 SD lengkap terverifikasi termasuk bukti nihil 0.",
         causalExplanation:
-          "Membiarkan unit yang belum melapor bernilai 0 mencampuradukkan nihil resmi dengan non-respons (M-06, GSBPM 4.4), menurunkan angka putus sekolah secara artifisial.",
+          "Membiarkan unit yang belum melapor bernilai 0 mencampuradukkan nihil resmi dengan data yang belum masuk, sehingga angka putus sekolah turun secara palsu.",
         feedback: {
           correctness_state: "correct",
           task_correction_ft:
-            "Pin 3 menjaga akurasi GSBPM 4.4 dan indikator 2.2.1 dengan memisahkan SUSULAN_TERTUNDA dari angka nol riil.",
+            "Pin 3 menjaga akurasi rekap dengan memisahkan status laporan tertunda dari angka nol kejadian yang sudah terverifikasi.",
           process_guidance_fp:
-            "Jalankan JA-05 Langkah Gate 2 dengan menambahkan kolom status_kelengkapan_unit sebelum fungsi SUM dijalankan.",
+            "Tambahkan kolom status kelengkapan unit pada templat pengumpulan sebelum menjalankan rumus penjumlahan Excel.",
           self_regulation_fr:
             "Pada rekap terakhir di meja kerja Anda, bagaimana Anda membedakan unit yang memang bernilai nol dengan unit yang belum mengirim laporan?",
           validator_flag: "NO_FS_PRAISE",
@@ -212,22 +212,22 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
       },
       {
         pinNumber: 4,
-        title: "Rekonsiliasi Kemenag, Kontrol Privasi 6.4, & Reviu Tahunan",
-        sdiStageLabel: "Tahap 3-4: Pengolahan, Rilis, & Reviu",
+        title: "Rekonsiliasi Kemenag, Kontrol Privasi, & Reviu Tahunan",
+        sdiStageLabel: "Tahap Pengolahan, Rilis, & Reviu",
         jobAidCode: "JA-06",
         epssCodes: ["2.5.1", "2.5.2", "4.1.4", "5.3.2"],
         beforeExcerpt:
-          "Berkas kerja berisi identitas siswa dan 4 desa dengan n=1 kasus disabilitas hampir dirilis terbuka; lonjakan ruang kelas rusak 2,4% akibat perubahan ambang Permendikbud dibiarkan tanpa catatan.",
+          "Berkas kerja berisi identitas siswa dan 4 desa dengan 1 kasus disabilitas hampir dirilis terbuka; lonjakan ruang kelas rusak akibat perubahan aturan pusat dibiarkan tanpa catatan.",
         afterExcerpt:
-          "Rekonsiliasi 14 anak pindah MI Kemenag; hapus kolom identitas di berkas Open dan agregasikan desa n=1..2 ke tingkat Kecamatan; tulis catatan jeda seri 3 baris; rilis di Portal SDI sesuai ARC plus Berita Acara Reviu Tahunan.",
+          "Rekonsiliasi 14 anak pindah ke MI bersama Kemenag; hapus kolom identitas di berkas terbuka dan gabungkan desa dengan 1 sampai 2 kasus ke tingkat Kecamatan; tulis catatan perubahan definisi; rilis di Portal Satu Data plus Berita Acara Reviu Tahunan.",
         causalExplanation:
-          "UU 16/1997 Ps. 21 dan UU 27/2022 melarang identifikasi langsung maupun tidak langsung pada tabel terbuka (n=1 desa rawan dikenali warga), sementara Domain 2 mewajibkan reviu dan evaluasi minimal 1 (satu) kali dalam setahun untuk Level 4.",
+          "UU 16/1997 Ps. 21 dan UU 27/2022 melarang pengungkapan identitas langsung maupun tidak langsung pada tabel terbuka (1 kasus di satu desa mudah dikenali warga), sementara evaluasi rutin minimal setahun sekali menjaga kualitas berkelanjutan.",
         feedback: {
           correctness_state: "correct",
           task_correction_ft:
-            "Pin 4 mengamankan kerahasiaan 6.4 (4.1.4), transparansi jeda seri 2.5.1, rilis Portal SDI 5.3.2, dan syarat Level 4 Domain 2.",
+            "Pin 4 mengamankan perlindungan privasi warga, kejelasan catatan perubahan seri data, rilis terpusat di Portal Satu Data, dan agenda reviu tahunan.",
           process_guidance_fp:
-            "Lakukan uji JA-06 sebelum rilis Portal SDI dan dokumentasikan Berita Acara rapat reviu tahunan di JA-07.",
+            "Lakukan uji privasi sebelum mengunggah berkas ke Portal Satu Data dan catat hasil rapat reviu tahunan dalam berita acara resmi.",
           self_regulation_fr:
             "Apakah unit Anda sudah memiliki jadwal rapat evaluasi tahunan tertulis dan catatan kaki saat aturan teknis indikator berubah?",
           validator_flag: "NO_FS_PRAISE",
@@ -237,9 +237,9 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
     caseSummaryFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Seluruh 4 pin Contoh Kerja Disdik menunjukkan alur lengkap SDI Tahap 1 sampai Tahap 4 sesuai EPSS.",
+        "Seluruh 4 pin Contoh Kerja Disdik menunjukkan alur lengkap pengelolaan data sektoral dari perencanaan, pengumpulan rapi, hingga rilis yang aman.",
       process_guidance_fp:
-        "Terapkan urutan JA-02, JA-03, JA-04, JA-05, JA-06, dan JA-07 untuk setiap kompromin tahunan.",
+        "Terapkan urutan standar data, metadata, tabel rapi, pemeriksaan kelengkapan, kontrol privasi, dan reviu tahunan untuk setiap laporan rutin.",
       self_regulation_fr:
         "Identifikasi satu tahap dari 4 pin di atas yang paling sering terlewat pada laporan rutin unit Anda.",
       validator_flag: "NO_FS_PRAISE",
@@ -250,24 +250,24 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
     title: "Dinas Kesehatan: Kompromin Kunjungan Hipertensi & Stunting Puskesmas",
     shortLabel: "Dinkes (Pelengkapan 30%)",
     scaffoldingLevel: "completion_problem",
-    scaffoldingLabel: "State B: Masalah Pelengkapan (30% Terisi)",
+    scaffoldingLabel: "Latihan Pelengkapan (30% Terisi)",
     opdSector: "Dinkes",
     opdName: "Dinas Kesehatan",
     workflowType: "Kompromin",
     epssCoverage: ["1.1.1", "1.4.1", "2.2.1", "2.3.1", "2.5.2", "3.2.1", "3.3.2", "4.1.4", "5.3.2"],
     misconceptionsAddressed: ["M-02", "M-05", "M-06", "M-08", "M-10", "M-15"],
     situationSummary:
-      "Berkas draf semester I dari 15 Puskesmas (30% template sudah rapi) diunggah langsung ke situs pribadi Dinkes tanpa lewat Portal SDI, memuat kode internal PKM-01..03, angka 0 untuk Puskesmas Anggrek yang belum melapor, kolom SIM-NIK dan balita n=1, serta koreksi rumus diam-diam.",
+      "Berkas draf semester I dari 15 Puskesmas (30% format dasar sudah rapi) diunggah langsung ke situs pribadi dinas tanpa lewat Portal Satu Data, memakai kode internal PKM-01..03, angka 0 untuk Puskesmas Anggrek yang belum melapor, kolom SIM-NIK dan balita dengan 1 kasus, serta koreksi rumus diam-diam.",
     artifactPreview: {
       fileName: "Data_Hipertensi_dan_Stunting_KabY_Sem1.xlsx",
-      formatLabel: "Sheet Publik_Siap_Unduh (Sintetik)",
+      formatLabel: "Sheet Publik Siap Unduh (Simulasi)",
       headers: [
         "No",
         "Nama Wilayah Puskesmas",
         "Kode Unit",
         "Jumlah Kunjungan Hipertensi",
         "Balita Stunting Berat (n)",
-        "Catatan Rujukan (Sintetik)",
+        "Catatan Rujukan (Simulasi)",
       ],
       rows: [
         ["1", "Puskesmas Melati", "PKM-01", "640", "8", "SIM-NIK-0001 (Anak A, RT 02 Desa A)"],
@@ -281,39 +281,39 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
     },
     prePopulatedPercent: 30,
     prePopulatedCleanItems: [
-      "Header sheet sudah memakai satu baris tunggal tanpa sel digabung (1.3.1 terpenuhi sebagian).",
+      "Judul tabel sudah memakai satu baris tunggal tanpa sel digabung.",
       "Periode cakupan semester I telah dicatat pada nama kegiatan dan berkas induk.",
       "Daftar 15 Puskesmas target sudah tercatat pada log pemantauan awal.",
     ],
     completionRepairs: [
       {
         slotId: "DINKES-1",
-        aspectLabel: "1. Definisi & Interpretasi Cakupan (GSBPM 6.3 / EPSS 1.1.1)",
+        aspectLabel: "1. Definisi & Batas Cakupan Data Layanan",
         brokenExcerpt:
-          "Menyamakan 4.210 kunjungan berobat Puskesmas dengan prevalensi hipertensi masyarakat (2,0%).",
+          "Menyamakan 4.210 kunjungan berobat Puskesmas dengan prevalensi hipertensi seluruh masyarakat (2,0%).",
         jobAidCode: "JA-02",
         jobAidRuleSummary:
-          "Register fasilitas kesehatan hanya merekam penduduk yang datang berobat ke fasilitas publik, bukan prevalensi populasi umum (M-05). Cek kesesuaian istilah di SDS & MS-Var.",
+          "Catatan fasilitas kesehatan hanya merekam warga yang datang berobat ke fasilitas pemerintah, bukan seluruh penduduk kabupaten. Sesuaikan istilah di Standar Data dan metadata.",
         options: [
           {
             id: "opt-a",
             label:
-              "Ubah judul SDS/MS-Var menjadi Jumlah Kunjungan Pasien Terdiagnosis Hipertensi di Puskesmas dan tulis catatan keterbatasan cakupan (6.3).",
+              "Ubah judul menjadi Jumlah Kunjungan Pasien Terdiagnosis Hipertensi di Puskesmas beserta catatan batas cakupan.",
             isCorrect: true,
           },
           {
             id: "opt-b",
             label:
-              "Pertahankan istilah prevalensi masyarakat tetapi tambahkan catatan bahwa angka 2,0% sudah cukup akurat.",
+              "Pertahankan istilah prevalensi masyarakat dengan tambahan keterangan bahwa angka tersebut sudah cukup mendekati.",
             isCorrect: false,
           },
         ],
         correctFeedback: {
           correctness_state: "correct",
           task_correction_ft:
-            "Tepat: mengubah konsep ke kunjungan terdiagnosis Puskesmas mencegah salah tafsir M-05 sesuai EPSS 1.1.1, 2.5.2, dan GSBPM 6.3.",
+            "Tepat: mengubah istilah menjadi kunjungan terdiagnosis Puskesmas mencegah salah tafsir seolah angka layanan mewakili seluruh penduduk kabupaten.",
           process_guidance_fp:
-            "Lengkapi 5 komponen SDS di JA-02 dan dokumentasikan keterbatasan fasilitas publik pada MS-Var di JA-03.",
+            "Lengkapi lima komponen Standar Data dan tuliskan batasan cakupan fasilitas pemerintah pada catatan metadata variabel.",
           self_regulation_fr:
             "Tinjau laporan layanan di OPD Anda: apakah data pendaftar layanan masih diberi judul seolah mencakup seluruh populasi kabupaten?",
           validator_flag: "NO_FS_PRAISE",
@@ -321,9 +321,9 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
         incorrectFeedback: {
           correctness_state: "incorrect",
           task_correction_ft:
-            "Belum tepat: data kunjungan Puskesmas mengalami undercoverage terhadap warga yang berobat ke swasta atau belum diperiksa (1.1.1, M-05).",
+            "Belum tepat: data kunjungan Puskesmas tidak mencakup warga yang berobat ke klinik swasta atau yang belum pernah memeriksakan diri.",
           process_guidance_fp:
-            "Buka JA-02 dan perbaiki konsep menjadi kunjungan pasien fasilitas pemerintah, lalu bandingkan dengan survei dasar (2.5.2).",
+            "Perbaiki nama dan definisi indikator menjadi kunjungan pasien fasilitas pemerintah lalu bandingkan keterbatasannya terhadap data survei dasar.",
           self_regulation_fr:
             "Cek kembali definisi indikator di laporan rutin Anda agar klaim populasi tidak melampaui sumber datanya.",
           validator_flag: "NO_FS_PRAISE",
@@ -331,30 +331,31 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
       },
       {
         slotId: "DINKES-2",
-        aspectLabel: "2. Kelengkapan Unit GSBPM 4.4 (Gate 2 / EPSS 2.2.1)",
+        aspectLabel: "2. Kelengkapan Unit Pelapor & Pencegahan Nol Palsu",
         brokenExcerpt: "Puskesmas Anggrek (PKM-02) yang belum melapor diisi angka 0.",
         jobAidCode: "JA-05",
         jobAidRuleSummary:
-          "Angka 0 hanya sah untuk laporan nihil terverifikasi. Unit yang belum setor wajib ditandai BELUM_LAPOR dan nilai NA (M-06).",
+          "Angka 0 hanya sah untuk laporan nihil terverifikasi. Unit yang belum setor wajib ditandai BELUM_LAPOR dan diberi nilai NA.",
         options: [
           {
             id: "opt-a",
             label:
-              "Pisahkan kolom status_laporan_unit, isi PKM-02 dengan nilai NA dan status BELUM_LAPOR, lalu kejar sesuai SLA Gate 2.",
+              "Tambahkan kolom status laporan, isi PKM-02 dengan nilai NA dan status BELUM_LAPOR, lalu tagih sesuai kesepakatan.",
             isCorrect: true,
           },
           {
             id: "opt-b",
-            label: "Isi rata-rata dari 14 Puskesmas lain agar tabel langsung dapat dijumlahkan.",
+            label:
+              "Isi dengan angka rata-rata dari 14 Puskesmas lain agar tabel kabupaten dapat langsung dijumlahkan.",
             isCorrect: false,
           },
         ],
         correctFeedback: {
           correctness_state: "correct",
           task_correction_ft:
-            "Tepat: memisahkan NA / BELUM_LAPOR menjaga keutuhan GSBPM 4.4 dan mencegah distorsi rata-rata (2.2.1, 2.3.1).",
+            "Tepat: memisahkan nilai NA dan status BELUM_LAPOR menjaga keakuratan rekap dan mencegah rata-rata kabupaten turun secara palsu.",
           process_guidance_fp:
-            "Ikuti langkah Gate 2 pada JA-05 untuk menagih unit tertunda sebelum penutupan angka kabupaten.",
+            "Jalankan pemeriksaan kelengkapan unit untuk menagih Puskesmas yang tertunda sebelum angka kabupaten dikunci.",
           self_regulation_fr:
             "Periksa kolom numerik pada rekap terakhir Anda: adakah sel 0 yang sesungguhnya berarti belum ada laporan masuk?",
           validator_flag: "NO_FS_PRAISE",
@@ -362,9 +363,9 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
         incorrectFeedback: {
           correctness_state: "incorrect",
           task_correction_ft:
-            "Belum tepat: mengisi 0 atau imputasi rata-rata tanpa prosedur resmi melanggar GSBPM 4.4 dan akurasi 2.2.1 (M-06).",
+            "Belum tepat: mengisi 0 atau rata-rata tanpa dasar resmi mengaburkan status laporan yang belum masuk dan merusak akurasi rekap.",
           process_guidance_fp:
-            "Buka JA-05 Gate 2 dan tandai unit belum melapor dengan status BELUM_LAPOR serta catatan cakupan sementara.",
+            "Tambahkan kolom status kelengkapan unit dan tandai unit belum melapor dengan BELUM_LAPOR serta catatan cakupan sementara.",
           self_regulation_fr:
             "Pastikan templat Anda memiliki kolom status unit sebelum rumus total dijalankan.",
           validator_flag: "NO_FS_PRAISE",
@@ -372,115 +373,118 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
       },
       {
         slotId: "DINKES-3",
-        aspectLabel: "3. Kode Referensi 1.4.1 & Kanal Rilis 5.3.2",
+        aspectLabel: "3. Kode Referensi Baku & Saluran Rilis Resmi",
         brokenExcerpt:
-          "Memakai kode internal PKM-01..03 dan mengunggah langsung ke situs pribadi Dinkes.",
+          "Memakai kode internal PKM-01..03 dan mengunggah langsung ke situs pribadi Dinas Kesehatan.",
         jobAidCode: "JA-04",
         jobAidRuleSummary:
-          "EPSS 1.4.1 mewajibkan kode referensi baku nasional (Kode Registrasi Fasyankes Kemenkes dan Kode Wilayah Kemendagri), dan 5.3.2 mewajibkan diseminasi terpusat lewat Portal SDI.",
+          "Gunakan kode referensi baku nasional (Kode Fasyankes Kemenkes dan Kode Wilayah Kemendagri), dan lakukan rilis terpusat melalui Portal Satu Data.",
         options: [
           {
             id: "opt-a",
             label:
-              "Ganti PKM-01..03 dengan Kode Fasyankes Kemenkes serta Kode Kemendagri, lalu salurkan lewat verifikasi Walidata ke Portal SDI.",
+              "Ganti PKM-01..03 dengan Kode Fasyankes Kemenkes dan Kode Kemendagri, lalu rilis via Walidata ke Portal Satu Data.",
             isCorrect: true,
           },
           {
             id: "opt-b",
-            label: "Cukup tambahkan legenda PKM-01 di situs pribadi dinas tanpa Portal SDI.",
+            label:
+              "Cukup tambahkan daftar arti kode PKM-01 di halaman situs pribadi dinas tanpa mengirimnya ke Portal Satu Data.",
             isCorrect: false,
           },
         ],
         correctFeedback: {
           correctness_state: "correct",
           task_correction_ft:
-            "Tepat: kode Fasyankes dan Kemendagri memenuhi 1.4.1 serta pelepasan via Walidata ke Portal SDI memenuhi 5.3.2.",
+            "Tepat: kode resmi Fasyankes dan Kemendagri memudahkan penggabungan lintas dinas, dan rilis lewat Walidata menjaga gerbang tunggal Portal Satu Data.",
           process_guidance_fp:
-            "Gunakan daftar cek JA-04 sebelum menyerahkan berkas ke Walidata Pendukung dan Walidata Diskominfo.",
+            "Periksa keseragaman kode referensi sebelum menyerahkan berkas ke Walidata Pendukung dan Walidata Diskominfo.",
           self_regulation_fr:
-            "Apakah tabel fasyankes atau sekolah di unit Anda masih menggunakan kode buatan internal saat dikirim ke Diskominfo?",
+            "Apakah tabel puskesmas atau sekolah di unit Anda masih menggunakan kode singkatan buatan internal saat dikirim ke Diskominfo?",
           validator_flag: "NO_FS_PRAISE",
         },
         incorrectFeedback: {
           correctness_state: "incorrect",
           task_correction_ft:
-            "Belum tepat: kode lokal PKM-01 menghambat integrasi lintas sistem (1.4.1) dan rilis di luar Portal SDI melanggar gerbang tunggal (5.3.2).",
+            "Belum tepat: kode lokal PKM-01 menghambat penggabungan data antar instansi, dan unggahan di luar Portal Satu Data memecah rujukan resmi.",
           process_guidance_fp:
-            "Rujuk JA-04 untuk mengganti kode internal dengan kode baku Kemenkes/Kemendagri sebelum mengirim ke Walidata.",
+            "Ganti seluruh kode internal dengan kode baku Kemenkes dan Kemendagri sebelum mengirimkan berkas ke Walidata.",
           self_regulation_fr:
-            "Cocokkan kode unit pada berkas kerja Anda dengan tabel referensi resmi pada Portal SDI daerah.",
+            "Cocokkan kode unit pada berkas kerja Anda dengan daftar kode referensi resmi pada Portal Satu Data daerah.",
           validator_flag: "NO_FS_PRAISE",
         },
       },
       {
         slotId: "DINKES-4",
-        aspectLabel: "4. Kontrol Kerahasiaan 6.4 & Klasifikasi Akses 4.1.4",
+        aspectLabel: "4. Perlindungan Privasi & Agregasi Sel Kecil",
         brokenExcerpt:
-          "Sheet publik berisi identitas rujukan (SIM-NIK) serta sel n=1 kelainan jantung bawaan per dusun.",
+          "Sheet publik berisi nomor rujukan pasien (SIM-NIK) serta baris 1 kasus kelainan jantung bawaan per dusun.",
         jobAidCode: "JA-06",
         jobAidRuleSummary:
-          "UU 16/1997 Ps. 21 dan UU 27/2022 melarang pembukaan identitas langsung (NIK/nama) maupun tidak langsung (sel kecil n=1..2 pada tab Open).",
+          "UU 16/1997 Ps. 21 dan UU 27/2022 melarang pembukaan identitas langsung (NIK atau nama) maupun tidak langsung (sel kecil 1 sampai 2 kasus di tabel terbuka).",
         options: [
           {
             id: "opt-a",
             label:
-              "Hapus kolom identitas ke berkas Closed medis internal, serta agregasikan/tekan sel n=1..2 ke tingkat Kecamatan pada berkas Open.",
+              "Pindahkan kolom identitas ke arsip tertutup medis, lalu gabungkan sel kecil 1 sampai 2 kasus ke tingkat Kecamatan pada berkas terbuka.",
             isCorrect: true,
           },
           {
             id: "opt-b",
-            label: "Hapus nama anak tetapi biarkan kolom kode rujukan dan baris n=1 dusun tetap terbuka.",
+            label:
+              "Hapus nama anak saja tetapi biarkan nomor rujukan pasien dan rincian dusun dengan 1 kasus tetap terbuka.",
             isCorrect: false,
           },
         ],
         correctFeedback: {
           correctness_state: "correct",
           task_correction_ft:
-            "Tepat: menghapus mikrodata individu ke level Closed dan menekan sel n=1 menjaga perlindungan privasi 4.1.4 serta GSBPM 6.4.",
+            "Tepat: menghapus rincian individu ke berkas tertutup dan menggabungkan sel 1 kasus ke tingkat Kecamatan menjaga kerahasiaan warga.",
           process_guidance_fp:
-            "Jalankan daftar periksa JA-06 untuk memastikan nol identitas individu dan nol sel kecil berisiko pada tab Open.",
+            "Jalankan pemeriksaan privasi untuk memastikan nol identitas individu dan nol sel kecil berisiko pada lampiran terbuka.",
           self_regulation_fr:
-            "Periksa lampiran Excel yang biasa dibagikan ke publik di OPD Anda: apakah masih ada rincian kondisi medis atau sosial per dusun dengan n=1?",
+            "Periksa lampiran Excel yang biasa dibagikan ke publik di OPD Anda: apakah masih ada rincian kondisi medis atau sosial per dusun dengan 1 kasus?",
           validator_flag: "NO_FS_PRAISE",
         },
         incorrectFeedback: {
           correctness_state: "incorrect",
           task_correction_ft:
-            "Belum tepat: membiarkan baris n=1 kelainan jantung bawaan per dusun memungkinkan identifikasi tidak langsung oleh warga sekitar (4.1.4, M-10).",
+            "Belum tepat: membiarkan 1 kasus kelainan langka per dusun tetap terbuka memudahkan warga sekitar mengenali identitas anak tersebut.",
           process_guidance_fp:
-            "Buka JA-06 dan terapkan agregasi Kecamatan atau secondary suppression pada sel n=1..2 sebelum rilis.",
+            "Terapkan penggabungan wilayah ke tingkat Kecamatan atau penekanan sel kecil 1 sampai 2 kasus sebelum berkas dirilis terbuka.",
           self_regulation_fr:
-            "Evaluasi kembali apakah rincian by-name/by-address sudah terpisah penuh dari paket data terbuka.",
+            "Evaluasi kembali apakah rincian nama dan alamat sudah terpisah penuh dari paket data terbuka.",
           validator_flag: "NO_FS_PRAISE",
         },
       },
       {
         slotId: "DINKES-5",
-        aspectLabel: "5. Perbaikan Data Terbit & SOP Revisi (EPSS 2.2.1 / 2.3.2)",
+        aspectLabel: "5. Perbaikan Data Terbit & Catatan Revisi Resmi",
         brokenExcerpt:
           "Kesalahan rumus +120 kunjungan pada PKM-01 ditimpa diam-diam di situs web tanpa catatan ralat.",
         jobAidCode: "JA-05",
         jobAidRuleSummary:
-          "EPSS 2.2.1 dan M-15 mewajibkan SOP Revisi Data resmi yang mencatat tanggal, versi tabel, baris berubah, dan alasan teknis.",
+          "Setiap koreksi atas data yang sudah terbit wajib mengikuti prosedur revisi resmi dengan mencatat tanggal, versi tabel, baris berubah, dan alasan teknis.",
         options: [
           {
             id: "opt-a",
             label:
-              "Terapkan SOP Revisi Data resmi: catat tanggal ralat, versi tabel, baris berubah, dan alasan koreksi rumus ke Walidata dan publik.",
+              "Terapkan catatan revisi resmi: tulis tanggal ralat, versi tabel, baris yang berubah, dan alasan koreksi ke Walidata serta publik.",
             isCorrect: true,
           },
           {
             id: "opt-b",
-            label: "Ganti file secepatnya tanpa pemberitahuan agar pengguna tidak bingung.",
+            label:
+              "Timpa file di portal secepatnya tanpa pemberitahuan tertulis agar pembaca tidak bingung melihat catatan perubahan.",
             isCorrect: false,
           },
         ],
         correctFeedback: {
           correctness_state: "correct",
           task_correction_ft:
-            "Tepat: transparansi log ralat memenuhi kewajiban SOP Revisi Data pada indikator 2.2.1 dan 2.3.2.",
+            "Tepat: pencatatan ralat yang terbuka menjaga kepercayaan pengguna data dan memenuhi prosedur revisi data terbit.",
           process_guidance_fp:
-            "Isi templat SOP Revisi Data di JA-05 dan kirimkan pemberitahuan revisi bersama berkas pembaruan ke Walidata.",
+            "Isi catatan ralat resmi dan kirimkan pemberitahuan revisi bersama berkas pembaruan ke Walidata.",
           self_regulation_fr:
             "Apakah riwayat perbaikan angka di portal OPD Anda sudah mencantumkan tanggal revisi dan alasan teknisnya?",
           validator_flag: "NO_FS_PRAISE",
@@ -488,11 +492,11 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
         incorrectFeedback: {
           correctness_state: "incorrect",
           task_correction_ft:
-            "Belum tepat: menimpa angka terbit secara diam-diam merusak kepercayaan pengguna dan melanggar SOP Revisi pada 2.2.1 (M-15).",
+            "Belum tepat: menimpa angka terbit secara diam-diam merusak kepercayaan pengguna data dan menghilangkan jejak perubahan.",
           process_guidance_fp:
-            "Gunakan catatan ralat resmi pada JA-05 setiap kali angka yang telah terbit perlu dikoreksi.",
+            "Gunakan catatan ralat resmi setiap kali angka yang telah terbit perlu dikoreksi.",
           self_regulation_fr:
-            "Pastikan tim Anda memiliki log versi tabel sebelum mengunggah pembaruan ke Portal SDI.",
+            "Pastikan tim Anda memiliki log versi tabel sebelum mengunggah pembaruan ke Portal Satu Data.",
           validator_flag: "NO_FS_PRAISE",
         },
       },
@@ -500,9 +504,9 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
     caseSummaryFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Seluruh 5 cacat berkas Dinkes (cakupan 6.3, 4.4 false-zero, kode 1.4.1, privasi 6.4, dan SOP Revisi 2.2.1) berhasil diperbaiki.",
+        "Seluruh 5 cacat berkas Dinkes (batas cakupan layanan, status belum melapor, kode resmi, privasi sel kecil, dan catatan revisi) berhasil diperbaiki.",
       process_guidance_fp:
-        "Pertahankan urutan kerja JA-02 -> JA-04 -> JA-05 (Gate 2) -> JA-06 sebelum mengirim file ke Walidata.",
+        "Pertahankan urutan kerja standar data, tabel rapi, pemeriksaan kelengkapan, dan uji privasi sebelum mengirim file ke Walidata.",
       self_regulation_fr:
         "Buka satu rekap layanan di meja kerja Anda minggu ini dan uji dengan 5 poin pemeriksaan di atas.",
       validator_flag: "NO_FS_PRAISE",

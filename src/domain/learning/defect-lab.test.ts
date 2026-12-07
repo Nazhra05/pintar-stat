@@ -124,7 +124,10 @@ describe("Defect-Spotter Lab domain engine (IP-03)", () => {
       );
       expect(wrong.correctness_state).toBe("incorrect");
       expect(() => assertValidFeedbackPayload(wrong)).not.toThrow();
-      expect(wrong.process_guidance_fp).toContain(target.jobAidCode);
+      const expectedLabel =
+        DEFECT_VIOLATION_OPTIONS.find((opt) => opt.tag === target.expectedTag)
+          ?.label ?? target.expectedTag;
+      expect(wrong.process_guidance_fp).toContain(expectedLabel);
     }
 
     const unknown = evaluateDefectTag(
@@ -203,8 +206,8 @@ describe("Defect-Spotter Lab domain engine (IP-03)", () => {
     expect(cleanCsv.csvText).toContain("1031101");
     expect(cleanCsv.csvText).toContain("BELUM_LAPOR");
     expect(cleanCsv.csvText).toContain("NA");
-    expect(cleanCsv.csvText).toContain("Open (Lolos Disclosure 6.4)");
-    expect(cleanCsv.csvText).toContain("Sinkron 6.1.1");
+    expect(cleanCsv.csvText).toContain("Open (Lolos Uji Privasi)");
+    expect(cleanCsv.csvText).toContain("Sinkron: Kunjungan fasilitas pemerintah");
     expect(cleanCsv.csvText).toContain("\r\n");
   });
 
