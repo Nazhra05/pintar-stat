@@ -1161,7 +1161,9 @@
     --lui-cat-pad: 14px;
   }
 
-  .lui-catalog-grid {
+  .lui-catalog-grid,
+  .lui-cap-grid,
+  .lui-cap-select-row {
     grid-template-columns: 1fr;
   }
 }
@@ -1524,6 +1526,18 @@
     border-radius: 27px;
   }
 
+  .lui-sr-shell,
+  .lui-cap-shell {
+    --lui-sr-radius: 33px;
+    --lui-sr-card-radius: 27px;
+    --lui-sr-inner-radius: 18px;
+  }
+
+  .lui-cap-select,
+  .lui-cap-table-wrap {
+    border-radius: 20px;
+  }
+
   .lui-ribbon,
   .lui-stage-item,
   .lui-rail-bar,
@@ -1576,6 +1590,252 @@
   }
 }
 
+/* ---------- 7. IP-06 Spaced Retrieval & Tier 3A Capstone Exam ---------- */
+.lui-sr-shell,
+.lui-cap-shell {
+  --lui-sr-pad: 18px;
+  --lui-sr-radius: 22px;
+  --lui-sr-card-radius: 18px;
+  --lui-sr-inner-radius: 12px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.lui-sr-stage,
+.lui-cap-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: var(--lui-sr-pad);
+  border-radius: var(--lui-sr-radius);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  background: var(--bg-panel);
+  min-width: 0;
+}
+
+.lui-cap-panel--card {
+  background: var(--bg-card);
+}
+
+.lui-sr-head,
+.lui-cap-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lui-sr-title-block,
+.lui-cap-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.lui-sr-calm-note {
+  margin: 0;
+  padding: 11px 14px;
+  border-radius: var(--lui-sr-inner-radius);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-card-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.lui-sr-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lui-sr-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.14s var(--ease),
+    transform 0.12s var(--ease-out);
+}
+
+.lui-sr-filter-pill:hover {
+  background: var(--accent-yellow);
+  transform: translateY(-1px);
+}
+
+.lui-sr-filter-pill.is-active {
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: 0 2px 0 var(--accent-lime);
+}
+
+.lui-sr-card,
+.lui-cap-defect-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--lui-sr-card-radius);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  background: var(--bg-card);
+  min-width: 0;
+}
+
+.lui-sr-card-meta,
+.lui-cap-defect-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lui-sr-prompt,
+.lui-cap-statement {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.lui-cap-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 16px;
+  align-items: start;
+  min-width: 0;
+}
+
+.lui-cap-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1.5px solid var(--ink);
+  background: var(--bg-card);
+}
+
+.lui-cap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.lui-cap-table th,
+.lui-cap-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--ink-16);
+  border-right: 1px solid var(--ink-16);
+  text-align: left;
+  vertical-align: top;
+}
+
+.lui-cap-table thead th {
+  background: var(--bg-panel);
+  font-weight: 700;
+}
+
+.lui-cap-table th:last-child,
+.lui-cap-table td:last-child {
+  border-right: 0;
+}
+
+.lui-cap-table tbody tr:last-child th,
+.lui-cap-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.lui-cap-select-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lui-cap-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lui-cap-field-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.lui-cap-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--ink);
+  background: var(--bg-panel);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lui-cap-select:focus-visible,
+.lui-sr-filter-pill:focus-visible {
+  outline: 2.5px solid var(--accent-sky);
+  outline-offset: 2px;
+}
+
+.lui-cap-score-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--lui-sr-card-radius);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  background: var(--accent-lime);
+}
+
+.lui-cap-score-banner.is-fail {
+  background: var(--accent-yellow);
+}
+
+@supports (corner-shape: squircle) {
+  .lui-sr-stage,
+  .lui-cap-panel,
+  .lui-sr-filter-pill,
+  .lui-sr-card,
+  .lui-cap-defect-card,
+  .lui-sr-calm-note,
+  .lui-cap-table-wrap,
+  .lui-cap-select,
+  .lui-cap-score-banner {
+    corner-shape: squircle;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lui-glossary-trigger,
   .lui-ja-link,
@@ -1587,7 +1847,8 @@
   .lui-quick-option,
   .lui-unit-tab,
   .lui-catalog-back,
-  .lui-shortcut-pill {
+  .lui-shortcut-pill,
+  .lui-sr-filter-pill {
     transition-duration: 0.01ms !important;
     transform: none !important;
   }
