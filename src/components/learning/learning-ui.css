@@ -434,6 +434,663 @@
   }
 }
 
+/* ---------- 4. IP-04 Simulators (ROMANTIK & Quality Gate 1) ---------- */
+.lui-ip04-shell,
+.lui-sim-card {
+  --lui-sim-pad: 16px;
+  --lui-sim-radius: 20px;
+  --lui-sim-inner-radius: max(8px, calc(var(--lui-sim-radius) - var(--lui-sim-pad)));
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.lui-sim-card {
+  padding: var(--lui-sim-pad);
+  border-radius: var(--lui-sim-radius);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  background: var(--bg-card);
+  color: var(--ink);
+}
+
+.lui-ip04-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lui-ip04-tab,
+.lui-bool-btn,
+.lui-preset-btn,
+.lui-primary-btn,
+.lui-secondary-btn,
+.lui-quick-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 15px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 0.14s var(--ease),
+    transform 0.12s var(--ease-out);
+}
+
+.lui-ip04-tab.is-active,
+.lui-bool-btn.is-selected,
+.lui-quick-option.is-selected {
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: 0 2px 0 var(--accent-lime);
+}
+
+.lui-preset-btn:hover,
+.lui-secondary-btn:hover,
+.lui-bool-btn:hover:not(.is-selected),
+.lui-quick-option:hover:not(.is-selected) {
+  background: var(--bg-panel);
+  transform: translateY(-1px);
+}
+
+.lui-primary-btn {
+  background: var(--accent-lime);
+  font-weight: 700;
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.lui-primary-btn:hover:not(:disabled) {
+  background: var(--accent-yellow);
+  transform: translateY(-1px);
+}
+
+.lui-primary-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+  background: var(--bg-panel);
+  color: var(--ink-secondary);
+}
+
+.lui-primary-btn.is-completed {
+  background: var(--bg-panel);
+}
+
+.lui-sim-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lui-sim-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lui-sim-kicker {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-panel);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.lui-sim-kicker--yellow {
+  background: var(--accent-yellow);
+}
+
+.lui-sim-kicker--lime {
+  background: var(--accent-lime);
+}
+
+.lui-sim-kicker--sky {
+  background: var(--accent-sky);
+}
+
+.lui-sim-kicker--magenta {
+  background: var(--accent-magenta);
+}
+
+.lui-sim-title,
+.lui-sim-subtitle {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lui-sim-title {
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.lui-sim-subtitle {
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.lui-sim-mode-pill,
+.lui-lamp-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lui-sim-mode-pill.is-survey {
+  background: var(--accent-sky);
+}
+
+.lui-sim-mode-pill.is-kompromin {
+  background: var(--accent-lime);
+}
+
+.lui-lamp-pill.is-green,
+.lui-gate-verdict.is-green {
+  background: var(--accent-lime);
+}
+
+.lui-lamp-pill.is-yellow,
+.lui-gate-verdict.is-yellow {
+  background: var(--accent-yellow);
+}
+
+.lui-lamp-pill.is-red,
+.lui-gate-verdict.is-red {
+  background: var(--accent-magenta);
+}
+
+.lui-toggle-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lui-toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--lui-sim-inner-radius);
+  border: 1.5px solid var(--ink-24);
+  background: var(--bg-panel);
+}
+
+.lui-toggle-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 320px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.lui-toggle-copy span {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.lui-bool-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lui-dual-verdict,
+.lui-gate-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.lui-verdict-box,
+.lui-gate-verdict,
+.lui-quarantine-box,
+.lui-sim-subbox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px 14px;
+  border-radius: var(--lui-sim-inner-radius);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-panel);
+}
+
+.lui-verdict-box.is-highlight {
+  background: var(--accent-yellow);
+}
+
+.lui-verdict-box.is-highlight-sky {
+  background: var(--bg-card);
+  box-shadow: 0 2px 0 var(--accent-sky);
+}
+
+.lui-quarantine-box {
+  background: var(--bg-card-muted);
+}
+
+.lui-quarantine-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.lui-verdict-code {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.lui-verdict-status {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.lui-verdict-text,
+.lui-sim-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.lui-sim-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.lui-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lui-gate-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--lui-sim-inner-radius);
+  border: 1.5px solid var(--ink-24);
+  background: var(--bg-panel);
+}
+
+.lui-gate-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lui-gate-label {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.lui-gate-control input[type="range"] {
+  width: 100%;
+  min-height: 36px;
+  accent-color: var(--ink);
+  cursor: pointer;
+}
+
+.lui-gate-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.lui-gate-checkbox input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--ink);
+  flex-shrink: 0;
+}
+
+/* ---------- 5. Reusable Merrill Micro-Session ModuleRunner ---------- */
+.lui-runner {
+  --lui-run-pad: 18px;
+  --lui-run-radius: 22px;
+  --lui-run-inner-radius: max(10px, calc(var(--lui-run-radius) - var(--lui-run-pad)));
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.lui-module-hero,
+.lui-unit-article {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--lui-run-pad);
+  border-radius: var(--lui-run-radius);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  background: var(--bg-card);
+  color: var(--ink);
+}
+
+.lui-module-hero-top,
+.lui-unit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lui-module-badge,
+.lui-progress-pill,
+.lui-scaffold-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.lui-module-badge {
+  background: var(--accent-yellow);
+}
+
+.lui-progress-pill {
+  background: var(--accent-lime);
+}
+
+.lui-scaffold-pill {
+  background: var(--bg-panel);
+}
+
+.lui-module-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.lui-module-subtitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.lui-meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lui-meta-chip {
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink-24);
+  background: var(--bg-panel);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lui-unit-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.lui-unit-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 64px;
+  padding: 10px 12px;
+  border-radius: var(--lui-run-inner-radius);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-panel);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.14s var(--ease),
+    transform 0.12s var(--ease-out);
+}
+
+.lui-unit-tab:hover {
+  background: var(--accent-yellow);
+  transform: translateY(-1px);
+}
+
+.lui-unit-tab.is-active {
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: 0 2px 0 var(--accent-lime);
+}
+
+.lui-unit-tab.is-done:not(.is-active) {
+  background: var(--bg-card);
+  box-shadow: 0 2px 0 var(--accent-lime);
+}
+
+.lui-unit-tab-num {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  opacity: 0.85;
+}
+
+.lui-unit-tab-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.lui-unit-tab-meta {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-lime);
+}
+
+.lui-unit-tab:not(.is-active) .lui-unit-tab-meta {
+  color: var(--ink-secondary);
+}
+
+.lui-unit-title {
+  margin: 6px 0 0;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.lui-beat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--lui-run-inner-radius);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-panel);
+}
+
+.lui-beat-card--lab {
+  background: var(--bg-card);
+}
+
+.lui-beat-card--ja {
+  background: var(--bg-card-muted);
+}
+
+.lui-beat-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lui-beat-step {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-secondary);
+}
+
+.lui-beat-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.lui-beat-body,
+.lui-scaffold-note {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.lui-scaffold-note {
+  padding: 9px 12px;
+  border-radius: var(--lui-run-inner-radius);
+  border: 1.5px dashed var(--ink);
+  background: var(--bg-card);
+  font-weight: 600;
+}
+
+.lui-glossary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lui-glossary-strip-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.lui-quick-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lui-quick-question {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.lui-quick-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lui-quick-option {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: var(--lui-run-inner-radius);
+  padding: 11px 14px;
+}
+
+.lui-quick-actions,
+.lui-unit-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.lui-status-msg {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: var(--lui-run-inner-radius);
+  border: 1.5px solid var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.lui-status-msg.is-ok {
+  background: var(--accent-lime);
+}
+
+.lui-status-msg.is-err {
+  background: var(--accent-magenta);
+}
+
+@media (max-width: 760px) {
+  .lui-dual-verdict,
+  .lui-gate-split,
+  .lui-unit-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .lui-ip04-tab,
+  .lui-bool-btn,
+  .lui-preset-btn,
+  .lui-primary-btn,
+  .lui-secondary-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* ---------- Progressive G2 Squircle Enhancement (~1.5x optical radius compensation, UI-07 concentric) ---------- */
 @supports (corner-shape: squircle) {
   .lui-ribbon {
@@ -448,6 +1105,15 @@
     --lui-card-radius: 33px;
   }
 
+  .lui-ip04-shell,
+  .lui-sim-card {
+    --lui-sim-radius: 30px;
+  }
+
+  .lui-runner {
+    --lui-run-radius: 33px;
+  }
+
   .lui-ribbon,
   .lui-stage-item,
   .lui-rail-bar,
@@ -458,14 +1124,47 @@
   .lui-feedback,
   .lui-feedback-state,
   .lui-feedback-slot,
-  .lui-ja-link {
+  .lui-ja-link,
+  .lui-sim-card,
+  .lui-ip04-tab,
+  .lui-bool-btn,
+  .lui-preset-btn,
+  .lui-primary-btn,
+  .lui-secondary-btn,
+  .lui-quick-option,
+  .lui-sim-kicker,
+  .lui-sim-mode-pill,
+  .lui-lamp-pill,
+  .lui-toggle-row,
+  .lui-verdict-box,
+  .lui-gate-verdict,
+  .lui-quarantine-box,
+  .lui-sim-subbox,
+  .lui-gate-controls,
+  .lui-module-hero,
+  .lui-unit-article,
+  .lui-module-badge,
+  .lui-progress-pill,
+  .lui-scaffold-pill,
+  .lui-meta-chip,
+  .lui-unit-tab,
+  .lui-beat-card,
+  .lui-scaffold-note,
+  .lui-status-msg {
     corner-shape: squircle;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .lui-glossary-trigger,
-  .lui-ja-link {
+  .lui-ja-link,
+  .lui-ip04-tab,
+  .lui-bool-btn,
+  .lui-preset-btn,
+  .lui-primary-btn,
+  .lui-secondary-btn,
+  .lui-quick-option,
+  .lui-unit-tab {
     transition-duration: 0.01ms !important;
     transform: none !important;
   }
