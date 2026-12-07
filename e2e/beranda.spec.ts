@@ -1,22 +1,38 @@
 import { expect, test, type Page } from "@playwright/test";
 
-async function ensureStandardBeranda(page: Page): Promise<void> {
-  await page.goto("/");
-  const execHeading = page.getByRole("heading", {
-    level: 1,
-    name: "Keputusan Struktural Pimpinan Daerah",
-  });
-  if ((await execHeading.count()) > 0 && (await execHeading.isVisible())) {
-    await page.goto("/saya");
-    await page.getByRole("button", { name: /Tier 1/ }).click();
-    await page.getByRole("button", { name: "Simpan Pengaturan Profil" }).click();
-    await expect(page.getByText(/tersimpan ke basis data/)).toBeVisible();
-    await page.goto("/");
+const BANNED_BERANDA_PATTERNS: readonly RegExp[] = [
+  /\bMOD-0?\d\b/i,
+  /\bJA-0?\d\b/i,
+  /\bIP-0?\d\b/i,
+  /\bDEC-008\b/i,
+  /\bKUC-USDS\b/i,
+  /\bState\s+[A-C]\b/i,
+  /7%\s*IPS/i,
+  /\bTier\s+[1-5]\b/i,
+  /\u00B7/,
+  /opd-mu/i,
+];
+
+async function ensureStandardLearnerBeranda(page: Page): Promise<void> {
+  await page.goto("/beranda");
+  const topic4Count = await page
+    .locator(".beranda-journey-card .ps-pill", { hasText: "TOPIK 04" })
+    .count();
+  if (topic4Count === 0) {
+    await page.goto("/mulai");
+    await page
+      .getByRole("radio", { name: /Pemeriksa Data OPD \(Walidata Pendukung\)/ })
+      .click();
+    await page.getByRole("button", { name: /Lanjut ke Langkah 2/ }).click();
+    await page
+      .getByRole("button", { name: "Lewati Cek Awal, Mulai dari Dasar" })
+      .click();
+    await expect(page).toHaveURL(/\/beranda$/);
   }
 }
 
-test.describe("Beranda research-v2", () => {
-  test("renders live stage panel, 4-route SDI shell, SdiWorkflowRibbon, and zero banned routes or copy", async ({
+test.describe("Beranda focus dashboard", () => {
+  test("renders focus next-action card, clean TOPIK 01..04 cards, zero leaked internal codes, and navigates to /belajar & /mulai", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -28,72 +44,31 @@ test.describe("Beranda research-v2", () => {
       pageErrors.push(err.message);
     });
 
-    await ensureStandardBeranda(page);
+    await ensureStandardLearnerBeranda(page);
 
-    const stagePanel = page.locator("section.stage-panel");
-    await expect(stagePanel).toBeVisible();
-    await expect(stagePanel.getByText("BPS Kabupaten Solok Selatan")).toBeVisible();
-    await expect(stagePanel.locator(".hero-kelas-badge")).toBeVisible();
-
-    const h1 = stagePanel.locator("h1.hero-title");
-    await expect(h1).toBeVisible();
-    expect((await h1.innerText()).trim().length).toBeGreaterThan(5);
-
-    const ribbon = stagePanel.getByRole("region", {
-      name: "Alur Kerja Satu Data Indonesia",
+    const heroStage = page.getByRole("region", {
+      name: "Fokus belajar saat ini",
     });
-    await expect(ribbon).toBeVisible();
-    await expect(ribbon.locator(".lui-stage-item")).toHaveCount(4);
-    await expect(ribbon.locator(".lui-rail-bar")).toHaveCount(2);
+    await expect(heroStage).toBeVisible();
+    await expect(heroStage.locator("h1.beranda-h1")).toBeVisible();
+    await expect(heroStage.locator(".beranda-focus-box")).toBeVisible();
+    await expect(heroStage.locator(".beranda-focus-title")).toBeVisible();
+    await expect(heroStage.locator(".beranda-hero-actions .ps-btn").first()).toBeVisible();
 
-    const stepCards = stagePanel.locator(".step-card");
-    const cardCount = await stepCards.count();
-    expect(cardCount).toBeGreaterThanOrEqual(5);
-    await expect(stepCards.first()).toBeVisible();
+    const journeySection = page.locator(".beranda-journey-grid");
+    await expect(journeySection).toBeVisible();
+    const journeyCards = journeySection.locator(".beranda-journey-card");
+    expect(await journeyCards.count()).toBeGreaterThanOrEqual(4);
 
-    const isMobile = (page.viewportSize()?.width ?? 0) <= 760;
-    if (isMobile) {
-      const bottomBar = page.getByRole("navigation", { name: "Menu bawah" });
-      await expect(bottomBar.getByRole("link")).toHaveCount(5);
-      await expect(bottomBar.getByRole("link", { name: "Modul" })).toHaveAttribute(
-        "href",
-        "/belajar",
-      );
-      await expect(bottomBar.getByRole("link", { name: "Alat Bantu" })).toHaveAttribute(
-        "href",
-        "/alat-bantu",
-      );
-      await expect(bottomBar.getByRole("link", { name: "Kesiapan" })).toHaveAttribute(
-        "href",
-        "/kesiapan",
-      );
-      await expect(bottomBar.getByRole("link", { name: "Saya" })).toHaveAttribute(
-        "href",
-        "/saya",
-      );
-    } else {
-      const topNav = page.getByRole("navigation", { name: "Menu utama" });
-      await expect(topNav.getByRole("link")).toHaveCount(4);
-      await expect(topNav.getByRole("link", { name: "Modul" })).toHaveAttribute(
-        "href",
-        "/belajar",
-      );
-      await expect(topNav.getByRole("link", { name: "Alat Bantu" })).toHaveAttribute(
-        "href",
-        "/alat-bantu",
-      );
-      await expect(topNav.getByRole("link", { name: "Kesiapan" })).toHaveAttribute(
-        "href",
-        "/kesiapan",
-      );
-      await expect(page.getByRole("link", { name: /Saya: Rahmi/ })).toHaveAttribute(
-        "href",
-        "/saya",
-      );
+    for (const label of ["TOPIK 01", "TOPIK 02", "TOPIK 03", "TOPIK 04"]) {
+      await expect(
+        journeySection.locator(".ps-pill", { hasText: label }).first(),
+      ).toBeVisible();
     }
 
-    await expect(page.locator('a[href="/peringkat"]')).toHaveCount(0);
-    await expect(page.locator('a[href="/pustaka"]')).toHaveCount(0);
+    await expect(
+      page.locator(".beranda-shortcut-grid .beranda-shortcut-card"),
+    ).toHaveCount(3);
 
     const audit = await page.evaluate(() => ({
       bodyText: document.body.innerText,
@@ -107,144 +82,77 @@ test.describe("Beranda research-v2", () => {
         .map((el) => el.tagName),
     }));
 
-    expect(audit.bodyText).not.toContain("·");
-    expect(audit.bodyText).not.toContain("OPD-mu");
+    for (const pattern of BANNED_BERANDA_PATTERNS) {
+      expect(audit.bodyText).not.toMatch(pattern);
+    }
     expect(audit.scrollWidth).toBeLessThanOrEqual(audit.clientWidth);
     expect(audit.overflowingRight).toEqual([]);
+
+    // Navigate into /belajar and back, then into /mulai
+    await heroStage.getByRole("link", { name: "Lihat Semua Topik" }).click();
+    await expect(page).toHaveURL(/\/belajar$/);
+    await expect(page.locator("h1")).toBeVisible();
+
+    await page.goto("/beranda");
+    await page.getByRole("link", { name: "Ubah Peran" }).click();
+    await expect(page).toHaveURL(/\/mulai$/);
+    await expect(page.locator("h1")).toBeVisible();
+
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);
   });
 
-  test("Beranda grid adapts cleanly between desktop two-column and mobile stacked layout", async ({
+  test("Beranda layout adapts cleanly between desktop and mobile viewports", async ({
     page,
   }) => {
-    await ensureStandardBeranda(page);
+    await ensureStandardLearnerBeranda(page);
 
     const isMobile = (page.viewportSize()?.width ?? 0) <= 760;
-    const heroBox = await page.locator(".hero-col").boundingBox();
-    const cardsBox = await page.locator(".cards-col").boundingBox();
-    const stageBox = await page.locator("section.stage-panel").boundingBox();
+    const heroBox = await page.locator("section.beranda-hero").boundingBox();
+    const firstCardBox = await page
+      .locator(".beranda-journey-card")
+      .first()
+      .boundingBox();
+    const secondCardBox = await page
+      .locator(".beranda-journey-card")
+      .nth(1)
+      .boundingBox();
 
     expect(heroBox).not.toBeNull();
-    expect(cardsBox).not.toBeNull();
-    expect(stageBox).not.toBeNull();
+    expect(firstCardBox).not.toBeNull();
+    expect(secondCardBox).not.toBeNull();
 
     if (isMobile) {
-      expect(stageBox!.width).toBeLessThanOrEqual(390);
-      expect(cardsBox!.y).toBeGreaterThanOrEqual(heroBox!.y + heroBox!.height - 2);
+      expect(heroBox!.width).toBeLessThanOrEqual(390);
+      expect(secondCardBox!.y).toBeGreaterThanOrEqual(
+        firstCardBox!.y + firstCardBox!.height - 2,
+      );
     } else {
-      expect(stageBox!.width).toBeGreaterThan(900);
-      expect(cardsBox!.x).toBeGreaterThan(heroBox!.x + heroBox!.width - 2);
+      expect(heroBox!.width).toBeGreaterThan(900);
+      expect(secondCardBox!.x).toBeGreaterThan(
+        firstCardBox!.x + firstCardBox!.width - 2,
+      );
     }
-
-    const segs = page.locator(".hero-seg");
-    expect(await segs.count()).toBeGreaterThanOrEqual(2);
-    await expect(segs.first()).toHaveCSS("opacity", "1");
-  });
-
-  test("Progressive G2 squircle enhancement preserves circular border-radius fallback", async ({
-    page,
-  }) => {
-    await ensureStandardBeranda(page);
-
-    const cssAudit = await page.evaluate(() => {
-      let hasCircularFallbackOutsideSupports = false;
-      let hasSquircleSupportsRule = false;
-      let hasSquircleDeclaration = false;
-
-      for (const sheet of Array.from(document.styleSheets)) {
-        let rules: CSSRuleList;
-        try {
-          rules = sheet.cssRules;
-        } catch {
-          continue;
-        }
-
-        for (const rule of Array.from(rules)) {
-          if (rule instanceof CSSStyleRule) {
-            const selector = rule.selectorText ?? "";
-            if (
-              (selector.includes(".stage-panel") ||
-                selector.includes(".topbar-inner") ||
-                selector.includes(".step-card")) &&
-              rule.style.borderRadius
-            ) {
-              hasCircularFallbackOutsideSupports = true;
-            }
-          } else if (rule instanceof CSSSupportsRule) {
-            const cond = rule.conditionText ?? "";
-            if (cond.includes("corner-shape") && cond.includes("squircle")) {
-              hasSquircleSupportsRule = true;
-              for (const inner of Array.from(rule.cssRules)) {
-                if (inner.cssText.includes("corner-shape") && inner.cssText.includes("squircle")) {
-                  hasSquircleDeclaration = true;
-                }
-              }
-            }
-          }
-        }
-      }
-
-      const stageRadius = parseFloat(
-        getComputedStyle(document.querySelector(".stage-panel")!).borderTopLeftRadius,
-      );
-      const topbarRadius = parseFloat(
-        getComputedStyle(document.querySelector(".topbar-inner")!).borderTopLeftRadius,
-      );
-      const cardRadius = parseFloat(
-        getComputedStyle(document.querySelector(".step-card")!).borderTopLeftRadius,
-      );
-
-      return {
-        hasCircularFallbackOutsideSupports,
-        hasSquircleSupportsRule,
-        hasSquircleDeclaration,
-        stageRadius,
-        topbarRadius,
-        cardRadius,
-      };
-    });
-
-    expect(cssAudit.hasCircularFallbackOutsideSupports).toBe(true);
-    expect(cssAudit.hasSquircleSupportsRule).toBe(true);
-    expect(cssAudit.hasSquircleDeclaration).toBe(true);
-    expect(cssAudit.stageRadius).toBeGreaterThan(0);
-    expect(cssAudit.topbarRadius).toBeGreaterThan(0);
-    expect(cssAudit.cardRadius).toBeGreaterThan(0);
   });
 });
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("SSR Beranda renders stage panel, ribbon, and module cards without JS", async ({
+  test("SSR /beranda renders focus hero, TOPIK 01..04 cards, and shortcuts without JS", async ({
     page,
   }) => {
-    const response = await page.goto("/");
+    const response = await page.goto("/beranda");
     expect(response?.status()).toBe(200);
 
-    const execHeading = page.getByRole("heading", {
-      level: 1,
-      name: "Keputusan Struktural Pimpinan Daerah",
-    });
-    if ((await execHeading.count()) > 0) {
-      await expect(execHeading).toBeVisible();
-      await expect(page.locator(".dec008-banner")).toBeVisible();
-      return;
-    }
-
-    await expect(page.locator("section.stage-panel")).toBeVisible();
-    await expect(page.locator("h1.hero-title")).toBeVisible();
-    await expect(
-      page.getByRole("region", { name: "Alur Kerja Satu Data Indonesia" }),
-    ).toBeVisible();
-    const cards = page.locator(".step-card");
-    expect(await cards.count()).toBeGreaterThanOrEqual(5);
-    const segs = page.locator(".hero-seg");
-    const segCount = await segs.count();
-    expect(segCount).toBeGreaterThanOrEqual(2);
-    for (let i = 0; i < segCount; i += 1) {
-      await expect(segs.nth(i)).toHaveCSS("opacity", "1");
+    await expect(page.locator("section.beranda-hero")).toBeVisible();
+    await expect(page.locator("h1.beranda-h1")).toBeVisible();
+    const cards = page.locator(".beranda-journey-card");
+    expect(await cards.count()).toBeGreaterThanOrEqual(4);
+    for (const label of ["TOPIK 01", "TOPIK 02", "TOPIK 03", "TOPIK 04"]) {
+      await expect(
+        page.locator(".beranda-journey-grid .ps-pill", { hasText: label }).first(),
+      ).toBeVisible();
     }
   });
 });

@@ -1,6 +1,39 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
-test("shell renders 4-route SDI navigation, typography, and zero horizontal overflow", async ({
+const SHELL_ROUTES = [
+  { href: "/beranda", desktopLabel: "Beranda", mobileLabel: "Beranda" },
+  { href: "/belajar", desktopLabel: "Belajar", mobileLabel: "Belajar" },
+  { href: "/alat-bantu", desktopLabel: "Alat Kerja", mobileLabel: "Alat Kerja" },
+  { href: "/kesiapan", desktopLabel: "Kesiapan Tim", mobileLabel: "Kesiapan" },
+  { href: "/saya", desktopLabel: "Saya", mobileLabel: "Saya" },
+] as const;
+
+async function ensureRoleWithFullNav(page: Page): Promise<void> {
+  await page.goto("/beranda");
+  const isMobile = (page.viewportSize()?.width ?? 0) <= 760;
+  const nav = isMobile
+    ? page.getByRole("navigation", { name: "Menu bawah" })
+    : page.getByRole("navigation", { name: "Menu utama" });
+  const hasKesiapanLink = (await nav.locator('a[href="/kesiapan"]').count()) > 0;
+  const isExecutive =
+    (await page
+      .getByRole("heading", {
+        level: 1,
+        name: "RINGKASAN KEBIJAKAN PIMPINAN DAERAH",
+      })
+      .count()) > 0;
+
+  if (!hasKesiapanLink || isExecutive) {
+    await page.goto("/saya");
+    await page
+      .getByRole("button", { name: /Pemeriksa Data OPD \(Walidata Pendukung\)/ })
+      .click();
+    await page.getByRole("button", { name: "Simpan Pengaturan" }).click();
+    await expect(page.getByText(/tersimpan ke akun/)).toBeVisible();
+  }
+}
+
+test("app shell renders 4-route SDI navigation + /saya, active states, typography, zero overflow, zero middots or OPD-mu across all 5 shell routes", async ({
   page,
 }) => {
   const consoleErrors: string[] = [];
@@ -12,91 +45,119 @@ test("shell renders 4-route SDI navigation, typography, and zero horizontal over
     pageErrors.push(err.message);
   });
 
-  const response = await page.goto("/");
-  expect(response?.status()).toBe(200);
-
-  const header = page.getByRole("banner", { name: "Navigasi utama" });
-  await expect(header).toBeVisible();
-  await expect(
-    header.getByRole("link", { name: "PINTAR-STAT BPS Kabupaten Solok Selatan" }),
-  ).toHaveAttribute("href", "/");
-  await expect(header.getByText("PINTAR-STAT")).toBeVisible();
-
+  await ensureRoleWithFullNav(page);
   const isMobile = (page.viewportSize()?.width ?? 0) <= 760;
-  const topNav = page.getByRole("navigation", { name: "Menu utama" });
-  const bottomBar = page.getByRole("navigation", { name: "Menu bawah" });
 
-  if (isMobile) {
-    await expect(topNav).toBeHidden();
-    await expect(bottomBar).toBeVisible();
-    const mobileLinks = bottomBar.getByRole("link");
-    await expect(mobileLinks).toHaveCount(5);
-    await expect(mobileLinks).toHaveText([
-      "Beranda",
-      "Modul",
-      "Alat Bantu",
-      "Kesiapan",
-      /Saya$/,
-    ]);
-    await expect(bottomBar.getByRole("link", { name: "Beranda" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
-    await expect(bottomBar.getByRole("link", { name: "Saya" })).toHaveAttribute(
-      "href",
-      "/saya",
-    );
-    expect((await bottomBar.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(64);
-  } else {
-    await expect(bottomBar).toBeHidden();
-    await expect(topNav).toBeVisible();
-    const topLinks = topNav.getByRole("link");
-    await expect(topLinks).toHaveCount(4);
-    await expect(topLinks).toHaveText(["Beranda", "Modul", "Alat Bantu", "Kesiapan"]);
-    await expect(topLinks.nth(0)).toHaveAttribute("href", "/");
-    await expect(topLinks.nth(1)).toHaveAttribute("href", "/belajar");
-    await expect(topLinks.nth(2)).toHaveAttribute("href", "/alat-bantu");
-    await expect(topLinks.nth(3)).toHaveAttribute("href", "/kesiapan");
-    await expect(topNav.getByRole("link", { name: "Beranda" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+  for (const route of SHELL_ROUTES) {
+    const response = await page.goto(route.href);
+    expect(response?.status()).toBe(200);
 
-    const sayaLink = header.getByRole("link", { name: /Saya: Rahmi/ });
-    await expect(sayaLink).toBeVisible();
-    await expect(sayaLink).toHaveAttribute("href", "/saya");
+    const header = page.getByRole("banner", { name: "Navigasi utama" });
+    await expect(header).toBeVisible();
+    await expect(
+      header.getByRole("link", {
+        name: "Beranda PINTAR-STAT BPS Kabupaten Solok Selatan",
+      }),
+    ).toHaveAttribute("href", "/beranda");
+    await expect(header.getByText("PINTAR-STAT")).toBeVisible();
 
-    const topbarInner = header.locator(".topbar-inner");
-    expect((await topbarInner.boundingBox())?.height).toBe(62);
-    const radius = await topbarInner.evaluate(
-      (el) => parseFloat(getComputedStyle(el).borderTopLeftRadius),
-    );
-    expect(radius).toBeGreaterThan(0);
-    await expect(topbarInner).not.toHaveCSS("box-shadow", "none");
+    const topNav = page.getByRole("navigation", { name: "Menu utama" });
+    const bottomBar = page.getByRole("navigation", { name: "Menu bawah" });
+
+    if (isMobile) {
+      await expect(topNav).toBeHidden();
+      await expect(bottomBar).toBeVisible();
+      const mobileLinks = bottomBar.getByRole("link");
+      await expect(mobileLinks).toHaveCount(5);
+      await expect(mobileLinks).toHaveText([
+        "Beranda",
+        "Belajar",
+        "Alat Kerja",
+        "Kesiapan",
+        /Saya$/,
+      ]);
+      for (let i = 0; i < SHELL_ROUTES.length; i += 1) {
+        await expect(mobileLinks.nth(i)).toHaveAttribute(
+          "href",
+          SHELL_ROUTES[i]!.href,
+        );
+      }
+      await expect(
+        bottomBar.locator(`a[href="${route.href}"]`),
+      ).toHaveAttribute("aria-current", "page");
+      expect((await bottomBar.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(
+        64,
+      );
+    } else {
+      await expect(bottomBar).toBeHidden();
+      await expect(topNav).toBeVisible();
+      const topLinks = topNav.getByRole("link");
+      await expect(topLinks).toHaveCount(4);
+      await expect(topLinks).toHaveText([
+        "Beranda",
+        "Belajar",
+        "Alat Kerja",
+        "Kesiapan Tim",
+      ]);
+      for (let i = 0; i < 4; i += 1) {
+        await expect(topLinks.nth(i)).toHaveAttribute(
+          "href",
+          SHELL_ROUTES[i]!.href,
+        );
+      }
+
+      const sayaLink = header.getByRole("link", { name: /^Saya:/ });
+      await expect(sayaLink).toBeVisible();
+      await expect(sayaLink).toHaveAttribute("href", "/saya");
+
+      if (route.href === "/saya") {
+        await expect(sayaLink).toHaveAttribute("aria-current", "page");
+      } else {
+        await expect(
+          topNav.locator(`a[href="${route.href}"]`),
+        ).toHaveAttribute("aria-current", "page");
+      }
+
+      const topbarInner = header.locator(".topbar-inner");
+      expect((await topbarInner.boundingBox())?.height).toBe(62);
+      const radius = await topbarInner.evaluate((el) =>
+        parseFloat(getComputedStyle(el).borderTopLeftRadius),
+      );
+      expect(radius).toBeGreaterThan(0);
+      await expect(topbarInner).not.toHaveCSS("box-shadow", "none");
+    }
+
+    await expect(page.locator('a[href="/peringkat"]')).toHaveCount(0);
+    await expect(page.locator('a[href="/pustaka"]')).toHaveCount(0);
+
+    const audit = await page.evaluate(() => ({
+      bodyText: document.body.innerText,
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+      clipped: Array.from(document.querySelectorAll("body *"))
+        .filter((el) => {
+          const rect = el.getBoundingClientRect();
+          return (
+            rect.width > 0 &&
+            rect.height > 0 &&
+            rect.right > window.innerWidth + 0.5
+          );
+        })
+        .map((el) => `${el.tagName}.${el.className}`),
+      bodyFont: getComputedStyle(document.body).fontFamily,
+      h1Font: document.querySelector("h1")
+        ? getComputedStyle(document.querySelector("h1")!).fontFamily
+        : "",
+    }));
+
+    expect(audit.scrollWidth).toBeLessThanOrEqual(audit.clientWidth);
+    expect(audit.clipped).toEqual([]);
+    expect(audit.bodyText).not.toContain("·");
+    expect(audit.bodyText).not.toMatch(/opd-mu/i);
+    expect(audit.bodyFont).toContain("Poppins");
+    expect(audit.h1Font).toContain("Anton");
   }
 
-  await expect(page.locator('a[href="/peringkat"]')).toHaveCount(0);
-  await expect(page.locator('a[href="/pustaka"]')).toHaveCount(0);
-
-  const overflow = await page.evaluate(() => ({
-    scrollWidth: document.documentElement.scrollWidth,
-    clientWidth: document.documentElement.clientWidth,
-    clipped: Array.from(document.querySelectorAll("body *"))
-      .filter((el) => {
-        const rect = el.getBoundingClientRect();
-        return rect.width > 0 && rect.height > 0 && rect.right > window.innerWidth + 0.5;
-      })
-      .map((el) => `${el.tagName}.${el.className}`),
-  }));
-  expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth);
-  expect(overflow.clipped).toEqual([]);
-
-  const fonts = await page.evaluate(() => ({
-    body: getComputedStyle(document.body).fontFamily,
-    h1: getComputedStyle(document.querySelector("h1")!).fontFamily,
-  }));
-  expect(fonts.body).toContain("Poppins");
-  expect(fonts.h1).toContain("Anton");
   expect(consoleErrors).toEqual([]);
   expect(pageErrors).toEqual([]);
 });

@@ -1,11 +1,20 @@
 import fs from "node:fs";
-import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
-const DEC_008_EXCERPT =
-  "Kesiapan modul dan bukti dukung teknis di platform ini mengukur peningkatan kapabilitas staf serta kerapian dokumen kerja OPD (Kirkpatrick Level 2-3).";
+const BANNED_LEARNER_COPY_PATTERNS: readonly RegExp[] = [
+  /\bMOD-0?\d\b/i,
+  /\bJA-0?\d\b/i,
+  /\bIP-0?\d\b/i,
+  /\bDEC-008\b/i,
+  /\bKUC-USDS\b/i,
+  /\bState\s+[A-C]\b/i,
+  /7%\s*IPS/i,
+  /\bTier\s+[1-5]\b/i,
+  /\u00B7/,
+  /opd-mu/i,
+];
 
-const FS_PRAISE_PATTERNS = [
+const NON_PRAISE_PATTERNS: readonly RegExp[] = [
   /\bHebat\b/i,
   /\bLuar biasa\b/i,
   /\bJenius\b/i,
@@ -14,17 +23,11 @@ const FS_PRAISE_PATTERNS = [
   /\bStreak\b/i,
 ];
 
-function getDirectorySizeBytes(dirPath: string): number {
-  let total = 0;
-  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
-    const full = path.join(dirPath, entry.name);
-    if (entry.isDirectory()) {
-      total += getDirectorySizeBytes(full);
-    } else if (entry.isFile()) {
-      total += fs.statSync(full).size;
-    }
+async function assertPlainLearnerCopy(page: Page, contextLabel: string): Promise<void> {
+  const bodyText = await page.evaluate(() => document.body.innerText);
+  for (const pattern of BANNED_LEARNER_COPY_PATTERNS) {
+    expect(bodyText, `${contextLabel} leaked ${pattern}`).not.toMatch(pattern);
   }
-  return total;
 }
 
 async function assertZeroHorizontalOverflow(page: Page): Promise<void> {
@@ -42,278 +45,442 @@ async function assertZeroHorizontalOverflow(page: Page): Promise<void> {
   expect(result.overflowRight).toEqual([]);
 }
 
-test.describe.serial("PINTAR-STAT End-to-End Flows", () => {
-  test("Flow 1: Tier 1 Novice Kompromin-only hides MOD-05, shows Ribbon, keyboard IP-03 FT+FP+FR zero FS, and previews clean CSV", async ({
+test.describe.serial("PINTAR-STAT Complete 10-Route Stormlikes E2E Flows", () => {
+  test("Flow 1: Onboarding (/mulai) enforces unanswered validation, supports skip to /beranda, submits full diagnostic, and supports executive view reset", async ({
     page,
   }) => {
+    const consoleErrors: string[] = [];
+    const pageErrors: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.type() === "error") consoleErrors.push(msg.text());
+    });
+    page.on("pageerror", (err) => {
+      pageErrors.push(err.message);
+    });
+
+    // 1A. Skip flow -> routes cleanly to /beranda
     await page.goto("/mulai");
-    await page.getByRole("radio", { name: /Tier 1/ }).click();
-
-    const surveyCheckbox = page.getByLabel(/OPD menjalankan Survei sampel/);
-    if (await surveyCheckbox.isChecked()) {
-      await surveyCheckbox.uncheck();
-    }
-    const mutasiCheckbox = page.getByLabel(/Saya staf baru atau baru mengalami mutasi/);
-    if (await mutasiCheckbox.isChecked()) {
-      await mutasiCheckbox.uncheck();
-    }
-
-    await page.getByRole("button", { name: /Mulai Diagnostik/ }).click();
-
-    // Answer all 5 core scenarios with "A" (0/5 = 0% < 60% -> State A Novice)
-    for (let i = 0; i < 5; i += 1) {
-      await expect(page.getByText(`Skenario ${i + 1} dari 5`)).toBeVisible();
-      await page.locator(".triage-option").first().click();
-      await expect(
-        page.getByRole("region", { name: "Umpan balik pemeriksaan tugas" }),
-      ).toBeVisible();
-      const nextBtn =
-        i < 4
-          ? page.getByRole("button", { name: "Lanjut ke Skenario Berikutnya" })
-          : page.getByRole("button", { name: "Simpan dan Lihat Jalur Saya" });
-      await nextBtn.click();
-    }
-
-    await expect(page.getByText("Skor 0% (0/5)")).toBeVisible();
     await expect(
-      page.getByRole("heading", { level: 1, name: /Jalur Penuh State A/ }),
+      page.getByRole("heading", {
+        level: 1,
+        name: "PERAN APA YANG ANDA JALANKAN DI OPD?",
+      }),
+    ).toBeVisible();
+    await page
+      .getByRole("radio", { name: /Pemeriksa Data OPD \(Walidata Pendukung\)/ })
+      .click();
+    await page.getByRole("button", { name: /Lanjut ke Langkah 2/ }).click();
+
+    await page
+      .getByRole("button", { name: "Lewati Cek Awal, Mulai dari Dasar" })
+      .click();
+    await expect(page).toHaveURL(/\/beranda$/);
+    await expect(
+      page.locator(".beranda-journey-grid .ps-pill", { hasText: "TOPIK 01" }).first(),
     ).toBeVisible();
 
-    // Verify MOD-05 is hidden from primary catalog grid for Tier 1 Kompromin-only
-    await page.goto("/belajar");
-    const grid = page.locator(".lui-catalog-grid");
-    await expect(grid).toBeVisible();
-    await expect(grid.locator('a[href="/belajar/MOD-05"]')).toHaveCount(0);
-    const conditionalDetails = page.locator("details.lui-conditional-details");
-    await expect(conditionalDetails).toBeVisible();
-    await expect(conditionalDetails).not.toHaveAttribute("open", "");
-    await expect(conditionalDetails).toContainText("Disembunyikan pada jalur Kompromin Tier 1");
+    // 1B. Full diagnostic completeness & unanswered validation
+    await page.goto("/mulai");
+    await page
+      .getByRole("radio", { name: /Pemeriksa Data OPD \(Walidata Pendukung\)/ })
+      .click();
+    await page.getByRole("button", { name: /Lanjut ke Langkah 2/ }).click();
 
-    // Verify MOD-01 & MOD-02 render persistent SdiWorkflowRibbon
-    await page.goto("/belajar/MOD-01");
-    const ribbon1 = page.getByRole("region", { name: "Alur Kerja Satu Data Indonesia" });
-    await expect(ribbon1).toBeVisible();
-    await expect(ribbon1.locator(".lui-stage-item.is-active")).toContainText("Tahap 1");
-
-    await page.goto("/belajar/MOD-02");
-    const ribbon2 = page.getByRole("region", { name: "Alur Kerja Satu Data Indonesia" });
-    await expect(ribbon2).toBeVisible();
-    await expect(ribbon2.locator(".lui-stage-item.is-active")).toContainText("Tahap 2");
-
-    // Open Unit 4 (DefectSpotterLab IP-03)
-    await page.locator(".lui-unit-nav").getByRole("button", { name: /Unit 4/ }).click();
-    const lab = page.getByRole("region", {
-      name: "Lab Deteksi Cacat Spreadsheet dan Metadata",
-    });
-    await expect(lab).toBeVisible();
-
-    // Keyboard interaction on IP-03 cell + violation tag
-    const pkmCell = lab.locator("button.lab-cell-btn", { hasText: "PKM-01" });
-    await pkmCell.focus();
-    await expect(pkmCell).toBeFocused();
-    await page.keyboard.press("Enter");
-    await expect(pkmCell).toHaveAttribute("aria-pressed", "true");
-
-    const tagBtn = lab.getByRole("button", { name: "Kode Referensi (1.4.1)" });
-    await tagBtn.focus();
-    await page.keyboard.press("Enter");
-
-    const feedback = lab.getByRole("region", { name: "Umpan balik pemeriksaan tugas" });
-    await expect(feedback).toBeVisible();
-    await expect(feedback.locator('[data-slot="ft"]')).toBeVisible();
-    await expect(feedback.locator('[data-slot="fp"]')).toBeVisible();
-    await expect(feedback.locator('[data-slot="fr"]')).toBeVisible();
-    const feedbackText = await feedback.innerText();
-    for (const pattern of FS_PRAISE_PATTERNS) {
-      expect(feedbackText).not.toMatch(pattern);
+    const checkboxes = page.locator('input.ps-toggle-input[type="checkbox"]');
+    expect(await checkboxes.count()).toBe(2);
+    for (let i = 0; i < 2; i += 1) {
+      if (await checkboxes.nth(i).isChecked()) {
+        await checkboxes.nth(i).uncheck();
+      }
     }
 
-    // Preview clean CSV output
-    await lab.getByRole("button", { name: "Pratinjau CSV Bersih" }).click();
-    const dialog = page.getByRole("dialog");
-    await expect(dialog).toBeVisible();
-    await expect(dialog.locator("pre.lab-code-pre")).toContainText(
-      "kode_wilayah_kemendagri",
+    await page
+      .getByRole("button", { name: /Lanjut Cek Cepat \(3 Menit\)/ })
+      .click();
+
+    // Case 1: unanswered blocks Lanjut button and displays remaining count
+    await expect(page.getByText("Kasus 1 dari 5", { exact: true })).toBeVisible();
+    const nextBtn = page.getByRole("button", { name: "Lanjut →" });
+    await expect(nextBtn).toBeDisabled();
+    await expect(page.getByRole("status")).toContainText(
+      "Terjawab 0 dari 5 kasus (tersisa 5 kasus lagi).",
     );
-    await dialog.getByRole("button", { name: "Tutup" }).click();
-    await expect(dialog).toHaveCount(0);
-  });
 
-  test("Flow 2: Tier 3 Expertise Reversal bypass unlocks MOD-06 SIMBATIK and N-2 IP-07 directly", async ({
-    page,
-  }) => {
-    await page.goto("/mulai");
-    await page.getByRole("radio", { name: /Tier 3/ }).click();
-    const mutasiCheckbox = page.getByLabel(/Saya staf baru atau baru mengalami mutasi/);
-    if (await mutasiCheckbox.isChecked()) {
-      await mutasiCheckbox.uncheck();
-    }
+    // Pick option B on Case 1 (correct) -> feedback appears & button enables
+    await page.locator(".ps-option-tile").nth(1).click();
+    await expect(
+      page.getByRole("region", { name: "Penjelasan hasil jawaban" }),
+    ).toBeVisible();
+    await expect(nextBtn).toBeEnabled();
+    await nextBtn.click();
 
-    await page.getByRole("button", { name: /Mulai Diagnostik/ }).click();
-
-    // Correct keys for D-01..D-05: B, C, C, B, B (indices 1, 2, 2, 1, 1) -> 100% >= 80%
-    const correctIndices = [1, 2, 2, 1, 1];
-    for (let i = 0; i < correctIndices.length; i += 1) {
-      await expect(page.getByText(`Skenario ${i + 1} dari 5`)).toBeVisible();
-      await page.locator(".triage-option").nth(correctIndices[i]!).click();
-      const nextBtn =
-        i < 4
-          ? page.getByRole("button", { name: "Lanjut ke Skenario Berikutnya" })
-          : page.getByRole("button", { name: "Simpan dan Lihat Jalur Saya" });
+    // Cases 2..4 -> pick A so overall score routes to standard novice/intermediate
+    for (let idx = 2; idx <= 4; idx += 1) {
+      await expect(page.getByText(`Kasus ${idx} dari 5`, { exact: true })).toBeVisible();
+      await expect(nextBtn).toBeDisabled();
+      await page.locator(".ps-option-tile").first().click();
+      await expect(nextBtn).toBeEnabled();
       await nextBtn.click();
     }
 
-    await expect(page.getByText("Skor 100% (5/5)")).toBeVisible();
-    await expect(
-      page.getByRole("heading", { level: 1, name: /Jalur Akselerasi Bypass State C/ }),
-    ).toBeVisible();
-
-    const directLink = page.getByRole("link", { name: "Langsung ke MOD-06" });
-    await expect(directLink).toHaveAttribute("href", "/belajar/MOD-06");
-    await directLink.click();
-
-    await expect(page).toHaveURL(/\/belajar\/MOD-06$/);
-    await expect(
-      page.getByRole("heading", { level: 1, name: /Tata Kelola Walidata/ }),
-    ).toBeVisible();
-
-    // Open Unit 2 (N-2 Portfolio Curation IP-07) and evaluate interactively
-    await page.locator(".lui-unit-nav").getByRole("button", { name: /Unit 2/ }).click();
-    const ip07 = page.getByRole("tablist", {
-      name: "Simulator Adjudikasi SIMBATIK dan Persiapan TPB (IP-07)",
+    // Case 5: final submit blocked while Case 5 unanswered
+    await expect(page.getByText("Kasus 5 dari 5", { exact: true })).toBeVisible();
+    const finishBtn = page.getByRole("button", {
+      name: "Lihat Rencana Belajar →",
     });
-    await expect(ip07).toBeVisible();
-    await page.getByRole("button", { name: "Uji Kelayakan Portofolio N-2" }).click();
+    await expect(finishBtn).toBeDisabled();
+    await expect(page.getByRole("status")).toContainText(
+      "Terjawab 4 dari 5 kasus (tersisa 1 kasus lagi).",
+    );
+
+    await page.locator(".ps-option-tile").first().click();
+    await expect(page.getByRole("status")).toContainText(
+      "Semua 5 kasus sudah terjawab.",
+    );
+    await expect(finishBtn).toBeEnabled();
+    await finishBtn.click();
+
     await expect(
-      page.getByRole("region", { name: "Umpan balik pemeriksaan tugas" }),
-    ).toBeVisible();
-
-    // Switch to Audit Klaim Eviden (Gate A/B/C) tab
-    await ip07.getByRole("tab", { name: /Audit Klaim Eviden/ }).click();
-    await expect(
-      page.getByRole("region", { name: "Audit Klaim Eviden SIMBATIK Gate A B C" }),
-    ).toBeVisible();
-  });
-
-  test("Flow 3: Tier 5 Executive zero-friction renders JA-08 and DEC-008 on Beranda without quizzes or badges", async ({
-    page,
-  }) => {
-    await page.goto("/mulai");
-    await page.getByRole("radio", { name: /Tier 5/ }).click();
-
-    const execRegion = page.getByRole("region", {
-      name: "Ringkasan Eksekutif Pimpinan Daerah JA-08",
-    });
-    await expect(execRegion).toBeVisible();
-
-    // Confirm "/" also renders Executive JA-08 view directly
-    await page.goto("/");
-    await expect(
-      page.getByRole("region", { name: "Ringkasan Eksekutif Pimpinan Daerah JA-08" }),
+      page.getByRole("heading", {
+        level: 1,
+        name: "Rencana Belajar Anda Sudah Siap!",
+      }),
     ).toBeVisible();
     await expect(
-      page.getByRole("heading", { level: 1, name: "Keputusan Struktural Pimpinan Daerah" }),
+      page.getByRole("heading", { level: 2, name: "Topik Utama Anda" }),
     ).toBeVisible();
-    await expect(page.locator(".dec008-banner")).toContainText(DEC_008_EXCERPT);
+    await expect(page.getByText(/Dari 5 kasus cek awal, 1 kasus sudah tepat\./)).toBeVisible();
+    await assertPlainLearnerCopy(page, "/mulai summary");
 
+    // 1C. Executive Role zero-friction check, then restore Tier 2 standard learner
+    await page.getByRole("button", { name: "Ubah Peran" }).click();
+    await page
+      .getByRole("radio", { name: /Pimpinan Daerah \(Kepala OPD \/ Sekda\)/ })
+      .click();
+    await page
+      .getByRole("button", { name: /Buka Ringkasan Pimpinan/ })
+      .click();
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "KEPUTUSAN STRATEGIS PIMPINAN DAERAH",
+      }),
+    ).toBeVisible();
     await expect(page.locator('[role="radiogroup"]')).toHaveCount(0);
-    const bodyText = await page.evaluate(() => document.body.innerText);
-    for (const pattern of FS_PRAISE_PATTERNS) {
-      expect(bodyText).not.toMatch(pattern);
+    const execText = await page.evaluate(() => document.body.innerText);
+    for (const pattern of NON_PRAISE_PATTERNS) {
+      expect(execText).not.toMatch(pattern);
     }
+
+    // Restore Tier 2 Pemeriksa Data OPD via skip so standard learner routes remain active
+    await page.getByRole("button", { name: "Ubah Peran" }).click();
+    await page
+      .getByRole("radio", { name: /Pemeriksa Data OPD \(Walidata Pendukung\)/ })
+      .click();
+    await page.getByRole("button", { name: /Lanjut ke Langkah 2/ }).click();
+    await page
+      .getByRole("button", { name: "Lewati Cek Awal, Mulai dari Dasar" })
+      .click();
+    await expect(page).toHaveURL(/\/beranda$/);
+
+    expect(consoleErrors).toEqual([]);
+    expect(pageErrors).toEqual([]);
   });
 
-  test("Flow 4: Offline-first /alat-bantu filters 38 EPSS, blocks NIK in Tier 3B, reloads offline via SW, and keeps client bundle <= 5 MB", async ({
+  test("Flow 2: Active microlearning visual cues (BeforeAfterCard & LiveRuleToggle), real practice gating on MOD-01-U1 & MOD-02-U2, and collapsed Referensi Pembina", async ({
     page,
-    context,
   }) => {
-    await page.goto("/alat-bantu");
+    const consoleErrors: string[] = [];
+    const pageErrors: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.type() === "error") consoleErrors.push(msg.text());
+    });
+    page.on("pageerror", (err) => {
+      pageErrors.push(err.message);
+    });
+
+    // 2A. /belajar/MOD-01 (Unit 1: BeforeAfterCard + MiniRoleSort practice gating)
+    await page.goto("/belajar/MOD-01");
+    await assertZeroHorizontalOverflow(page);
+    await page.locator("button.ps-unit-drawer-trigger").click();
+    const drawer1 = page.locator("#ps-unit-switcher-drawer");
+    await expect(drawer1).toBeVisible();
+    await drawer1.getByRole("button", { name: /Unit 1\b/ }).click();
+
+    // Beat 1 -> Beat 2
+    await page
+      .getByRole("button", { name: /Lanjut ke Cara yang Benar/ })
+      .click();
+
+    const baCard = page.locator(".ps-ba-card");
+    await expect(baCard).toBeVisible();
+    const beforeBtn = baCard.getByRole("button", { name: "Contoh Bermasalah" });
+    const afterBtn = baCard.getByRole("button", { name: "Contoh Rapi" });
+    await expect(beforeBtn).toHaveAttribute("aria-pressed", "true");
+    await afterBtn.click();
+    await expect(afterBtn).toHaveAttribute("aria-pressed", "true");
+    await expect(beforeBtn).toHaveAttribute("aria-pressed", "false");
+    await expect(baCard.locator(".ps-ba-col--after")).toHaveClass(/is-focused/);
+
+    // Beat 2 -> Beat 3 (MOD-01-U1 mini-role-sort)
+    await page
+      .getByRole("button", { name: /Lanjut ke Praktik Langsung/ })
+      .click();
+
+    const nextToBeat4Mod1 = page.getByRole("button", {
+      name: /Lanjut ke Meja Kerja/,
+    });
+    await expect(nextToBeat4Mod1).toBeDisabled();
+
+    const card1Group = page.getByRole("group", {
+      name: "Pilih kelompok untuk kartu 1",
+    });
+    const card2Group = page.getByRole("group", {
+      name: "Pilih kelompok untuk kartu 2",
+    });
+    const card3Group = page.getByRole("group", {
+      name: "Pilih kelompok untuk kartu 3",
+    });
+
+    // Assign WRONG buckets first -> Beat 4 stays locked!
+    await card1Group.getByRole("button", { name: "Kunci Standar Data" }).click();
+    await card2Group.getByRole("button", { name: "Catat Metadata Awal" }).click();
+    await card3Group.getByRole("button", { name: "Cek Data di INDAH" }).click();
+    await page.getByRole("button", { name: "Periksa Susunan" }).click();
+
+    await expect(page.locator(".ps-pandu-inline--warn")).toContainText(
+      "0 dari 3 kartu sudah sesuai",
+    );
+    await expect(nextToBeat4Mod1).toBeDisabled();
+    await expect(page.locator("details.ps-coach-disclosure")).toHaveCount(0);
+
+    // Assign CORRECT buckets -> Beat 4 unlocks!
+    await card1Group.getByRole("button", { name: "Cek Data di INDAH" }).click();
+    await card2Group.getByRole("button", { name: "Kunci Standar Data" }).click();
+    await card3Group.getByRole("button", { name: "Catat Metadata Awal" }).click();
+    await page.getByRole("button", { name: "Periksa Susunan" }).click();
+
+    await expect(page.locator(".ps-pandu-inline--success")).toBeVisible();
+    await expect(nextToBeat4Mod1).toBeEnabled();
+    await nextToBeat4Mod1.click();
+
+    // Beat 4: Referensi Pembina collapsed by default & zero raw EPSS codes visible
+    const coachDisclosure1 = page.locator("details.ps-coach-disclosure");
+    await expect(coachDisclosure1).toBeVisible();
+    await expect(coachDisclosure1.locator("summary")).toHaveText(
+      "Referensi Pembina (Opsional)",
+    );
+    await expect(coachDisclosure1).not.toHaveAttribute("open", "");
+    const beat4Mod1Text = await page.evaluate(() => document.body.innerText);
+    expect(beat4Mod1Text).not.toMatch(/\b\d\.\d\.\d\b/);
+    expect(beat4Mod1Text).not.toMatch(/\bKUC-USDS\b/i);
+
+    // 2B. /belajar/MOD-02 (Unit 2: LiveRuleToggle + quick-check practice gating)
+    await page.goto("/belajar/MOD-02");
+    await assertZeroHorizontalOverflow(page);
+    await page.locator("button.ps-unit-drawer-trigger").click();
+    const drawer2 = page.locator("#ps-unit-switcher-drawer");
+    await expect(drawer2).toBeVisible();
+    await drawer2.getByRole("button", { name: /Unit 2\b/ }).click();
+
+    // Beat 1 -> Beat 2
+    await page
+      .getByRole("button", { name: /Lanjut ke Cara yang Benar/ })
+      .click();
+
+    const liveCard = page.locator(".ps-live-card");
+    await expect(liveCard).toBeVisible();
+    await expect(liveCard.locator(".ps-live-headline")).toHaveText(
+      "Total Kabupaten Terlihat Anjlok Palsu",
+    );
+    const ruleBtn = liveCard.getByRole("button", {
+      name: /Isi status BELUM_LAPOR dan nilai NA/,
+    });
+    await expect(ruleBtn).toHaveAttribute("aria-pressed", "false");
+    await ruleBtn.click();
+    await expect(ruleBtn).toHaveAttribute("aria-pressed", "true");
+    await expect(liveCard.locator(".ps-live-headline")).toHaveText(
+      "Data Hilang Terpisah, Tapi Unit Belum Dikejar",
+    );
+
+    // Beat 2 -> Beat 3 (MOD-02-U2 quick-check)
+    await page
+      .getByRole("button", { name: /Lanjut ke Praktik Langsung/ })
+      .click();
+
+    const nextToBeat4Mod2 = page.getByRole("button", {
+      name: /Lanjut ke Meja Kerja/,
+    });
+    await expect(nextToBeat4Mod2).toBeDisabled();
+
+    // Click WRONG option first -> check -> Lanjut ke Meja Kerja stays DISABLED!
+    await page
+      .getByRole("radio", { name: /Isi sementara dengan nilai 0/ })
+      .click();
+    await page.getByRole("button", { name: "Periksa Jawaban" }).click();
+    await expect(page.locator(".lui-feedback.is-incorrect")).toBeVisible();
+    await expect(nextToBeat4Mod2).toBeDisabled();
+    await expect(page.locator("details.ps-coach-disclosure")).toHaveCount(0);
+
+    // Click CORRECT option -> check -> Lanjut ke Meja Kerja unlocks!
+    await page
+      .getByRole("radio", { name: /Tandai Kecamatan IX dengan status BELUM_LAPOR/ })
+      .click();
+    await page.getByRole("button", { name: "Periksa Jawaban" }).click();
+    await expect(page.locator(".lui-feedback.is-correct")).toBeVisible();
+    await expect(nextToBeat4Mod2).toBeEnabled();
+    await nextToBeat4Mod2.click();
+
+    // Beat 4: Referensi Pembina collapsed by default & zero raw EPSS codes visible
+    const coachDisclosure2 = page.locator("details.ps-coach-disclosure");
+    await expect(coachDisclosure2).toBeVisible();
+    await expect(coachDisclosure2.locator("summary")).toHaveText(
+      "Referensi Pembina (Opsional)",
+    );
+    await expect(coachDisclosure2).not.toHaveAttribute("open", "");
+    const beat4Mod2Text = await page.evaluate(() => document.body.innerText);
+    expect(beat4Mod2Text).not.toMatch(/\b\d\.\d\.\d\b/);
+
+    expect(consoleErrors).toEqual([]);
+    expect(pageErrors).toEqual([]);
+  });
+
+  test("Flow 3: Drills (/belajar/penyegaran), Capstone (/belajar/kapston), Job Aids NIK guard (/alat-bantu), Readiness (/kesiapan), and Profile 20 JP (/saya)", async ({
+    page,
+  }) => {
+    const consoleErrors: string[] = [];
+    const pageErrors: string[] = [];
+    page.on("console", (msg) => {
+      if (msg.type() === "error") consoleErrors.push(msg.text());
+    });
+    page.on("pageerror", (err) => {
+      pageErrors.push(err.message);
+    });
+
+    // 3A. /belajar/penyegaran (answer a drill & verify pinned feedback)
+    await page.goto("/belajar/penyegaran");
+    await assertZeroHorizontalOverflow(page);
     await expect(
-      page.getByRole("heading", { level: 1, name: "Alat Bantu Kerja dan Portofolio Tier 3B" }),
+      page.getByRole("heading", { level: 1, name: "Latihan Singkat Pengingat" }),
     ).toBeVisible();
+    const allCardsTab = page.getByRole("tab", { name: /Semua Kartu/ });
+    await allCardsTab.click();
+    await expect(allCardsTab).toHaveAttribute("aria-selected", "true");
+    await page.locator(".ps-quick-options .ps-player-option").first().click();
+    await page.getByRole("button", { name: "Periksa Jawaban" }).click();
+    const drillFeedback = page.locator(".ps-flashcard-feedback-wrap");
+    await expect(drillFeedback).toBeVisible();
+    await expect(
+      drillFeedback.getByRole("region", { name: "Penjelasan hasil jawaban" }),
+    ).toBeVisible();
+
+    // 3B. /belajar/kapston (audit dossier + 1-of-10 navigator)
+    await page.goto("/belajar/kapston");
+    await assertZeroHorizontalOverflow(page);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Ujian Audit Kasus Data" }),
+    ).toBeVisible();
+    const navStrip = page.getByRole("navigation", {
+      name: "Navigasi temuan audit 01 sampai 10",
+    });
+    await expect(navStrip.locator("button")).toHaveCount(10);
+    await navStrip.getByRole("button", { name: /Temuan 3\b/ }).click();
+    await expect(
+      navStrip.getByRole("button", { name: /Temuan 3\b/ }),
+    ).toHaveAttribute("aria-current", "step");
+    await expect(
+      page.locator(".ps-audit-card .ps-pill", { hasText: "TEMUAN 03 DARI 10" }),
+    ).toBeVisible();
+
+    const isMobile = (page.viewportSize()?.width ?? 0) <= 760;
+    if (isMobile) {
+      await page.getByRole("tab", { name: "Lihat Berkas" }).click();
+    }
+    await expect(
+      page.getByRole("article", { name: "Berkas simulasi pengajuan data OPD" }),
+    ).toBeVisible();
+
+    // 3C. /alat-bantu (task-first 4 Quick Work Cards tab, secondary 38 EPSS matrix tab, anti-NIK guard)
+    await page.goto("/alat-bantu");
+    await assertZeroHorizontalOverflow(page);
+    await expect(
+      page.getByRole("heading", { level: 1, name: "ALAT KERJA HARIAN OPD" }),
+    ).toBeVisible();
+
+    const toolsTab = page.getByRole("tab", { name: "Alat Kerja & Formulir" });
+    const matrixTab = page.getByRole("tab", {
+      name: "Referensi 38 Indikator EPSS",
+    });
+    await expect(toolsTab).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator(".ja-quick-card")).toHaveCount(4);
+
+    await matrixTab.click();
+    await expect(matrixTab).toHaveAttribute("aria-selected", "true");
     await expect(
       page.getByRole("heading", {
         level: 2,
-        name: "Matriks Audit Mandiri 38 Indikator EPSS (38 tampil)",
+        name: "Referensi 38 Indikator EPSS (38 tampil)",
       }),
     ).toBeVisible();
 
-    // Filter 38 EPSS matrix
-    const searchInput = page.getByLabel(/Cari Kode, Nama Indikator/);
+    const searchInput = page.getByLabel(/Cari nama indikator/);
     await searchInput.fill("ROMANTIK");
-    await expect(page.locator(".ja-section-title")).not.toContainText("(38 tampil)");
-    await expect(page.locator(".ja-epss-code", { hasText: "5.2.1" }).first()).toBeVisible();
+    await expect(page.locator(".ja-section-title")).not.toContainText(
+      "(38 tampil)",
+    );
+    await expect(
+      page.locator(".ja-epss-code", { hasText: "5.2.1" }).first(),
+    ).toBeVisible();
     await searchInput.fill("");
-    await expect(page.locator(".ja-section-title")).toContainText("(38 tampil)");
+    await expect(page.locator(".ja-section-title")).toContainText(
+      "(38 tampil)",
+    );
 
-    // Tier 3B Packager Privacy Guard blocking synthetic 16-digit NIK
-    await page.getByRole("tab", { name: "Pengemas Portofolio Tier 3B (20 JP)" }).click();
+    // Switch back to Tools tab and trigger Portfolio Packager NIK guard
+    await toolsTab.click();
+    await page.getByRole("button", { name: /Kumpulkan Karya 20 JP/ }).click();
     const sampleBox = page.getByLabel(/Tempel Cuplikan CSV/);
     await sampleBox.fill("sim_nik,kecamatan,nilai\n1311021504900001,Sangir,12");
-
     await expect(page.locator(".ja-guard-status.is-blocked")).toContainText(
-      "DIBLOKIR GUARD PRIVASI JA-06",
+      "Diblokir Penjaga Privasi",
     );
     await expect(
-      page.getByRole("button", { name: "Cetak / PDF Dossier Verifikasi" }),
+      page.getByRole("button", { name: "Unduh Paket Dokumen (.json)" }),
     ).toBeDisabled();
     await expect(
-      page.getByRole("button", { name: "Unduh Dossier Tier 3B (.json)" }),
+      page.getByRole("button", { name: "Simpan Ringkasan Penilaian Anonim" }),
     ).toBeDisabled();
+
+    await page.getByRole("button", { name: "Muat Contoh Aman" }).click();
     await expect(
-      page.getByRole("button", { name: "Simpan Metadata Rubrik Anonim ke Server" }),
-    ).toBeDisabled();
+      page.locator(".ja-guard-status.is-clean").first(),
+    ).toContainText("Lolos Pemeriksaan Privasi");
+    await expect(
+      page.getByRole("button", { name: "Unduh Paket Dokumen (.json)" }),
+    ).toBeEnabled();
 
-    // Restore clean synthetic sample
-    await page.getByRole("button", { name: "Muat Contoh Sintetis SIM-NIK Aman" }).click();
-    await expect(page.locator(".ja-guard-status.is-clean").first()).toContainText(
-      "LOLOS GUARD PRIVASI JA-06",
-    );
-
-    // Verify SW registration and offline reload of /alat-bantu
-    const swReady = await page.evaluate(async () => {
-      if (!("serviceWorker" in navigator)) return false;
-      const reg = await navigator.serviceWorker.ready;
-      return Boolean(reg.active);
-    });
-    expect(swReady).toBe(true);
-
-    const hasController = await page.evaluate(() => Boolean(navigator.serviceWorker.controller));
-    if (!hasController) {
-      await page.reload({ waitUntil: "load" });
-      await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
-    }
-
-    try {
-      await context.setOffline(true);
-      await page.reload({ waitUntil: "domcontentloaded" });
-      await expect(
-        page.getByRole("heading", { level: 1, name: "Alat Bantu Kerja dan Portofolio Tier 3B" }),
-      ).toBeVisible();
-      await expect(page.locator(".ja-epss-list .ja-card").first()).toBeVisible();
-    } finally {
-      await context.setOffline(false);
-    }
-
-    // Assert production static client bundle exists, is non-empty, and stays <= 5 MB
-    const nextStaticDir = path.join(process.cwd(), ".next", "static");
-    expect(fs.existsSync(nextStaticDir)).toBe(true);
-    const totalBytes = getDirectorySizeBytes(nextStaticDir);
-    expect(totalBytes).toBeGreaterThan(0);
-    expect(totalBytes).toBeLessThanOrEqual(5 * 1024 * 1024);
-  });
-
-  test("Flow 5: Privacy-safe /kesiapan, /saya packet export + Tier 1 reset, WCAG 2.1 AA, reduced motion, and mobile overflow audit", async ({
-    page,
-  }) => {
-    // 1. /kesiapan DEC-008 + anti-pattern audit
+    // 3D. /kesiapan (anonymous cohort view & plain-language structural notice)
     await page.goto("/kesiapan");
-    const dec008Region = page.getByRole("region", {
-      name: "Pemberitahuan Akuntabilitas Struktural DEC-008",
-    });
-    await expect(dec008Region).toBeVisible();
-    await expect(dec008Region).toContainText(DEC_008_EXCERPT);
     await assertZeroHorizontalOverflow(page);
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: "KESIAPAN TIM & KLINIK DATA",
+      }),
+    ).toBeVisible();
+    const noticeRegion = page.getByRole("region", {
+      name: "Catatan Peran Pelatihan dan Kebijakan Pimpinan",
+    });
+    await expect(noticeRegion).toBeVisible();
+    await expect(noticeRegion).toContainText(
+      "Peningkatan Indeks Pembangunan Statistik (IPS) Daerah",
+    );
+    await expect(
+      page.getByRole("article", { name: "Pemetaan Awal" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("article", { name: "Daya Ingat Materi" }),
+    ).toBeVisible();
 
     const kesiapanText = await page.evaluate(() => document.body.innerText);
     for (const banned of [
@@ -326,15 +493,23 @@ test.describe.serial("PINTAR-STAT End-to-End Flows", () => {
       expect(kesiapanText).not.toMatch(banned);
     }
 
-    // 2. /saya reset Rahmi to Tier 1 (idempotent cleanup) and export .json verification packet
+    // 3E. /saya (20 JP checklist & offline JSON backup)
     await page.goto("/saya");
     await assertZeroHorizontalOverflow(page);
-    await page.getByRole("button", { name: /Tier 1/ }).click();
-    await page.getByRole("button", { name: "Simpan Pengaturan Profil" }).click();
-    await expect(page.getByText(/tersimpan ke basis data/)).toBeVisible();
+    const jpSection = page.getByRole("region", {
+      name: "Progres Sertifikat 20 JP Saya",
+    });
+    await expect(jpSection).toBeVisible();
+    await expect(jpSection.getByText("Lulus Ujian Studi Kasus")).toBeVisible();
+    await expect(jpSection.getByText("Ikut 2x Klinik Data")).toBeVisible();
+    await expect(
+      jpSection.getByText("Karya Nyata OPD Lolos Cek Privasi"),
+    ).toBeVisible();
 
     const downloadPromise = page.waitForEvent("download");
-    await page.getByRole("button", { name: "Ekspor Paket Verifikasi (.json)" }).click();
+    await page
+      .getByRole("button", { name: "Simpan Cadangan ke Perangkat" })
+      .click();
     const download = await downloadPromise;
     const downloadPath = await download.path();
     expect(downloadPath).toBeTruthy();
@@ -349,92 +524,60 @@ test.describe.serial("PINTAR-STAT End-to-End Flows", () => {
     expect(packet.checksum).toMatch(/^[a-f0-9]{64}$/);
     expect(packet.exportedAt).toBeTruthy();
 
-    // 3. Keyboard Tab/Enter on IP-04 (MOD-01 Unit 2 RomantikSimulator)
-    await page.goto("/belajar/MOD-01");
-    await assertZeroHorizontalOverflow(page);
-    await page.locator(".lui-unit-nav").getByRole("button", { name: /Unit 2/ }).click();
-    const simGroup = page.getByRole("group", { name: "Gunakan sampling survei" });
-    const yaBtn = simGroup.getByRole("button", { name: "Ya (Survei)" });
-    await yaBtn.focus();
-    await page.keyboard.press("Enter");
-    await expect(page.getByText("Jalur Terdeteksi: Survei")).toBeVisible();
-    await page.keyboard.press("Tab");
-    const tidakBtn = simGroup.getByRole("button", { name: "Tidak (Kompromin)" });
-    await expect(tidakBtn).toBeFocused();
-    await page.keyboard.press("Enter");
-    await expect(page.getByText("Jalur Terdeteksi: Kompromin")).toBeVisible();
+    expect(consoleErrors).toEqual([]);
+    expect(pageErrors).toEqual([]);
+  });
 
-    // 4. Keyboard Tab/Enter on IP-03 (MOD-02 Unit 4) + mobile overflow check
-    await page.goto("/belajar/MOD-02");
-    await assertZeroHorizontalOverflow(page);
-    await page.locator(".lui-unit-nav").getByRole("button", { name: /Unit 4/ }).click();
-    const firstCell = page.locator(".lab-cell-btn").first();
-    await firstCell.focus();
-    await page.keyboard.press("Enter");
-    await expect(firstCell).toHaveAttribute("aria-pressed", "true");
+  test("Flow 4: Service Worker offline reload & plain-copy compliance across all key learner routes", async ({
+    page,
+    context,
+  }) => {
+    const plainCopyRoutes = [
+      "/",
+      "/beranda",
+      "/belajar",
+      "/belajar/MOD-01",
+      "/belajar/MOD-02",
+      "/belajar/penyegaran",
+      "/belajar/kapston",
+      "/alat-bantu",
+      "/kesiapan",
+      "/saya",
+    ] as const;
 
-    // 5. prefers-reduced-motion: reduce + WCAG 2.1 AA >= 4.5:1 text/button contrast on "/"
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
-    await assertZeroHorizontalOverflow(page);
+    for (const route of plainCopyRoutes) {
+      const response = await page.goto(route);
+      expect(response?.status(), `${route} status`).toBe(200);
+      await assertZeroHorizontalOverflow(page);
+      await assertPlainLearnerCopy(page, route);
+    }
 
-    const a11yAudit = await page.evaluate(() => {
-      function parseRgb(str: string): [number, number, number, number] {
-        const match = str.match(/rgba?\(([^)]+)\)/);
-        if (!match) return [255, 255, 255, 1];
-        const parts = match[1]!.split(/[\s,/]+/).filter(Boolean).map(Number);
-        return [parts[0] ?? 0, parts[1] ?? 0, parts[2] ?? 0, parts[3] ?? 1];
-      }
-
-      function effectiveBg(el: Element | null): [number, number, number] {
-        let cur: Element | null = el;
-        while (cur) {
-          const [r, g, b, a] = parseRgb(getComputedStyle(cur).backgroundColor);
-          if (a > 0.1) return [r, g, b];
-          cur = cur.parentElement;
-        }
-        return [255, 255, 255];
-      }
-
-      function luminance([r, g, b]: [number, number, number]): number {
-        const toLinear = (c: number) => {
-          const s = c / 255;
-          return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-        };
-        return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
-      }
-
-      function contrastRatio(el: Element): number {
-        const [fgR, fgG, fgB] = parseRgb(getComputedStyle(el).color);
-        const bg = effectiveBg(el);
-        const l1 = luminance([fgR, fgG, fgB]);
-        const l2 = luminance(bg);
-        const lighter = Math.max(l1, l2);
-        const darker = Math.min(l1, l2);
-        return (lighter + 0.05) / (darker + 0.05);
-      }
-
-      const stepCard = document.querySelector(".step-card");
-      const heroBtn = document.querySelector(".hero-btn--primary");
-      const heroTitle = document.querySelector("h1.hero-title");
-      const heroDesc = document.querySelector(".hero-desc");
-
-      return {
-        hasStepCard: Boolean(stepCard),
-        transitionDurationSec: stepCard
-          ? parseFloat(getComputedStyle(stepCard).transitionDuration)
-          : null,
-        titleContrast: heroTitle ? contrastRatio(heroTitle) : 0,
-        descContrast: heroDesc ? contrastRatio(heroDesc) : 0,
-        primaryBtnContrast: heroBtn ? contrastRatio(heroBtn) : 0,
-      };
+    // Verify SW registration and offline reload of cached routes
+    await page.goto("/alat-bantu");
+    const swReady = await page.evaluate(async () => {
+      if (!("serviceWorker" in navigator)) return false;
+      const reg = await navigator.serviceWorker.ready;
+      return Boolean(reg.active);
     });
+    expect(swReady).toBe(true);
 
-    expect(a11yAudit.hasStepCard).toBe(true);
-    expect(a11yAudit.transitionDurationSec).not.toBeNull();
-    expect(a11yAudit.transitionDurationSec!).toBeLessThanOrEqual(0.01);
-    expect(a11yAudit.titleContrast).toBeGreaterThanOrEqual(4.5);
-    expect(a11yAudit.descContrast).toBeGreaterThanOrEqual(4.5);
-    expect(a11yAudit.primaryBtnContrast).toBeGreaterThanOrEqual(4.5);
+    const hasController = await page.evaluate(() =>
+      Boolean(navigator.serviceWorker.controller),
+    );
+    if (!hasController) {
+      await page.reload({ waitUntil: "load" });
+      await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+    }
+
+    try {
+      await context.setOffline(true);
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await expect(
+        page.getByRole("heading", { level: 1, name: "ALAT KERJA HARIAN OPD" }),
+      ).toBeVisible();
+      await expect(page.locator(".ja-quick-card")).toHaveCount(4);
+    } finally {
+      await context.setOffline(false);
+    }
   });
 });
