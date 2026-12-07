@@ -14,11 +14,10 @@ The only live work list. Decisions are in `DECISIONS.md`, session state in `HAND
 ## Execution order
 | # | Task | Owner | Why this order |
 |---|---|---|---|
-| 1 | L-05 | Claude | Build conditional `MOD-05` Survei/Big Data (`IP-04C` Yamane/RSE + `5.3.3`) and `MOD-06` Governance + `SIMBATIK`/`N-2` Adjudication Simulator (`IP-07`) |
-| 2 | L-06 | Claude | Build non-punitive `Hari 0/+7/+21/+60` Spaced Retrieval Engine (`IP-06`, 24 interleaved drills) and `Tier 3A` `10`-defect Capstone Audit Exam |
-| 3 | B-07 | Claude | Build offline-first `/alat-bantu` Job Aid Companion (`IP-08`, `JA-01..08` builders, 38-EPSS filter) and `Tier 3B` Packager with Tier 2 `NIK`/small-cell Privacy Guard |
-| 4 | U-25 | Claude | Build privacy-safe `/kesiapan` readiness dashboard (`n >= 3` threshold, verbatim `DEC-008` banner, Coaching Clinic agenda) and `/saya` offline `.json` sync profile (Tier 2) |
-| 5 | U-26 | Claude | Final Playwright Microsoft Edge E2E suite (`1440x900` & `390x844`), `<= 5 MB` offline PWA budget, `WCAG 2.1 AA`, progressive G2 fallback check, and anti-pattern audit |
+| 1 | L-06 | Claude | Build non-punitive `Hari 0/+7/+21/+60` Spaced Retrieval Engine (`IP-06`, 24 interleaved drills) and `Tier 3A` `10`-defect Capstone Audit Exam |
+| 2 | B-07 | Claude | Build offline-first `/alat-bantu` Job Aid Companion (`IP-08`, `JA-01..08` builders, 38-EPSS filter) and `Tier 3B` Packager with Tier 2 `NIK`/small-cell Privacy Guard |
+| 3 | U-25 | Claude | Build privacy-safe `/kesiapan` readiness dashboard (`n >= 3` threshold, verbatim `DEC-008` banner, Coaching Clinic agenda) and `/saya` offline `.json` sync profile (Tier 2) |
+| 4 | U-26 | Claude | Final Playwright Microsoft Edge E2E suite (`1440x900` & `390x844`), `<= 5 MB` offline PWA budget, `WCAG 2.1 AA`, progressive G2 fallback check, and anti-pattern audit |
 
 ## Tasks
 Group by track when the board grows (for example Security, Tests, Product, Hygiene, Deploy). ID prefix = track letter.
@@ -31,7 +30,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | L-02 | Reusable `4C/ID` Case Workbench (`IP-02`, States A/B/C) and Click-to-Flag Dirty Spreadsheet/Metadata Defect-Spotter Lab (`IP-03`) with clean CSV preview (`tickets/L-02.md`) | Claude | Done | U-23 | Unit tests for all 6 defect archetypes & tidy CSV output pass; `npm test`, `type-check`, `lint`, `build` exit 0 |
 | L-03 | `ROMANTIK` & `Quality Gate 1-3` simulators (`IP-04` A/B with quarantined `L507` erratum) plus interactive `MOD-01` & `MOD-02` (SDI Stages 1-2) (`tickets/L-03.md`) | Claude | Done | U-24, L-02 | Simulator unit tests pass (`PP 51/1999` vs `PP 18/2016`, `M-14` quarantine); `npm test`, `type-check`, `lint`, `build` exit 0 |
 | L-04 | Interactive `MOD-03` & `MOD-04` (SDI Stages 3-4), `/belajar` catalog, and superseded legacy `kelas-0` cleanup (W-02) (`tickets/L-04.md`) | Claude | Done | L-03 | `MOD-03`/`04` content & `FT+FP+FR` parity tests pass; zero broken imports after legacy cleanup; `npm test`, `type-check`, `lint`, `build` exit 0 |
-| L-05 | Conditional Survey & Big Data branch (`MOD-05`, `IP-04C` Yamane/RSE + `5.3.3`) plus Governance & `SIMBATIK`/`N-2` Adjudication Simulator (`MOD-06`, `IP-07`) (`tickets/L-05.md`) | Claude | Ready | L-04 | Unit tests for Yamane/RSE, `5.3.3` gates, `N-2` curation, and `Level 1-5` Gate A/B/C adjudication pass; `npm test`, `type-check`, `lint`, `build` exit 0 |
+| L-05 | Conditional Survey & Big Data branch (`MOD-05`, `IP-04C` Yamane/RSE + `5.3.3`) plus Governance & `SIMBATIK`/`N-2` Adjudication Simulator (`MOD-06`, `IP-07`) (`tickets/L-05.md`) | Claude | Done | L-04 | Unit tests for Yamane/RSE, `5.3.3` gates, `N-2` curation, and `Level 1-5` Gate A/B/C adjudication pass; `npm test`, `type-check`, `lint`, `build` exit 0 |
 | L-06 | Non-punitive Spaced Retrieval Engine (`IP-06`, 24 interleaved drills across `Hari 0/+7/+21/+60`) and `Tier 3A` `10`-defect Capstone Audit Exam (`tickets/L-06.md`) | Claude | Ready | L-02, L-04 | Spacing, interleaving, non-punitive overdue, and `>=75/100` capstone unit tests pass; `npm test`, `type-check`, `lint`, `build` exit 0 |
 | B-07 | Offline-first `/alat-bantu` Job Aid Companion (`IP-08`, `JA-01..08` builders, 38-EPSS matrix) and `Tier 3B` Packager with Tier 2 Citizen Microdata Privacy Guard (`tickets/B-07.md`) | Claude | Ready | B-06, U-23 | Red-green + mutation check on `NIK` & `n<=2` Privacy Guard pass; open exports & `>=15/20` rubric tests pass; `npm test`, `type-check`, `lint`, `build` exit 0 |
 | U-25 | Privacy-safe `Tier 1-4` Cohort Readiness view (`/kesiapan`, `n >= 3` threshold, verbatim `DEC-008` banner, Coaching Clinic agenda) and `/saya` offline `.json` sync profile (`tickets/U-25.md`) | Claude | Ready | U-24, L-06, B-07 | Red-green + mutation check on `n >= 3` masking pass; zero vanity/rank fields; `npm test`, `type-check`, `lint`, `build` exit 0 |
@@ -72,6 +71,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 | P-01 | Rediscuss the PRD with the owner: sign-in method, certificates or JP, and the feature list of the first version (`PRD.md` section 7, questions 1 to 3) | Owner | Done | - | `PRD.md` section 4 lists the agreed requirements and section 7 no longer holds questions 1 to 3 |
 
 ## Inbox (not triaged; do not execute)
+- **L-05 reviewer note (2026-12-07):** `EvidenGateVerdicts.hasLevel5Update` (`src/domain/learning/simbatik-adjudicator.ts:90`) is unused inside `evaluateEvidenClaim` because the 4 current dossiers cap at Level 1-3; wire when a Level 5 dossier is added or drop the optional field.
 - **L-04 cleanup & link notes (2026-12-07):** (1) Retained `opd-rank.ts` (referenced by `db.integration.test.ts`), `learner-path.ts`/`learner-path.test.ts` (referenced by `learner-progress.ts`), and `journey-scroller.tsx` (used by `dashboard.tsx`); consider pruning `opd-rank.ts` & `learner-progress.ts` once legacy schema tables are retired; (2) `/belajar/penyegaran` and `/belajar/kapston` use `prefetch={false}` until `L-06` builds them.
 - **L-03 follow-up note (2026-12-07):** Legacy `src/app/belajar/kelas-0/**` routes remain alongside `/belajar/[moduleId]`; removing paired legacy unit tests (`langkah-1..6.test.ts` and `learner-path.test.ts`) in `L-04` awaits owner approval per `WORKFLOW.md`.
 - **U-24 follow-up notes (2026-12-07):** (1) Links from Beranda/`/mulai` to `/belajar/[moduleId]`, `/alat-bantu`, `/kesiapan`, and `/saya` remain 404 until `L-03..L-05`, `B-07`, and `U-25` land; (2) legacy `e2e/beranda.spec.ts` asserts old Kelas 0 dashboard copy and will be replaced in `U-26`.
@@ -117,6 +117,7 @@ Group by track when the board grows (for example Security, Tests, Product, Hygie
 
 ## Done log
 Newest first: date, ID, one line, commit.
+- 2026-12-07 · L-05 · Built conditional `MOD-05` Survei/Big Data (`IP-04C` Yamane/RSE + `5.3.3` 5 gates) and `MOD-06` Governance + `SIMBATIK`/`N-2` Adjudicator (`IP-07` 3-part lab + `TPB` defense cards), unlocked in `/belajar` (`117` tests passing, build exit 0), Direct Execution on `feat/research-v2-app` · `3d18338`
 - 2026-12-07 · L-04 · Added `MOD-03` & `MOD-04` (SDI Stages 3-4), built `/belajar` module catalog (with `Tier 1..5` track resolver tests), and removed 40 verified dead legacy `kelas-0`/`langkah-1..6` files (`103` active tests passing, build exit 0), Direct Execution on `feat/research-v2-app` · `1aaf5b7`
 - 2026-12-07 · L-03 · Built `IP-04` `ROMANTIK` (dual `PP 51/1999` vs `PP 18/2016`) & `Gate 1` (quarantined `L507` erratum) simulators, `MOD-01` & `MOD-02` Merrill 4-beat micro-sessions, reusable `ModuleRunner`, and `/belajar/[moduleId]` SSR + Server Action (`181` tests passing, build exit 0), Direct Execution on `feat/research-v2-app` · `95bbe70`
 - 2026-12-07 · L-02 · Built synthetic `CASE-BANK-08` (6 OPD scenarios, zero real NIKs), `IP-03` Defect-Spotter domain engine + RFC-4180 formula-safe CSV export, `CaseWorkbench` (`IP-02` States A/B/C), and `DefectSpotterLab` (`IP-03`) with Stormlikes + progressive G2 CSS (`169` tests passing, build exit 0), Direct Execution on `feat/research-v2-app` · `0125030`
