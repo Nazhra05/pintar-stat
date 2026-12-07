@@ -2,10 +2,13 @@ import { connection } from "next/server";
 import { Dashboard } from "@/components/home/dashboard";
 import { BottomBar } from "@/components/shell/bottom-bar";
 import { Navbar } from "@/components/shell/navbar";
-import { periodOf } from "@/domain/beranda/period";
 import { db } from "@/infrastructure/db/client";
 import { getDevAccount } from "@/infrastructure/db/dev-account";
-import { getLearnerProgress } from "@/infrastructure/db/learner-progress";
+import {
+  getLearnerProfile,
+  listDueSpacedRetrievalItems,
+  listModuleProgress,
+} from "@/infrastructure/db/learning-repository";
 
 export default async function HomePage() {
   await connection();
@@ -13,25 +16,27 @@ export default async function HomePage() {
   if (!account) {
     throw new Error("Dev account not found. Run npm run db:migrate and npm run db:seed.");
   }
-  const now = new Date();
-  const progress = await getLearnerProgress(db, account.id);
-  const { monthName, daysLeft } = periodOf(now);
+
+  const [profile, moduleProgress, dueItems] = await Promise.all([
+    getLearnerProfile(db, account.id),
+    listModuleProgress(db, account.id),
+    listDueSpacedRetrievalItems(db, account.id),
+  ]);
 
   return (
     <div className="screen">
       <div className="app-frame">
-        <Navbar
-          fullName={account.fullName}
-          opdName={account.opdName}
-          title={progress.title}
-          monthName={monthName}
-          daysLeft={daysLeft}
-        />
+        <Navbar fullName={account.fullName} opdName={account.opdName} />
         <main className="board-panel">
-          <Dashboard path={progress} />
+          <Dashboard
+            opdName={account.opdName}
+            profile={profile}
+            moduleProgress={moduleProgress}
+            dueRetrievalCount={dueItems.length}
+          />
         </main>
       </div>
-      <BottomBar fullName={account.fullName} title={progress.title} />
+      <BottomBar fullName={account.fullName} />
     </div>
   );
 }
