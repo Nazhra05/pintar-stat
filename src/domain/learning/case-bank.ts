@@ -517,14 +517,14 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
     title: "Dinas Pertanian: Kompromin Kios Pupuk vs Survei Produktivitas Padi",
     shortLabel: "Distan (Jalur Hibrida 30%)",
     scaffoldingLevel: "completion_problem",
-    scaffoldingLabel: "State B: Masalah Pelengkapan Jalur Hibrida",
+    scaffoldingLabel: "Latihan Pelengkapan Jalur Hibrida (30% Terisi)",
     opdSector: "Distan",
     opdName: "Dinas Pertanian dan Ketahanan Pangan",
     workflowType: "Hybrid",
     epssCoverage: ["1.3.1", "2.2.1", "3.1.2", "3.1.3", "3.2.1", "3.3.1", "5.2.1"],
     misconceptionsAddressed: ["M-03", "M-04", "M-07", "M-12"],
     situationSummary:
-      "Distan menjalankan dua kegiatan sekaligus: Kegiatan A (Kompromin 42 kios pupuk dengan header 2 baris digabung serta baris subtotal kuning) dan Kegiatan B (Survei 160 petani pinggir jalan tanpa ROMANTIK, tanpa penimbang, tanpa KSA, dan tanpa SE/RSE).",
+      "Distan menjalankan dua kegiatan sekaligus: Kegiatan A (Kompromin 42 kios pupuk dengan header 2 baris digabung serta baris subtotal kuning) dan Kegiatan B (Survei 160 petani pinggir jalan tanpa rekomendasi ROMANTIK, tanpa bobot penimbang, tanpa cek KSA BPS, dan tanpa ukuran kesalahan sampel SE/RSE).",
     artifactPreview: {
       fileName: "Penyaluran_Pupuk_dan_Survei_GKP_Distan.xlsx",
       formatLabel: "Lampiran Kegiatan A + Desain Kegiatan B",
@@ -532,22 +532,22 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
       rows: [
         ["Kecamatan A - Kios 01", "14 ton", "8 ton", "Laporan lengkap"],
         ["Subtotal Kecamatan A (Kuning)", "62 ton", "31 ton", "Baris agregat sisipan"],
-        ["Survei GKP (160 Petani)", "Convenience", "Tanpa ROMANTIK", "Tanpa bobot & SE/RSE"],
+        ["Survei GKP (160 Petani)", "Pilih terdekat", "Tanpa ROMANTIK", "Tanpa bobot & SE/RSE"],
       ],
       metadataNotes: [
         "Kegiatan A: Kompromin penyaluran pupuk dari 42 kios resmi.",
-        "Kegiatan B: Survei 160 petani sawah tadah hujan dekat jalan raya (N = 3.800 rumah tangga tani).",
+        "Kegiatan B: Survei 160 petani sawah tadah hujan dekat jalan raya (populasi N = 3.800 rumah tangga tani).",
       ],
     },
     prePopulatedPercent: 30,
     prePopulatedCleanItems: [
-      "Populasi sasaran N = 3.800 rumah tangga tani tadah hujan sudah teridentifikasi.",
+      "Populasi sasaran 3.800 rumah tangga tani tadah hujan sudah teridentifikasi.",
       "Daftar 42 kios pupuk bersubsidi resmi sudah memiliki catatan bulanan.",
     ],
     completionRepairs: [
       {
         slotId: "DISTAN-1",
-        aspectLabel: "1. Kewajiban Hukum ROMANTIK Kegiatan B Survei (5.2.1)",
+        aspectLabel: "1. Kewajiban Hukum ROMANTIK Kegiatan Survei",
         brokenExcerpt:
           "Survei 160 petani dianggap survei kecil APBD daerah sehingga tidak didaftarkan ke ROMANTIK.",
         jobAidCode: "JA-01",
@@ -557,21 +557,22 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
           {
             id: "opt-a",
             label:
-              "Wajib mutlak ajukan ROMANTIK minimal 30 hari sebelum turun lapangan serta cek KSA/Ubinan BPS di INDAH (3.1.1).",
+              "Wajib mengajukan rekomendasi ROMANTIK minimal 30 hari sebelum turun lapangan serta cek data KSA/Ubinan BPS di portal INDAH lebih dulu.",
             isCorrect: true,
           },
           {
             id: "opt-b",
-            label: "Tidak wajib karena anggaran survei bersumber dari APBD kabupaten, bukan APBN.",
+            label:
+              "Tidak wajib mengajukan rekomendasi ROMANTIK karena seluruh biaya survei bersumber dari APBD kabupaten, bukan dari anggaran APBN pusat.",
             isCorrect: false,
           },
         ],
         correctFeedback: {
           correctness_state: "correct",
           task_correction_ft:
-            "Tepat: survei 160 petani tetap berstatus Statistik Sektoral yang wajib rekomendasi ROMANTIK sesuai PP 51/1999 Ps. 26(2).",
+            "Tepat: survei 160 petani tetap berstatus Statistik Sektoral yang wajib mengantongi rekomendasi ROMANTIK sesuai PP 51/1999 Ps. 26(2).",
           process_guidance_fp:
-            "Cek ketersediaan data Ubinan/KSA di INDAH (JA-01) lalu ajukan ROMANTIK sebelum pelatihan petugas.",
+            "Cek ketersediaan data Ubinan atau KSA di portal INDAH lalu ajukan ROMANTIK sebelum pelatihan petugas lapangan.",
           self_regulation_fr:
             "Cek rencana kerja OPD Anda tahun ini: adakah kegiatan survei beranggaran APBD yang belum terjadwal pengajuan ROMANTIK?",
           validator_flag: "NO_FS_PRAISE",
@@ -579,9 +580,9 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
         incorrectFeedback: {
           correctness_state: "incorrect",
           task_correction_ft:
-            "Belum tepat: sumber anggaran APBD tidak membebaskan kewajiban hukum PP 51/1999 Ps. 26(2) untuk kegiatan survei (M-04, 5.2.1).",
+            "Belum tepat: sumber anggaran APBD tidak membebaskan kewajiban hukum PP 51/1999 Ps. 26(2) untuk kegiatan survei.",
           process_guidance_fp:
-            "Gunakan panduan keputusan ROMANTIK pada JA-01 sebelum menandatangani surat tugas survei lapangan.",
+            "Gunakan panduan keputusan ROMANTIK sebelum menandatangani surat tugas survei lapangan.",
           self_regulation_fr:
             "Pastikan tim perencana memeriksa klasifikasi Kompromin vs Survei sejak tahap penyusunan DPA.",
           validator_flag: "NO_FS_PRAISE",
@@ -589,40 +590,41 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
       },
       {
         slotId: "DISTAN-2",
-        aspectLabel: "2. Status ROMANTIK Kegiatan A Kompromin (5.2.1)",
-        brokenExcerpt: "Kegiatan A Kompromin 42 kios dibiarkan tanpa pencatatan rekomendasi.",
+        aspectLabel: "2. Perlakuan ROMANTIK untuk Kompilasi Administrasi Kios",
+        brokenExcerpt: "Kegiatan Kompromin 42 kios dibiarkan tanpa pencatatan rekomendasi.",
         jobAidCode: "JA-01",
         jobAidRuleSummary:
-          "Kompromin tidak wajib hukum seperti survei (PP 51/1999), namun sangat dianjurkan didaftarkan sukarela ke ROMANTIK untuk pembinaan metode dan poin EPSS 5.2.1.",
+          "Kompromin tidak wajib hukum seperti survei (PP 51/1999), namun sangat dianjurkan didaftarkan sukarela ke ROMANTIK untuk pembinaan metode dan bukti tata kelola data.",
         options: [
           {
             id: "opt-a",
             label:
-              "Tidak wajib hukum seperti survei, tetapi sangat dianjurkan diajukan ke ROMANTIK guna pembinaan metode dan skor 5.2.1.",
+              "Tidak wajib hukum seperti survei, tetapi sangat dianjurkan didaftarkan ke ROMANTIK agar mendapat pembinaan metode dan bukti tata kelola.",
             isCorrect: true,
           },
           {
             id: "opt-b",
-            label: "Kompromin dilarang didaftarkan ke ROMANTIK karena khusus survei BPS.",
+            label:
+              "Kompilasi administrasi dinas dilarang keras didaftarkan ke ROMANTIK karena layanan rekomendasi BPS hanya dibuka untuk survei lapangan.",
             isCorrect: false,
           },
         ],
         correctFeedback: {
           correctness_state: "correct",
           task_correction_ft:
-            "Tepat: memisahkan kewajiban hukum survei dan anjuran strategis kompromin menuntaskan miskonsepsi M-04.",
+            "Tepat: memisahkan kewajiban hukum survei dan anjuran sukarela kompromin mencegah salah paham saat menyusun rencana tahunan.",
           process_guidance_fp:
-            "Catat rencana pendaftaran ROMANTIK kompromin strategis di JA-01 pada awal tahun anggaran.",
+            "Catat rencana pendaftaran ROMANTIK untuk kompromin strategis dinas pada awal tahun anggaran.",
           self_regulation_fr:
-            "Kompromin prioritas mana di dinas Anda yang layak diajukan ke ROMANTIK tahun ini untuk penguatan 5.2.1?",
+            "Kompromin prioritas mana di dinas Anda yang layak diajukan ke ROMANTIK tahun ini untuk mendapat pendampingan metode?",
           validator_flag: "NO_FS_PRAISE",
         },
         incorrectFeedback: {
           correctness_state: "incorrect",
           task_correction_ft:
-            "Belum tepat: kompromin diperbolehkan dan dianjurkan mendaftar ROMANTIK untuk meraih validitas metode dan poin 5.2.1 (M-04).",
+            "Belum tepat: kompromin diperbolehkan dan dianjurkan mendaftar ROMANTIK untuk meraih pembinaan metode serta bukti tata kelola yang sah.",
           process_guidance_fp:
-            "Rujuk cabang keputusan ROMANTIK di JA-01 untuk membedakan kewajiban hukum dan strategi EPSS.",
+            "Rujuk alur keputusan ROMANTIK untuk membedakan kewajiban hukum survei dan pendaftaran sukarela kompromin.",
           self_regulation_fr:
             "Verifikasi ulang apakah ada kegiatan kompromin strategis dinas Anda yang sudah memiliki surat rekomendasi BPS.",
           validator_flag: "NO_FS_PRAISE",
@@ -630,31 +632,32 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
       },
       {
         slotId: "DISTAN-3",
-        aspectLabel: "3. Perbaikan Tabel Rapi Kegiatan A (EPSS 1.3.1 / M-07)",
+        aspectLabel: "3. Perbaikan Struktur Tabel Rapi Kegiatan Penyaluran Pupuk",
         brokenExcerpt:
           "Header 2 baris digabung (Jenis Pupuk -> Urea | NPK), sel memuat teks '14 ton', dan ada baris subtotal kuning.",
         jobAidCode: "JA-04",
         jobAidRuleSummary:
-          "Portal SDI menolak sel digabung, teks satuan dalam kolom angka, dan baris subtotal sisipan. Gunakan format long/tidy satu baris header.",
+          "Portal Satu Data menolak sel digabung, teks satuan dalam kolom angka, dan baris subtotal sisipan. Gunakan format memanjang satu baris judul kolom.",
         options: [
           {
             id: "opt-a",
             label:
-              "Hapus merge cells dan subtotal kuning; ubah menjadi kolom tidy (bulan, kode_kecamatan_kemendagri, id_kios, jenis_pupuk, realisasi_ton, status_laporan_kios) dengan angka murni.",
+              "Hapus sel digabung dan subtotal kuning; ubah ke kolom rapi (bulan, kode_kecamatan, id_kios, jenis_pupuk, realisasi_ton, status_kios) dengan angka murni.",
             isCorrect: true,
           },
           {
             id: "opt-b",
-            label: "Pertahankan header 2 baris agar mudah dibaca pimpinan saat dicetak ke PDF.",
+            label:
+              "Pertahankan header dua baris digabung dan baris subtotal kuning agar laporan bulanan dinas lebih nyaman dibaca pimpinan saat dicetak menjadi berkas PDF.",
             isCorrect: false,
           },
         ],
         correctFeedback: {
           correctness_state: "correct",
           task_correction_ft:
-            "Tepat: struktur long/tidy dengan angka murni tanpa subtotal sisipan memenuhi 1.3.1 dan Permenkominfo 1/2023.",
+            "Tepat: struktur tabel memanjang dengan angka murni tanpa subtotal sisipan memenuhi standar interoperabilitas Portal Satu Data dan Permenkominfo 1/2023.",
           process_guidance_fp:
-            "Terapkan daftar periksa Tabel Rapi JA-04 sebelum mengekspor ke CSV.",
+            "Terapkan daftar periksa Tabel Rapi sebelum mengekspor lembar kerja Excel ke format terbuka CSV.",
           self_regulation_fr:
             "Periksa tabel bulanan di komputer kerja Anda: apakah satuan seperti 'ton' atau 'unit' masih diketik di dalam sel angka?",
           validator_flag: "NO_FS_PRAISE",
@@ -662,9 +665,9 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
         incorrectFeedback: {
           correctness_state: "incorrect",
           task_correction_ft:
-            "Belum tepat: sel digabung dan baris subtotal membuat berkas gagal dibaca mesin oleh Portal SDI (1.3.1, M-07).",
+            "Belum tepat: sel digabung dan baris subtotal membuat berkas gagal dibaca mesin oleh Portal Satu Data.",
           process_guidance_fp:
-            "Pisahkan tabel tampilan cetak (PDF) dari tabel data mentah CSV rapi mengikuti JA-04.",
+            "Pisahkan berkas tampilan cetak (PDF) dari tabel data mentah CSV yang hanya memakai satu baris judul kolom.",
           self_regulation_fr:
             "Uji satu sheet Excel kerja Anda dengan memastikan hanya ada tepat 1 baris judul kolom di baris pertama.",
           validator_flag: "NO_FS_PRAISE",
@@ -672,31 +675,32 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
       },
       {
         slotId: "DISTAN-4",
-        aspectLabel: "4. Kerangka Sampel & Desain Probabilistik Kegiatan B (3.1.2)",
+        aspectLabel: "4. Kerangka Sampel & Desain Pemilihan Acak Kegiatan Survei",
         brokenExcerpt:
-          "Menarik 160 petani paling dekat jalan raya (convenience sampling) tanpa list frame.",
+          "Menarik 160 petani paling dekat jalan raya (pilih yang mudah ditemui) tanpa daftar populasi.",
         jobAidCode: "JA-05",
         jobAidRuleSummary:
-          "Convenience sampling menghasilkan bias seleksi karena sawah dekat jalan berbeda kondisi irigasinya. Bangun list frame (RDKK/Simluhtan) dan pakai sampling probabilistik.",
+          "Memilih petani dekat jalan raya menghasilkan bias karena akses irigasi dan panennya berbeda. Bangun kerangka daftar (RDKK atau Simluhtan) dan pakai sampling acak terukur.",
         options: [
           {
             id: "opt-a",
             label:
-              "Bangun kerangka sampel dari daftar kelompok tani (RDKK/Simluhtan), lalu terapkan Stratified Systematic Sampling.",
+              "Bangun kerangka sampel dari daftar kelompok tani resmi (RDKK atau Simluhtan), lalu terapkan penarikan sampel acak berstrata yang terukur.",
             isCorrect: true,
           },
           {
             id: "opt-b",
-            label: "Tambah jumlah petani pinggir jalan menjadi 300 orang tanpa mengubah cara pilih.",
+            label:
+              "Tambah jumlah petani di pinggir jalan dari 160 menjadi 300 orang agar sampel lebih besar tanpa perlu mengubah cara pemilihan respondennya.",
             isCorrect: false,
           },
         ],
         correctFeedback: {
           correctness_state: "correct",
           task_correction_ft:
-            "Tepat: kerangka sampel daftar dan Stratified Systematic Sampling menghilangkan bias seleksi (3.1.2).",
+            "Tepat: kerangka sampel daftar resmi dan penarikan sampel acak berstrata menghilangkan bias pemilihan responden di pinggir jalan.",
           process_guidance_fp:
-            "Dokumentasikan metode penarikan sampel pada rancangan MS-Keg dan ajukan dalam berkas ROMANTIK.",
+            "Dokumentasikan metode penarikan sampel pada rancangan metadata kegiatan dan ajukan dalam berkas ROMANTIK.",
           self_regulation_fr:
             "Bila dinas Anda melakukan survei lapangan, daftar populasi resmi apa yang dipakai sebagai kerangka sampelnya?",
           validator_flag: "NO_FS_PRAISE",
@@ -704,41 +708,42 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
         incorrectFeedback: {
           correctness_state: "incorrect",
           task_correction_ft:
-            "Belum tepat: memperbesar sampel convenience tidak menghilangkan bias seleksi sistematis (3.1.2).",
+            "Belum tepat: memperbesar jumlah sampel yang dipilih seadanya tidak menghilangkan bias karena sawah jauh dari jalan tetap tidak terwakili.",
           process_guidance_fp:
-            "Ganti metode pemilihan dengan rancangan probabilistik berbasis kerangka daftar sebelum turun lapangan.",
+            "Ganti metode pemilihan dengan rancangan acak berbasis kerangka daftar populasi sebelum turun lapangan.",
           self_regulation_fr:
-            "Periksa apakah setiap unit populasi dalam target survei Anda memiliki peluang terpilih yang terukur.",
+            "Periksa apakah setiap unit populasi dalam target survei Anda memiliki peluang terpilih yang jelas dan terukur.",
           validator_flag: "NO_FS_PRAISE",
         },
       },
       {
         slotId: "DISTAN-5",
-        aspectLabel: "5. Pelatihan Konversi GKP/GKG, Penimbang, & Pelaporan SE/RSE (2.2.1)",
+        aspectLabel: "5. Pelatihan Konversi Satuan, Bobot Penimbang, & Ukuran Presisi",
         brokenExcerpt:
-          "Langsung merata-ratakan 160 angka panen tanpa bobot penimbang dan tanpa menghitung SE atau RSE.",
+          "Langsung merata-ratakan 160 angka panen tanpa bobot penimbang dan tanpa menghitung ukuran kesalahan sampel (SE atau RSE).",
         jobAidCode: "JA-03",
         jobAidRuleSummary:
-          "Survei sampel wajib menyamakan definisi konversi GKP/GKG di pelatihan petugas (3.1.3), menghitung bobot w_i = 1 / pi_i, serta melaporkan SE, CI, dan RSE di MS-Keg (2.2.1).",
+          "Survei sampel wajib menyamakan definisi konversi GKP/GKG saat pelatihan petugas, menghitung bobot penimbang tiap responden, serta melaporkan SE, rentang kepercayaan, dan RSE di metadata kegiatan.",
         options: [
           {
             id: "opt-a",
             label:
-              "Latih penyuluh untuk konversi GKP/GKG, hitung rata-rata tertimbang (w_i = 1 / pi_i), dan laporkan SE/MoE/CI/RSE di MS-Keg.",
+              "Latih penyuluh untuk konversi GKP/GKG, hitung rata-rata tertimbang sesuai peluang terpilih, dan laporkan ukuran kesalahan sampel (SE dan RSE) di metadata.",
             isCorrect: true,
           },
           {
             id: "opt-b",
-            label: "Laporkan rata-rata sederhana saja agar angka lebih mudah dipahami.",
+            label:
+              "Gunakan rata-rata hitung sederhana dari 160 petani saja tanpa bobot penimbang maupun perhitungan SE/RSE agar angka panen lebih cepat dipahami pimpinan.",
             isCorrect: false,
           },
         ],
         correctFeedback: {
           correctness_state: "correct",
           task_correction_ft:
-            "Tepat: penggunaan penimbang serta keterbukaan SE dan RSE di MS-Keg memenuhi standar akurasi survei 2.2.1 dan 3.3.1.",
+            "Tepat: penggunaan bobot penimbang serta keterbukaan nilai SE dan RSE di metadata kegiatan memenuhi standar akurasi survei.",
           process_guidance_fp:
-            "Catat hasil perhitungan presisi (SE dan RSE) pada metadata kegiatan JA-03 sebelum diseminasi.",
+            "Catat hasil perhitungan presisi (SE dan RSE) pada metadata kegiatan sebelum hasil survei disebarluaskan.",
           self_regulation_fr:
             "Apakah dokumen survei dinas Anda sebelumnya mencantumkan ukuran kesalahan sampel (RSE) secara terbuka?",
           validator_flag: "NO_FS_PRAISE",
@@ -746,9 +751,9 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
         incorrectFeedback: {
           correctness_state: "incorrect",
           task_correction_ft:
-            "Belum tepat: rata-rata tanpa penimbang pada rancangan berstrata menghasilkan bias estimator, dan ketiadaan SE/RSE melanggar akurasi 2.2.1.",
+            "Belum tepat: rata-rata tanpa penimbang pada rancangan berstrata menghasilkan angka perkiraan yang meleset, dan ketiadaan SE/RSE menutup batas ketelitian survei.",
           process_guidance_fp:
-            "Hitung bobot desain sampel dan laporkan RSE (aman <= 25%) di MS-Keg menggunakan panduan JA-03.",
+            "Hitung bobot desain sampel dan laporkan nilai RSE (aman <= 25%) pada metadata kegiatan sebelum rilis.",
           self_regulation_fr:
             "Periksa apakah seluruh petugas lapangan menerima buku pedoman konversi satuan yang seragam.",
           validator_flag: "NO_FS_PRAISE",
@@ -758,9 +763,9 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
     caseSummaryFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Semua 5 perbaikan Jalur Hibrida Distan (pemilahan ROMANTIK, tabel rapi 1.3.1, kerangka sampel 3.1.2, serta bobot dan SE/RSE) telah tervalidasi.",
+        "Semua 5 perbaikan Jalur Hibrida Distan (pemilahan ROMANTIK, tabel rapi, kerangka sampel resmi, serta bobot dan SE/RSE) telah tervalidasi.",
       process_guidance_fp:
-        "Pisahkan jalur kerja Kompromin (JA-04/05) dengan jalur survei (ROMANTIK + desain sampel + RSE) agar tidak tumpang tindih.",
+        "Pisahkan jalur kerja Kompromin dengan jalur survei (ROMANTIK, desain sampel acak, dan pelaporan RSE) agar tidak tumpang tindih.",
       self_regulation_fr:
         "Tinjau daftar kegiatan dinas Anda dan tandai mana yang murni kompromin dan mana yang memuat unsur survei sampel.",
       validator_flag: "NO_FS_PRAISE",
@@ -771,61 +776,89 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
     title: "Dinas PUPR: Nota Pengembalian Verifikasi Walidata (RTLH & Air Minum)",
     shortLabel: "PUPR (Audit Mandiri)",
     scaffoldingLevel: "independent_audit",
-    scaffoldingLabel: "State C: Audit Mandiri Penuh",
+    scaffoldingLabel: "Audit Mandiri Penuh",
     opdSector: "PUPR",
     opdName: "Dinas PUPR dan Perkim",
     workflowType: "Kompromin",
     epssCoverage: ["1.1.1", "1.2.1", "1.3.1", "1.4.1", "2.2.1", "2.3.2", "2.4.1", "2.5.1", "3.4.1", "4.3.4"],
     misconceptionsAddressed: ["M-01", "M-02", "M-07", "M-08", "M-09", "M-11"],
     situationSummary:
-      "Dinas PUPR mengirim berkas Rekap_RTLH_AirMinum_2025.pdf (hanya PDF scan tanda tangan Kepala Dinas), memakai kode buatan KEC-PEM-09, menunda MS-Var sampai November, tidak masuk ARC, dan menyembunyikan perubahan definisi RTLH (lonjakan 8,1% -> 14,6%).",
+      "Dinas PUPR mengirim berkas Rekap_RTLH_AirMinum_2025.pdf (hanya PDF scan tanda tangan Kepala Dinas), memakai kode buatan KEC-PEM-09, menunda pengisian metadata variabel sampai November, tidak masuk kalender rilis (ARC), dan menyembunyikan perubahan definisi RTLH (lonjakan 8,1% ke 14,6%).",
     artifactPreview: {
       fileName: "Rekap_RTLH_AirMinum_2025.pdf (Scan)",
       formatLabel: "PDF Scan Non-Machine-Readable",
       headers: ["Wilayah", "Kode Lokal", "Persentase RTLH 2024", "Persentase RTLH 2025", "Status Metadata"],
       rows: [
-        ["Kecamatan Baru Pemekaran", "KEC-PEM-09", "8,1%", "14,6%", "MS-Var ditunda November"],
+        ["Kecamatan Baru Pemekaran", "KEC-PEM-09", "8,1%", "14,6%", "Metadata variabel ditunda November"],
         ["Jadwal Rilis (ARC)", "Tidak ada", "Mendadak diminta Sekda", "Tanpa catatan kaki seri", "Hanya file PDF scan"],
       ],
       metadataNotes: [
         "Keterangan lisan staf: definisi 2025 ditambah syarat sanitasi aman sesuai surat edaran baru, sengaja tidak dicatat agar tidak membingungkan.",
       ],
     },
-    auditRoleLabel: "Walidata Diskominfo (Modul 1 Gambar 5)",
+    auditRoleLabel: "Walidata Diskominfo",
     auditPrompt:
-      "Tanpa petunjuk awal, pilih seluruh pelanggaran EPSS pada berkas ajuan PUPR, lalu susun komponen wajib Nota Pengembalian Verifikasi resmi.",
+      "Tanpa petunjuk awal, pilih seluruh masalah tata kelola pada berkas ajuan PUPR, lalu susun komponen wajib Nota Pengembalian Verifikasi resmi.",
     auditEpssOptions: [
-      { code: "1.3.1", label: "1.3.1 Interoperabilitas: berkas hanya PDF scan tanpa CSV/XLSX rapi", isActualBreach: true },
-      { code: "1.2.1", label: "1.2.1 & 6.1.1 Metadata: MS-Var ditunda November tanpa sinkronisasi rilis", isActualBreach: true },
-      { code: "1.4.1", label: "1.4.1 Kode Referensi: memakai kode buatan KEC-PEM-09 bukan Kemendagri-Wilkerstat", isActualBreach: true },
-      { code: "2.5.1", label: "2.5.1 Konsistensi: menyembunyikan perubahan definisi (break in series 8,1% -> 14,6%)", isActualBreach: true },
-      { code: "2.3.2", label: "2.3.2 & 1.1.1: tidak terdaftar di ARC dan belum merujuk definisi SDSN", isActualBreach: true },
-      { code: "4.3.4", label: "4.3.4 Pembinaan Walidata: kembalikan ke Produsen Data plus Coaching Clinic, bukan diperbaiki sepihak", isActualBreach: true },
-      { code: "5.3.3", label: "5.3.3 Pemanfaatan Big Data web scraping (tidak terkait berkas ini)", isActualBreach: false },
+      {
+        code: "1.3.1",
+        label: "Format File: berkas hanya berupa PDF hasil pindai tanda tangan tanpa tabel CSV atau XLSX rapi",
+        isActualBreach: true,
+      },
+      {
+        code: "1.2.1",
+        label: "Metadata Tertunda: rincian definisi variabel ditunda sampai November sehingga tidak sinkron saat rilis",
+        isActualBreach: true,
+      },
+      {
+        code: "1.4.1",
+        label: "Kode Wilayah Tidak Baku: memakai kode buatan KEC-PEM-09, bukan Kode Wilayah Kemendagri-Wilkerstat",
+        isActualBreach: true,
+      },
+      {
+        code: "2.5.1",
+        label: "Jeda Seri Disembunyikan: perubahan definisi yang menaikkan angka 8,1% ke 14,6% tidak dijelaskan",
+        isActualBreach: true,
+      },
+      {
+        code: "2.3.2",
+        label: "Jadwal & Standar Awal: belum masuk kalender rilis tahunan (ARC) dan belum merujuk standar nasional",
+        isActualBreach: true,
+      },
+      {
+        code: "4.3.4",
+        label: "Batas Peran Walidata: kembalikan berkas ke Produsen Data dengan sesi pembinaan, bukan diubah sepihak",
+        isActualBreach: true,
+      },
+      {
+        code: "5.3.3",
+        label: "Pengolahan Big Data dari scraping web (tidak terkait dengan berkas laporan rutin PUPR ini)",
+        isActualBreach: false,
+      },
     ],
     auditExpectedReturnSteps: [
-      "Tolak rilis PDF scan dan minta lampiran CSV/XLSX tabel rapi sesuai Permenkominfo 1/2023 (1.3.1).",
-      "Minta pemenuhan MS-Keg/Var/Ind lengkap beserta rumus penyebut sebelum rilis (1.2.1, 6.1.1).",
-      "Wajibkan konversi KEC-PEM-09 ke Kode Wilayah Kemendagri resmi dan jembatan Wilkerstat (1.4.1).",
-      "Wajibkan catatan jeda seri (break in series) 3 baris untuk menjelaskan lonjakan 8,1% ke 14,6% (2.5.1).",
-      "Tetapkan jadwal pada ARC tahunan, rujuk SDSN di INDAH, dan jadwalkan Coaching Clinic 30 menit (4.3.4).",
+      "Tolak rilis PDF scan dan minta lampiran CSV atau XLSX tabel rapi sesuai Permenkominfo 1/2023.",
+      "Minta pemenuhan metadata Kegiatan, Variabel, dan Indikator lengkap beserta rumus penyebut sebelum rilis.",
+      "Wajibkan konversi KEC-PEM-09 ke Kode Wilayah Kemendagri resmi dan jembatan Wilkerstat BPS.",
+      "Wajibkan catatan jeda seri (break in series) 3 baris untuk menjelaskan lonjakan 8,1% ke 14,6%.",
+      "Tetapkan jadwal pada kalender rilis tahunan (ARC), rujuk Standar Data di INDAH, dan jadwalkan sesi pendampingan 30 menit.",
     ],
     auditFeedbackCorrect: {
       correctness_state: "correct",
       task_correction_ft:
-        "Tepat: seluruh 6 pelanggaran PUPR (1.3.1, 1.2.1, 1.4.1, 2.5.1, 2.3.2, serta peran pembinaan 4.3.4) teridentifikasi utuh dalam Nota Pengembalian.",
+        "Tepat: seluruh 6 masalah berkas PUPR (format PDF scan, metadata tertunda, kode buatan, jeda seri disembunyikan, absen ARC/standar, serta batas peran pembinaan Walidata) teridentifikasi utuh dalam Nota Pengembalian.",
       process_guidance_fp:
-        "Terapkan gerbang masuk Walidata (Modul 1 Gambar 5): tolak rilis seketika bila CSV rapi, metadata, atau kode referensi belum sah.",
+        "Terapkan gerbang masuk Walidata secara konsisten: tolak rilis seketika bila CSV rapi, metadata, atau kode referensi belum sah.",
       self_regulation_fr:
-        "Periksa arsip rilis di Portal SDI daerah Anda: masih adakah dataset yang terbit hanya sebagai PDF scan atau mengalami lonjakan angka tanpa catatan kaki?",
+        "Periksa arsip rilis di Portal Satu Data daerah Anda: masih adakah dataset yang terbit hanya sebagai PDF scan atau mengalami lonjakan angka tanpa catatan kaki?",
       validator_flag: "NO_FS_PRAISE",
     },
     auditFeedbackPartial: {
       correctness_state: "partial",
       task_correction_ft:
-        "Perlu dilengkapi: sebagian pelanggaran PUPR sudah tertangkap, namun belum mencakup seluruh 6 aspek (format 1.3.1, metadata 1.2.1, kode 1.4.1, break in series 2.5.1, ARC 2.3.2, dan pembinaan 4.3.4).",
+        "Perlu dilengkapi: sebagian pelanggaran PUPR sudah tertangkap, namun belum mencakup seluruh 6 aspek (format CSV, metadata, kode wilayah, jeda seri, jadwal ARC, dan batas peran pembinaan Walidata).",
       process_guidance_fp:
-        "Uji berkas memakai daftar periksa 3 syarat inti di JA-04 dan JA-06 sebelum menerbitkan surat pengembalian.",
+        "Uji berkas memakai daftar periksa 3 syarat inti (CSV rapi, metadata sinkron, dan kode wilayah sah) sebelum menerbitkan surat pengembalian.",
       self_regulation_fr:
         "Pastikan catatan pengembalian tidak hanya menyebut format PDF, tetapi juga mengunci transparansi jeda seri dan batas peran Walidata.",
       validator_flag: "NO_FS_PRAISE",
@@ -833,19 +866,19 @@ export const CASE_BANK: readonly CaseScenarioPack[] = [
     auditFeedbackIncorrect: {
       correctness_state: "incorrect",
       task_correction_ft:
-        "Belum tepat: pilihan indikator atau rincian nota belum membedakan cacat substansi berkas PUPR dari indikator Big Data 5.3.3.",
+        "Belum tepat: pilihan aspek atau rincian nota belum membedakan cacat berkas laporan PUPR dari topik pengolahan Big Data yang tidak relevan.",
       process_guidance_fp:
-        "Kembalikan evaluasi ke empat prinsip SDI dan alur pemeriksaan Walidata pada Modul 1 Gambar 5 serta JA-03/JA-04.",
+        "Kembalikan evaluasi ke empat prinsip Satu Data Indonesia dan alur pemeriksaan gerbang masuk Walidata.",
       self_regulation_fr:
-        "Latih kembali cara memeriksa syarat rilis sebelum menandatangani persetujuan tayang di Portal SDI.",
+        "Latih kembali cara memeriksa syarat rilis sebelum menandatangani persetujuan tayang di Portal Satu Data.",
       validator_flag: "NO_FS_PRAISE",
     },
     caseSummaryFeedback: {
       correctness_state: "correct",
       task_correction_ft:
-        "Audit mandiri kasus PUPR menegaskan bahwa Walidata mengembalikan berkas disertai daftar perbaikan teknis dan sesi pembinaan 4.3.4.",
+        "Audit mandiri kasus PUPR menegaskan bahwa Walidata mengembalikan berkas disertai daftar perbaikan teknis dan sesi pembinaan, bukan mengubah angka secara sepihak.",
       process_guidance_fp:
-        "Gunakan standar penolakan seragam berbasis EPSS pada setiap pengajuan rilis dari Produsen Data.",
+        "Gunakan standar penolakan seragam pada setiap pengajuan rilis dari Produsen Data.",
       self_regulation_fr:
         "Tinjau nota pengembalian terakhir yang pernah dibuat unit Anda apakah sudah mencantumkan langkah perbaikan terukur.",
       validator_flag: "NO_FS_PRAISE",

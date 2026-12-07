@@ -13,6 +13,10 @@ import {
   type InteractiveModuleDefinition,
 } from "@/domain/learning/modules-stage-1-2";
 import {
+  MOD_03_DEFINITION,
+  MOD_04_DEFINITION,
+} from "@/domain/learning/modules-stage-3-4";
+import {
   evaluateGate1Tolerance,
   evaluateRomantikBranch,
 } from "@/domain/learning/simulators-ip04";
@@ -72,6 +76,7 @@ export const DEFAULT_EXCLUDED_METADATA_KEYS: ReadonlySet<string> = new Set([
   "status",
   "scaffoldingLevel",
   "opdSector",
+  "code",
 ]);
 
 export interface CollectedLearnerString {
@@ -332,5 +337,97 @@ describe("CASE-01, CASE-02, IP-04 simulators, and defect-lab plain-language audi
       DEFAULT_DEFECT_LAB.targets.map((t) => t.targetId),
     );
     assertCleanLearnerCopy(allResolvedCsv, "buildCleanCsv.allResolved");
+  });
+});
+
+describe("MOD-03 & MOD-04 plain-language & visual cue audit (L-10)", () => {
+  const modules: readonly InteractiveModuleDefinition[] = [
+    MOD_03_DEFINITION,
+    MOD_04_DEFINITION,
+  ];
+
+  it("contains zero banned EPSS, GSBPM, internal taxonomy, middot, or 'OPD-mu' strings in MOD-03 and MOD-04", () => {
+    assertCleanLearnerCopy(MOD_03_DEFINITION, "MOD_03_DEFINITION");
+    assertCleanLearnerCopy(MOD_04_DEFINITION, "MOD_04_DEFINITION");
+  });
+
+  it("attaches a valid visualCue and populated coachReference to all 8 units of MOD-03 and MOD-04", () => {
+    for (const mod of modules) {
+      expect(mod.units).toHaveLength(4);
+      for (const unit of mod.units) {
+        expect(unit.visualCue, `${unit.unitId} must have visualCue`).toBeDefined();
+        if (unit.visualCue?.kind === "before-after") {
+          expect(unit.visualCue.beforeItems.length).toBeGreaterThanOrEqual(2);
+          expect(unit.visualCue.afterItems.length).toBeGreaterThanOrEqual(2);
+          expect(unit.visualCue.panduNote.trim().length).toBeGreaterThan(0);
+        } else if (unit.visualCue?.kind === "live-rule-toggle") {
+          expect(unit.visualCue.rules.length).toBeGreaterThanOrEqual(2);
+          expect(unit.visualCue.states.length).toBeGreaterThanOrEqual(3);
+        }
+
+        expect(
+          unit.coachReference,
+          `${unit.unitId} must have coachReference`,
+        ).toBeDefined();
+        expect(unit.coachReference?.epssIndicators.length).toBeGreaterThan(0);
+        expect(unit.coachReference?.coachNote?.trim().length).toBeGreaterThan(0);
+
+        if (unit.terapanLab.embed.kind === "quick-check") {
+          expect(
+            validateFeedbackPayload(unit.terapanLab.embed.correctFeedback).ok,
+          ).toBe(true);
+          expect(
+            validateFeedbackPayload(unit.terapanLab.embed.incorrectFeedback).ok,
+          ).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("upgrades MOD-03-U1, MOD-04-U2, and MOD-04-U3 to interactive mini-role-sort and balances remaining quick-check options", () => {
+    for (const unitId of ["MOD-03-U1", "MOD-04-U2", "MOD-04-U3"] as const) {
+      const unit = [...MOD_03_DEFINITION.units, ...MOD_04_DEFINITION.units].find(
+        (u) => u.unitId === unitId,
+      );
+      expect(unit?.terapanLab.embed.kind, `${unitId} should be mini-role-sort`).toBe(
+        "mini-role-sort",
+      );
+      if (unit?.terapanLab.embed.kind === "mini-role-sort") {
+        expect(unit.terapanLab.embed.sortSpec.items).toHaveLength(3);
+        expect(unit.terapanLab.embed.sortSpec.buckets.length).toBeGreaterThanOrEqual(2);
+      }
+    }
+
+    for (const unitId of ["MOD-03-U2", "MOD-04-U4"] as const) {
+      const unit = [...MOD_03_DEFINITION.units, ...MOD_04_DEFINITION.units].find(
+        (u) => u.unitId === unitId,
+      );
+      expect(unit?.terapanLab.embed.kind, `${unitId} should stay quick-check`).toBe(
+        "quick-check",
+      );
+      if (unit?.terapanLab.embed.kind === "quick-check") {
+        const lengths = unit.terapanLab.embed.options.map((opt) => opt.label.length);
+        const minLen = Math.min(...lengths);
+        const maxLen = Math.max(...lengths);
+        expect(unit.terapanLab.embed.options).toHaveLength(3);
+        expect(maxLen / minLen).toBeLessThanOrEqual(1.5);
+      }
+    }
+  });
+});
+
+describe("CASE-03 & CASE-04 plain-language audit (L-10)", () => {
+  it("contains zero banned jargon in CASE-03 and CASE-04 while preserving EPSS metadata and balanced options", () => {
+    const case3 = getCaseById("CASE-03");
+    const case4 = getCaseById("CASE-04");
+
+    assertCleanLearnerCopy(case3, "CASE-03");
+    assertCleanLearnerCopy(case4, "CASE-04");
+
+    expect(case3.epssCoverage.length).toBeGreaterThan(0);
+    expect(case4.epssCoverage.length).toBeGreaterThan(0);
+    expect(case4.auditEpssOptions?.length).toBeGreaterThanOrEqual(6);
+    expect(validateFeedbackPayload(case3.caseSummaryFeedback).ok).toBe(true);
+    expect(validateFeedbackPayload(case4.caseSummaryFeedback).ok).toBe(true);
   });
 });

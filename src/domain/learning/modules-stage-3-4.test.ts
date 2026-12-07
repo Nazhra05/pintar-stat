@@ -50,6 +50,20 @@ function collectModuleText(mod: InteractiveModuleDefinition): string {
         unit.terapanLab.embed.incorrectFeedback.process_guidance_fp,
         unit.terapanLab.embed.incorrectFeedback.self_regulation_fr,
       );
+    } else if (unit.terapanLab.embed.kind === "mini-role-sort") {
+      parts.push(
+        unit.terapanLab.embed.sortSpec.title,
+        unit.terapanLab.embed.sortSpec.prompt,
+        ...unit.terapanLab.embed.sortSpec.buckets.flatMap((b) => [
+          b.label,
+          b.hint ?? "",
+        ]),
+        ...unit.terapanLab.embed.sortSpec.items.flatMap((item) => [
+          item.text,
+          item.wrongHint,
+        ]),
+        unit.terapanLab.embed.sortSpec.solvedFeedback,
+      );
     }
   }
 
@@ -87,7 +101,8 @@ describe("MOD-03 (SDI Tahap 3 Pemeriksaan Kualitas & Privasi)", () => {
     expect(text).toMatch(/Gate 3/i);
     expect(text).toMatch(/SOP Revisi Data/i);
     expect(text).toMatch(/break in series/i);
-    expect(text).toMatch(/6\.4/);
+    expect(text).toMatch(/privasi|kerahasiaan/i);
+    expect(MOD_03_DEFINITION.units[2].coachReference?.coachNote).toMatch(/6\.4/);
     expect(text).toMatch(/SIM-NIK/i);
     expect(text).toMatch(/n\s*<=\s*2|n\s*=\s*1/i);
   });
@@ -128,7 +143,8 @@ describe("MOD-04 (SDI Tahap 4 Penyebarluasan & Reviu Tahunan)", () => {
   it("covers 6.1.1 metadata sync, CSV/API open formats, 3 access tiers, ARC, archiving, annual rule, and Stage 2 return loop", () => {
     const text = collectModuleText(MOD_04_DEFINITION);
 
-    expect(text).toMatch(/6\.1\.1/);
+    expect(text).toMatch(/metadata/i);
+    expect(MOD_04_DEFINITION.units[0].coachReference?.coachNote).toMatch(/6\.1\.1/);
     expect(text).toMatch(/CSV/i);
     expect(text).toMatch(/API/i);
     expect(text).toMatch(/Terbuka/);
@@ -138,7 +154,7 @@ describe("MOD-04 (SDI Tahap 4 Penyebarluasan & Reviu Tahunan)", () => {
     expect(text).toMatch(/arsip/i);
     expect(text).toContain("minimal 1 (satu) kali dalam setahun");
     expect(text).toMatch(/Tahap 2/i);
-    expect(text).toMatch(/MOD-02/);
+    expect(MOD_04_DEFINITION.units[2].coachReference?.coachNote).toMatch(/MOD-02/);
   });
 
   it("wires PUPR verification return note CaseWorkbench (CASE-04)", () => {
