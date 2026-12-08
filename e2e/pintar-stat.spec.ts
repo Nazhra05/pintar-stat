@@ -187,7 +187,7 @@ test.describe.serial("PINTAR-STAT Complete 10-Route Stormlikes E2E Flows", () =>
     expect(pageErrors).toEqual([]);
   });
 
-  test("Flow 2: Active microlearning visual cues (BeforeAfterCard & LiveRuleToggle), real practice gating on MOD-01-U1 & MOD-02-U2, and collapsed Referensi Pembina", async ({
+  test("Flow 2: Option B micro-bites (MOD-01 5 units ±12m, desktop/mobile BeforeAfterCard, MOD-01-U1 quick-check, MOD-01-U2 anti-spoiler sort, ROMANTIK/Gate 1 labs, and MOD-02-U2)", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -199,12 +199,30 @@ test.describe.serial("PINTAR-STAT Complete 10-Route Stormlikes E2E Flows", () =>
       pageErrors.push(err.message);
     });
 
-    // 2A. /belajar/MOD-01 (Unit 1: BeforeAfterCard + MiniRoleSort practice gating)
+    const isMobile = (page.viewportSize()?.width ?? 0) <= 760;
+
+    // 2A-0. /belajar catalog shows MOD-01 with ±12 menit and 5 crisp micro-bite units
+    await page.goto("/belajar");
+    await assertZeroHorizontalOverflow(page);
+    const mod1Card = page.locator(".ps-cat-card", {
+      hasText: "1. Perencanaan & Standar Data",
+    });
+    await expect(mod1Card).toBeVisible();
+    await expect(mod1Card.locator(".ps-cat-duration")).toContainText("±12 menit");
+    await expect(mod1Card.locator(".ps-cat-duration")).toContainText("5 unit singkat");
+
+    // 2A. /belajar/MOD-01 (Unit 1: responsive BeforeAfterCard + quick-check practice gating)
     await page.goto("/belajar/MOD-01");
     await assertZeroHorizontalOverflow(page);
     await page.locator("button.ps-unit-drawer-trigger").click();
     const drawer1 = page.locator("#ps-unit-switcher-drawer");
     await expect(drawer1).toBeVisible();
+    await expect(drawer1.locator(".ps-drawer-item")).toHaveCount(5);
+    for (const unitIdx of [1, 2, 3, 4]) {
+      await expect(
+        drawer1.locator(".ps-drawer-item").nth(unitIdx).locator(".ps-drawer-badge"),
+      ).toHaveText(/^[23] menit$/);
+    }
     await drawer1.getByRole("button", { name: /Unit 1\b/ }).click();
 
     // Beat 1 -> Beat 2
@@ -214,15 +232,58 @@ test.describe.serial("PINTAR-STAT Complete 10-Route Stormlikes E2E Flows", () =>
 
     const baCard = page.locator(".ps-ba-card");
     await expect(baCard).toBeVisible();
-    const beforeBtn = baCard.getByRole("button", { name: "Contoh Bermasalah" });
-    const afterBtn = baCard.getByRole("button", { name: "Contoh Rapi" });
-    await expect(beforeBtn).toHaveAttribute("aria-pressed", "true");
-    await afterBtn.click();
-    await expect(afterBtn).toHaveAttribute("aria-pressed", "true");
-    await expect(beforeBtn).toHaveAttribute("aria-pressed", "false");
-    await expect(baCard.locator(".ps-ba-col--after")).toHaveClass(/is-focused/);
+    const baSwitch = baCard.locator(".ps-ba-switch");
+    if (isMobile) {
+      await expect(baSwitch).toBeVisible();
+      const beforeBtn = baCard.getByRole("button", { name: "Contoh Bermasalah" });
+      const afterBtn = baCard.getByRole("button", { name: "Contoh Rapi" });
+      await expect(beforeBtn).toHaveAttribute("aria-pressed", "true");
+      await afterBtn.click();
+      await expect(afterBtn).toHaveAttribute("aria-pressed", "true");
+      await expect(beforeBtn).toHaveAttribute("aria-pressed", "false");
+      await expect(baCard.locator(".ps-ba-col--after")).toHaveClass(/is-focused/);
+    } else {
+      await expect(baSwitch).toBeHidden();
+      await expect(baCard.locator(".ps-ba-col--before")).toBeVisible();
+      await expect(baCard.locator(".ps-ba-col--after")).toBeVisible();
+    }
 
-    // Beat 2 -> Beat 3 (MOD-01-U1 mini-role-sort)
+    // Beat 2 -> Beat 3 (MOD-01-U1 quick-check: wrong option locks Beat 4, correct option unlocks)
+    await page
+      .getByRole("button", { name: /Lanjut ke Praktik Langsung/ })
+      .click();
+
+    const nextToBeat4Mod1U1 = page.getByRole("button", {
+      name: /Lanjut ke Meja Kerja/,
+    });
+    await expect(nextToBeat4Mod1U1).toBeDisabled();
+
+    const u1WrongOpt = page.getByRole("radio", {
+      name: /Langsung bagikan tautan formulir ke seluruh wali nagari/,
+    });
+    await u1WrongOpt.click();
+    await page.getByRole("button", { name: "Periksa Jawaban" }).click();
+    await expect(u1WrongOpt).toHaveClass(/is-wrong/);
+    await expect(page.locator(".lui-feedback.is-incorrect")).toBeVisible();
+    await expect(nextToBeat4Mod1U1).toBeDisabled();
+
+    const u1RightOpt = page.getByRole("radio", {
+      name: /Cek portal INDAH dan Daftar Data Satu Data/,
+    });
+    await u1RightOpt.click();
+    await page.getByRole("button", { name: "Periksa Jawaban" }).click();
+    await expect(u1RightOpt).toHaveClass(/is-correct/);
+    await expect(page.locator(".lui-feedback.is-correct")).toBeVisible();
+    await expect(nextToBeat4Mod1U1).toBeEnabled();
+
+    // 2A-2. Switch to MOD-01-U2 (Kunci 5 Unsur Standar Data: mini-role-sort + anti-spoiler hint + JA-02 link)
+    await page.locator("button.ps-unit-drawer-trigger").click();
+    await expect(drawer1).toBeVisible();
+    await drawer1.getByRole("button", { name: /Unit 2\b/ }).click();
+
+    await page
+      .getByRole("button", { name: /Lanjut ke Cara yang Benar/ })
+      .click();
     await page
       .getByRole("button", { name: /Lanjut ke Praktik Langsung/ })
       .click();
@@ -242,10 +303,10 @@ test.describe.serial("PINTAR-STAT Complete 10-Route Stormlikes E2E Flows", () =>
       name: "Pilih kelompok untuk kartu 3",
     });
 
-    // Assign WRONG buckets first -> Beat 4 stays locked!
-    await card1Group.getByRole("button", { name: "Kunci Standar Data" }).click();
-    await card2Group.getByRole("button", { name: "Catat Metadata Awal" }).click();
-    await card3Group.getByRole("button", { name: "Cek Data di INDAH" }).click();
+    // Assign WRONG buckets first -> Beat 4 stays locked & wrongHint avoids repeating target bucket label!
+    await card1Group.getByRole("button", { name: "Klasifikasi" }).click();
+    await card2Group.getByRole("button", { name: "Ukuran & Satuan" }).click();
+    await card3Group.getByRole("button", { name: "Konsep & Definisi" }).click();
     await page.getByRole("button", { name: "Periksa Susunan" }).click();
 
     await expect(page.locator(".ps-pandu-inline--warn")).toContainText(
@@ -254,26 +315,80 @@ test.describe.serial("PINTAR-STAT Complete 10-Route Stormlikes E2E Flows", () =>
     await expect(nextToBeat4Mod1).toBeDisabled();
     await expect(page.locator("details.ps-coach-disclosure")).toHaveCount(0);
 
+    const targetLabels = ["Konsep & Definisi", "Klasifikasi", "Ukuran & Satuan"];
+    for (let idx = 0; idx < targetLabels.length; idx += 1) {
+      const hintEl = page
+        .locator(".ps-sort-card")
+        .nth(idx)
+        .locator(".ps-sort-item-fb.is-wrong");
+      await expect(hintEl).toBeVisible();
+      const hintText = await hintEl.innerText();
+      expect(hintText).not.toContain(targetLabels[idx]!);
+    }
+
     // Assign CORRECT buckets -> Beat 4 unlocks!
-    await card1Group.getByRole("button", { name: "Cek Data di INDAH" }).click();
-    await card2Group.getByRole("button", { name: "Kunci Standar Data" }).click();
-    await card3Group.getByRole("button", { name: "Catat Metadata Awal" }).click();
+    await card1Group.getByRole("button", { name: "Konsep & Definisi" }).click();
+    await card2Group.getByRole("button", { name: "Klasifikasi" }).click();
+    await card3Group.getByRole("button", { name: "Ukuran & Satuan" }).click();
     await page.getByRole("button", { name: "Periksa Susunan" }).click();
 
     await expect(page.locator(".ps-pandu-inline--success")).toBeVisible();
     await expect(nextToBeat4Mod1).toBeEnabled();
     await nextToBeat4Mod1.click();
 
-    // Beat 4: Referensi Pembina collapsed by default & zero raw EPSS codes visible
+    // Beat 4: Referensi Pembina collapsed by default, JA-02 deep-link, & zero raw EPSS codes visible
     const coachDisclosure1 = page.locator("details.ps-coach-disclosure");
     await expect(coachDisclosure1).toBeVisible();
     await expect(coachDisclosure1.locator("summary")).toHaveText(
       "Referensi Pembina (Opsional)",
     );
     await expect(coachDisclosure1).not.toHaveAttribute("open", "");
+    const beat4ToolLink = page.getByRole("link", {
+      name: /Buka .* di Alat Kerja/,
+    });
+    await expect(beat4ToolLink).toBeVisible();
+    await expect(beat4ToolLink).toHaveAttribute("href", "/alat-bantu?alat=JA-02");
     const beat4Mod1Text = await page.evaluate(() => document.body.innerText);
     expect(beat4Mod1Text).not.toMatch(/\b\d\.\d\.\d\b/);
     expect(beat4Mod1Text).not.toMatch(/\bKUC-USDS\b/i);
+
+    // 2A-3. Spot-check MOD-01-U4 (ROMANTIK) & MOD-01-U5 (Gate 1): anti-spoiler pre-verify checks
+    await page.locator("button.ps-unit-drawer-trigger").click();
+    await expect(drawer1).toBeVisible();
+    await drawer1.getByRole("button", { name: /Unit 4\b/ }).click();
+    await page
+      .getByRole("button", { name: /Lanjut ke Cara yang Benar/ })
+      .click();
+    await page
+      .getByRole("button", { name: /Lanjut ke Praktik Langsung/ })
+      .click();
+    await expect(
+      page.getByRole("button", { name: "Verifikasi Keputusan ROMANTIK" }),
+    ).toBeVisible();
+    await expect(page.locator(".lui-feedback")).toHaveCount(0);
+    const u4PreText = await page.locator(".ps-lab-frame").innerText();
+    expect(u4PreText).not.toMatch(/\bTEPAT\b/i);
+    expect(u4PreText).not.toContain("Ringkasan Jawaban");
+
+    await page.locator("button.ps-unit-drawer-trigger").click();
+    await expect(drawer1).toBeVisible();
+    await drawer1.getByRole("button", { name: /Unit 5\b/ }).click();
+    await page
+      .getByRole("button", { name: /Lanjut ke Cara yang Benar/ })
+      .click();
+    await page
+      .getByRole("button", { name: /Lanjut ke Praktik Langsung/ })
+      .click();
+    await expect(
+      page.getByRole("button", { name: "Kunci Keputusan Quality Gate" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /Uji Lampu Hijau/i }),
+    ).toHaveCount(0);
+    await expect(page.locator(".lui-feedback")).toHaveCount(0);
+    const u5PreText = await page.locator(".ps-lab-frame").innerText();
+    expect(u5PreText).not.toMatch(/\bTEPAT\b/i);
+    expect(u5PreText).not.toContain("Ringkasan Jawaban");
 
     // 2B. /belajar/MOD-02 (Unit 2: LiveRuleToggle + quick-check practice gating)
     await page.goto("/belajar/MOD-02");
@@ -400,7 +515,31 @@ test.describe.serial("PINTAR-STAT Complete 10-Route Stormlikes E2E Flows", () =>
       page.getByRole("article", { name: "Berkas simulasi pengajuan data OPD" }),
     ).toBeVisible();
 
-    // 3C. /alat-bantu (task-first 4 Quick Work Cards tab, secondary 38 EPSS matrix tab, anti-NIK guard)
+    // 3C. /alat-bantu (deep-link ?alat=JA-07 & ?alat=JA-02, 4 Quick Work Cards, 38 EPSS matrix, anti-NIK guard)
+    await page.goto("/alat-bantu?alat=JA-07");
+    await assertZeroHorizontalOverflow(page);
+    await expect(
+      page.getByRole("tab", { name: "Referensi 38 Indikator EPSS" }),
+    ).toHaveAttribute("aria-selected", "true");
+    await expect(
+      page.getByRole("heading", {
+        level: 2,
+        name: "Referensi 38 Indikator EPSS (38 tampil)",
+      }),
+    ).toBeVisible();
+
+    await page.goto("/alat-bantu?alat=JA-02");
+    await assertZeroHorizontalOverflow(page);
+    await expect(
+      page.getByRole("tab", { name: "Alat Kerja & Formulir" }),
+    ).toHaveAttribute("aria-selected", "true");
+    await expect(
+      page.getByRole("heading", {
+        level: 2,
+        name: "Formulir 5 Komponen Standar Data",
+      }),
+    ).toBeVisible();
+
     await page.goto("/alat-bantu");
     await assertZeroHorizontalOverflow(page);
     await expect(
@@ -493,7 +632,7 @@ test.describe.serial("PINTAR-STAT Complete 10-Route Stormlikes E2E Flows", () =>
       expect(kesiapanText).not.toMatch(banned);
     }
 
-    // 3E. /saya (20 JP checklist & offline JSON backup)
+    // 3E. /saya (20 JP checklist default Belum Diunggah, identity/OPD/clinic note fields, & offline JSON backup)
     await page.goto("/saya");
     await assertZeroHorizontalOverflow(page);
     const jpSection = page.getByRole("region", {
@@ -505,6 +644,21 @@ test.describe.serial("PINTAR-STAT Complete 10-Route Stormlikes E2E Flows", () =>
     await expect(
       jpSection.getByText("Karya Nyata OPD Lolos Cek Privasi"),
     ).toBeVisible();
+    await expect(jpSection.getByText("Belum Diunggah")).toBeVisible();
+    await expect(jpSection.getByText("Tertahan Privasi")).toHaveCount(0);
+
+    const clinicNoteField = page.getByLabel(/Catatan Pembina \/ Verifikator BPS/);
+    await expect(clinicNoteField).toBeVisible();
+    await expect(clinicNoteField).toBeEditable();
+
+    const displayNameField = page.getByLabel("Nama Tampilan");
+    await expect(displayNameField).toBeVisible();
+    await expect(displayNameField).toBeEditable();
+    await expect(displayNameField).toHaveValue("Rahmi");
+
+    const opdSelectField = page.getByLabel("OPD / Instansi");
+    await expect(opdSelectField).toBeVisible();
+    expect(await opdSelectField.locator("option").count()).toBeGreaterThanOrEqual(5);
 
     const downloadPromise = page.waitForEvent("download");
     await page

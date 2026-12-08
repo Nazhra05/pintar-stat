@@ -29,7 +29,7 @@ async function ensureRoleWithFullNav(page: Page): Promise<void> {
       .getByRole("button", { name: /Pemeriksa Data OPD \(Walidata Pendukung\)/ })
       .click();
     await page.getByRole("button", { name: "Simpan Pengaturan" }).click();
-    await expect(page.getByText(/tersimpan ke akun/)).toBeVisible();
+    await expect(page.getByText(/tersimpan\.$/i)).toBeVisible();
   }
 }
 
@@ -106,9 +106,12 @@ test("app shell renders 4-route SDI navigation + /saya, active states, typograph
         );
       }
 
-      const sayaLink = header.getByRole("link", { name: /^Saya:/ });
+      const sayaLink = header.getByRole("link", { name: /^Profil:/ });
       await expect(sayaLink).toBeVisible();
       await expect(sayaLink).toHaveAttribute("href", "/saya");
+      await expect(sayaLink.locator(".topbar-avatar-badge")).toBeVisible();
+      await expect(sayaLink.locator(".topbar-avatar-label")).toBeVisible();
+      await expect(sayaLink.locator(".topbar-avatar-label")).toHaveText("Profil");
 
       if (route.href === "/saya") {
         await expect(sayaLink).toHaveAttribute("aria-current", "page");
