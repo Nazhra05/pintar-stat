@@ -150,7 +150,7 @@ export const CORE_DIAGNOSTIC_SCENARIOS: readonly DiagnosticScenario[] = [
       {
         key: "A",
         label:
-          "Bukan kegiatan statistik sehingga dinas pelaksana tidak perlu mengikuti standar kualitas maupun penyusunan metadata data.",
+          "Bukan kegiatan statistik sehingga dinas pelaksana tidak perlu mengikuti standar kualitas maupun penyusunan metadata.",
       },
       {
         key: "B",

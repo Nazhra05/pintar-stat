@@ -25,6 +25,7 @@ import type {
   PersonalMasterySummary,
   PersonalModuleStatusLabel,
 } from "@/domain/readiness/readiness-telemetry";
+import { scanCitizenMicrodata } from "@/domain/job-aids/privacy-guard";
 import {
   createLocalLearningStore,
   exportVerificationPacket,
@@ -33,10 +34,18 @@ import {
 } from "@/infrastructure/offline/local-store";
 import "./readiness.css";
 
+export interface OpdOptionItem {
+  id: string;
+  name: string;
+}
+
 export interface PersonalProfileProps {
   userId: string;
   fullName: string;
+  opdId: string;
   opdName: string;
+  opdOptions: readonly OpdOptionItem[];
+  hasSubmittedPortfolio: boolean;
   initialRoleTier: RoleTierNumber;
   initialRunsSurvey: boolean;
   initialIsPostMutasi: boolean;
@@ -44,6 +53,8 @@ export interface PersonalProfileProps {
   summary: PersonalMasterySummary;
   serverOfflineState: OfflineLearningState;
 }
+
+const CLINIC_NOTE_DRAFT_KEY = "clinic-verifier-note";
 
 const STORAGE_KEY = "pintar-stat:offline-learning:v1";
 
@@ -145,7 +156,10 @@ function buildPlainNextSteps(summary: PersonalMasterySummary): string[] {
 export function PersonalProfile({
   userId,
   fullName,
+  opdId,
   opdName,
+  opdOptions,
+  hasSubmittedPortfolio,
   initialRoleTier,
   initialRunsSurvey,
   initialIsPostMutasi,
@@ -160,9 +174,18 @@ export function PersonalProfile({
     getServerStoreSnapshot,
   );
 
+  const [displayName, setDisplayName] = useState<string>(fullName);
+  const [selectedOpdId, setSelectedOpdId] = useState<string>(opdId);
   const [roleTier, setRoleTier] = useState<RoleTierNumber>(initialRoleTier);
   const [runsSurvey, setRunsSurvey] = useState<boolean>(initialRunsSurvey);
   const [isPostMutasi, setIsPostMutasi] = useState<boolean>(initialIsPostMutasi);
+  const [clinicNoteOverride, setClinicNoteOverride] = useState<string | null>(
+    null,
+  );
+  const [clinicNoteFeedback, setClinicNoteFeedback] = useState<{
+    kind: "ok" | "err";
+    message: string;
+  } | null>(null);
   const [profileFeedback, setProfileFeedback] = useState<{
     kind: "ok" | "err";
     message: string;
@@ -177,18 +200,88 @@ export function PersonalProfile({
   } | null>(null);
   const [isPending, startTransition] = useTransition();
 
+  const savedClinicNote =
+    typeof localState.jobAidDrafts[CLINIC_NOTE_DRAFT_KEY]?.note === "string"
+      ? localState.jobAidDrafts[CLINIC_NOTE_DRAFT_KEY].note
+      : "";
+  const clinicVerifierNote = clinicNoteOverride ?? savedClinicNote;
+
   const currentRoleCopy = getRoleTierDisplay(roleTier);
   const pathwayCopy = getDiagnosticPathwayDisplay(summary.pathwayMode);
   const plainNextSteps = buildPlainNextSteps(summary);
 
+  function handleSaveClinicNote() {
+    setClinicNoteFeedback(null);
+    const trimmed = clinicVerifierNote.trim();
+    const scan = scanCitizenMicrodata({ clinicVerifierNote: trimmed });
+    if (!scan.clean) {
+      setClinicNoteFeedback({
+        kind: "err",
+        message:
+          "Catatan ditolak oleh Penjaga Privasi Data: hapus NIK 16 digit atau nomor ponsel pribadi.",
+      });
+      return;
+    }
+    try {
+      const currentLocal = getLocalStoreSnapshot();
+      const nextDrafts = { ...currentLocal.jobAidDrafts };
+      if (trimmed.length === 0) {
+        delete nextDrafts[CLINIC_NOTE_DRAFT_KEY];
+      } else {
+        nextDrafts[CLINIC_NOTE_DRAFT_KEY] = {
+          note: trimmed,
+          status: "Menunggu Verifikasi Pembina",
+          updatedAt: new Date().toISOString(),
+        };
+      }
+      writeLocalStore({
+        ...currentLocal,
+        jobAidDrafts: nextDrafts,
+      });
+      setClinicNoteOverride(null);
+      setClinicNoteFeedback({
+        kind: "ok",
+        message:
+          trimmed.length === 0
+            ? "Catatan pembina dikosongkan."
+            : "Catatan tersimpan di perangkat (Menunggu Verifikasi Pembina).",
+      });
+    } catch {
+      setClinicNoteFeedback({
+        kind: "err",
+        message: "Gagal menyimpan catatan pembina ke penyimpanan perangkat.",
+      });
+    }
+  }
+
   function handleSaveProfile() {
     setProfileFeedback(null);
+    const trimmedName = displayName.trim();
+    if (trimmedName.length < 2) {
+      setProfileFeedback({
+        kind: "err",
+        message: "Nama tampilan minimal 2 karakter.",
+      });
+      return;
+    }
+    const nameScan = scanCitizenMicrodata({ fullName: trimmedName });
+    if (!nameScan.clean) {
+      setProfileFeedback({
+        kind: "err",
+        message:
+          "Nama tampilan ditolak oleh Penjaga Privasi Data: dilarang memasukkan NIK 16 digit atau nomor ponsel.",
+      });
+      return;
+    }
+
     startTransition(async () => {
       try {
         const result = await updatePersonalProfileAction({
           roleTier,
           runsSurvey,
           isPostMutasi,
+          fullName: trimmedName,
+          opdId: selectedOpdId,
         });
 
         try {
@@ -215,7 +308,7 @@ export function PersonalProfile({
         const savedRoleCopy = getRoleTierDisplay(result.roleTier);
         setProfileFeedback({
           kind: "ok",
-          message: `Pengaturan peran ${savedRoleCopy.label} tersimpan ke akun dan penyimpanan perangkat.`,
+          message: `Profil ${result.fullName} (${result.opdName}) dan peran ${savedRoleCopy.label} tersimpan.`,
         });
         router.refresh();
       } catch (err) {
@@ -427,11 +520,60 @@ export function PersonalProfile({
               <div className="rd-jp-step-right">
                 <span
                   className={`ps-pill ${
-                    summary.coachingClinicPassed ? "ps-pill--lime" : "ps-pill--soft"
+                    summary.coachingClinicPassed
+                      ? "ps-pill--lime"
+                      : clinicVerifierNote.trim().length > 0
+                        ? "ps-pill--yellow"
+                        : "ps-pill--soft"
                   }`}
                 >
-                  {summary.coachingClinicPassed ? "Tuntas" : "Belum Tuntas"}
+                  {summary.coachingClinicPassed
+                    ? "Tuntas"
+                    : clinicVerifierNote.trim().length > 0
+                      ? "Menunggu Verifikasi Pembina"
+                      : "Belum Tuntas"}
                 </span>
+                <Link href="/kesiapan" className="rd-module-link">
+                  Buka ↗
+                </Link>
+              </div>
+              <div className="rd-clinic-note-box">
+                <label className="rd-label" htmlFor="clinic-verifier-note">
+                  Catatan Pembina / Verifikator BPS (opsional)
+                </label>
+                <textarea
+                  id="clinic-verifier-note"
+                  className="rd-textarea"
+                  value={clinicVerifierNote}
+                  onChange={(e) => setClinicNoteOverride(e.target.value)}
+                  placeholder="Contoh: Sesi 1 Klinik Data 12 Des 2026 bersama Pembina Data BPS & Walidata Diskominfo (Menunggu Verifikasi Pembina)."
+                />
+                <div className="rd-hero-actions">
+                  <button
+                    type="button"
+                    className="ps-btn ps-btn--secondary ps-btn--sm"
+                    onClick={handleSaveClinicNote}
+                  >
+                    Simpan Catatan Pembina
+                  </button>
+                  {!summary.coachingClinicPassed ? (
+                    <span className="rd-muted">
+                      Status: Menunggu Verifikasi Pembina
+                    </span>
+                  ) : null}
+                </div>
+                {clinicNoteFeedback ? (
+                  <div
+                    className={
+                      clinicNoteFeedback.kind === "ok"
+                        ? "rd-feedback-ok"
+                        : "rd-feedback-err"
+                    }
+                    role="status"
+                  >
+                    {clinicNoteFeedback.message}
+                  </div>
+                ) : null}
               </div>
             </li>
 
@@ -455,18 +597,20 @@ export function PersonalProfile({
                   className={`ps-pill ${
                     summary.tier3BPassed
                       ? "ps-pill--lime"
-                      : !summary.privacyGatePassed
+                      : hasSubmittedPortfolio && !summary.privacyGatePassed
                         ? "ps-pill--orange"
                         : "ps-pill--soft"
                   }`}
                 >
                   {summary.tier3BPassed
                     ? "Lulus"
-                    : !summary.privacyGatePassed
+                    : hasSubmittedPortfolio && !summary.privacyGatePassed
                       ? "Tertahan Privasi"
-                      : "Belum"}
+                      : !hasSubmittedPortfolio
+                        ? "Belum Diunggah"
+                        : "Belum"}
                 </span>
-                <Link href="/alat-bantu" className="rd-module-link">
+                <Link href="/alat-bantu?alat=portfolio" className="rd-module-link">
                   Buka ↗
                 </Link>
               </div>
@@ -500,9 +644,44 @@ export function PersonalProfile({
           </div>
 
           <p className="rd-muted">
-            Pilih peran utama Anda di OPD agar topik belajar dan tampilan menu sesuai
-            tugas harian.
+            Sesuaikan identitas OPD dan peran utama Anda agar topik belajar serta
+            tampilan menu sesuai tugas harian.
           </p>
+
+          <div className="rd-identity-grid">
+            <div className="rd-field">
+              <label className="rd-label" htmlFor="profile-full-name">
+                Nama Tampilan
+              </label>
+              <input
+                id="profile-full-name"
+                type="text"
+                className="rd-input"
+                maxLength={80}
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+                placeholder="Nama pengelola data"
+              />
+            </div>
+
+            <div className="rd-field">
+              <label className="rd-label" htmlFor="profile-opd-id">
+                OPD / Instansi
+              </label>
+              <select
+                id="profile-opd-id"
+                className="rd-select"
+                value={selectedOpdId}
+                onChange={(e) => setSelectedOpdId(e.target.value)}
+              >
+                {opdOptions.map((opd) => (
+                  <option key={opd.id} value={opd.id}>
+                    {opd.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
 
           <div
             className="rd-role-list"
@@ -544,7 +723,7 @@ export function PersonalProfile({
 
           <label className="rd-switch-row">
             <span>
-              <strong>Baru ditugaskan atau pasca mutasi (&lt;= 30 hari)</strong>
+              <strong>Baru ditugaskan atau pasca mutasi (≤ 30 hari)</strong>
               <br />
               <span className="rd-muted">
                 Menonjolkan Kartu Serah Terima 10 Menit dan alur cepat pengenalan data OPD.

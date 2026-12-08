@@ -3,6 +3,7 @@ import type { SavedWorkplacePortfolioSummary } from "@/app/alat-bantu/actions";
 import { JobAidCompanion } from "@/components/job-aids/job-aid-companion";
 import { BottomBar } from "@/components/shell/bottom-bar";
 import { Navbar } from "@/components/shell/navbar";
+import type { JobAidId } from "@/domain/job-aids/job-aids";
 import { db } from "@/infrastructure/db/client";
 import { getDevAccount } from "@/infrastructure/db/dev-account";
 import {
@@ -11,8 +12,35 @@ import {
   listWorkplacePortfolios,
 } from "@/infrastructure/db/learning-repository";
 
-export default async function AlatBantuPage() {
+const VALID_ALAT_VALUES = new Set<string>([
+  "JA-01",
+  "JA-02",
+  "JA-03",
+  "JA-04",
+  "JA-05",
+  "JA-06",
+  "JA-07",
+  "JA-08",
+  "portfolio",
+]);
+
+function resolveInitialTool(raw?: string): JobAidId | "portfolio" | undefined {
+  if (!raw) return undefined;
+  const trimmed = raw.trim();
+  if (VALID_ALAT_VALUES.has(trimmed)) {
+    return trimmed as JobAidId | "portfolio";
+  }
+  return undefined;
+}
+
+export default async function AlatBantuPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ alat?: string }>;
+}) {
   await connection();
+  const resolvedParams = await searchParams;
+  const initialTool = resolveInitialTool(resolvedParams?.alat);
   const account = await getDevAccount();
   if (!account) {
     throw new Error(
@@ -60,6 +88,7 @@ export default async function AlatBantuPage() {
             tier3aPassed={tier3aPassed}
             initialPortfolios={initialPortfolios}
             initialRoleTier={profile?.roleTier}
+            initialTool={initialTool}
           />
         </main>
       </div>

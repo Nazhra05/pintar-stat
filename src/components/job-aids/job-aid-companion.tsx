@@ -27,6 +27,7 @@ export interface JobAidCompanionProps {
   tier3aPassed: boolean;
   initialPortfolios: readonly SavedWorkplacePortfolioSummary[];
   initialRoleTier?: number | null;
+  initialTool?: JobAidId | "portfolio";
 }
 
 type CompanionTab = "tools" | "matrix";
@@ -238,10 +239,13 @@ export function JobAidCompanion({
   tier3aPassed,
   initialPortfolios,
   initialRoleTier,
+  initialTool,
 }: JobAidCompanionProps) {
-  const [activeTab, setActiveTab] = useState<CompanionTab>("tools");
+  const [activeTab, setActiveTab] = useState<CompanionTab>(
+    initialTool === "JA-07" ? "matrix" : "tools",
+  );
   const [workspaceSelection, setWorkspaceSelection] =
-    useState<WorkspaceSelection>("JA-01");
+    useState<WorkspaceSelection>(initialTool ?? "JA-01");
   const workspaceRef = useRef<HTMLDivElement>(null);
   const quickCardsRef = useRef<HTMLDivElement>(null);
 
@@ -662,21 +666,23 @@ export function JobAidCompanion({
                   ))}
                 </div>
 
-                {ind.linkedJobAids.length > 0 ? (
+                {ind.linkedJobAids.some((ja) => ja !== "JA-07") ? (
                   <div className="ja-tag-row ja-no-print">
-                    {ind.linkedJobAids.map((ja) => {
-                      const jaCopy = getJobAidDisplay(ja as JobAidId);
-                      return (
-                        <button
-                          key={ja}
-                          type="button"
-                          className="ps-btn ps-btn--secondary ps-btn--sm"
-                          onClick={() => selectWorkspace(ja as JobAidId, true)}
-                        >
-                          Buka Alat Kerja: {jaCopy.shortTitle}
-                        </button>
-                      );
-                    })}
+                    {ind.linkedJobAids
+                      .filter((ja) => ja !== "JA-07")
+                      .map((ja) => {
+                        const jaCopy = getJobAidDisplay(ja as JobAidId);
+                        return (
+                          <button
+                            key={ja}
+                            type="button"
+                            className="ps-btn ps-btn--secondary ps-btn--sm"
+                            onClick={() => selectWorkspace(ja as JobAidId, true)}
+                          >
+                            Buka Alat Kerja: {jaCopy.shortTitle}
+                          </button>
+                        );
+                      })}
                   </div>
                 ) : null}
               </article>

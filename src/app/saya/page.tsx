@@ -17,7 +17,7 @@ import {
   listModuleProgress,
   listWorkplacePortfolios,
 } from "@/infrastructure/db/learning-repository";
-import { spacedRetrievalItems } from "@/infrastructure/db/schema";
+import { spacedRetrievalItems, opds } from "@/infrastructure/db/schema";
 import type { OfflineLearningState } from "@/infrastructure/offline/local-store";
 
 function toRoleTier(value: number | undefined): RoleTierNumber {
@@ -42,7 +42,7 @@ export default async function SayaPage() {
     );
   }
 
-  const [profile, moduleProgressRows, spacedRows, portfolioRows] =
+  const [profile, moduleProgressRows, spacedRows, portfolioRows, opdRows] =
     await Promise.all([
       getLearnerProfile(db, account.id),
       listModuleProgress(db, account.id),
@@ -55,6 +55,10 @@ export default async function SayaPage() {
           asc(spacedRetrievalItems.itemId),
         ),
       listWorkplacePortfolios(db, account.id),
+      db
+        .select({ id: opds.id, name: opds.name })
+        .from(opds)
+        .orderBy(asc(opds.name)),
     ]);
 
   const roleTier = toRoleTier(profile?.roleTier);
@@ -181,7 +185,10 @@ export default async function SayaPage() {
           <PersonalProfile
             userId={account.id}
             fullName={account.fullName}
+            opdId={account.opdId}
             opdName={account.opdName}
+            opdOptions={opdRows}
+            hasSubmittedPortfolio={Boolean(latestPortfolio)}
             initialRoleTier={roleTier}
             initialRunsSurvey={runsSurvey}
             initialIsPostMutasi={isPostMutasi}

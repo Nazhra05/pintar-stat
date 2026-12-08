@@ -106,7 +106,19 @@ export function Dashboard({
     diagnosticCompleted: Boolean(profile),
   });
 
-  const primaryCards = cards.filter((c) => c.status !== "reference");
+  const primaryCards = cards.filter((c) => {
+    if (c.status === "reference") return false;
+    if (pathwayMode !== "novice" && c.moduleId === "MOD-00") return false;
+    return true;
+  });
+  const journeyColCount =
+    cards.length === 1
+      ? 1
+      : cards.length === 2
+        ? 2
+        : cards.length === 3 || cards.length === 6
+          ? 3
+          : 4;
   const doneCount = primaryCards.filter((c) => c.status === "done").length;
   const allPrimaryDone = Boolean(profile) && primaryCards.length > 0 && doneCount === primaryCards.length;
   const focusCard =
@@ -270,10 +282,12 @@ export function Dashboard({
           </Link>
         </div>
 
-        <div className="beranda-journey-grid">
+        <div className={`beranda-journey-grid beranda-journey-grid--cols-${journeyColCount}`}>
           {cards.map((card, index) => {
             const display = getModuleDisplay(card.moduleId);
-            const isReference = card.status === "reference";
+            const isReference =
+              card.status === "reference" ||
+              (pathwayMode !== "novice" && card.moduleId === "MOD-00");
             const isCurrent = card.status === "current";
             const isDone = card.status === "done";
             const stepLabel = isReference ? "OPSIONAL" : `TOPIK ${padTwo(index + 1)}`;

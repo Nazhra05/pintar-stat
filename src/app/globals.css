@@ -280,22 +280,41 @@ body {
 
 .topbar-avatar {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 12px 4px 5px;
   border-radius: var(--r-sm);
   border: var(--border-ink);
-  background: var(--ink);
-  color: var(--white);
+  background: var(--bg-card);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: 13px;
   font-weight: 700;
-  transition: transform 0.16s var(--ease-out);
+  transition: transform 0.16s var(--ease-out), background-color 0.16s var(--ease);
+}
+
+.topbar-avatar-badge {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: calc(var(--r-sm) - 4px);
+  background: var(--ink);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.topbar-avatar-label {
+  line-height: 1;
 }
 
 .topbar-avatar:hover {
   transform: translateY(-1px);
+  background: var(--bg-stage);
 }
 
 .topbar-avatar[aria-current="page"] {

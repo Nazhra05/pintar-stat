@@ -21,7 +21,12 @@ export interface ReadinessDashboardProps {
 
 function plainAgendaCopy(raw: string): string {
   return raw
-    .replace(/\bDEC-008\b/g, "Catatan Batas Pelatihan & Kebijakan")
+    .replace(/\bDEC-008\b/g, "Catatan: Peran Pelatihan dan Kebijakan Pimpinan")
+    .replace(/Kartu Serah Terima JA-01/g, "Kartu Serah Terima 10 Menit")
+    .replace(/\bWorked Example Bersama\b/g, "Bedah Kasus Bersama")
+    .replace(/\bCoaching Clinic\b/g, "Klinik Data")
+    .replace(/\bFT \+ FP \+ FR\b/g, "umpan balik tugas, langkah kerja, dan refleksi mandiri")
+    .replace(/\bM-(?:0[1-9]|1[0-5])\b/g, (code) => getMisconceptionDisplay(code).topicLabel)
     .replace(/\bJA-01\b/g, "Kartu Serah Terima")
     .replace(/\bJA-02\b/g, "Formulir Standar Data")
     .replace(/\bJA-03\b/g, "Lembar Kerja Metadata")
@@ -409,7 +414,7 @@ export function ReadinessDashboard({
                 <div className="rd-row-top">
                   <div className="rd-agenda-title-group">
                     <span className="ps-pill ps-pill--dark">
-                      Menit {seg.minuteRange} ({seg.durationMinutes} mnt)
+                      {seg.minuteRange} ({seg.durationMinutes} mnt)
                     </span>
                     <strong className="rd-card-title">
                       {plainAgendaCopy(seg.title)}
@@ -430,13 +435,13 @@ export function ReadinessDashboard({
 
                 <div className="rd-pill-row">
                   {seg.linkedJobAids.map((ja) => (
-                    <span key={ja} className="ps-pill ps-pill--sky">
-                      {resolvePlainToolName(ja)}
+                    <span key={ja} className="rd-meta-chip rd-meta-chip--tool">
+                      Alat: {resolvePlainToolName(ja)}
                     </span>
                   ))}
                   {agenda.usesHotspots &&
                     seg.targetMisconceptions.map((mId) => (
-                      <span key={mId} className="ps-pill ps-pill--yellow">
+                      <span key={mId} className="rd-meta-chip rd-meta-chip--topic">
                         Fokus: {getMisconceptionDisplay(mId).topicLabel}
                       </span>
                     ))}

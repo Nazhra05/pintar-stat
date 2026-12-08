@@ -347,15 +347,16 @@
   align-items: flex-end;
   justify-content: center;
   height: 220px;
-  padding-top: 12px;
+  padding: 12px 12px 0;
   overflow: hidden;
 }
 
 .ps-target-img {
+  width: 220px;
   height: 208px;
-  width: auto;
   max-width: 100%;
-  object-fit: contain;
+  object-fit: cover;
+  object-position: top center;
   display: block;
 }
 

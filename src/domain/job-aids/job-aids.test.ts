@@ -6,7 +6,9 @@ import {
   exportJa02SdsCsv,
   exportJa03MetadataMarkdown,
   filterEpssMatrix,
+  JA05_QUALITY_GATES,
   JOB_AIDS,
+  TIER_3B_RUBRIC_CRITERIA,
 } from "@/domain/job-aids/job-aids";
 
 describe("JA-01..JA-08 Job Aids, 38-EPSS Filter, Open Exports, & Tier 3B Packager", () => {
@@ -40,6 +42,13 @@ describe("JA-01..JA-08 Job Aids, 38-EPSS Filter, Open Exports, & Tier 3B Package
 
     const ja01 = JOB_AIDS.find((ja) => ja.jaId === "JA-01");
     expect(ja01?.mutasiHandoverFlag).toBe(true);
+
+    const rubricAndGatesText = JSON.stringify({
+      TIER_3B_RUBRIC_CRITERIA,
+      JA05_QUALITY_GATES,
+    });
+    expect(rubricAndGatesText).not.toMatch(/\bDEC-\d+\b/i);
+    expect(rubricAndGatesText).not.toMatch(/\bJA-0[1-8]\b/i);
   });
 
   it("filters and weight-sorts all 38 EPSS indicators via filterEpssMatrix", () => {

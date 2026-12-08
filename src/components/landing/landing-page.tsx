@@ -54,7 +54,7 @@ const LEARNING_STEPS = [
     meta: "Bisa Offline",
     title: "Siapkan Bukti 20 JP",
     desc: "Gabungkan ujian audit kasus, dua sesi Klinik Data bersama Walidata dan BPS, serta dokumen kerja nyata OPD bebas NIK.",
-    isDarkMeta: true,
+    isDarkMeta: false,
   },
 ] as const;
 
@@ -427,7 +427,7 @@ export function LandingPage({
               <div className="ps-callout-pills">
                 <span className="ps-pill ps-pill--dark">Ekspor CSV &amp; PDF</span>
                 <span className="ps-pill">Penjaga Privasi NIK</span>
-                <span className="ps-pill ps-pill--lime">Ringan &lt;= 5 MB</span>
+                <span className="ps-pill ps-pill--lime">Ringan ≤ 5 MB</span>
               </div>
 
               <Image

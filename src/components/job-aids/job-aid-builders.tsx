@@ -406,7 +406,7 @@ export function JobAidBuilders({
                 }
               />
             </div>
-            <div className="ja-field">
+            <div className="ja-field ja-field--full">
               <label className="ja-label" htmlFor="ja02-konsep">
                 1. Konsep (Gagasan Pokok Objek)
               </label>
@@ -416,19 +416,6 @@ export function JobAidBuilders({
                 value={ja02Draft.konsep}
                 onChange={(e) =>
                   onChangeJa02({ ...ja02Draft, konsep: e.target.value })
-                }
-              />
-            </div>
-            <div className="ja-field">
-              <label className="ja-label" htmlFor="ja02-klas">
-                3. Klasifikasi Baku
-              </label>
-              <input
-                id="ja02-klas"
-                className="ja-input"
-                value={ja02Draft.klasifikasi}
-                onChange={(e) =>
-                  onChangeJa02({ ...ja02Draft, klasifikasi: e.target.value })
                 }
               />
             </div>
@@ -442,6 +429,19 @@ export function JobAidBuilders({
                 value={ja02Draft.definisi}
                 onChange={(e) =>
                   onChangeJa02({ ...ja02Draft, definisi: e.target.value })
+                }
+              />
+            </div>
+            <div className="ja-field ja-field--full">
+              <label className="ja-label" htmlFor="ja02-klas">
+                3. Klasifikasi Baku
+              </label>
+              <input
+                id="ja02-klas"
+                className="ja-input"
+                value={ja02Draft.klasifikasi}
+                onChange={(e) =>
+                  onChangeJa02({ ...ja02Draft, klasifikasi: e.target.value })
                 }
               />
             </div>

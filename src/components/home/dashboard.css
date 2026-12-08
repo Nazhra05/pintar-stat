@@ -257,6 +257,18 @@
   gap: 16px;
 }
 
+.beranda-journey-grid--cols-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.beranda-journey-grid--cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.beranda-journey-grid--cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .beranda-journey-card {
   --il-ink: var(--ink);
   --il-paper: var(--bg-card);
@@ -682,8 +694,9 @@
     transform 0.14s var(--ease-out);
 }
 
-.ps-option-tile:hover:not(:disabled) {
-  border-color: var(--ink);
+.ps-option-tile:hover:not(:disabled):not(.is-selected) {
+  border-color: var(--ink-24);
+  background: var(--bg-card-muted);
   transform: translateY(-1px);
 }
 
@@ -691,6 +704,12 @@
   border: 2px solid var(--ink);
   background: var(--bg-stage);
   box-shadow: var(--shadow-ink-sm);
+}
+
+.ps-option-tile.is-wrong,
+.ps-option-list:has(+ .lui-feedback.is-incorrect) .ps-option-tile.is-selected {
+  border: 2px solid var(--danger);
+  background: var(--danger-soft);
 }
 
 .ps-role-tile {
@@ -909,6 +928,13 @@
   border-color: var(--ink);
   background: var(--accent-lime);
   color: var(--ink);
+}
+
+.ps-option-tile.is-wrong .ps-option-key,
+.ps-option-list:has(+ .lui-feedback.is-incorrect) .ps-option-tile.is-selected .ps-option-key {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--white);
 }
 
 .ps-option-label {

@@ -181,8 +181,41 @@
   color: var(--ink);
 }
 
+.lab-filename-chip {
+  display: inline-block;
+  max-width: 100%;
+  padding: 5px 10px;
+  border-radius: var(--lab-cell-radius);
+  border: 1px solid var(--border-soft, #e7e0f0);
+  background: var(--bg-panel);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.lab-table-wrap-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.lab-table-hint {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
 /* ---------- Accessible Scrollable Data Table Wrapper ---------- */
 .lab-table-scroll {
+  display: block;
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
@@ -193,7 +226,8 @@
 }
 
 .lab-data-table {
-  width: 100%;
+  width: max-content;
+  min-width: 100%;
   border-collapse: collapse;
   font-family: var(--font-body);
   font-size: 12.5px;
@@ -204,10 +238,11 @@
 
 .lab-data-table th,
 .lab-data-table td {
-  padding: 9px 10px;
+  padding: 9px 12px;
   border-bottom: 1px solid var(--border-soft, #e7e0f0);
   border-right: 1px solid var(--border-soft, #e7e0f0);
   vertical-align: top;
+  white-space: nowrap;
 }
 
 .lab-data-table th:last-child,

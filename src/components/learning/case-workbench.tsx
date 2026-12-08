@@ -235,17 +235,23 @@ export function CaseWorkbench({
           <p className="lab-lead">{activeCase.situationSummary}</p>
 
           <div className="lab-panel-head">
-            <strong>{activeCase.artifactPreview.fileName}</strong>
+            <code className="lab-filename-chip">
+              {activeCase.artifactPreview.fileName}
+            </code>
             <span className="lab-kicker lab-kicker--sky">
               {activeCase.artifactPreview.formatLabel}
             </span>
           </div>
 
-          <div className="lab-table-scroll">
-            <table
-              className="lab-data-table"
-              aria-label={`Cuplikan berkas ${activeCase.opdName}`}
-            >
+          <div className="lab-table-wrap-block">
+            <p className="lab-table-hint">
+              Geser tabel ke samping untuk melihat seluruh kolom status dan tingkat akses.
+            </p>
+            <div className="lab-table-scroll">
+              <table
+                className="lab-data-table"
+                aria-label={`Cuplikan berkas ${activeCase.opdName}`}
+              >
               <thead>
                 <tr>
                   {activeCase.artifactPreview.headers.map((header) => (
@@ -271,6 +277,7 @@ export function CaseWorkbench({
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
 
           <ul className="lab-meta-list" aria-label="Catatan metadata berkas">
@@ -301,7 +308,7 @@ export function CaseWorkbench({
             <>
               <div className="lab-panel-head">
                 <span className="lab-kicker">
-                  4 Pin Inspeksi Before -&gt; After
+                  4 Pin Inspeksi Sebelum → Sesudah
                 </span>
               </div>
 

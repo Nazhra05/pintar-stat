@@ -184,11 +184,14 @@ export function Navbar({ fullName, opdName, roleTier }: NavbarProps) {
           <Link
             className="topbar-avatar"
             href={SAYA_HREF}
-            aria-label={`Saya: ${fullName}`}
+            aria-label={`Profil: ${fullName}`}
             aria-current={sayaActive ? "page" : undefined}
             title={avatarTitle}
           >
-            <span aria-hidden="true">{initialsOf(fullName)}</span>
+            <span className="topbar-avatar-badge" aria-hidden="true">
+              {initialsOf(fullName)}
+            </span>
+            <span className="topbar-avatar-label">Profil</span>
           </Link>
         </div>
       </div>
