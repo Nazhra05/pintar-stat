@@ -8,7 +8,8 @@ export type UnitPracticeKind =
   | "simbatik-adjudicator-lab"
   | "mini-role-sort"
   | "artifact-spot"
-  | "data-shelf-matcher";
+  | "data-shelf-matcher"
+  | "live-table-sandbox";
 
 export type UnitPracticeGateStatus =
   | "locked-unanswered"

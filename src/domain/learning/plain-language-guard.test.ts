@@ -63,9 +63,9 @@ import {
   classifyRseReliability,
 } from "@/domain/learning/survey-bigdata";
 import {
-  evaluateArtifactSpot,
-  resolveLiveRuleState,
-} from "@/domain/learning/visual-primitives";
+  computeLiveTableState,
+  evaluateLiveTableBeat1,
+} from "@/domain/learning/live-table-engine";
 
 export interface JargonPatternRule {
   readonly label: string;
@@ -129,6 +129,8 @@ export const DEFAULT_EXCLUDED_METADATA_KEYS: ReadonlySet<string> = new Set([
   "sdiStageTag",
   "activeRail",
   "slotId",
+  "cellId",
+  "correctRepairId",
   "labId",
   "tabId",
   "fieldId",
@@ -259,7 +261,7 @@ describe("MOD-01 & MOD-02 plain-language & visual cue audit (L-09)", () => {
     assertCleanLearnerCopy(MOD_02_DEFINITION, "MOD_02_DEFINITION");
   });
 
-  it("attaches a valid visualCue or dataShelfBeat2 and populated coachReference to all 9 micro-bite units of MOD-01 (5) and MOD-02 (4)", () => {
+  it("attaches a valid visualCue, dataShelfBeat2, or liveTableBeat2 and populated coachReference to all 9 micro-bite units of MOD-01 (5) and MOD-02 (4)", () => {
     expect(MOD_01_DEFINITION.units).toHaveLength(5);
     expect(MOD_02_DEFINITION.units).toHaveLength(4);
 
@@ -268,10 +270,12 @@ describe("MOD-01 & MOD-02 plain-language & visual cue audit (L-09)", () => {
         expect(unit.estMinutes).toBeGreaterThanOrEqual(2);
         expect(unit.estMinutes).toBeLessThanOrEqual(3);
         const hasInteractiveBeat2 =
-          Boolean(unit.visualCue) || Boolean(unit.dataShelfBeat2);
+          Boolean(unit.visualCue) ||
+          Boolean(unit.dataShelfBeat2) ||
+          Boolean(unit.liveTableBeat2);
         expect(
           hasInteractiveBeat2,
-          `${unit.unitId} must have visualCue or dataShelfBeat2`,
+          `${unit.unitId} must have visualCue, dataShelfBeat2, or liveTableBeat2`,
         ).toBe(true);
         if (unit.visualCue?.kind === "before-after") {
           expect(unit.visualCue.beforeItems.length).toBeGreaterThanOrEqual(2);
@@ -334,80 +338,86 @@ describe("MOD-01 & MOD-02 plain-language & visual cue audit (L-09)", () => {
     }
   });
 
-  it("keeps MOD-01-U2 on Active 4-Beat specs with tight word-density ceilings (L-16)", () => {
-    const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
+  it("rebuilds MOD-01-U2 on LiveTableSandbox with #ERROR -> 26,5 Km / 182 Anak, zero Beat 3 spoiler badges, and Beat 4 two-slot mastery (L-19)", () => {
+    const u2 = MOD_01_DEFINITION.units.find((u) => u.unitId === "MOD-01-U2");
+    expect(u2, "MOD-01-U2 must exist").toBeDefined();
+    if (!u2) return;
 
-    for (const unitId of ["MOD-01-U2"] as const) {
-      const unit = MOD_01_DEFINITION.units.find((u) => u.unitId === unitId);
-      expect(unit, `${unitId} must exist`).toBeDefined();
-      if (!unit) continue;
-
-      expect(unit.beat1Hook, `${unitId} must have beat1Hook`).toBeDefined();
-      if (unit.beat1Hook) {
-        expect(unit.beat1Hook.kind).toBe("visual-hook");
-        expect(unit.beat1Hook.rows).toHaveLength(3);
-        expect(countWords(unit.beat1Hook.question)).toBeLessThanOrEqual(22);
-        expect(unit.beat1Hook.choices).toHaveLength(3);
-        expect(unit.beat1Hook.choices.filter((c) => c.isExpected)).toHaveLength(1);
-        const choiceLengths = unit.beat1Hook.choices.map((c) => c.label.length);
-        expect(Math.max(...choiceLengths) / Math.min(...choiceLengths)).toBeLessThanOrEqual(1.5);
-        for (const choice of unit.beat1Hook.choices) {
-          expect(countWords(choice.reaction)).toBeLessThanOrEqual(30);
-        }
-        expect(unit.beat1Hook.inlineTerm).toBeDefined();
-      }
-
-      expect(unit.visualCue?.kind, `${unitId} visualCue must be live-rule-toggle`).toBe(
-        "live-rule-toggle",
+    expect(u2.liveTableBeat1?.kind).toBe("live-table-break");
+    expect(u2.liveTableBeat1?.rows).toHaveLength(3);
+    if (u2.liveTableBeat1) {
+      const b1After = evaluateLiveTableBeat1(u2.liveTableBeat1, true);
+      expect(b1After.totalDisplay).toBe("#ERROR");
+      expect(b1After.formulaBarMessage).toBe(
+        "#ERROR: Satuan campur & teks tercampur di angka!",
       );
-      if (unit.visualCue?.kind === "live-rule-toggle") {
-        expect(unit.visualCue.rules).toHaveLength(2);
-        expect(unit.visualCue.states).toHaveLength(4);
-        expect(countWords(unit.visualCue.prompt)).toBeLessThanOrEqual(25);
-        for (const state of unit.visualCue.states) {
-          expect(countWords(state.consequence)).toBeLessThanOrEqual(30);
-        }
-        const allRuleIds = unit.visualCue.rules.map((r) => r.id);
-        expect(resolveLiveRuleState(unit.visualCue, []).status).toBe("bermasalah");
-        expect(resolveLiveRuleState(unit.visualCue, allRuleIds).status).toBe("rapi");
-      }
+    }
 
-      expect(unit.terapanLab.embed.kind, `${unitId} embed must be artifact-spot`).toBe(
-        "artifact-spot",
-      );
-      if (unit.terapanLab.embed.kind === "artifact-spot") {
-        const { spotSpec } = unit.terapanLab.embed;
-        expect(countWords(spotSpec.prompt)).toBeLessThanOrEqual(25);
-        expect(spotSpec.items).toHaveLength(4);
-        const targets = spotSpec.items.filter((i) => i.isTarget);
-        const nonTargets = spotSpec.items.filter((i) => !i.isTarget);
-        expect(targets).toHaveLength(2);
-        expect(nonTargets).toHaveLength(2);
-        for (const target of targets) {
-          expect(target.fixedText?.trim().length).toBeGreaterThan(0);
-          expect(countWords(target.wrongHint)).toBeLessThanOrEqual(30);
-        }
-        for (const item of nonTargets) {
-          expect(countWords(item.wrongHint)).toBeLessThanOrEqual(30);
-        }
-        expect(countWords(spotSpec.solvedSummary)).toBeLessThanOrEqual(30);
-        expect(
-          evaluateArtifactSpot(
-            spotSpec,
-            targets.map((t) => t.id),
-          ).solved,
-        ).toBe(true);
-      }
+    expect(u2.liveTableBeat2?.kind).toBe("live-table-sandbox");
+    expect(u2.liveTableBeat2?.mode).toBe("guided");
+    expect(u2.liveTableBeat2?.rows).toHaveLength(2);
+    if (u2.liveTableBeat2) {
+      expect(computeLiveTableState(u2.liveTableBeat2, {}).totalDisplay).toBe("#ERROR");
+      const solvedB2 = computeLiveTableState(u2.liveTableBeat2, {
+        "b2-r1-panjang": "split-14-baik",
+        "b2-r2-panjang": "convert-12-5",
+      });
+      expect(solvedB2.solved).toBe(true);
+      expect(solvedB2.totalDisplay).toBe("26,5 Km");
+      expect(solvedB2.cellDisplayById["b2-r1-kondisi"]).toBe("Baik");
+      expect(solvedB2.inlineTerm?.term).toBe("Satuan vs Klasifikasi");
+    }
 
-      expect(unit.beat4Takeaway, `${unitId} must have beat4Takeaway`).toBeDefined();
-      if (unit.beat4Takeaway) {
-        expect(unit.beat4Takeaway.cues).toHaveLength(2);
-        expect(unit.beat4Takeaway.toolCta?.jobAidCode).toBe("JA-02");
-        expect(unit.beat4Takeaway.nextBridge.trim().length).toBeGreaterThan(0);
+    expect(u2.liveTableBeat3?.kind).toBe("live-table-sandbox");
+    expect(u2.liveTableBeat3?.mode).toBe("practice");
+    expect(u2.liveTableBeat3?.rows).toHaveLength(4);
+    expect(u2.terapanLab.embed.kind).toBe("live-table-sandbox");
+    if (u2.liveTableBeat3) {
+      for (const row of u2.liveTableBeat3.rows) {
+        for (const cell of row.cells) {
+          expect(cell.display, `${cell.id} must have no pre-warning spoiler`).not.toMatch(
+            /\[!\]|#ERROR|SALAH|PERBAIKI|WARNING/i,
+          );
+        }
       }
+      expect(computeLiveTableState(u2.liveTableBeat3, {}).totalDisplay).toBe("#ERROR");
+      const solvedB3 = computeLiveTableState(u2.liveTableBeat3, {
+        "u2-b3-r2-jml": "fix-45",
+        "u2-b3-r3-sat": "fix-satuan-anak",
+      });
+      expect(solvedB3.solved).toBe(true);
+      expect(solvedB3.totalDisplay).toBe("182 Anak");
+    }
 
-      expect(unit.coachReference).toBeDefined();
-      expect(unit.coachReference?.epssIndicators.length).toBeGreaterThan(0);
+    expect(u2.beat4Mastery?.transferCheck.kind).toBe("two-slot-match");
+    if (u2.beat4Mastery?.transferCheck.kind === "two-slot-match") {
+      expect(u2.beat4Mastery.transferCheck.items.map((i) => i.label)).toEqual([
+        "Keluarga",
+        "Desil 1-4",
+      ]);
+      expect(u2.beat4Mastery.transferCheck.slots.map((s) => s.label)).toEqual([
+        "Satuan",
+        "Klasifikasi",
+      ]);
+    }
+    expect(u2.beat4Mastery?.mistakeRequeue).toBeDefined();
+    expect(u2.beat4Takeaway?.cues).toHaveLength(0);
+    expect(u2.beat4Takeaway?.toolCta?.jobAidCode).toBe("JA-02");
+    expect(u2.coachReference).toBeDefined();
+    expect(u2.coachReference?.epssIndicators.length).toBeGreaterThan(0);
+
+    const targetsToAudit = [
+      { label: "MOD-01-U2.liveTableBeat1", value: u2.liveTableBeat1 },
+      { label: "MOD-01-U2.liveTableBeat2", value: u2.liveTableBeat2 },
+      { label: "MOD-01-U2.liveTableBeat3", value: u2.liveTableBeat3 },
+      { label: "MOD-01-U2.beat4Mastery", value: u2.beat4Mastery },
+    ];
+    for (const target of targetsToAudit) {
+      assertCleanLearnerCopy(target.value, target.label);
+      const allStrings = collectLearnerFacingStrings(target.value, target.label);
+      for (const entry of allStrings) {
+        expect(entry.value, `${entry.path} must not contain em/en dashes`).not.toMatch(/[—–]/);
+      }
     }
   });
 

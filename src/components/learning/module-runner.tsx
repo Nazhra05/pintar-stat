@@ -11,6 +11,11 @@ import {
   DataShelfGuidedBeat2,
   DataShelfPracticeBeat3,
 } from "@/components/learning/data-shelf-matcher";
+import {
+  LiveTableBreakBeat1,
+  LiveTableGuidedBeat2,
+  LiveTablePracticeBeat3,
+} from "@/components/learning/live-table-sandbox";
 import { DefectSpotterLab } from "@/components/learning/defect-spotter-lab";
 import { FtFpFrFeedbackCard } from "@/components/learning/ft-fp-fr-feedback";
 import { GlossaryTermTrigger } from "@/components/learning/glossary-term";
@@ -282,13 +287,17 @@ export function ModuleRunner({
     "dataShelfBeat1" in activeUnit ? activeUnit.dataShelfBeat1 : undefined;
   const unitDataShelfBeat2 =
     "dataShelfBeat2" in activeUnit ? activeUnit.dataShelfBeat2 : undefined;
+  const unitLiveTableBeat1 =
+    "liveTableBeat1" in activeUnit ? activeUnit.liveTableBeat1 : undefined;
+  const unitLiveTableBeat2 =
+    "liveTableBeat2" in activeUnit ? activeUnit.liveTableBeat2 : undefined;
 
   const isHookSatisfied =
-    (!activeUnit.beat1Hook && !unitDataShelfBeat1) ||
+    (!activeUnit.beat1Hook && !unitDataShelfBeat1 && !unitLiveTableBeat1) ||
     Boolean(hookInteractedByUnit[activeUnit.unitId]) ||
     isCurrentUnitDone;
   const isBeat2Satisfied =
-    !unitDataShelfBeat2 ||
+    (!unitDataShelfBeat2 && !unitLiveTableBeat2) ||
     Boolean(beat2SolvedByUnit[activeUnit.unitId]) ||
     isCurrentUnitDone;
 
@@ -556,6 +565,25 @@ export function ModuleRunner({
       );
     }
 
+    if (embed.kind === "live-table-sandbox") {
+      const tableSpec =
+        "liveTableBeat3" in unit && unit.liveTableBeat3
+          ? unit.liveTableBeat3
+          : embed.tableSpec;
+      return (
+        <LiveTablePracticeBeat3
+          key={unit.unitId}
+          spec={tableSpec}
+          alreadySolved={
+            Boolean(labSolved[unit.unitId]) ||
+            completedUnitIds.includes(unit.unitId)
+          }
+          onSolved={() => markUnitLabSolved(unit.unitId)}
+          onMistake={() => recordUnitMistake(unit.unitId)}
+        />
+      );
+    }
+
     if (embed.kind === "survey-precision-lab") {
       return (
         <SurveyPrecisionLab
@@ -794,7 +822,30 @@ export function ModuleRunner({
                       {activeUnit.masalahNyata.headline}
                     </h1>
 
-                    {unitDataShelfBeat1 ? (
+                    {unitLiveTableBeat1 ? (
+                      <>
+                        <LiveTableBreakBeat1
+                          key={activeUnit.unitId}
+                          spec={unitLiveTableBeat1}
+                          alreadyTriggered={
+                            Boolean(hookInteractedByUnit[activeUnit.unitId]) ||
+                            isCurrentUnitDone
+                          }
+                          onTriggered={() =>
+                            setHookInteractedByUnit((prev) =>
+                              prev[activeUnit.unitId]
+                                ? prev
+                                : { ...prev, [activeUnit.unitId]: true },
+                            )
+                          }
+                        />
+                        {!isHookSatisfied ? (
+                          <p className="ps-gate-hint is-locked" role="status">
+                            Ketuk {unitLiveTableBeat1.actionLabel} di atas untuk melihat hasilnya sebelum lanjut.
+                          </p>
+                        ) : null}
+                      </>
+                    ) : unitDataShelfBeat1 ? (
                       <>
                         <DataShelfCollisionBeat1
                           key={activeUnit.unitId}
@@ -873,7 +924,31 @@ export function ModuleRunner({
                       {activeUnit.contohTerpandu.title}
                     </h1>
 
-                    {unitDataShelfBeat2 ? (
+                    {unitLiveTableBeat2 ? (
+                      <>
+                        <LiveTableGuidedBeat2
+                          key={activeUnit.unitId}
+                          spec={unitLiveTableBeat2}
+                          alreadySolved={
+                            Boolean(beat2SolvedByUnit[activeUnit.unitId]) ||
+                            isCurrentUnitDone
+                          }
+                          onSolved={() =>
+                            setBeat2SolvedByUnit((prev) =>
+                              prev[activeUnit.unitId]
+                                ? prev
+                                : { ...prev, [activeUnit.unitId]: true },
+                            )
+                          }
+                          onMistake={() => recordUnitMistake(activeUnit.unitId)}
+                        />
+                        {!isBeat2Satisfied ? (
+                          <p className="ps-gate-hint is-locked" role="status">
+                            Rapikan kedua sel bermasalah hingga total berubah hijau untuk melanjutkan.
+                          </p>
+                        ) : null}
+                      </>
+                    ) : unitDataShelfBeat2 ? (
                       <>
                         <DataShelfGuidedBeat2
                           key={activeUnit.unitId}

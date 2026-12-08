@@ -11,6 +11,10 @@ import type {
   DataShelfBeat2Spec,
   DataShelfBeat3Spec,
 } from "@/domain/learning/data-shelf-engine";
+import type {
+  LiveTableBeat1Spec,
+  LiveTableSandboxSpec,
+} from "@/domain/learning/live-table-engine";
 import type { UnitMasteryConfig } from "@/domain/learning/mastery-loop";
 import type {
   ArtifactSpotPracticeSpec,
@@ -54,6 +58,10 @@ export type MicroSessionEmbed =
       shelfSpec: DataShelfBeat3Spec;
     }
   | {
+      kind: "live-table-sandbox";
+      tableSpec: LiveTableSandboxSpec;
+    }
+  | {
       kind: "quick-check";
       question: string;
       options: ReadonlyArray<{
@@ -84,6 +92,9 @@ export interface MicroSessionUnit {
   dataShelfBeat1?: DataShelfBeat1Spec;
   dataShelfBeat2?: DataShelfBeat2Spec;
   dataShelfBeat3?: DataShelfBeat3Spec;
+  liveTableBeat1?: LiveTableBeat1Spec;
+  liveTableBeat2?: LiveTableSandboxSpec;
+  liveTableBeat3?: LiveTableSandboxSpec;
   beat4Mastery?: UnitMasteryConfig;
   beat4Takeaway?: TakeawayCardSpec;
   coachReference?: UnitCoachReference;
@@ -219,6 +230,117 @@ const MOD_01_U1_BEAT3_SPEC: DataShelfBeat3Spec = {
       },
     },
   ],
+};
+
+const MOD_01_U2_BEAT3_SPEC: LiveTableSandboxSpec = {
+  kind: "live-table-sandbox",
+  mode: "practice",
+  tableTitle: "Tabel Imunisasi Dinas Kesehatan",
+  prompt: "Temukan dan perbaiki dua sel bermasalah langsung di dalam tabel.",
+  columns: ["Puskesmas", "Jumlah", "Satuan", "Klasifikasi"],
+  rows: [
+    {
+      id: "u2-b3-r1",
+      cells: [
+        { id: "u2-b3-r1-pkm", display: "Sangir" },
+        { id: "u2-b3-r1-jml", display: "52", isSumTarget: true, numericValue: 52 },
+        { id: "u2-b3-r1-sat", display: "Anak" },
+        { id: "u2-b3-r1-kla", display: "Lengkap" },
+      ],
+    },
+    {
+      id: "u2-b3-r2",
+      cells: [
+        { id: "u2-b3-r2-pkm", display: "Muara Labuh" },
+        {
+          id: "u2-b3-r2-jml",
+          display: "45 anak",
+          isSumTarget: true,
+          correctRepairId: "fix-45",
+          repairChoices: [
+            {
+              id: "fix-45",
+              label: "Tulis angka murni: 45",
+              repairedDisplay: "45",
+              repairedNumericValue: 45,
+              mismatchFeedback: "",
+            },
+            {
+              id: "keep-45-text",
+              label: "Biarkan 45 anak",
+              repairedDisplay: "45 anak",
+              repairedNumericValue: null,
+              mismatchFeedback:
+                "Teks 'anak' yang menempel di angka membuat rumus penjumlahan gagal.",
+            },
+            {
+              id: "write-45-orang",
+              label: "Ubah jadi 45 orang",
+              repairedDisplay: "45 orang",
+              repairedNumericValue: null,
+              mismatchFeedback:
+                "Menulis teks di sel angka tetap membuat rumus gagal menjumlah.",
+            },
+          ],
+        },
+        { id: "u2-b3-r2-sat", display: "Anak" },
+        { id: "u2-b3-r2-kla", display: "Lengkap" },
+      ],
+    },
+    {
+      id: "u2-b3-r3",
+      cells: [
+        { id: "u2-b3-r3-pkm", display: "Pauh Duo" },
+        { id: "u2-b3-r3-jml", display: "48", isSumTarget: true, numericValue: 48 },
+        {
+          id: "u2-b3-r3-sat",
+          display: "Lengkap / Belum",
+          correctRepairId: "fix-satuan-anak",
+          repairChoices: [
+            {
+              id: "fix-satuan-anak",
+              label: "Ganti Satuan jadi: Anak",
+              repairedDisplay: "Anak",
+              repairedNumericValue: null,
+              mismatchFeedback: "",
+            },
+            {
+              id: "satuan-lengkap",
+              label: "Ganti Satuan jadi: Lengkap",
+              repairedDisplay: "Lengkap",
+              repairedNumericValue: null,
+              mismatchFeedback:
+                "Lengkap adalah kelompok kondisi, bukan alat ukur jumlah.",
+            },
+            {
+              id: "satuan-persen",
+              label: "Ganti Satuan jadi: Persen",
+              repairedDisplay: "Persen",
+              repairedNumericValue: null,
+              mismatchFeedback:
+                "Kolom Jumlah berisi hitungan jiwa anak, bukan persentase.",
+            },
+          ],
+        },
+        { id: "u2-b3-r3-kla", display: "Belum Lengkap" },
+      ],
+    },
+    {
+      id: "u2-b3-r4",
+      cells: [
+        { id: "u2-b3-r4-pkm", display: "Lubuk Gadang" },
+        { id: "u2-b3-r4-jml", display: "37", isSumTarget: true, numericValue: 37 },
+        { id: "u2-b3-r4-sat", display: "Anak" },
+        { id: "u2-b3-r4-kla", display: "Belum Lengkap" },
+      ],
+    },
+  ],
+  totalLabel: "Total Imunisasi",
+  unitLabel: "Anak",
+  errorFormulaMessage:
+    "#ERROR: Ada sel angka bercampur teks atau kolom Satuan berisi kategori.",
+  solvedFormulaMessage:
+    "=SUM(B2:B5) -> 182 Anak (Angka murni dan kolom Satuan sudah seragam)",
 };
 
 export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
@@ -412,133 +534,192 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
       glossaryTerms: [
         { termId: "GLOSS-02", term: "Standar Data Statistik (SDS)" },
       ],
-      beat1Hook: {
-        kind: "visual-hook",
-        officeLabel: "Dinas PUPR Solok Selatan",
-        visualTitle: "Rekap Panjang Jalan 2 Kecamatan",
+      liveTableBeat1: {
+        kind: "live-table-break",
+        tableTitle: "Tabel Rekap Jalan Dinas PUPR",
+        office: "Dinas PUPR Solok Selatan",
+        columns: ["Kecamatan", "Panjang", "Kondisi"],
+        rows: [
+          { id: "b1-sangir", cells: ["Sangir", "14 km", "Baik"] },
+          {
+            id: "b1-kpgd",
+            cells: ["Koto Parik Gadang Diateh", "12500 m", "Rusak"],
+          },
+          { id: "b1-sungai-pagu", cells: ["Sungai Pagu", "8 km", "Sedang"] },
+        ],
+        totalLabel: "Total Panjang",
+        initialTotalDisplay: "Belum dihitung",
+        actionLabel: "Hitung Total",
+        errorTotalDisplay: "#ERROR",
+        errorFormulaBar: "#ERROR: Satuan campur & teks tercampur di angka!",
+      },
+      liveTableBeat2: {
+        kind: "live-table-sandbox",
+        mode: "guided",
+        tableTitle: "Tabel Rekap Jalan Dinas PUPR",
+        prompt:
+          "Ketuk dua sel yang masih bercampur atau berbeda satuan untuk merapikannya.",
+        columns: ["Kecamatan", "Panjang (Km)", "Kondisi"],
         rows: [
           {
-            label: "Sangir",
-            value: "14 km | Satuan: Baik / Rusak",
-            tone: "warn",
+            id: "b2-r1",
+            cells: [
+              { id: "b2-r1-kec", display: "Sangir" },
+              {
+                id: "b2-r1-panjang",
+                display: "14 km (Baik)",
+                isSumTarget: true,
+                correctRepairId: "split-14-baik",
+                repairChoices: [
+                  {
+                    id: "split-14-baik",
+                    label: "Pisahkan: 14 (Km) dan Baik",
+                    repairedDisplay: "14",
+                    repairedNumericValue: 14,
+                    repairedCompanionCell: {
+                      cellId: "b2-r1-kondisi",
+                      display: "Baik",
+                    },
+                    mismatchFeedback: "",
+                  },
+                  {
+                    id: "keep-14-km",
+                    label: "Ubah jadi 14 km saja",
+                    repairedDisplay: "14 km",
+                    repairedNumericValue: null,
+                    mismatchFeedback:
+                      "Teks 'km' dan angka masih menyatu sehingga rumus tetap gagal menjumlah.",
+                  },
+                  {
+                    id: "only-baik",
+                    label: "Tulis Baik di kolom Panjang",
+                    repairedDisplay: "Baik",
+                    repairedNumericValue: null,
+                    mismatchFeedback:
+                      "Baik adalah kategori kondisi, bukan angka panjang jalan.",
+                  },
+                ],
+              },
+              { id: "b2-r1-kondisi", display: "(Belum terisi)" },
+            ],
           },
           {
-            label: "Koto Parik Gadang Diateh",
-            value: "12500 m | Satuan: Aspal",
-            tone: "warn",
-          },
-          {
-            label: "Hasil Jumlah",
-            value: "Tidak bisa dijumlah otomatis",
-            tone: "neutral",
+            id: "b2-r2",
+            cells: [
+              { id: "b2-r2-kec", display: "Koto Parik Gadang Diateh" },
+              {
+                id: "b2-r2-panjang",
+                display: "12500 m",
+                isSumTarget: true,
+                correctRepairId: "convert-12-5",
+                repairChoices: [
+                  {
+                    id: "convert-12-5",
+                    label: "Ubah ke Km: 12,5",
+                    repairedDisplay: "12,5",
+                    repairedNumericValue: 12.5,
+                    mismatchFeedback: "",
+                  },
+                  {
+                    id: "keep-12500",
+                    label: "Hapus 'm' jadi 12500",
+                    repairedDisplay: "12500",
+                    repairedNumericValue: 12500,
+                    mismatchFeedback:
+                      "Angka 12500 masih dalam satuan meter, belum diubah ke Kilometer.",
+                  },
+                  {
+                    id: "wrong-1-25",
+                    label: "Ubah ke Km: 1,25",
+                    repairedDisplay: "1,25",
+                    repairedNumericValue: 1.25,
+                    mismatchFeedback:
+                      "12.500 meter dibagi 1.000 menjadi 12,5 Kilometer, bukan 1,25.",
+                  },
+                ],
+              },
+              { id: "b2-r2-kondisi", display: "Rusak" },
+            ],
           },
         ],
-        question:
-          "Mengapa dua laporan jalan ini gagal dijumlahkan oleh petugas rekap?",
-        choices: [
-          {
-            id: "satuan-campur",
-            label: "Satuan campur dan tertukar kategori",
-            reaction:
-              "Tepat. Kilometer tercampur meter, dan kolom Satuan malah diisi kategori kondisi atau jenis permukaan jalan.",
-            isExpected: true,
-          },
-          {
-            id: "kecamatan-kurang",
-            label: "Jumlah kecamatannya masih kurang",
-            reaction:
-              "Dua kecamatan saja seharusnya bisa dijumlah, asalkan satuannya sama dan kategorinya tidak masuk kolom Satuan.",
-          },
-          {
-            id: "nama-file",
-            label: "Nama file Excel terlalu panjang",
-            reaction:
-              "Masalahnya bukan nama file, melainkan satuan km tercampur meter dan kategori masuk ke kolom Satuan.",
-          },
-        ],
+        totalLabel: "Total Panjang",
+        unitLabel: "Km",
+        errorFormulaMessage:
+          "#ERROR: Satuan campur & teks tercampur di kolom angka.",
+        solvedFormulaMessage:
+          "=SUM(B2:B3) -> 26,5 Km (Semua angka memakai satuan Kilometer)",
         inlineTerm: {
-          term: "Standar Data (Satuan vs Klasifikasi)",
+          term: "Satuan vs Klasifikasi",
           meaning:
-            "Satuan adalah alat ukur angka (seperti Km atau Orang), sedangkan Klasifikasi adalah pengelompokan kategori (seperti Baik, Sedang, Rusak).",
+            "Satuan adalah alat ukur angka (Km), sedangkan Klasifikasi adalah pengelompokan kategori (Baik, Sedang, Rusak).",
         },
       },
-      visualCue: {
-        kind: "live-rule-toggle",
-        title: "Rapikan Satuan dan Klasifikasi Jalan",
-        prompt:
-          "Nyalakan dua perbaikan Standar Data berikut untuk melihat hasil rekap jalan 2 kecamatan.",
-        rules: [
-          {
-            id: "samakan-km",
-            label: "Samakan satuan ukur ke Kilometer (Km)",
-            defaultOn: false,
-          },
-          {
-            id: "pisah-klasifikasi",
-            label: "Pindahkan 'Baik / Sedang / Rusak' ke kolom Klasifikasi",
-            defaultOn: false,
-          },
-        ],
-        states: [
-          {
-            activeRuleIds: [],
-            headline: "Rekap Jalan Gagal Dijumlahkan",
-            metricLabel: "Total Panjang Jalan",
-            metricValue: "Error (14 km + 12500 m)",
-            status: "bermasalah",
-            consequence:
-              "Satuan km tercampur meter dan kolom Satuan terisi kategori kondisi sehingga rekap berhenti.",
-          },
-          {
-            activeRuleIds: ["samakan-km"],
-            headline: "Angka Sama, Kolom Masih Tertukar",
-            metricLabel: "Total Panjang Jalan",
-            metricValue: "26,5 Km (kategori belum terpisah)",
-            status: "perlu-perbaikan",
-            consequence:
-              "Unit ukur sudah menjadi Km, tetapi kategori Baik atau Rusak masih bercampur di kolom Satuan.",
-          },
-          {
-            activeRuleIds: ["pisah-klasifikasi"],
-            headline: "Kolom Rapi, Unit Masih Beda",
-            metricLabel: "Total Panjang Jalan",
-            metricValue: "Error (14 km + 12500 m)",
-            status: "perlu-perbaikan",
-            consequence:
-              "Kategori sudah pindah ke Klasifikasi, tetapi satuan km dan meter belum disamakan untuk dijumlah.",
-          },
-          {
-            activeRuleIds: ["samakan-km", "pisah-klasifikasi"],
-            headline: "Rekap Jalan Lintas Bidang Cocok",
-            metricLabel: "Total Panjang Jalan",
-            metricValue: "26,5 Km (Siap Dijumlah Lintas Bidang)",
-            status: "rapi",
-            consequence:
-              "Semua angka memakai Kilometer dan kategori masuk Klasifikasi sehingga rekap langsung cocok.",
-          },
-        ],
-        fallbackConsequence:
-          "Samakan unit ukur ke Kilometer dan pisahkan kategori kondisi ke kolom Klasifikasi.",
+      liveTableBeat3: MOD_01_U2_BEAT3_SPEC,
+      beat4Mastery: {
+        transferCheck: {
+          kind: "two-slot-match",
+          context:
+            "Dinas Sosial menyusun indikator Jumlah Keluarga Penerima Bantuan menurut Desil Kesejahteraan.",
+          prompt:
+            "Pasangkan bagian indikator berikut ke kolom Satuan atau Klasifikasi.",
+          slots: [
+            { id: "satuan", label: "Satuan" },
+            { id: "klasifikasi", label: "Klasifikasi" },
+          ],
+          items: [
+            {
+              id: "keluarga",
+              label: "Keluarga",
+              correctSlotId: "satuan",
+              wrongHint:
+                "Keluarga adalah alat ukur jumlah unitnya, bukan pengelompokan kategori.",
+            },
+            {
+              id: "desil",
+              label: "Desil 1-4",
+              correctSlotId: "klasifikasi",
+              wrongHint:
+                "Desil 1-4 mengelompokkan tingkat kesejahteraan, bukan alat ukur angka.",
+            },
+          ],
+          solvedFeedback:
+            "Tepat! Keluarga adalah Satuan ukur jumlahnya, sedangkan Desil 1-4 adalah Klasifikasi kelompoknya.",
+        },
+        mistakeRequeue: {
+          kind: "transfer-choice",
+          context:
+            "Tabel rekap luas tanam padi di Dinas Pertanian memiliki baris berisi '12 hektare' dan '8500 meter persegi' di satu kolom angka.",
+          question:
+            "Apa yang harus diperbaiki agar kolom angka tersebut bisa langsung dijumlahkan?",
+          options: [
+            {
+              id: "samakan-angka",
+              label:
+                "Ubah ke satu satuan yang sama dan tulis angka murni tanpa teks",
+              isCorrect: true,
+              feedback:
+                "Tepat! Menyamakan unit ukur dan menulis angka murni membuat rumus penjumlahan langsung berjalan.",
+            },
+            {
+              id: "tambah-teks-kondisi",
+              label:
+                "Tambahkan keterangan teks kondisi lahan di belakang setiap angka",
+              isCorrect: false,
+              feedback:
+                "Menambahkan teks ke dalam sel angka justru membuat rumus penjumlahan gagal menghitung.",
+            },
+          ],
+        },
       },
       beat4Takeaway: {
         headline:
-          "Satuan adalah alat ukur (Km, Orang); Klasifikasi adalah kelompok kategori (Baik, Rusak).",
-        cues: [
-          {
-            avoid: "Isi Satuan dengan label kondisi",
-            doInstead: "Isi Satuan dengan unit ukur tunggal",
-          },
-          {
-            avoid: "Gabung km dengan meter di satu kolom",
-            doInstead: "Samakan satu unit ukur sebelum rekap",
-          },
-        ],
+          "Pisahkan angka dan Satuan ukur (Km, Anak, Keluarga) dari Klasifikasi kategori (Baik/Rusak, Desil).",
+        cues: [],
         toolCta: {
           label: "Buka Formulir Standar Data di Alat Kerja",
           jobAidCode: "JA-02",
         },
-        nextBridge:
-          "Setelah satuan dan kategorinya seragam, di Langkah 3 kita tulis catatan rumus agar tidak hilang saat pegawai mutasi.",
+        nextBridge: "",
       },
       coachReference: {
         epssIndicators: ["1.1.1", "1.2.1"],
@@ -546,92 +727,38 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
           "Pembina mendampingi penyusunan 5 komponen SDS PerBPS 4/2020 (Konsep, Definisi, Klasifikasi, Ukuran, Satuan) serta usulan lintas instansi via KUC-USDS.",
       },
       masalahNyata: {
-        headline: "Kolom Satuan Jalan Diisi 'Baik dan Rusak'",
+        headline: "Uji Hitung Tabel Rekap Jalan",
         narrative:
-          "Saat Dinas PUPR Solok Selatan menyusun tabel jalan, kolom Satuan diisi kategori kondisi dan satuannya campur meter serta kilometer.",
+          "Klik Hitung Total pada tabel rekap jalan Dinas PUPR di bawah ini untuk melihat langsung apa yang terjadi di Excel.",
       },
       contohTerpandu: {
         title: "Pisahkan Satuan Ukur dari Klasifikasi Kategori",
         stateAHint:
-          "Bandingkan kolom Bermasalah dan Rapi di atas untuk melihat beda Satuan ukur dan Klasifikasi kategori.",
+          "Ketuk dua sel yang masih mencampur teks, satuan, atau kategori di dalam tabel untuk merapikannya.",
         stateBHint:
-          "Pastikan kelima unsur Standar Data terisi sebelum formulir pengumpulan dibuat.",
+          "Samakan unit ukur ke Kilometer dan pisahkan label kondisi ke kolom Klasifikasi.",
         stateCHint:
-          "Verifikasi pemisahan Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan pada indikator prioritas OPD.",
+          "Pastikan kolom angka hanya berisi angka murni satu satuan dan kategori berada di kolom Klasifikasi.",
         keyPoints: [
-          "Lengkapi lima komponen Standar Data: Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan.",
-          "Jangan mencampur kategori kondisi ke dalam kolom Satuan ukur.",
+          "Tulis angka murni dalam satu unit ukur yang seragam pada kolom angka.",
+          "Letakkan kelompok kondisi atau kategori di kolom Klasifikasi terpisah.",
         ],
       },
       terapanLab: {
-        title: "Draf Kartu Standar Data OPD",
+        title: "Rapikan Tabel Imunisasi Dinas Kesehatan",
         instruction:
-          "Pilih 2 baris draf Standar Data yang masih mencampur satuan ukur dengan kategori atau belum seragam.",
+          "Ketuk sel di dalam tabel untuk memeriksa dan memperbaiki dua sel yang membuat total gagal dihitung.",
         embed: {
-          kind: "artifact-spot",
-          spotSpec: {
-            kind: "artifact-spot",
-            artifactTitle: "Draf Kartu Standar Data OPD",
-            prompt:
-              "Pilih 2 baris draf Standar Data yang masih mencampur satuan ukur dengan kategori atau belum seragam.",
-            items: [
-              {
-                id: "u2-spot-jalan",
-                tag: "Panjang Jalan",
-                text: "Satuan: Baik / Sedang / Rusak (campur km dan meter)",
-                subtext:
-                  "Kolom Satuan diisi kondisi jalan dan dua kecamatan memakai unit ukur berbeda",
-                isTarget: true,
-                fixedText:
-                  "Satuan: Kilometer (Km) | Klasifikasi: Kondisi Jalan (Baik, Sedang, Rusak)",
-                wrongHint:
-                  "Periksa apakah kolom Satuan pada baris ini sudah berupa alat ukur tunggal.",
-              },
-              {
-                id: "u2-spot-posyandu",
-                tag: "Balita Ditimbang",
-                text: "Satuan: Orang | Klasifikasi: Kelompok Umur dan Jenis Kelamin",
-                subtext:
-                  "Ukuran jumlah balita memakai unit Orang dan pengelompokan masuk Klasifikasi",
-                isTarget: false,
-                wrongHint:
-                  "Baris ini sudah rapi karena alat ukur Orang terpisah jelas dari pengelompokan kategori.",
-              },
-              {
-                id: "u2-spot-sampah",
-                tag: "Volume Sampah",
-                text: "Satuan: Organik dan Anorganik (gabung Ton dan Kg)",
-                subtext:
-                  "Jenis sampah diletakkan di kolom Satuan dan unit beratnya belum seragam",
-                isTarget: true,
-                fixedText:
-                  "Satuan: Ton | Klasifikasi: Jenis Sampah (Organik, Anorganik)",
-                wrongHint:
-                  "Lihat kembali pemisahan unit ukur berat dan jenis kategorinya pada baris ini.",
-              },
-              {
-                id: "u2-spot-irigasi",
-                tag: "Luas Irigasi",
-                text: "Satuan: Hektare (Ha) | Klasifikasi: Kewenangan Kabupaten dan Nagari",
-                subtext:
-                  "Alat ukur luas memakai Hektare dan pembagian kewenangan masuk Klasifikasi",
-                isTarget: false,
-                wrongHint:
-                  "Baris ini sudah benar: Hektare adalah alat ukur, sedangkan kewenangan masuk kolom Klasifikasi.",
-              },
-            ],
-            solvedBanner: "Standar Data Siap Dipakai Lintas Bidang",
-            solvedSummary:
-              "Tepat. Memisahkan alat ukur (Satuan) dari kelompok (Klasifikasi) membuat angka tiap bidang langsung cocok saat direkap.",
-          },
+          kind: "live-table-sandbox",
+          tableSpec: MOD_01_U2_BEAT3_SPEC,
         },
       },
       aksiJa: {
         jobAidCode: "JA-02",
         title: "Kartu Pegangan: Pisahkan Satuan dan Klasifikasi",
         checklistSteps: [
-          "Isi Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan untuk satu indikator prioritas OPD.",
-          "Pastikan kolom Satuan hanya berisi unit ukur (misal Orang, Kilometer, atau Persen).",
+          "Pastikan kolom angka hanya memuat angka murni dalam satu Satuan ukur seragam.",
+          "Pisahkan kelompok kategori atau kondisi ke kolom Klasifikasi tersendiri.",
         ],
         archiveNameTemplate: "[NamaOPD]_01_Standar_Data_5Komponen",
       },

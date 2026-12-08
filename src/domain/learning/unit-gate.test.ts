@@ -15,6 +15,7 @@ const INTERACTIVE_LAB_KINDS = [
   "mini-role-sort",
   "artifact-spot",
   "data-shelf-matcher",
+  "live-table-sandbox",
 ] as const;
 
 const PUNITIVE_WORDING_PATTERN =
@@ -211,6 +212,32 @@ describe("Unit Practice Gate Engine (L-07)", () => {
 
     const solved = evaluateUnitPracticeGate({
       practiceKind: "data-shelf-matcher",
+      alreadyCompleted: false,
+      selectedOptionIsCorrect: null,
+      labSolved: true,
+    });
+
+    expect(solved.unlocked).toBe(true);
+    expect(solved.status).toBe("unlocked-solved");
+    expect(canAdvanceModuleBeat(2, solved)).toBe(true);
+    expect(canCompleteUnit(solved)).toBe(true);
+  });
+
+  it("blocks Beat 4 and unit completion for live-table-sandbox until solved", () => {
+    const locked = evaluateUnitPracticeGate({
+      practiceKind: "live-table-sandbox",
+      alreadyCompleted: false,
+      selectedOptionIsCorrect: null,
+      labSolved: false,
+    });
+
+    expect(locked.unlocked).toBe(false);
+    expect(locked.status).toBe("locked-unanswered");
+    expect(canAdvanceModuleBeat(2, locked)).toBe(false);
+    expect(canCompleteUnit(locked)).toBe(false);
+
+    const solved = evaluateUnitPracticeGate({
+      practiceKind: "live-table-sandbox",
       alreadyCompleted: false,
       selectedOptionIsCorrect: null,
       labSolved: true,
