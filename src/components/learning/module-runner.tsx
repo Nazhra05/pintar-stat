@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { saveModuleUnitProgressAction } from "@/app/belajar/[moduleId]/actions";
 import { CaseWorkbench } from "@/components/learning/case-workbench";
@@ -54,6 +55,9 @@ export interface ModuleRunnerProps {
   moduleDef: RunnerModuleDefinition;
   pathwayMode: string;
   initialCompletedUnitIds: readonly string[];
+  focusedUnitId?: string;
+  backHref?: string;
+  backLabel?: string;
   className?: string;
 }
 
@@ -64,6 +68,7 @@ const BEAT_META: Readonly<
     BeatIndex,
     {
       stepText: string;
+      compactText: string;
       pillText: string;
       pillTone: "sky" | "yellow" | "orange" | "lime";
       nextLabel: string;
@@ -71,25 +76,29 @@ const BEAT_META: Readonly<
   >
 > = {
   0: {
-    stepText: "Langkah 1 dari 4: Situasi Nyata",
+    stepText: "Bagian 1 dari 4: Situasi Nyata",
+    compactText: "Bagian 1/4",
     pillText: "Situasi Nyata",
     pillTone: "sky",
     nextLabel: "Lanjut ke Cara yang Benar →",
   },
   1: {
-    stepText: "Langkah 2 dari 4: Cara yang Benar",
+    stepText: "Bagian 2 dari 4: Cara yang Benar",
+    compactText: "Bagian 2/4",
     pillText: "Cara yang Benar",
     pillTone: "yellow",
     nextLabel: "Lanjut ke Praktik Langsung →",
   },
   2: {
-    stepText: "Langkah 3 dari 4: Praktik Langsung",
+    stepText: "Bagian 3 dari 4: Praktik Langsung",
+    compactText: "Bagian 3/4",
     pillText: "Praktik Langsung",
     pillTone: "orange",
     nextLabel: "Lanjut ke Meja Kerja →",
   },
   3: {
-    stepText: "Langkah 4 dari 4: Terapkan di Meja Kerja",
+    stepText: "Bagian 4 dari 4: Terapkan di Meja Kerja",
+    compactText: "Bagian 4/4",
     pillText: "Terapkan di Meja Kerja",
     pillTone: "lime",
     nextLabel: "Simpan & Lanjut →",
@@ -171,13 +180,26 @@ export function ModuleRunner({
   moduleDef,
   pathwayMode,
   initialCompletedUnitIds,
+  focusedUnitId,
+  backHref,
+  backLabel,
   className,
 }: ModuleRunnerProps) {
+  const router = useRouter();
+  const focusedIndex = focusedUnitId
+    ? moduleDef.units.findIndex((unit) => unit.unitId === focusedUnitId)
+    : -1;
+  const isSingleStepMode = focusedIndex >= 0;
+
   const firstPendingIndex = moduleDef.units.findIndex(
     (unit) => !initialCompletedUnitIds.includes(unit.unitId),
   );
   const [activeIndex, setActiveIndex] = useState(
-    firstPendingIndex === -1 ? 0 : firstPendingIndex,
+    isSingleStepMode
+      ? focusedIndex
+      : firstPendingIndex === -1
+        ? 0
+        : firstPendingIndex,
   );
   const [activeBeat, setActiveBeat] = useState<BeatIndex>(0);
   const [isModuleComplete, setIsModuleComplete] = useState(false);
@@ -199,6 +221,8 @@ export function ModuleRunner({
   const [saveError, setSaveError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
+  const resolvedActiveIndex = isSingleStepMode ? focusedIndex : activeIndex;
+
   useEffect(() => {
     if (!unitDrawerOpen) return;
     function handleKeyDown(event: KeyboardEvent) {
@@ -210,12 +234,12 @@ export function ModuleRunner({
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [unitDrawerOpen]);
 
-  const activeUnit = moduleDef.units[activeIndex] ?? moduleDef.units[0];
+  const activeUnit = moduleDef.units[resolvedActiveIndex] ?? moduleDef.units[0];
   const totalUnits = moduleDef.units.length;
   const completedCount = moduleDef.units.filter((unit) =>
     completedUnitIds.includes(unit.unitId),
   ).length;
-  const hasNextUnit = activeIndex < totalUnits - 1;
+  const hasNextUnit = resolvedActiveIndex < totalUnits - 1;
 
   const moduleDisplay = getModuleDisplay(moduleDef.moduleId);
   const resolvedPathway = toPathwayMode(pathwayMode);
@@ -293,7 +317,7 @@ export function ModuleRunner({
       scrollTopSmooth();
       return;
     }
-    if (activeIndex > 0) {
+    if (!isSingleStepMode && activeIndex > 0) {
       const prevUnit = moduleDef.units[activeIndex - 1];
       const prevCanOpenSummary =
         prevUnit !== undefined &&
@@ -347,10 +371,15 @@ export function ModuleRunner({
         );
 
         if (hasNextUnit) {
+          const nextUnit = moduleDef.units[resolvedActiveIndex + 1];
+          if (isSingleStepMode && nextUnit) {
+            router.push(`/belajar/${moduleDef.moduleId}/${nextUnit.unitId}`);
+            return;
+          }
           setActiveIndex((prev) => prev + 1);
           setActiveBeat(0);
           setSaveMessage(
-            `Unit ${activeUnit.unitNumber} tersimpan. Melanjutkan ke Unit ${activeUnit.unitNumber + 1}.`,
+            `Langkah ${activeUnit.unitNumber} tersimpan. Melanjutkan ke Langkah ${activeUnit.unitNumber + 1}.`,
           );
           scrollTopSmooth();
         } else {
@@ -532,6 +561,12 @@ export function ModuleRunner({
     );
   }
 
+  const resolvedBackHref =
+    backHref ?? (isSingleStepMode ? `/belajar/${moduleDef.moduleId}` : "/belajar");
+  const resolvedBackLabel =
+    backLabel ??
+    (isSingleStepMode ? "Kembali ke Peta Langkah" : "Semua Topik");
+
   const unitSwitcherButton = (
     <button
       type="button"
@@ -541,7 +576,7 @@ export function ModuleRunner({
       onClick={() => setUnitDrawerOpen(true)}
     >
       <span>
-        Unit {activeUnit.unitNumber}/{totalUnits}
+        Langkah {activeUnit.unitNumber}/{totalUnits}
       </span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path
@@ -557,13 +592,13 @@ export function ModuleRunner({
   return (
     <div className={`ps-player-shell${className ? ` ${className}` : ""}`}>
       <FocusHeader
-        backHref="/belajar"
-        backLabel="Semua Topik"
+        backHref={resolvedBackHref}
+        backLabel={resolvedBackLabel}
         currentStep={isModuleComplete ? 4 : activeBeat + 1}
         totalSteps={4}
-        stepLabel={isModuleComplete ? "Topik Selesai" : beatInfo.stepText}
+        stepLabel={isModuleComplete ? "Tahap Selesai" : beatInfo.stepText}
         compactStepLabel={
-          isModuleComplete ? "Selesai" : `Langkah ${activeBeat + 1}/4`
+          isModuleComplete ? "Selesai" : beatInfo.compactText
         }
         isCompleted={isModuleComplete}
         sdiStage={moduleDef.sdiStageTag}
@@ -589,15 +624,15 @@ export function ModuleRunner({
                 />
               </div>
 
-              <span className="ps-pill ps-pill--lime">Topik Selesai</span>
+              <span className="ps-pill ps-pill--lime">Tahap Selesai</span>
 
               <h1 className="ps-complete-title">{moduleDisplay.shortTitle}</h1>
 
               <p className="ps-complete-summary">{moduleDisplay.summary}</p>
 
               <p className="ps-complete-meta">
-                {completedCount} dari {totalUnits} unit telah tersimpan di akun
-                dan penyimpanan offline perangkat Anda.
+                {completedCount} dari {totalUnits} langkah telah tersimpan di
+                akun dan penyimpanan offline perangkat Anda.
               </p>
 
               <div className="ps-complete-actions">
@@ -620,8 +655,11 @@ export function ModuleRunner({
                   </Link>
                 )}
 
-                <Link className="ps-btn ps-btn--secondary" href="/beranda">
-                  <span>Buka Beranda</span>
+                <Link
+                  className="ps-btn ps-btn--secondary"
+                  href={`/belajar/${moduleDef.moduleId}`}
+                >
+                  <span>Kembali ke Peta Langkah</span>
                 </Link>
 
                 <Link className="ps-btn ps-btn--ghost" href="/alat-bantu">
@@ -641,7 +679,7 @@ export function ModuleRunner({
                 {moduleDisplay.shortTitle}
               </span>
               <span className="ps-player-unit-meta">
-                Unit {activeUnit.unitNumber} dari {totalUnits} ({activeUnit.estMinutes} menit)
+                Langkah {activeUnit.unitNumber} dari {totalUnits} ({activeUnit.estMinutes} menit)
               </span>
             </div>
 
@@ -653,7 +691,7 @@ export function ModuleRunner({
 
             <section
               className={`ps-stage ps-player-stage${isWideLab ? " is-wide" : ""}`}
-              aria-label={`Unit ${activeUnit.unitNumber}: ${beatInfo.stepText}`}
+              aria-label={`Langkah ${activeUnit.unitNumber}: ${beatInfo.stepText}`}
             >
               <article
                 className={`ps-focus-card ps-beat-focus${isWideLab ? " is-wide" : ""}`}
@@ -863,47 +901,50 @@ export function ModuleRunner({
                 ) : null}
               </article>
             </section>
+
+            {/* In-Flow Bottom Action Bar */}
+            <footer className="ps-player-footer" aria-label="Navigasi langkah belajar">
+              <div className="ps-player-footer-inner">
+                <button
+                  type="button"
+                  className="ps-btn ps-btn--secondary"
+                  disabled={
+                    isPending ||
+                    (activeBeat === 0 && (isSingleStepMode || activeIndex === 0))
+                  }
+                  onClick={handleStepBack}
+                >
+                  <span>← Kembali</span>
+                </button>
+
+                {activeBeat < 3 ? (
+                  <button
+                    type="button"
+                    className="ps-btn"
+                    disabled={!canAdvanceModuleBeat(activeBeat, practiceGate)}
+                    onClick={handleStepForward}
+                  >
+                    <span>{beatInfo.nextLabel}</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="ps-btn"
+                    disabled={isPending || !canCompleteUnit(practiceGate)}
+                    onClick={handleCompleteUnitAndProceed}
+                  >
+                    <span>
+                      {isPending
+                        ? "Menyimpan..."
+                        : hasNextUnit
+                          ? "Simpan & Lanjut Langkah Berikutnya →"
+                          : "Selesaikan Tahap Ini →"}
+                    </span>
+                  </button>
+                )}
+              </div>
+            </footer>
           </main>
-
-          {/* Anchored Bottom Action Bar */}
-          <footer className="ps-player-footer" aria-label="Navigasi langkah belajar">
-            <div className="ps-player-footer-inner">
-              <button
-                type="button"
-                className="ps-btn ps-btn--secondary ps-btn--sm"
-                disabled={isPending || (activeBeat === 0 && activeIndex === 0)}
-                onClick={handleStepBack}
-              >
-                <span>← Kembali</span>
-              </button>
-
-              {activeBeat < 3 ? (
-                <button
-                  type="button"
-                  className="ps-btn ps-btn--sm"
-                  disabled={!canAdvanceModuleBeat(activeBeat, practiceGate)}
-                  onClick={handleStepForward}
-                >
-                  <span>{beatInfo.nextLabel}</span>
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="ps-btn ps-btn--sm"
-                  disabled={isPending || !canCompleteUnit(practiceGate)}
-                  onClick={handleCompleteUnitAndProceed}
-                >
-                  <span>
-                    {isPending
-                      ? "Menyimpan..."
-                      : hasNextUnit
-                        ? "Simpan & Lanjut Unit Berikutnya →"
-                        : "Selesaikan Topik Ini →"}
-                  </span>
-                </button>
-              )}
-            </div>
-          </footer>
         </>
       )}
 
@@ -921,7 +962,7 @@ export function ModuleRunner({
               <div>
                 <p className="ps-drawer-kicker">{moduleDisplay.shortTitle}</p>
                 <h2 className="ps-drawer-title">
-                  Daftar Unit ({completedCount}/{totalUnits} selesai)
+                  Peta Langkah ({completedCount}/{totalUnits} selesai)
                 </h2>
               </div>
               <button
@@ -933,23 +974,16 @@ export function ModuleRunner({
               </button>
             </div>
 
-            <nav className="ps-drawer-list" aria-label="Pilih unit belajar">
+            <nav className="ps-drawer-list" aria-label="Pilih langkah belajar">
               {moduleDef.units.map((unit, index) => {
-                const isCurrent = index === activeIndex && !isModuleComplete;
+                const isCurrent = index === resolvedActiveIndex && !isModuleComplete;
                 const isDone = completedUnitIds.includes(unit.unitId);
-                return (
-                  <button
-                    key={unit.unitId}
-                    type="button"
-                    aria-current={isCurrent ? "step" : undefined}
-                    className={`ps-drawer-item${isCurrent ? " is-current" : ""}${
-                      isDone ? " is-done" : ""
-                    }`}
-                    onClick={() => handleSelectUnit(index)}
-                  >
+                const paddedNum = String(unit.unitNumber).padStart(2, "0");
+                const content = (
+                  <>
                     <div className="ps-drawer-item-top">
                       <span className="ps-drawer-unit-num">
-                        Unit {unit.unitNumber}
+                        Langkah {paddedNum}
                       </span>
                       <span
                         className={`ps-drawer-badge${
@@ -970,6 +1004,36 @@ export function ModuleRunner({
                     <strong className="ps-drawer-unit-title">
                       {unit.title}
                     </strong>
+                  </>
+                );
+
+                if (isSingleStepMode) {
+                  return (
+                    <Link
+                      key={unit.unitId}
+                      href={`/belajar/${moduleDef.moduleId}/${unit.unitId}`}
+                      aria-current={isCurrent ? "step" : undefined}
+                      className={`ps-drawer-item${isCurrent ? " is-current" : ""}${
+                        isDone ? " is-done" : ""
+                      }`}
+                      onClick={() => setUnitDrawerOpen(false)}
+                    >
+                      {content}
+                    </Link>
+                  );
+                }
+
+                return (
+                  <button
+                    key={unit.unitId}
+                    type="button"
+                    aria-current={isCurrent ? "step" : undefined}
+                    className={`ps-drawer-item${isCurrent ? " is-current" : ""}${
+                      isDone ? " is-done" : ""
+                    }`}
+                    onClick={() => handleSelectUnit(index)}
+                  >
+                    {content}
                   </button>
                 );
               })}

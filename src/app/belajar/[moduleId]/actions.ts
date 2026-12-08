@@ -111,8 +111,11 @@ export async function saveModuleUnitProgressAction(
     completedAt: completedAtDate,
   });
 
+  revalidatePath("/beranda");
   revalidatePath("/belajar");
   revalidatePath(`/belajar/${mod.moduleId}`);
+  revalidatePath(`/belajar/${mod.moduleId}/${saved.unitId}`);
+  revalidatePath("/saya");
 
   return {
     moduleId: saved.moduleId,

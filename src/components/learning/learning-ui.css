@@ -2004,7 +2004,7 @@
   width: 100%;
   max-width: 780px;
   margin: 0 auto;
-  padding: 24px 20px 124px;
+  padding: 24px 20px 48px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -2448,15 +2448,15 @@
   color: var(--ink);
 }
 
-/* Anchored Bottom Action Bar */
+/* In-Flow Bottom Action Bar */
 .ps-player-footer {
-  position: sticky;
-  bottom: 0;
-  z-index: 25;
+  position: static;
   width: 100%;
-  background: var(--bg-card);
-  border-top: var(--border-ink);
-  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  max-width: 760px;
+  margin: 28px auto 0;
+  padding: 18px 0 0;
+  background: transparent;
+  border-top: 1.5px solid var(--border-soft);
 }
 
 .ps-player-footer-inner {
@@ -2464,8 +2464,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  max-width: 780px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 /* Unit Switcher Drawer */
@@ -2727,7 +2726,7 @@
   }
 
   .ps-player-main {
-    padding: 14px 12px 124px;
+    padding: 14px 12px 48px;
   }
 
   .ps-focus-inner {
@@ -2788,13 +2787,15 @@
   }
 
   .ps-player-footer {
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    margin-top: 20px;
+    padding: 16px 0 0;
   }
 
   .ps-player-footer-inner .ps-btn {
     flex: 1 1 auto;
+    min-height: 46px;
     padding: 0 12px;
-    font-size: 12.5px;
+    font-size: 13px;
   }
 
   .ps-complete-actions,
@@ -2803,9 +2804,309 @@
   }
 }
 
+/* ---------- 9b. Stage Step Map (/belajar/[moduleId]) ---------- */
+.ps-stepmap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.ps-stepmap-breadcrumb {
+  display: flex;
+  align-items: center;
+}
+
+.ps-stepmap-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    border-color 0.16s var(--ease),
+    background-color 0.16s var(--ease);
+}
+
+.ps-stepmap-back:hover {
+  border-color: var(--ink);
+  background: var(--bg-stage);
+}
+
+.ps-stepmap-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px;
+}
+
+.ps-stepmap-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1 1 460px;
+  min-width: 0;
+}
+
+.ps-stepmap-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.ps-stepmap-goal {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+.ps-stepmap-hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  flex: 0 1 280px;
+  min-width: 240px;
+}
+
+.ps-stepmap-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-card);
+}
+
+.ps-stepmap-progress-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ps-stepmap-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-stage);
+  overflow: hidden;
+}
+
+.ps-stepmap-progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent-lime);
+  transition: width 0.24s var(--ease);
+}
+
+.ps-stepmap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ps-stepmap-grid-item {
+  min-width: 0;
+}
+
+@media (min-width: 761px) {
+  .ps-stepmap-grid-item:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 9px);
+    justify-self: center;
+  }
+}
+
+.ps-stepmap-card {
+  height: 100%;
+  justify-content: space-between;
+  gap: 14px;
+  text-decoration: none;
+}
+
+.ps-stepmap-card.is-done {
+  background: var(--wash-lime);
+}
+
+.ps-stepmap-card.is-current {
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-ink-md);
+  background: var(--bg-card);
+}
+
+.ps-stepmap-card.is-upcoming {
+  border: 1.5px solid var(--border-soft);
+  box-shadow: none;
+  background: var(--bg-card);
+}
+
+.ps-stepmap-card.is-upcoming:hover {
+  border-color: var(--ink);
+  box-shadow: var(--shadow-ink-sm);
+}
+
+.ps-stepmap-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ps-stepmap-num-pill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  padding: 6px 12px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--ink);
+  background: var(--bg-stage);
+  line-height: 1.08;
+}
+
+.ps-stepmap-num-pill.is-done {
+  background: var(--accent-lime);
+}
+
+.ps-stepmap-num-pill.is-current {
+  background: var(--accent-yellow);
+}
+
+.ps-stepmap-num-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.ps-stepmap-num-val {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.06;
+  color: var(--ink);
+}
+
+.ps-stepmap-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.ps-stepmap-state.is-done {
+  background: var(--accent-lime);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+
+.ps-stepmap-state.is-current {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.ps-stepmap-card-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.36;
+  color: var(--ink);
+}
+
+.ps-stepmap-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.ps-stepmap-duration {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  background: var(--bg-stage);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.ps-stepmap-card-go {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: transform 0.16s var(--ease-out);
+}
+
+.ps-stepmap-card:hover .ps-stepmap-card-go {
+  transform: translateX(3px);
+}
+
+@media (max-width: 760px) {
+  .ps-stepmap {
+    gap: 18px;
+  }
+
+  .ps-stepmap-hero {
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .ps-stepmap-hero-actions {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .ps-stepmap-hero-actions .ps-btn {
+    width: 100%;
+  }
+
+  .ps-stepmap-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
 @supports (corner-shape: squircle) {
   .ps-cat-card,
   .ps-cat-survey-accordion,
+  .ps-stepmap-hero,
+  .ps-stepmap-progress-wrap,
+  .ps-stepmap-card,
+  .ps-stepmap-num-pill,
   .ps-beat-focus,
   .ps-glossary-box,
   .ps-adapt-strip,

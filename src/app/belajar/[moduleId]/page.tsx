@@ -1,9 +1,12 @@
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
-import { ModuleRunner } from "@/components/learning/module-runner";
+import { StageStepMap } from "@/components/learning/stage-step-map";
+import { BottomBar } from "@/components/shell/bottom-bar";
+import { Navbar } from "@/components/shell/navbar";
 import { getStage12Module } from "@/domain/learning/modules-stage-1-2";
 import { getStage34Module } from "@/domain/learning/modules-stage-3-4";
 import { getStage56Module } from "@/domain/learning/modules-stage-5-6";
+import { computeModuleCompletionSummary } from "@/domain/learning/progress-parity";
 import { db } from "@/infrastructure/db/client";
 import { getDevAccount } from "@/infrastructure/db/dev-account";
 import {
@@ -13,13 +16,15 @@ import {
 
 export interface BelajarModulePageProps {
   params: Promise<{ moduleId: string }>;
+  searchParams: Promise<{ unit?: string }>;
 }
 
 export default async function BelajarModulePage({
   params,
+  searchParams,
 }: BelajarModulePageProps) {
   await connection();
-  const { moduleId } = await params;
+  const [{ moduleId }, { unit }] = await Promise.all([params, searchParams]);
   const normalizedId = moduleId.toUpperCase();
 
   if (normalizedId === "MOD-00") {
@@ -34,6 +39,16 @@ export default async function BelajarModulePage({
     notFound();
   }
 
+  if (typeof unit === "string" && unit.trim().length > 0) {
+    const requestedUnit = unit.trim().toUpperCase();
+    const matchedUnit = moduleDef.units.find(
+      (item) => item.unitId.toUpperCase() === requestedUnit,
+    );
+    if (matchedUnit) {
+      redirect(`/belajar/${moduleDef.moduleId}/${matchedUnit.unitId}`);
+    }
+  }
+
   const account = await getDevAccount();
   if (!account) {
     throw new Error(
@@ -46,21 +61,27 @@ export default async function BelajarModulePage({
     listModuleProgress(db, account.id),
   ]);
 
-  const initialCompletedUnitIds = progressRows
-    .filter(
-      (row) => row.moduleId === moduleDef.moduleId && row.status === "completed",
-    )
-    .map((row) => row.unitId);
-
-  const pathwayMode = profile?.pathwayMode ?? "novice";
+  const completionSummary = computeModuleCompletionSummary(progressRows);
+  const completedUnitIds =
+    completionSummary.byModule[moduleDef.moduleId]?.completedUnitIds ?? [];
+  const roleTier = profile?.roleTier ?? 1;
 
   return (
     <div className="screen">
-      <ModuleRunner
-        moduleDef={moduleDef}
-        pathwayMode={pathwayMode}
-        initialCompletedUnitIds={initialCompletedUnitIds}
-      />
+      <div className="app-frame">
+        <Navbar
+          fullName={account.fullName}
+          opdName={account.opdName}
+          roleTier={roleTier}
+        />
+        <main className="board-panel">
+          <StageStepMap
+            moduleDef={moduleDef}
+            completedUnitIds={completedUnitIds}
+          />
+        </main>
+      </div>
+      <BottomBar fullName={account.fullName} roleTier={roleTier} />
     </div>
   );
 }
