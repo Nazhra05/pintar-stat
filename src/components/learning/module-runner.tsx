@@ -9,6 +9,7 @@ import { CaseWorkbench } from "@/components/learning/case-workbench";
 import { DefectSpotterLab } from "@/components/learning/defect-spotter-lab";
 import { FtFpFrFeedbackCard } from "@/components/learning/ft-fp-fr-feedback";
 import { GlossaryTermTrigger } from "@/components/learning/glossary-term";
+import { MasteryCheckCard } from "@/components/learning/mastery-check-card";
 import {
   Gate1ToleranceSimulator,
   RomantikSimulator,
@@ -72,8 +73,6 @@ const BEAT_META: Readonly<
     {
       stepText: string;
       compactText: string;
-      pillText: string;
-      pillTone: "sky" | "yellow" | "orange" | "lime";
       nextLabel: string;
     }
   >
@@ -81,29 +80,21 @@ const BEAT_META: Readonly<
   0: {
     stepText: "Bagian 1 dari 4: Situasi Nyata",
     compactText: "Bagian 1/4",
-    pillText: "Situasi Nyata",
-    pillTone: "sky",
     nextLabel: "Lanjut ke Cara yang Benar →",
   },
   1: {
     stepText: "Bagian 2 dari 4: Cara yang Benar",
     compactText: "Bagian 2/4",
-    pillText: "Cara yang Benar",
-    pillTone: "yellow",
     nextLabel: "Lanjut ke Praktik Langsung →",
   },
   2: {
     stepText: "Bagian 3 dari 4: Praktik Langsung",
     compactText: "Bagian 3/4",
-    pillText: "Praktik Langsung",
-    pillTone: "orange",
     nextLabel: "Lanjut ke Meja Kerja →",
   },
   3: {
-    stepText: "Bagian 4 dari 4: Terapkan di Meja Kerja",
+    stepText: "Bagian 4 dari 4: Cek Paham & Pegangan",
     compactText: "Bagian 4/4",
-    pillText: "Terapkan di Meja Kerja",
-    pillTone: "lime",
     nextLabel: "Simpan & Lanjut →",
   },
 };
@@ -223,6 +214,10 @@ export function ModuleRunner({
   const [checkedDeskSteps, setCheckedDeskSteps] = useState<
     Record<string, boolean>
   >({});
+  const [unitMistakes, setUnitMistakes] = useState<Record<string, number>>({});
+  const [unitMasteryUnlocked, setUnitMasteryUnlocked] = useState<
+    Record<string, boolean>
+  >({});
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -314,8 +309,29 @@ export function ModuleRunner({
     labSolved: Boolean(labSolved[activeUnit.unitId]),
   });
 
+  const hasBeat4Mastery = Boolean(activeUnit.beat4Mastery);
+  const isBeat4MasteryUnlocked =
+    !hasBeat4Mastery ||
+    isCurrentUnitDone ||
+    Boolean(unitMasteryUnlocked[activeUnit.unitId]);
+  const canFinishCurrentUnit =
+    canCompleteUnit(practiceGate) && isBeat4MasteryUnlocked;
+
   function markUnitLabSolved(unitId: string) {
     setLabSolved((prev) => (prev[unitId] ? prev : { ...prev, [unitId]: true }));
+  }
+
+  function recordUnitMistake(unitId: string) {
+    setUnitMistakes((prev) => ({
+      ...prev,
+      [unitId]: (prev[unitId] ?? 0) + 1,
+    }));
+  }
+
+  function markUnitMasteryUnlocked(unitId: string) {
+    setUnitMasteryUnlocked((prev) =>
+      prev[unitId] ? prev : { ...prev, [unitId]: true },
+    );
   }
 
   function scrollTopSmooth() {
@@ -370,7 +386,7 @@ export function ModuleRunner({
   }
 
   function handleCompleteUnitAndProceed() {
-    if (!canCompleteUnit(practiceGate)) {
+    if (!canFinishCurrentUnit) {
       return;
     }
     setSaveMessage(null);
@@ -580,12 +596,15 @@ export function ModuleRunner({
             type="button"
             className="ps-btn ps-btn--sm"
             disabled={!chosenOptionId}
-            onClick={() =>
+            onClick={() => {
               setCheckedQuickUnits((prev) => ({
                 ...prev,
                 [unit.unitId]: true,
-              }))
-            }
+              }));
+              if (chosenOption && !chosenOption.isCorrect) {
+                recordUnitMistake(unit.unitId);
+              }
+            }}
           >
             Periksa Jawaban
           </button>
@@ -634,6 +653,7 @@ export function ModuleRunner({
       <FocusHeader
         backHref={resolvedBackHref}
         backLabel={resolvedBackLabel}
+        compactBackLabel="Peta"
         currentStep={isModuleComplete ? 4 : activeBeat + 1}
         totalSteps={4}
         stepLabel={isModuleComplete ? "Tahap Selesai" : beatInfo.stepText}
@@ -714,15 +734,6 @@ export function ModuleRunner({
           <main
             className={`ps-player-main${isWideLab ? " ps-player-main--wide" : ""}`}
           >
-            <div className="ps-player-context">
-              <span className="ps-player-topic-name">
-                {moduleDisplay.shortTitle}
-              </span>
-              <span className="ps-player-unit-meta">
-                Langkah {activeUnit.unitNumber} dari {totalUnits} ({activeUnit.estMinutes} menit)
-              </span>
-            </div>
-
             {saveMessage ? (
               <p className="ps-player-status is-ok" role="status">
                 {saveMessage}
@@ -736,12 +747,6 @@ export function ModuleRunner({
               <article
                 className={`ps-focus-card ps-beat-focus${isWideLab ? " is-wide" : ""}`}
               >
-                <div className="ps-beat-top">
-                  <span className={`ps-pill ps-pill--${beatInfo.pillTone}`}>
-                    {beatInfo.pillText}
-                  </span>
-                  <span className="ps-beat-unit-title">{activeUnit.title}</span>
-                </div>
 
                 {/* Beat 0: Situasi Nyata */}
                 {activeBeat === 0 ? (
@@ -869,103 +874,127 @@ export function ModuleRunner({
                   </div>
                 ) : null}
 
-                {/* Beat 3: Terapkan di Meja Kerja / Kartu Pegangan */}
+                {/* Beat 3: Cek Paham & Kartu Pegangan */}
                 {activeBeat === 3 ? (
                   <div className="ps-beat-content">
-                    <h1 className="ps-beat-h1">{activeUnit.aksiJa.title}</h1>
-
-                    {activeUnit.beat4Takeaway ? (
-                      <TakeawayPeganganCard
+                    {activeUnit.beat4Mastery ? (
+                      <MasteryCheckCard
                         key={activeUnit.unitId}
-                        spec={activeUnit.beat4Takeaway}
+                        config={activeUnit.beat4Mastery}
+                        mistakeCount={unitMistakes[activeUnit.unitId] ?? 0}
+                        alreadyCompleted={isCurrentUnitDone}
+                        onUnlocked={() =>
+                          markUnitMasteryUnlocked(activeUnit.unitId)
+                        }
                       />
                     ) : (
-                      <>
-                        <p className="ps-beat-instruction">
-                          Tandai langkah kerja yang siap Anda terapkan langsung di
-                          meja kerja OPD Anda.
-                        </p>
-
-                        <ul className="ps-desk-checklist">
-                          {activeUnit.aksiJa.checklistSteps.map((step, idx) => {
-                            const stepKey = `${activeUnit.unitId}-step-${idx}`;
-                            const isChecked = Boolean(checkedDeskSteps[stepKey]);
-                            return (
-                              <li key={stepKey}>
-                                <label
-                                  className={`ps-desk-check-item${isChecked ? " is-checked" : ""}`}
-                                >
-                                  <input
-                                    type="checkbox"
-                                    checked={isChecked}
-                                    onChange={() => toggleDeskStep(stepKey)}
-                                  />
-                                  <span>{step}</span>
-                                </label>
-                              </li>
-                            );
-                          })}
-                        </ul>
-
-                        <div className="ps-archive-box">
-                          <span className="ps-archive-label">
-                            Contoh penamaan arsip OPD
-                          </span>
-                          <code className="ps-archive-code">
-                            {activeUnit.aksiJa.archiveNameTemplate}
-                          </code>
-                        </div>
-
-                        <div className="ps-desk-tool-row">
-                          <Link
-                            className="ps-btn ps-btn--secondary ps-btn--sm"
-                            href={`/alat-bantu?alat=${activeUnit.aksiJa.jobAidCode}`}
-                          >
-                            <span>Buka {jobAidShortTitle} di Alat Kerja</span>
-                            <span className="ps-btn-arrow" aria-hidden="true">
-                              ↗
-                            </span>
-                          </Link>
-                        </div>
-                      </>
+                      <h1 className="ps-beat-h1">{activeUnit.aksiJa.title}</h1>
                     )}
 
-                    {moduleDef.moduleId === "MOD-04" ? (
-                      <div className="ps-revisit-note" role="note">
-                        <p>
-                          Jika saat pemeriksaan akhir ditemukan unit kerja yang
-                          belum mengirim laporan, tahan publikasi sejenak dan
-                          tinjau kembali topik{" "}
-                          <Link
-                            className="ps-revisit-link"
-                            href="/belajar/MOD-02"
-                          >
-                            Menyiapkan Tabel Rapi &amp; Kelengkapan Data
-                          </Link>
-                          .
-                        </p>
-                      </div>
-                    ) : null}
+                    {isBeat4MasteryUnlocked ? (
+                      <>
+                        {activeUnit.beat4Takeaway ? (
+                          <TakeawayPeganganCard
+                            key={activeUnit.unitId}
+                            spec={activeUnit.beat4Takeaway}
+                          />
+                        ) : (
+                          <>
+                            <p className="ps-beat-instruction">
+                              Tandai langkah kerja yang siap Anda terapkan
+                              langsung di meja kerja OPD Anda.
+                            </p>
 
-                    {hasCoachDisclosure ? (
-                      <details className="ps-coach-disclosure">
-                        <summary>Referensi Pembina (Opsional)</summary>
-                        <div className="ps-coach-disclosure-body">
-                          {coachNote ? <p>{coachNote}</p> : null}
-                          {coachEpssIndicators.length > 0 ? (
+                            <ul className="ps-desk-checklist">
+                              {activeUnit.aksiJa.checklistSteps.map(
+                                (step, idx) => {
+                                  const stepKey = `${activeUnit.unitId}-step-${idx}`;
+                                  const isChecked = Boolean(
+                                    checkedDeskSteps[stepKey],
+                                  );
+                                  return (
+                                    <li key={stepKey}>
+                                      <label
+                                        className={`ps-desk-check-item${isChecked ? " is-checked" : ""}`}
+                                      >
+                                        <input
+                                          type="checkbox"
+                                          checked={isChecked}
+                                          onChange={() =>
+                                            toggleDeskStep(stepKey)
+                                          }
+                                        />
+                                        <span>{step}</span>
+                                      </label>
+                                    </li>
+                                  );
+                                },
+                              )}
+                            </ul>
+
+                            <div className="ps-archive-box">
+                              <span className="ps-archive-label">
+                                Contoh penamaan arsip OPD
+                              </span>
+                              <code className="ps-archive-code">
+                                {activeUnit.aksiJa.archiveNameTemplate}
+                              </code>
+                            </div>
+
+                            <div className="ps-desk-tool-row">
+                              <Link
+                                className="ps-btn ps-btn--secondary ps-btn--sm"
+                                href={`/alat-bantu?alat=${activeUnit.aksiJa.jobAidCode}`}
+                              >
+                                <span>
+                                  Buka {jobAidShortTitle} di Alat Kerja
+                                </span>
+                                <span className="ps-btn-arrow" aria-hidden="true">
+                                  ↗
+                                </span>
+                              </Link>
+                            </div>
+                          </>
+                        )}
+
+                        {moduleDef.moduleId === "MOD-04" ? (
+                          <div className="ps-revisit-note" role="note">
                             <p>
-                              Indikator EPSS terkait unit ini:{" "}
-                              {coachEpssIndicators.join(", ")}
+                              Jika saat pemeriksaan akhir ditemukan unit kerja
+                              yang belum mengirim laporan, tahan publikasi
+                              sejenak dan tinjau kembali topik{" "}
+                              <Link
+                                className="ps-revisit-link"
+                                href="/belajar/MOD-02"
+                              >
+                                Menyiapkan Tabel Rapi &amp; Kelengkapan Data
+                              </Link>
+                              .
                             </p>
-                          ) : null}
-                          {moduleDef.epssCodes.length > 0 ? (
-                            <p>
-                              Cakupan indikator topik:{" "}
-                              {moduleDef.epssCodes.join(", ")}
-                            </p>
-                          ) : null}
-                        </div>
-                      </details>
+                          </div>
+                        ) : null}
+
+                        {hasCoachDisclosure ? (
+                          <details className="ps-coach-disclosure">
+                            <summary>Referensi Pembina (Opsional)</summary>
+                            <div className="ps-coach-disclosure-body">
+                              {coachNote ? <p>{coachNote}</p> : null}
+                              {coachEpssIndicators.length > 0 ? (
+                                <p>
+                                  Indikator EPSS terkait unit ini:{" "}
+                                  {coachEpssIndicators.join(", ")}
+                                </p>
+                              ) : null}
+                              {moduleDef.epssCodes.length > 0 ? (
+                                <p>
+                                  Cakupan indikator topik:{" "}
+                                  {moduleDef.epssCodes.join(", ")}
+                                </p>
+                              ) : null}
+                            </div>
+                          </details>
+                        ) : null}
+                      </>
                     ) : null}
 
                     {saveError ? (
@@ -1009,7 +1038,7 @@ export function ModuleRunner({
                   <button
                     type="button"
                     className="ps-btn"
-                    disabled={isPending || !canCompleteUnit(practiceGate)}
+                    disabled={isPending || !canFinishCurrentUnit}
                     onClick={handleCompleteUnitAndProceed}
                   >
                     <span>

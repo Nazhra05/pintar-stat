@@ -6,6 +6,7 @@ import type {
   SDIStageTag,
 } from "@/domain/curriculum/types";
 import type { CaseId } from "@/domain/learning/case-bank";
+import type { UnitMasteryConfig } from "@/domain/learning/mastery-loop";
 import type {
   ArtifactSpotPracticeSpec,
   MiniRoleSortSpec,
@@ -71,6 +72,7 @@ export interface MicroSessionUnit {
   glossaryTerms: readonly GlossaryReference[];
   beat1Hook?: VisualHookSpec;
   visualCue?: UnitVisualCue;
+  beat4Mastery?: UnitMasteryConfig;
   beat4Takeaway?: TakeawayCardSpec;
   coachReference?: UnitCoachReference;
   masalahNyata: {

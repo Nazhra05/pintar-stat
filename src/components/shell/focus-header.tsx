@@ -138,6 +138,7 @@ export function SdiContextChip({
 export interface FocusHeaderProps {
   backHref?: string;
   backLabel?: string;
+  compactBackLabel?: string;
   currentStep: number;
   totalSteps: number;
   stepLabel?: string;
@@ -152,6 +153,7 @@ export interface FocusHeaderProps {
 export function FocusHeader({
   backHref = "/beranda",
   backLabel = "Keluar",
+  compactBackLabel,
   currentStep,
   totalSteps,
   stepLabel,
@@ -169,9 +171,16 @@ export function FocusHeader({
   return (
     <header className="ps-focus-bar" aria-label="Bilah fokus pembelajaran">
       <div className="ps-focus-inner">
-        <Link className="ps-focus-back" href={backHref}>
+        <Link className="ps-focus-back" href={backHref} aria-label={backLabel}>
           <span aria-hidden="true">←</span>
-          <span>{backLabel}</span>
+          {compactBackLabel ? (
+            <>
+              <span className="ps-focus-back-full">{backLabel}</span>
+              <span className="ps-focus-back-short">{compactBackLabel}</span>
+            </>
+          ) : (
+            <span>{backLabel}</span>
+          )}
         </Link>
 
         <div className="ps-focus-center">

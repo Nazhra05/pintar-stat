@@ -4,6 +4,7 @@ import type {
   ModuleId,
   SDIStageTag,
 } from "@/domain/curriculum/types";
+import type { UnitMasteryConfig } from "@/domain/learning/mastery-loop";
 import type {
   GlossaryReference,
   MicroSessionEmbed,
@@ -37,6 +38,7 @@ export interface Stage56MicroSessionUnit {
   glossaryTerms: readonly GlossaryReference[];
   beat1Hook?: VisualHookSpec;
   visualCue?: UnitVisualCue;
+  beat4Mastery?: UnitMasteryConfig;
   beat4Takeaway?: TakeawayCardSpec;
   coachReference?: UnitCoachReference;
   masalahNyata: {
