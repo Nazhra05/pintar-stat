@@ -1,3 +1,86 @@
+import type { JobAidId } from "@/domain/job-aids/job-aids";
+
+export interface VisualHookSnippetRow {
+  readonly label: string;
+  readonly value: string;
+  readonly tone?: "neutral" | "warn" | "accent";
+}
+
+export interface VisualHookChoice {
+  readonly id: string;
+  readonly label: string;
+  readonly reaction: string;
+  readonly isExpected?: boolean;
+}
+
+export interface VisualHookInlineTerm {
+  readonly term: string;
+  readonly meaning: string;
+}
+
+export interface VisualHookSpec {
+  readonly kind: "visual-hook";
+  readonly officeLabel: string;
+  readonly visualTitle: string;
+  readonly rows: readonly VisualHookSnippetRow[];
+  readonly question: string;
+  readonly choices: readonly VisualHookChoice[];
+  readonly inlineTerm?: VisualHookInlineTerm;
+}
+
+export interface VisualHookEvaluation {
+  readonly choiceId: string;
+  readonly reaction: string;
+  readonly isExpected: boolean;
+  readonly inlineTerm: VisualHookInlineTerm | null;
+}
+
+export interface ArtifactSpotItem {
+  readonly id: string;
+  readonly tag: string;
+  readonly text: string;
+  readonly subtext?: string;
+  readonly isTarget: boolean;
+  readonly fixedText?: string;
+  readonly wrongHint: string;
+}
+
+export interface ArtifactSpotPracticeSpec {
+  readonly kind: "artifact-spot";
+  readonly artifactTitle: string;
+  readonly prompt: string;
+  readonly items: readonly ArtifactSpotItem[];
+  readonly solvedSummary: string;
+  readonly solvedBanner: string;
+}
+
+export interface ArtifactSpotItemFeedback {
+  readonly state: "correct" | "wrong" | "missed";
+  readonly message: string;
+}
+
+export interface ArtifactSpotEvaluation {
+  readonly solved: boolean;
+  readonly correctTargetCount: number;
+  readonly totalTargetCount: number;
+  readonly falsePositiveCount: number;
+  readonly missedCount: number;
+  readonly itemFeedback: Record<string, ArtifactSpotItemFeedback>;
+  readonly summaryMessage: string;
+}
+
+export interface TakeawayCuePair {
+  readonly avoid: string;
+  readonly doInstead: string;
+}
+
+export interface TakeawayCardSpec {
+  readonly headline: string;
+  readonly cues: readonly TakeawayCuePair[];
+  readonly toolCta?: { readonly label: string; readonly jobAidCode: JobAidId };
+  readonly nextBridge: string;
+}
+
 export interface BeforeAfterItem {
   readonly label: string;
   readonly value: string;
@@ -236,5 +319,110 @@ export function evaluateMiniRoleSort(
     correctCount,
     totalCount,
     itemFeedback,
+  };
+}
+
+/**
+ * Evaluates a low-stakes Beat 1 visual hook tap, returning an illuminating
+ * reaction and optional inline term without any punitive score.
+ */
+export function evaluateVisualHook(
+  spec: VisualHookSpec,
+  choiceId: string,
+): VisualHookEvaluation | null {
+  const chosen = spec.choices.find((choice) => choice.id === choiceId);
+  if (!chosen) {
+    return null;
+  }
+
+  return {
+    choiceId: chosen.id,
+    reaction: chosen.reaction,
+    isExpected: Boolean(chosen.isExpected),
+    inlineTerm: spec.inlineTerm ?? null,
+  };
+}
+
+/**
+ * Evaluates Beat 3 artifact-spotting selections deterministically with
+ * non-spoiler feedback and strict all-target / zero-false-positive gating.
+ */
+export function evaluateArtifactSpot(
+  spec: ArtifactSpotPracticeSpec,
+  selectedIds: readonly string[],
+): ArtifactSpotEvaluation {
+  const validItemIds = new Set(spec.items.map((item) => item.id));
+  const selectedSet = new Set(
+    selectedIds.filter((id) => validItemIds.has(id)),
+  );
+
+  let totalTargetCount = 0;
+  let correctTargetCount = 0;
+  let falsePositiveCount = 0;
+  let missedCount = 0;
+  const itemFeedback: Record<string, ArtifactSpotItemFeedback> = {};
+
+  for (const item of spec.items) {
+    const isSelected = selectedSet.has(item.id);
+    if (item.isTarget) {
+      totalTargetCount += 1;
+      if (isSelected) {
+        correctTargetCount += 1;
+        itemFeedback[item.id] = {
+          state: "correct",
+          message: "Tepat, bagian ini memang perlu dirapikan.",
+        };
+      } else {
+        missedCount += 1;
+        itemFeedback[item.id] = {
+          state: "missed",
+          message:
+            item.wrongHint.trim().length > 0
+              ? item.wrongHint
+              : "Masih ada bagian yang perlu diperiksa ulang.",
+        };
+      }
+    } else if (isSelected) {
+      falsePositiveCount += 1;
+      itemFeedback[item.id] = {
+        state: "wrong",
+        message:
+          item.wrongHint.trim().length > 0
+            ? item.wrongHint
+            : "Bagian ini sudah rapi dan tidak perlu dipilih.",
+      };
+    }
+  }
+
+  const solved =
+    totalTargetCount > 0 &&
+    correctTargetCount === totalTargetCount &&
+    falsePositiveCount === 0 &&
+    missedCount === 0;
+
+  let summaryMessage: string;
+  if (solved) {
+    summaryMessage = spec.solvedSummary;
+  } else if (totalTargetCount === 0) {
+    summaryMessage = "Belum ada sasaran pemeriksaan pada latihan ini.";
+  } else if (selectedSet.size === 0) {
+    summaryMessage =
+      "Pilih bagian yang bermasalah terlebih dahulu sebelum memeriksa.";
+  } else if (falsePositiveCount > 0 && missedCount > 0) {
+    summaryMessage = `${correctTargetCount} dari ${totalTargetCount} temuan sudah tepat, namun ada ${falsePositiveCount} pilihan yang sudah rapi dan ${missedCount} yang masih terlewat.`;
+  } else if (falsePositiveCount > 0) {
+    summaryMessage = `${correctTargetCount} dari ${totalTargetCount} temuan sudah tepat, namun ${falsePositiveCount} pilihan sebenarnya sudah rapi. Tinjau catatan pada baris yang ditandai.`;
+  } else {
+    summaryMessage = `${correctTargetCount} dari ${totalTargetCount} temuan sudah tepat, masih ada ${missedCount} bagian bermasalah yang belum dipilih.`;
+  }
+
+  return {
+    solved,
+    correctTargetCount,
+    totalTargetCount,
+    falsePositiveCount,
+    missedCount,
+    itemFeedback,
+    summaryMessage,
   };
 }

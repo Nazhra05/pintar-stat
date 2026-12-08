@@ -6,7 +6,8 @@ export type UnitPracticeKind =
   | "gate1-simulator"
   | "survey-precision-lab"
   | "simbatik-adjudicator-lab"
-  | "mini-role-sort";
+  | "mini-role-sort"
+  | "artifact-spot";
 
 export type UnitPracticeGateStatus =
   | "locked-unanswered"

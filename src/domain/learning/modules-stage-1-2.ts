@@ -7,9 +7,12 @@ import type {
 } from "@/domain/curriculum/types";
 import type { CaseId } from "@/domain/learning/case-bank";
 import type {
+  ArtifactSpotPracticeSpec,
   MiniRoleSortSpec,
+  TakeawayCardSpec,
   UnitCoachReference,
   UnitVisualCue,
+  VisualHookSpec,
 } from "@/domain/learning/visual-primitives";
 
 export type MicroSessionEmbed =
@@ -37,6 +40,10 @@ export type MicroSessionEmbed =
       sortSpec: MiniRoleSortSpec;
     }
   | {
+      kind: "artifact-spot";
+      spotSpec: ArtifactSpotPracticeSpec;
+    }
+  | {
       kind: "quick-check";
       question: string;
       options: ReadonlyArray<{
@@ -62,7 +69,9 @@ export interface MicroSessionUnit {
   activeRail: GsbpmRailMode;
   epssCodes: readonly string[];
   glossaryTerms: readonly GlossaryReference[];
+  beat1Hook?: VisualHookSpec;
   visualCue?: UnitVisualCue;
+  beat4Takeaway?: TakeawayCardSpec;
   coachReference?: UnitCoachReference;
   masalahNyata: {
     headline: string;

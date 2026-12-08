@@ -16,9 +16,12 @@ import {
 import { SimbatikAdjudicatorLab } from "@/components/learning/simbatik-adjudicator-lab";
 import { SurveyPrecisionLab } from "@/components/learning/survey-precision-lab";
 import {
+  ArtifactSpotPractice,
   BeforeAfterCard,
   LiveRuleToggle,
   MiniRoleSort,
+  TakeawayPeganganCard,
+  VisualHookCard,
 } from "@/components/learning/visual-primitives";
 import { FocusHeader } from "@/components/shell/focus-header";
 import type { DiagnosticPathwayMode } from "@/domain/assessment/diagnostic-router";
@@ -214,6 +217,9 @@ export function ModuleRunner({
     Record<string, boolean>
   >({});
   const [labSolved, setLabSolved] = useState<Record<string, boolean>>({});
+  const [hookInteractedByUnit, setHookInteractedByUnit] = useState<
+    Record<string, boolean>
+  >({});
   const [checkedDeskSteps, setCheckedDeskSteps] = useState<
     Record<string, boolean>
   >({});
@@ -255,7 +261,8 @@ export function ModuleRunner({
   const isWideLab =
     activeBeat === 2 &&
     activeUnit.terapanLab.embed.kind !== "quick-check" &&
-    activeUnit.terapanLab.embed.kind !== "mini-role-sort";
+    activeUnit.terapanLab.embed.kind !== "mini-role-sort" &&
+    activeUnit.terapanLab.embed.kind !== "artifact-spot";
   const beatInfo = BEAT_META[activeBeat];
   const jobAidShortTitle = getPlainJobAidTitle(activeUnit.aksiJa.jobAidCode);
   const coachEpssIndicators = activeUnit.coachReference?.epssIndicators.length
@@ -267,7 +274,25 @@ export function ModuleRunner({
     coachEpssIndicators.length > 0 ||
     moduleDef.epssCodes.length > 0;
 
+  const isCurrentUnitDone = completedUnitIds.includes(activeUnit.unitId);
+  const isHookSatisfied =
+    !activeUnit.beat1Hook ||
+    Boolean(hookInteractedByUnit[activeUnit.unitId]) ||
+    isCurrentUnitDone;
+
   const practiceEmbed = activeUnit.terapanLab.embed;
+  const practiceHeading =
+    practiceEmbed.kind === "artifact-spot"
+      ? practiceEmbed.spotSpec.artifactTitle
+      : practiceEmbed.kind === "mini-role-sort"
+        ? practiceEmbed.sortSpec.title
+        : activeUnit.terapanLab.title;
+  const practiceInstruction =
+    practiceEmbed.kind === "artifact-spot"
+      ? practiceEmbed.spotSpec.prompt
+      : practiceEmbed.kind === "mini-role-sort"
+        ? practiceEmbed.sortSpec.prompt
+        : activeUnit.terapanLab.instruction;
   let selectedOptionIsCorrect: boolean | null = null;
   if (practiceEmbed.kind === "quick-check") {
     const chosenId = selectedQuickOptions[activeUnit.unitId] ?? "";
@@ -284,7 +309,7 @@ export function ModuleRunner({
 
   const practiceGate = evaluateUnitPracticeGate({
     practiceKind: practiceEmbed.kind,
-    alreadyCompleted: completedUnitIds.includes(activeUnit.unitId),
+    alreadyCompleted: isCurrentUnitDone,
     selectedOptionIsCorrect,
     labSolved: Boolean(labSolved[activeUnit.unitId]),
   });
@@ -332,6 +357,9 @@ export function ModuleRunner({
   function handleStepForward() {
     setSaveError(null);
     setSaveMessage(null);
+    if (activeBeat === 0 && !isHookSatisfied) {
+      return;
+    }
     if (!canAdvanceModuleBeat(activeBeat, practiceGate)) {
       return;
     }
@@ -456,6 +484,18 @@ export function ModuleRunner({
         <MiniRoleSort
           key={unit.unitId}
           spec={embed.sortSpec}
+          hideHeader
+          onSolved={() => markUnitLabSolved(unit.unitId)}
+        />
+      );
+    }
+
+    if (embed.kind === "artifact-spot") {
+      return (
+        <ArtifactSpotPractice
+          key={unit.unitId}
+          spec={embed.spotSpec}
+          hideHeader
           onSolved={() => markUnitLabSolved(unit.unitId)}
         />
       );
@@ -709,29 +749,53 @@ export function ModuleRunner({
                     <h1 className="ps-beat-h1">
                       {activeUnit.masalahNyata.headline}
                     </h1>
-                    <p className="ps-beat-narrative">
-                      {activeUnit.masalahNyata.narrative}
-                    </p>
 
-                    {activeUnit.glossaryTerms.length > 0 ? (
-                      <div
-                        className="ps-glossary-box"
-                        aria-label="Istilah penting sesi ini"
-                      >
-                        <span className="ps-glossary-label">
-                          Istilah penting:
-                        </span>
-                        <div className="ps-glossary-chips">
-                          {activeUnit.glossaryTerms.map((item) => (
-                            <GlossaryTermTrigger
-                              key={item.term}
-                              termId={item.termId}
-                              term={item.term}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    ) : null}
+                    {activeUnit.beat1Hook ? (
+                      <>
+                        <VisualHookCard
+                          key={activeUnit.unitId}
+                          spec={activeUnit.beat1Hook}
+                          onInteracted={() =>
+                            setHookInteractedByUnit((prev) =>
+                              prev[activeUnit.unitId]
+                                ? prev
+                                : { ...prev, [activeUnit.unitId]: true },
+                            )
+                          }
+                        />
+                        {!isHookSatisfied ? (
+                          <p className="ps-gate-hint is-locked" role="status">
+                            Pilih salah satu tebakan singkat di atas untuk lanjut.
+                          </p>
+                        ) : null}
+                      </>
+                    ) : (
+                      <>
+                        <p className="ps-beat-narrative">
+                          {activeUnit.masalahNyata.narrative}
+                        </p>
+
+                        {activeUnit.glossaryTerms.length > 0 ? (
+                          <div
+                            className="ps-glossary-box"
+                            aria-label="Istilah penting sesi ini"
+                          >
+                            <span className="ps-glossary-label">
+                              Istilah penting:
+                            </span>
+                            <div className="ps-glossary-chips">
+                              {activeUnit.glossaryTerms.map((item) => (
+                                <GlossaryTermTrigger
+                                  key={item.term}
+                                  termId={item.termId}
+                                  term={item.term}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        ) : null}
+                      </>
+                    )}
                   </div>
                 ) : null}
 
@@ -747,11 +811,13 @@ export function ModuleRunner({
                         <BeforeAfterCard
                           key={activeUnit.unitId}
                           spec={activeUnit.visualCue}
+                          hideTitle
                         />
                       ) : (
                         <LiveRuleToggle
                           key={activeUnit.unitId}
                           spec={activeUnit.visualCue}
+                          hideTitle
                         />
                       )
                     ) : (
@@ -781,9 +847,9 @@ export function ModuleRunner({
                 {/* Beat 2: Praktik Langsung */}
                 {activeBeat === 2 ? (
                   <div className="ps-beat-content">
-                    <h1 className="ps-beat-h1">{activeUnit.terapanLab.title}</h1>
+                    <h1 className="ps-beat-h1">{practiceHeading}</h1>
                     <p className="ps-beat-instruction">
-                      {activeUnit.terapanLab.instruction}
+                      {practiceInstruction}
                     </p>
                     <div className="ps-lab-frame">
                       {renderInteractiveEmbed(activeUnit)}
@@ -803,56 +869,66 @@ export function ModuleRunner({
                   </div>
                 ) : null}
 
-                {/* Beat 3: Terapkan di Meja Kerja */}
+                {/* Beat 3: Terapkan di Meja Kerja / Kartu Pegangan */}
                 {activeBeat === 3 ? (
                   <div className="ps-beat-content">
                     <h1 className="ps-beat-h1">{activeUnit.aksiJa.title}</h1>
-                    <p className="ps-beat-instruction">
-                      Tandai langkah kerja yang siap Anda terapkan langsung di
-                      meja kerja OPD Anda.
-                    </p>
 
-                    <ul className="ps-desk-checklist">
-                      {activeUnit.aksiJa.checklistSteps.map((step, idx) => {
-                        const stepKey = `${activeUnit.unitId}-step-${idx}`;
-                        const isChecked = Boolean(checkedDeskSteps[stepKey]);
-                        return (
-                          <li key={stepKey}>
-                            <label
-                              className={`ps-desk-check-item${isChecked ? " is-checked" : ""}`}
-                            >
-                              <input
-                                type="checkbox"
-                                checked={isChecked}
-                                onChange={() => toggleDeskStep(stepKey)}
-                              />
-                              <span>{step}</span>
-                            </label>
-                          </li>
-                        );
-                      })}
-                    </ul>
+                    {activeUnit.beat4Takeaway ? (
+                      <TakeawayPeganganCard
+                        key={activeUnit.unitId}
+                        spec={activeUnit.beat4Takeaway}
+                      />
+                    ) : (
+                      <>
+                        <p className="ps-beat-instruction">
+                          Tandai langkah kerja yang siap Anda terapkan langsung di
+                          meja kerja OPD Anda.
+                        </p>
 
-                    <div className="ps-archive-box">
-                      <span className="ps-archive-label">
-                        Contoh penamaan arsip OPD
-                      </span>
-                      <code className="ps-archive-code">
-                        {activeUnit.aksiJa.archiveNameTemplate}
-                      </code>
-                    </div>
+                        <ul className="ps-desk-checklist">
+                          {activeUnit.aksiJa.checklistSteps.map((step, idx) => {
+                            const stepKey = `${activeUnit.unitId}-step-${idx}`;
+                            const isChecked = Boolean(checkedDeskSteps[stepKey]);
+                            return (
+                              <li key={stepKey}>
+                                <label
+                                  className={`ps-desk-check-item${isChecked ? " is-checked" : ""}`}
+                                >
+                                  <input
+                                    type="checkbox"
+                                    checked={isChecked}
+                                    onChange={() => toggleDeskStep(stepKey)}
+                                  />
+                                  <span>{step}</span>
+                                </label>
+                              </li>
+                            );
+                          })}
+                        </ul>
 
-                    <div className="ps-desk-tool-row">
-                      <Link
-                        className="ps-btn ps-btn--secondary ps-btn--sm"
-                        href={`/alat-bantu?alat=${activeUnit.aksiJa.jobAidCode}`}
-                      >
-                        <span>Buka {jobAidShortTitle} di Alat Kerja</span>
-                        <span className="ps-btn-arrow" aria-hidden="true">
-                          ↗
-                        </span>
-                      </Link>
-                    </div>
+                        <div className="ps-archive-box">
+                          <span className="ps-archive-label">
+                            Contoh penamaan arsip OPD
+                          </span>
+                          <code className="ps-archive-code">
+                            {activeUnit.aksiJa.archiveNameTemplate}
+                          </code>
+                        </div>
+
+                        <div className="ps-desk-tool-row">
+                          <Link
+                            className="ps-btn ps-btn--secondary ps-btn--sm"
+                            href={`/alat-bantu?alat=${activeUnit.aksiJa.jobAidCode}`}
+                          >
+                            <span>Buka {jobAidShortTitle} di Alat Kerja</span>
+                            <span className="ps-btn-arrow" aria-hidden="true">
+                              ↗
+                            </span>
+                          </Link>
+                        </div>
+                      </>
+                    )}
 
                     {moduleDef.moduleId === "MOD-04" ? (
                       <div className="ps-revisit-note" role="note">
@@ -921,7 +997,10 @@ export function ModuleRunner({
                   <button
                     type="button"
                     className="ps-btn"
-                    disabled={!canAdvanceModuleBeat(activeBeat, practiceGate)}
+                    disabled={
+                      !canAdvanceModuleBeat(activeBeat, practiceGate) ||
+                      (activeBeat === 0 && !isHookSatisfied)
+                    }
                     onClick={handleStepForward}
                   >
                     <span>{beatInfo.nextLabel}</span>

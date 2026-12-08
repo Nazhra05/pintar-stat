@@ -1,13 +1,18 @@
 import { describe, expect, it } from "vitest";
 import {
+  evaluateArtifactSpot,
   evaluateMiniRoleSort,
+  evaluateVisualHook,
   getDefaultActiveRuleIds,
   resolveLiveRuleState,
+  type ArtifactSpotPracticeSpec,
   type BeforeAfterSpec,
   type LiveRuleToggleSpec,
   type MiniRoleSortSpec,
+  type TakeawayCardSpec,
   type UnitCoachReference,
   type UnitVisualCue,
+  type VisualHookSpec,
 } from "./visual-primitives";
 
 const SAMPLE_BEFORE_AFTER: BeforeAfterSpec = {
@@ -224,5 +229,189 @@ describe("evaluateMiniRoleSort (L-08)", () => {
     expect(
       Object.values(solved.itemFeedback).every((fb) => fb.isCorrect),
     ).toBe(true);
+  });
+});
+
+const SAMPLE_VISUAL_HOOK: VisualHookSpec = {
+  kind: "visual-hook",
+  officeLabel: "Dinas Sosial",
+  visualTitle: "Dua Formulir Kemiskinan Beredar Bersamaan",
+  rows: [
+    { label: "Bidang A", value: "Formulir Baru ke 39 Nagari", tone: "warn" },
+    { label: "Portal INDAH", value: "Data Dasar Sudah Tersedia", tone: "accent" },
+  ],
+  question: "Apa yang sebaiknya dicek tim sebelum menyebar formulir baru?",
+  choices: [
+    {
+      id: "cek-indah",
+      label: "Cek portal INDAH dulu",
+      reaction: "Tepat, cek INDAH mencegah pendataan ulang atas angka yang sudah dirilis.",
+      isExpected: true,
+    },
+    {
+      id: "sebar-langsung",
+      label: "Langsung sebar agar cepat",
+      reaction: "Terburu-buru turun lapangan membuat nagari mengisi ulang data yang sama.",
+      isExpected: false,
+    },
+  ],
+  inlineTerm: {
+    term: "INDAH",
+    meaning: "Portal resmi BPS untuk memeriksa ketersediaan data dan metadata statistik.",
+  },
+};
+
+const SAMPLE_ARTIFACT_SPOT: ArtifactSpotPracticeSpec = {
+  kind: "artifact-spot",
+  artifactTitle: "Draf Tabel Rekap Jalan Kabupaten",
+  prompt: "Pilih bagian tabel yang masih bermasalah agar siap digabungkan.",
+  items: [
+    {
+      id: "row-satuan",
+      tag: "Kolom Satuan",
+      text: "Diisi 'Baik / Sedang / Rusak'",
+      subtext: "Dicampur dengan kategori kondisi",
+      isTarget: true,
+      fixedText: "Kilometer (Km) — kategori kondisi dipindah ke kolom Klasifikasi",
+      wrongHint: "Satuan ukur panjang seharusnya memakai unit baku, bukan kategori kondisi.",
+    },
+    {
+      id: "row-judul",
+      tag: "Judul Kolom",
+      text: "panjang_jalan_km",
+      isTarget: false,
+      wrongHint: "Judul kolom sudah satu baris ringkas dan mudah dibaca mesin.",
+    },
+    {
+      id: "row-periode",
+      tag: "Kolom Tahun",
+      text: "Diisi '2024 (sementara)'",
+      isTarget: true,
+      fixedText: "2024 — catatan status dipindah ke kolom Keterangan",
+      wrongHint: "Sel angka tahun tidak boleh dicampur teks catatan di dalam sel yang sama.",
+    },
+  ],
+  solvedSummary: "Semua sel bermasalah berhasil ditemukan dan dirapikan.",
+  solvedBanner: "Tabel Rapi & Siap Rekap",
+};
+
+const SAMPLE_TAKEAWAY_CARD: TakeawayCardSpec = {
+  headline: "Cek data yang sudah ada di INDAH sebelum merancang survei baru.",
+  cues: [
+    {
+      avoid: "Langsung cetak kuesioner tanpa cek katalog",
+      doInstead: "Periksa portal INDAH dan Daftar Data lebih dulu",
+    },
+    {
+      avoid: "Campur satuan dan kategori dalam satu kolom",
+      doInstead: "Pisahkan Satuan ukur dari Klasifikasi kondisi",
+    },
+  ],
+  toolCta: {
+    label: "Buka Cek Ketersediaan Data",
+    jobAidCode: "JA-01",
+  },
+  nextBridge: "Langkah berikutnya menyusun unsur Standar Data agar tabel seragam.",
+};
+
+describe("evaluateVisualHook (L-15)", () => {
+  it("returns illuminating reaction and inlineTerm for valid choices", () => {
+    const expected = evaluateVisualHook(SAMPLE_VISUAL_HOOK, "cek-indah");
+    expect(expected).toEqual({
+      choiceId: "cek-indah",
+      reaction: "Tepat, cek INDAH mencegah pendataan ulang atas angka yang sudah dirilis.",
+      isExpected: true,
+      inlineTerm: SAMPLE_VISUAL_HOOK.inlineTerm,
+    });
+
+    const alternate = evaluateVisualHook(SAMPLE_VISUAL_HOOK, "sebar-langsung");
+    expect(alternate).toEqual({
+      choiceId: "sebar-langsung",
+      reaction: "Terburu-buru turun lapangan membuat nagari mengisi ulang data yang sama.",
+      isExpected: false,
+      inlineTerm: SAMPLE_VISUAL_HOOK.inlineTerm,
+    });
+  });
+
+  it("returns null for unknown choiceId or handles spec without inlineTerm", () => {
+    expect(evaluateVisualHook(SAMPLE_VISUAL_HOOK, "missing-id")).toBeNull();
+
+    const noTermSpec: VisualHookSpec = {
+      ...SAMPLE_VISUAL_HOOK,
+      inlineTerm: undefined,
+    };
+    const res = evaluateVisualHook(noTermSpec, "cek-indah");
+    expect(res?.inlineTerm).toBeNull();
+  });
+});
+
+describe("evaluateArtifactSpot (L-15)", () => {
+  it("stays unsolved when selection is empty or only partial targets are chosen", () => {
+    const empty = evaluateArtifactSpot(SAMPLE_ARTIFACT_SPOT, []);
+    expect(empty.solved).toBe(false);
+    expect(empty.correctTargetCount).toBe(0);
+    expect(empty.totalTargetCount).toBe(2);
+    expect(empty.missedCount).toBe(2);
+    expect(empty.falsePositiveCount).toBe(0);
+    expect(empty.itemFeedback["row-satuan"]?.state).toBe("missed");
+    expect(empty.summaryMessage).not.toContain("Kilometer (Km)");
+
+    const partial = evaluateArtifactSpot(SAMPLE_ARTIFACT_SPOT, ["row-satuan"]);
+    expect(partial.solved).toBe(false);
+    expect(partial.correctTargetCount).toBe(1);
+    expect(partial.missedCount).toBe(1);
+    expect(partial.falsePositiveCount).toBe(0);
+    expect(partial.itemFeedback["row-satuan"]?.state).toBe("correct");
+    expect(partial.itemFeedback["row-periode"]?.state).toBe("missed");
+    expect(partial.summaryMessage).not.toContain("2024 (sementara)");
+  });
+
+  it("rejects false positives even when all targets are also selected", () => {
+    const withFalsePositive = evaluateArtifactSpot(SAMPLE_ARTIFACT_SPOT, [
+      "row-satuan",
+      "row-periode",
+      "row-judul",
+    ]);
+    expect(withFalsePositive.solved).toBe(false);
+    expect(withFalsePositive.correctTargetCount).toBe(2);
+    expect(withFalsePositive.falsePositiveCount).toBe(1);
+    expect(withFalsePositive.missedCount).toBe(0);
+    expect(withFalsePositive.itemFeedback["row-judul"]).toEqual({
+      state: "wrong",
+      message: "Judul kolom sudah satu baris ringkas dan mudah dibaca mesin.",
+    });
+  });
+
+  it("solves only when all targets are selected with zero false positives and ignores duplicate/unknown IDs", () => {
+    const solved = evaluateArtifactSpot(SAMPLE_ARTIFACT_SPOT, [
+      "row-satuan",
+      "row-satuan",
+      "row-periode",
+      "unknown-id",
+    ]);
+    expect(solved.solved).toBe(true);
+    expect(solved.correctTargetCount).toBe(2);
+    expect(solved.totalTargetCount).toBe(2);
+    expect(solved.falsePositiveCount).toBe(0);
+    expect(solved.missedCount).toBe(0);
+    expect(solved.summaryMessage).toBe(SAMPLE_ARTIFACT_SPOT.solvedSummary);
+  });
+
+  it("does not solve when spec has zero targets", () => {
+    const noTargetSpec: ArtifactSpotPracticeSpec = {
+      ...SAMPLE_ARTIFACT_SPOT,
+      items: [SAMPLE_ARTIFACT_SPOT.items[1]!],
+    };
+    const res = evaluateArtifactSpot(noTargetSpec, []);
+    expect(res.solved).toBe(false);
+    expect(res.totalTargetCount).toBe(0);
+  });
+});
+
+describe("TakeawayCardSpec contract (L-15)", () => {
+  it("supports headline, cue pairs, optional JobAidId CTA, and nextBridge", () => {
+    expect(SAMPLE_TAKEAWAY_CARD.cues).toHaveLength(2);
+    expect(SAMPLE_TAKEAWAY_CARD.toolCta?.jobAidCode).toBe("JA-01");
+    expect(SAMPLE_TAKEAWAY_CARD.nextBridge.length).toBeGreaterThan(0);
   });
 });

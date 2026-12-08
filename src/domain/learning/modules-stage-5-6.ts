@@ -9,8 +9,10 @@ import type {
   MicroSessionEmbed,
 } from "@/domain/learning/modules-stage-1-2";
 import type {
+  TakeawayCardSpec,
   UnitCoachReference,
   UnitVisualCue,
+  VisualHookSpec,
 } from "@/domain/learning/visual-primitives";
 
 export type Stage56MicroSessionEmbed =
@@ -33,7 +35,9 @@ export interface Stage56MicroSessionUnit {
   activeRail: GsbpmRailMode;
   epssCodes: readonly string[];
   glossaryTerms: readonly GlossaryReference[];
+  beat1Hook?: VisualHookSpec;
   visualCue?: UnitVisualCue;
+  beat4Takeaway?: TakeawayCardSpec;
   coachReference?: UnitCoachReference;
   masalahNyata: {
     headline: string;

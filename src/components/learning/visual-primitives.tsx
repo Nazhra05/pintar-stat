@@ -1,15 +1,21 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import {
+  evaluateArtifactSpot,
   evaluateMiniRoleSort,
+  evaluateVisualHook,
   getDefaultActiveRuleIds,
   resolveLiveRuleState,
+  type ArtifactSpotPracticeSpec,
   type BeforeAfterSpec,
   type LiveRuleStatus,
   type LiveRuleToggleSpec,
   type MiniRoleSortSpec,
+  type TakeawayCardSpec,
+  type VisualHookSpec,
 } from "@/domain/learning/visual-primitives";
 
 export interface PanduInlineHintProps {
@@ -54,38 +60,50 @@ export function PanduInlineHint({
 
 export interface BeforeAfterCardProps {
   spec: BeforeAfterSpec;
+  hideTitle?: boolean;
 }
 
-export function BeforeAfterCard({ spec }: BeforeAfterCardProps) {
+export function BeforeAfterCard({
+  spec,
+  hideTitle = false,
+}: BeforeAfterCardProps) {
   const [activePane, setActivePane] = useState<"before" | "after">("before");
+
+  const paneSwitch = (
+    <div
+      className="ps-ba-switch"
+      role="group"
+      aria-label="Pilih tampilan perbandingan"
+    >
+      <button
+        type="button"
+        className={`ps-ba-switch-btn${activePane === "before" ? " is-active" : ""}`}
+        aria-pressed={activePane === "before"}
+        onClick={() => setActivePane("before")}
+      >
+        {spec.beforeLabel}
+      </button>
+      <button
+        type="button"
+        className={`ps-ba-switch-btn${activePane === "after" ? " is-active" : ""}`}
+        aria-pressed={activePane === "after"}
+        onClick={() => setActivePane("after")}
+      >
+        {spec.afterLabel}
+      </button>
+    </div>
+  );
 
   return (
     <section className="ps-vp-card ps-ba-card" aria-label={spec.title}>
-      <div className="ps-vp-head">
-        <h2 className="ps-vp-title">{spec.title}</h2>
-        <div
-          className="ps-ba-switch"
-          role="group"
-          aria-label="Pilih tampilan perbandingan"
-        >
-          <button
-            type="button"
-            className={`ps-ba-switch-btn${activePane === "before" ? " is-active" : ""}`}
-            aria-pressed={activePane === "before"}
-            onClick={() => setActivePane("before")}
-          >
-            {spec.beforeLabel}
-          </button>
-          <button
-            type="button"
-            className={`ps-ba-switch-btn${activePane === "after" ? " is-active" : ""}`}
-            aria-pressed={activePane === "after"}
-            onClick={() => setActivePane("after")}
-          >
-            {spec.afterLabel}
-          </button>
+      {!hideTitle ? (
+        <div className="ps-vp-head">
+          <h2 className="ps-vp-title">{spec.title}</h2>
+          {paneSwitch}
         </div>
-      </div>
+      ) : (
+        <div className="ps-ba-switch-wrap">{paneSwitch}</div>
+      )}
 
       <div className="ps-ba-grid">
         <div
@@ -169,9 +187,13 @@ const LIVE_STATUS_META: Readonly<
 
 export interface LiveRuleToggleProps {
   spec: LiveRuleToggleSpec;
+  hideTitle?: boolean;
 }
 
-export function LiveRuleToggle({ spec }: LiveRuleToggleProps) {
+export function LiveRuleToggle({
+  spec,
+  hideTitle = false,
+}: LiveRuleToggleProps) {
   const [activeRuleIds, setActiveRuleIds] = useState<string[]>(() =>
     getDefaultActiveRuleIds(spec),
   );
@@ -189,10 +211,12 @@ export function LiveRuleToggle({ spec }: LiveRuleToggleProps) {
 
   return (
     <section className="ps-vp-card ps-live-card" aria-label={spec.title}>
-      <div className="ps-vp-head-stack">
-        <h2 className="ps-vp-title">{spec.title}</h2>
-        <p className="ps-vp-prompt">{spec.prompt}</p>
-      </div>
+      {!hideTitle || spec.prompt ? (
+        <div className="ps-vp-head-stack">
+          {!hideTitle ? <h2 className="ps-vp-title">{spec.title}</h2> : null}
+          {spec.prompt ? <p className="ps-vp-prompt">{spec.prompt}</p> : null}
+        </div>
+      ) : null}
 
       <div className="ps-rule-list" role="group" aria-label={spec.title}>
         {spec.rules.map((rule) => {
@@ -250,9 +274,14 @@ export function LiveRuleToggle({ spec }: LiveRuleToggleProps) {
 export interface MiniRoleSortProps {
   spec: MiniRoleSortSpec;
   onSolved?: () => void;
+  hideHeader?: boolean;
 }
 
-export function MiniRoleSort({ spec, onSolved }: MiniRoleSortProps) {
+export function MiniRoleSort({
+  spec,
+  onSolved,
+  hideHeader = false,
+}: MiniRoleSortProps) {
   const [assignments, setAssignments] = useState<Record<string, string>>({});
   const [checked, setChecked] = useState(false);
 
@@ -276,10 +305,12 @@ export function MiniRoleSort({ spec, onSolved }: MiniRoleSortProps) {
 
   return (
     <div className="ps-sort-shell">
-      <div className="ps-vp-head-stack">
-        <h2 className="ps-vp-title">{spec.title}</h2>
-        <p className="ps-vp-prompt">{spec.prompt}</p>
-      </div>
+      {!hideHeader ? (
+        <div className="ps-vp-head-stack">
+          <h2 className="ps-vp-title">{spec.title}</h2>
+          <p className="ps-vp-prompt">{spec.prompt}</p>
+        </div>
+      ) : null}
 
       {spec.buckets.some((bucket) => Boolean(bucket.hint)) ? (
         <div className="ps-sort-legend" aria-label="Keterangan kelompok">
@@ -380,5 +411,309 @@ export function MiniRoleSort({ spec, onSolved }: MiniRoleSortProps) {
         )
       ) : null}
     </div>
+  );
+}
+
+export interface VisualHookCardProps {
+  spec: VisualHookSpec;
+  onInteracted?: () => void;
+}
+
+export function VisualHookCard({ spec, onInteracted }: VisualHookCardProps) {
+  const [selectedChoiceId, setSelectedChoiceId] = useState<string | null>(null);
+  const evaluation = selectedChoiceId
+    ? evaluateVisualHook(spec, selectedChoiceId)
+    : null;
+
+  function handleSelect(choiceId: string) {
+    const isFirstTap = selectedChoiceId === null;
+    setSelectedChoiceId(choiceId);
+    if (isFirstTap) {
+      onInteracted?.();
+    }
+  }
+
+  return (
+    <section className="ps-vp-card ps-vh-card" aria-label={spec.visualTitle}>
+      <div className="ps-vh-snapshot">
+        <div className="ps-vh-head">
+          <span className="ps-pill ps-pill--sky">{spec.officeLabel}</span>
+          <p className="ps-vh-title">{spec.visualTitle}</p>
+        </div>
+
+        <dl className="ps-vh-rows">
+          {spec.rows.map((row) => {
+            const tone = row.tone ?? "neutral";
+            return (
+              <div
+                key={`${row.label}-${row.value}`}
+                className={`ps-vh-row is-${tone}`}
+              >
+                <dt className="ps-vh-label">{row.label}</dt>
+                <dd className="ps-vh-val">
+                  <span className={`ps-vh-val-pill is-${tone}`}>
+                    {row.value}
+                  </span>
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
+      </div>
+
+      <div className="ps-vh-prompt-block">
+        <p className="ps-vh-question">{spec.question}</p>
+        <div
+          className="ps-vh-choices"
+          role="group"
+          aria-label={spec.question}
+        >
+          {spec.choices.map((choice) => {
+            const isSelected = selectedChoiceId === choice.id;
+            return (
+              <button
+                key={choice.id}
+                type="button"
+                aria-pressed={isSelected}
+                className={`ps-vh-choice-btn${isSelected ? " is-selected" : ""}`}
+                onClick={() => handleSelect(choice.id)}
+              >
+                {choice.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {evaluation ? (
+        <div className="ps-vh-reaction" aria-live="polite">
+          <PanduInlineHint
+            message={evaluation.reaction}
+            tone={evaluation.isExpected ? "success" : "info"}
+            pose={evaluation.isExpected ? "sambut" : "tunjuk"}
+          />
+          {evaluation.inlineTerm ? (
+            <div className="ps-vh-inline-term" role="note">
+              <span className="ps-pill ps-pill--yellow">
+                {evaluation.inlineTerm.term}
+              </span>
+              <p className="ps-vh-inline-term-meaning">
+                {evaluation.inlineTerm.meaning}
+              </p>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+export interface ArtifactSpotPracticeProps {
+  spec: ArtifactSpotPracticeSpec;
+  onSolved?: () => void;
+  hideHeader?: boolean;
+}
+
+export function ArtifactSpotPractice({
+  spec,
+  onSolved,
+  hideHeader = false,
+}: ArtifactSpotPracticeProps) {
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [checked, setChecked] = useState(false);
+
+  const selectedSet = new Set(selectedIds);
+  const evaluation = evaluateArtifactSpot(spec, selectedIds);
+  const isSolved = checked && evaluation.solved;
+
+  function toggleItem(itemId: string) {
+    if (isSolved) return;
+    setSelectedIds((prev) =>
+      prev.includes(itemId)
+        ? prev.filter((id) => id !== itemId)
+        : [...prev, itemId],
+    );
+    setChecked(false);
+  }
+
+  function handleCheck() {
+    const latest = evaluateArtifactSpot(spec, selectedIds);
+    setChecked(true);
+    if (latest.solved) {
+      onSolved?.();
+    }
+  }
+
+  return (
+    <div className="ps-spot-shell">
+      {!hideHeader ? (
+        <div className="ps-vp-head-stack">
+          {isSolved ? (
+            <div>
+              <span className="ps-pill ps-pill--lime">{spec.solvedBanner}</span>
+            </div>
+          ) : null}
+          <h2 className="ps-vp-title">{spec.artifactTitle}</h2>
+          <p className="ps-vp-prompt">{spec.prompt}</p>
+        </div>
+      ) : isSolved ? (
+        <div className="ps-spot-solved-banner">
+          <span className="ps-pill ps-pill--lime">{spec.solvedBanner}</span>
+        </div>
+      ) : null}
+
+      <div
+        className="ps-spot-list"
+        role="group"
+        aria-label={spec.artifactTitle}
+      >
+        {spec.items.map((item) => {
+          const isSelected = selectedSet.has(item.id);
+          const feedback = checked ? evaluation.itemFeedback[item.id] : null;
+          const isSolvedTarget = isSolved && item.isTarget;
+          const showSelectedFeedback =
+            checked && !isSolved && isSelected && feedback !== undefined && feedback !== null;
+          const stateClass = isSolvedTarget
+            ? " is-fixed"
+            : showSelectedFeedback
+              ? feedback.state === "wrong"
+                ? " is-wrong"
+                : " is-correct"
+              : isSelected
+                ? " is-selected"
+                : "";
+
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={isSelected}
+              className={`ps-spot-row${stateClass}`}
+              onClick={() => toggleItem(item.id)}
+            >
+              <span className="ps-spot-check" aria-hidden="true">
+                {isSelected || isSolvedTarget ? "✓" : ""}
+              </span>
+
+              <span className="ps-spot-body">
+                <span className="ps-spot-row-top">
+                  <span className="ps-spot-tag">{item.tag}</span>
+                  {isSolvedTarget ? (
+                    <span className="ps-pill ps-pill--lime">Sudah Rapi</span>
+                  ) : null}
+                </span>
+
+                {isSolvedTarget && item.fixedText ? (
+                  <>
+                    <span className="ps-spot-text is-fixed">
+                      {item.fixedText}
+                    </span>
+                    <span className="ps-spot-before-strike">
+                      Sebelumnya: {item.text}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span className="ps-spot-text">{item.text}</span>
+                    {item.subtext ? (
+                      <span className="ps-spot-subtext">{item.subtext}</span>
+                    ) : null}
+                  </>
+                )}
+
+                {showSelectedFeedback ? (
+                  <span
+                    className={`ps-spot-item-fb is-${feedback.state}`}
+                  >
+                    {feedback.message}
+                  </span>
+                ) : null}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="ps-spot-actions">
+        <span className="ps-sort-progress">
+          {selectedIds.length} bagian dipilih
+        </span>
+        <button
+          type="button"
+          className="ps-btn ps-btn--sm"
+          disabled={selectedIds.length === 0 || isSolved}
+          onClick={handleCheck}
+        >
+          Periksa Pilihan
+        </button>
+      </div>
+
+      {checked ? (
+        <div aria-live="polite">
+          {isSolved ? (
+            <PanduInlineHint
+              message={spec.solvedSummary}
+              tone="success"
+              pose="sambut"
+            />
+          ) : (
+            <PanduInlineHint
+              message={evaluation.summaryMessage}
+              tone="warn"
+              pose="tunjuk"
+            />
+          )}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export interface TakeawayPeganganCardProps {
+  spec: TakeawayCardSpec;
+}
+
+export function TakeawayPeganganCard({ spec }: TakeawayPeganganCardProps) {
+  return (
+    <section
+      className="ps-vp-card ps-takeaway-card"
+      aria-label={spec.headline}
+    >
+      <p className="ps-takeaway-headline">{spec.headline}</p>
+
+      <div className="ps-takeaway-cues">
+        {spec.cues.map((cue) => (
+          <div
+            key={`${cue.avoid}-${cue.doInstead}`}
+            className="ps-takeaway-pair"
+          >
+            <div className="ps-takeaway-col is-avoid">
+              <span className="ps-pill ps-pill--orange">Hindari</span>
+              <p className="ps-takeaway-text">{cue.avoid}</p>
+            </div>
+            <div className="ps-takeaway-col is-do">
+              <span className="ps-pill ps-pill--lime">Lakukan</span>
+              <p className="ps-takeaway-text">{cue.doInstead}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {spec.toolCta ? (
+        <div className="ps-takeaway-cta">
+          <Link
+            className="ps-btn ps-btn--secondary ps-btn--sm"
+            href={`/alat-bantu?alat=${spec.toolCta.jobAidCode}`}
+          >
+            <span>{spec.toolCta.label}</span>
+            <span className="ps-btn-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </Link>
+        </div>
+      ) : null}
+
+      <p className="ps-takeaway-bridge">{spec.nextBridge}</p>
+    </section>
   );
 }
