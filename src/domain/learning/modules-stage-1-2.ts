@@ -135,37 +135,132 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
       glossaryTerms: [
         { termId: "GLOSS-15", term: "INDAH" },
       ],
+      beat1Hook: {
+        kind: "visual-hook",
+        officeLabel: "Dinas Sosial Solok Selatan",
+        visualTitle: "Rencana Survei Kemiskinan Baru (7 Kecamatan)",
+        rows: [
+          {
+            label: "Rencana Tim",
+            value: "Cetak 700 formulir turun lapangan",
+            tone: "warn",
+          },
+          {
+            label: "Di Portal INDAH",
+            value: "Data kemiskinan terbaru sudah tersedia",
+            tone: "accent",
+          },
+          {
+            label: "Risiko",
+            value: "Waktu & biaya lapangan terbuang",
+            tone: "neutral",
+          },
+        ],
+        question:
+          "Sebelum formulir dicetak, langkah tercepat apa yang seharusnya dilakukan dulu?",
+        choices: [
+          {
+            id: "cek-portal",
+            label: "Cek portal data resmi dulu",
+            reaction:
+              "Tepat. Memeriksa portal resmi langsung memastikan data yang sudah ada cukup dipakai ulang tanpa survei ganda.",
+            isExpected: true,
+          },
+          {
+            id: "bagi-formulir",
+            label: "Langsung bagi formulir ke nagari",
+            reaction:
+              "Formulir tetap menyebar ke lapangan, padahal angka kemiskinan yang sama sudah tersedia di portal resmi.",
+          },
+          {
+            id: "tambah-petugas",
+            label: "Tambah jumlah petugas lapangan",
+            reaction:
+              "Petugas bertambah, tetapi tenaga dan anggaran tetap habis untuk mendata ulang angka yang sudah rilis.",
+          },
+        ],
+        inlineTerm: {
+          term: "Portal INDAH",
+          meaning:
+            "Katalog resmi tempat mengecek apakah data statistik dasar atau sektoral sudah tersedia sebelum OPD mendata ulang.",
+        },
+      },
       visualCue: {
-        kind: "before-after",
-        title: "Rencana Kegiatan Baru: Langsung Survei vs Cek Data Lama",
-        beforeLabel: "Contoh Bermasalah",
-        afterLabel: "Contoh Rapi",
-        beforeItems: [
+        kind: "live-rule-toggle",
+        title: "Saring Rencana Pendataan dengan 2 Cek Wajib",
+        prompt:
+          "Nyalakan dua pemeriksaan awal ini untuk melihat dampaknya pada rencana pendataan OPD.",
+        rules: [
           {
-            label: "Langkah Awal",
-            value: "Langsung buat kuesioner tanpa cek portal INDAH",
-            issueNote: "Data dasar ternyata sudah ada sehingga kerja lapangan berulang.",
+            id: "cek-indah",
+            label: "Cek Portal INDAH dulu",
+            defaultOn: false,
           },
           {
-            label: "Daftar Data",
-            value: "Tiap bidang jalan sendiri tanpa menyepakati Daftar Data OPD",
-            issueNote: "Dua bidang di Solok Selatan mengumpulkan indikator yang sama.",
-          },
-        ],
-        afterItems: [
-          {
-            label: "Langkah Awal",
-            value: "Periksa portal INDAH dan Daftar Data Satu Data dulu",
-            benefitNote: "Hindari pendataan ulang untuk angka yang sudah dirilis.",
-          },
-          {
-            label: "Daftar Data",
-            value: "Ajukan kegiatan baru hanya untuk indikator yang belum tersedia",
-            benefitNote: "Anggaran dan waktu petugas lapangan lebih hemat.",
+            id: "cek-daftar-data",
+            label: "Cek Daftar Data Forum Satu Data",
+            defaultOn: false,
           },
         ],
-        panduNote:
-          "Selalu cek portal INDAH dan Daftar Data Forum Satu Data sebelum menyusun kegiatan pengumpulan baru.",
+        states: [
+          {
+            activeRuleIds: [],
+            headline: "Kerja Ganda & Boros Anggaran",
+            metricLabel: "Risiko Pendataan Ulang",
+            metricValue: "Tinggi (700 formulir cetak ulang)",
+            status: "bermasalah",
+            consequence:
+              "Tanpa cek portal dan Daftar Data, dua bidang bisa mendata ulang angka yang sudah terbit.",
+          },
+          {
+            activeRuleIds: ["cek-indah"],
+            headline: "Sebagian Masih Berisiko Ganda",
+            metricLabel: "Risiko Pendataan Ulang",
+            metricValue: "Sedang (data lintas OPD belum tercek)",
+            status: "perlu-perbaikan",
+            consequence:
+              "Angka di INDAH sudah tercek, tetapi rencana bidang lain di Daftar Data belum tersaring.",
+          },
+          {
+            activeRuleIds: ["cek-daftar-data"],
+            headline: "Sebagian Masih Berisiko Ganda",
+            metricLabel: "Risiko Pendataan Ulang",
+            metricValue: "Sedang (katalog INDAH belum tercek)",
+            status: "perlu-perbaikan",
+            consequence:
+              "Rencana internal sudah tersaring, tetapi angka resmi di Portal INDAH bisa saja sudah tersedia.",
+          },
+          {
+            activeRuleIds: ["cek-indah", "cek-daftar-data"],
+            headline: "Hemat Waktu, Pakai Data Resmi",
+            metricLabel: "Risiko Pendataan Ulang",
+            metricValue: "Nol duplikasi (siap fokus data baru)",
+            status: "rapi",
+            consequence:
+              "Dua saringan aktif: data yang sudah terbit dipakai ulang, tim fokus ke catatan baru.",
+          },
+        ],
+        fallbackConsequence:
+          "Aktifkan kedua pengecekan awal agar rencana pendataan terbebas dari kerja ganda.",
+      },
+      beat4Takeaway: {
+        headline: "Cek INDAH dan Daftar Data dulu sebelum membuat formulir baru.",
+        cues: [
+          {
+            avoid: "Langsung cetak formulir baru",
+            doInstead: "Cek INDAH dan Daftar Data dulu",
+          },
+          {
+            avoid: "Mendata ulang angka resmi",
+            doInstead: "Fokus catat data operasional yang belum ada",
+          },
+        ],
+        toolCta: {
+          label: "Buka Panduan Perencanaan di Alat Kerja",
+          jobAidCode: "JA-02",
+        },
+        nextBridge:
+          "Setelah yakin data memang belum ada, di Langkah 2 kita samakan satuan dan kategorinya agar angka bisa dijumlah.",
       },
       coachReference: {
         epssIndicators: ["1.1.1", "1.2.1"],
@@ -173,12 +268,12 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
           "Pembina mendampingi pengecekan INDAH (GSBPM 3.1.5) dan penyusunan Daftar Data Forum SDI (Okt T-1 s.d. Jan T) untuk mencegah duplikasi kegiatan.",
       },
       masalahNyata: {
-        headline: "Dua Bidang di Dinas Sosial Mendata Indikator yang Sama",
+        headline: "Dinas Sosial Hendak Survei Ulang Kemiskinan",
         narrative:
-          "Dua bidang di Dinas Sosial Solok Selatan menyebar formulir kemiskinan yang mirip tanpa mengecek portal INDAH. Padahal data dasarnya sudah rilis resmi di portal daerah.",
+          "Tim Dinas Sosial Solok Selatan siap mencetak 700 formulir survei kemiskinan, padahal angka dasarnya sudah tersedia resmi di Portal INDAH.",
       },
       contohTerpandu: {
-        title: "Cek Ketersediaan Data Sebelum Membuka Kegiatan Baru",
+        title: "Saring Rencana Pendataan dengan 2 Cek Wajib",
         stateAHint:
           "Bandingkan langkah awal pada kartu di atas agar tim OPD tidak mendata ulang angka yang sudah ada.",
         stateBHint:
@@ -191,58 +286,71 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
         ],
       },
       terapanLab: {
-        title: "Keputusan Awal Perencanaan Data OPD",
+        title: "Rencana Pendataan OPD Bulan Ini",
         instruction:
-          "Pilih langkah pertama yang paling tepat sebelum tim OPD menyebar formulir baru ke nagari.",
+          "Pilih 2 rencana pendataan yang sebaiknya dihentikan karena datanya sudah tersedia di portal resmi.",
         embed: {
-          kind: "quick-check",
-          question:
-            "Kepala bidang meminta data balita gizi kurang dikumpulkan ulang ke 39 nagari. Apa cek pertama sebelum membuat formulir?",
-          options: [
-            {
-              id: "opt-a",
-              label:
-                "Cek portal INDAH dan Daftar Data Satu Data apakah indikator serupa sudah tersedia.",
-              isCorrect: true,
-            },
-            {
-              id: "opt-b",
-              label:
-                "Langsung bagikan tautan formulir ke seluruh wali nagari agar target cepat selesai.",
-              isCorrect: false,
-            },
-            {
-              id: "opt-c",
-              label:
-                "Cetak kuesioner tahun lalu tanpa memeriksa kesesuaian definisi di katalog data.",
-              isCorrect: false,
-            },
-          ],
-          correctFeedback: {
-            correctness_state: "correct",
-            task_correction_ft:
-              "Tepat: memeriksa portal INDAH dan Daftar Data Satu Data memastikan OPD tidak membuang waktu mendata ulang indikator yang sudah ada.",
-            process_guidance_fp:
-              "Cari nama indikator di katalog INDAH atau Portal Satu Data daerah, lalu catat hasilnya sebelum merancang instrumen baru.",
-            self_regulation_fr:
-              "Sebelum rapat perencanaan berikutnya, sudahkah Anda menyiapkan tangkapan layar cek INDAH untuk daftar usulan data bidang?",
-            validator_flag: "NO_FS_PRAISE",
-          },
-          incorrectFeedback: {
-            correctness_state: "incorrect",
-            task_correction_ft:
-              "Belum tepat: langsung turun ke nagari atau memakai kuesioner lama berisiko menimbulkan kerja ganda dan definisi yang berbeda.",
-            process_guidance_fp:
-              "Lakukan pengecekan portal INDAH dan Daftar Data Satu Data terlebih dahulu sebelum menyusun jadwal pengumpulan.",
-            self_regulation_fr:
-              "Coba ingat kegiatan tahun lalu di bidang Anda: adakah angka yang ternyata sudah pernah dirilis OPD lain?",
-            validator_flag: "NO_FS_PRAISE",
+          kind: "artifact-spot",
+          spotSpec: {
+            kind: "artifact-spot",
+            artifactTitle: "Rencana Pendataan OPD Bulan Ini",
+            prompt:
+              "Pilih 2 rencana pendataan yang sebaiknya dihentikan karena datanya sudah tersedia di portal resmi.",
+            items: [
+              {
+                id: "u1-spot-kemiskinan",
+                tag: "Dinas Sosial",
+                text: "Survei ulang angka penduduk miskin kabupaten per kecamatan",
+                subtext:
+                  "Angka kemiskinan kabupaten tahun berjalan sudah terbit di Portal INDAH",
+                isTarget: true,
+                fixedText:
+                  "Pakai ulang data resmi Portal INDAH untuk profil kemiskinan kabupaten",
+                wrongHint:
+                  "Periksa lagi apakah indikator kemiskinan kabupaten sudah terbit di portal resmi.",
+              },
+              {
+                id: "u1-spot-irigasi",
+                tag: "Dinas PUPR",
+                text: "Jadwal perbaikan saluran irigasi rusak per nagari minggu ini",
+                subtext:
+                  "Catatan harian petugas lapangan untuk giliran perbaikan fisik",
+                isTarget: false,
+                wrongHint:
+                  "Jadwal perbaikan harian ini belum tersedia di portal resmi mana pun, jadi memang perlu dicatat tim.",
+              },
+              {
+                id: "u1-spot-pdrb",
+                tag: "Bagian Ekonomi",
+                text: "Pengumpulan ulang angka laju pertumbuhan ekonomi daerah tahunan",
+                subtext:
+                  "Indikator strategis ini sudah masuk rilis resmi di Portal INDAH",
+                isTarget: true,
+                fixedText:
+                  "Gunakan rilis resmi pertumbuhan ekonomi daerah dari Portal INDAH",
+                wrongHint:
+                  "Cek kembali ketersediaan indikator ekonomi makro ini di katalog portal resmi.",
+              },
+              {
+                id: "u1-spot-posyandu",
+                tag: "Dinas Kesehatan",
+                text: "Daftar antrean kunjungan posyandu dan jadwal imunisasi minggu ini",
+                subtext:
+                  "Data operasional layanan berjalan yang dicatat langsung tiap kader",
+                isTarget: false,
+                wrongHint:
+                  "Antrean layanan mingguan ini bersifat operasional baru dan belum tersedia di portal data resmi.",
+              },
+            ],
+            solvedBanner: "Rencana Kerja Rapi, Bebas Pendataan Ganda",
+            solvedSummary:
+              "Tepat. Data yang sudah ada di INDAH atau Forum Satu Data cukup dipakai ulang, jadi tenaga OPD fokus ke data baru.",
           },
         },
       },
       aksiJa: {
         jobAidCode: "JA-01",
-        title: "Lakukan Cek Ketersediaan Data Sebelum Mengusul Kegiatan",
+        title: "Kartu Pegangan: Cek Data Resmi Sebelum Mendata",
         checklistSteps: [
           "Periksa katalog portal INDAH dan Daftar Data Satu Data untuk indikator yang diusulkan.",
           "Simpan bukti pengecekan di folder perencanaan agar tidak terjadi pendataan ulang.",
@@ -253,7 +361,7 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
     {
       unitId: "MOD-01-U2",
       unitNumber: 2,
-      title: "Kunci 5 Unsur Standar Data",
+      title: "Pisahkan Satuan dari Klasifikasi",
       estMinutes: 3,
       sdiSubtask: "Tahap Perencanaan: Standar Data Statistik",
       activeRail: "metadata",
@@ -261,37 +369,133 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
       glossaryTerms: [
         { termId: "GLOSS-02", term: "Standar Data Statistik (SDS)" },
       ],
+      beat1Hook: {
+        kind: "visual-hook",
+        officeLabel: "Dinas PUPR Solok Selatan",
+        visualTitle: "Rekap Panjang Jalan 2 Kecamatan",
+        rows: [
+          {
+            label: "Sangir",
+            value: "14 km | Satuan: Baik / Rusak",
+            tone: "warn",
+          },
+          {
+            label: "Koto Parik Gadang Diateh",
+            value: "12500 m | Satuan: Aspal",
+            tone: "warn",
+          },
+          {
+            label: "Hasil Jumlah",
+            value: "Tidak bisa dijumlah otomatis",
+            tone: "neutral",
+          },
+        ],
+        question:
+          "Mengapa dua laporan jalan ini gagal dijumlahkan oleh petugas rekap?",
+        choices: [
+          {
+            id: "satuan-campur",
+            label: "Satuan campur dan tertukar kategori",
+            reaction:
+              "Tepat. Kilometer tercampur meter, dan kolom Satuan malah diisi kategori kondisi atau jenis permukaan jalan.",
+            isExpected: true,
+          },
+          {
+            id: "kecamatan-kurang",
+            label: "Jumlah kecamatannya masih kurang",
+            reaction:
+              "Dua kecamatan saja seharusnya bisa dijumlah, asalkan satuannya sama dan kategorinya tidak masuk kolom Satuan.",
+          },
+          {
+            id: "nama-file",
+            label: "Nama file Excel terlalu panjang",
+            reaction:
+              "Masalahnya bukan nama file, melainkan satuan km tercampur meter dan kategori masuk ke kolom Satuan.",
+          },
+        ],
+        inlineTerm: {
+          term: "Standar Data (Satuan vs Klasifikasi)",
+          meaning:
+            "Satuan adalah alat ukur angka (seperti Km atau Orang), sedangkan Klasifikasi adalah pengelompokan kategori (seperti Baik, Sedang, Rusak).",
+        },
+      },
       visualCue: {
-        kind: "before-after",
-        title: "Rancangan Indikator Jalan PUPR: Tercampur vs Baku",
-        beforeLabel: "Contoh Bermasalah",
-        afterLabel: "Contoh Rapi",
-        beforeItems: [
+        kind: "live-rule-toggle",
+        title: "Rapikan Satuan dan Klasifikasi Jalan",
+        prompt:
+          "Nyalakan dua perbaikan Standar Data berikut untuk melihat hasil rekap jalan 2 kecamatan.",
+        rules: [
           {
-            label: "Kolom Satuan",
-            value: "Diisi kategori 'Baik / Sedang / Rusak'",
-            issueNote: "Kelompok kondisi tercampur ke satuan ukur, padahal satuannya Kilometer.",
+            id: "samakan-km",
+            label: "Samakan satuan ukur ke Kilometer (Km)",
+            defaultOn: false,
           },
           {
-            label: "Definisi",
-            value: "Tidak ditulis sehingga dua seksi beda arti jalan mantap",
-            issueNote: "Angka antar-seksi tidak bisa dijumlahkan.",
-          },
-        ],
-        afterItems: [
-          {
-            label: "Satuan & Ukuran",
-            value: "Ukuran Panjang dan Satuan Kilometer (Km) terpisah jelas",
-            benefitNote: "Setiap angka langsung terbaca dengan unit ukur seragam.",
-          },
-          {
-            label: "Konsep & Klasifikasi",
-            value: "Definisi tertulis dan kategori Baik, Sedang, Rusak masuk Klasifikasi",
-            benefitNote: "Semua bidang membaca indikator dengan arti yang sama.",
+            id: "pisah-klasifikasi",
+            label: "Pindahkan 'Baik / Sedang / Rusak' ke kolom Klasifikasi",
+            defaultOn: false,
           },
         ],
-        panduNote:
-          "Pisahkan Satuan ukur (seperti Kilometer atau Orang) dari Klasifikasi kategori (seperti Baik atau Rusak).",
+        states: [
+          {
+            activeRuleIds: [],
+            headline: "Rekap Jalan Gagal Dijumlahkan",
+            metricLabel: "Total Panjang Jalan",
+            metricValue: "Error (14 km + 12500 m)",
+            status: "bermasalah",
+            consequence:
+              "Satuan km tercampur meter dan kolom Satuan terisi kategori kondisi sehingga rekap berhenti.",
+          },
+          {
+            activeRuleIds: ["samakan-km"],
+            headline: "Angka Sama, Kolom Masih Tertukar",
+            metricLabel: "Total Panjang Jalan",
+            metricValue: "26,5 Km (kategori belum terpisah)",
+            status: "perlu-perbaikan",
+            consequence:
+              "Unit ukur sudah menjadi Km, tetapi kategori Baik atau Rusak masih bercampur di kolom Satuan.",
+          },
+          {
+            activeRuleIds: ["pisah-klasifikasi"],
+            headline: "Kolom Rapi, Unit Masih Beda",
+            metricLabel: "Total Panjang Jalan",
+            metricValue: "Error (14 km + 12500 m)",
+            status: "perlu-perbaikan",
+            consequence:
+              "Kategori sudah pindah ke Klasifikasi, tetapi satuan km dan meter belum disamakan untuk dijumlah.",
+          },
+          {
+            activeRuleIds: ["samakan-km", "pisah-klasifikasi"],
+            headline: "Rekap Jalan Lintas Bidang Cocok",
+            metricLabel: "Total Panjang Jalan",
+            metricValue: "26,5 Km (Siap Dijumlah Lintas Bidang)",
+            status: "rapi",
+            consequence:
+              "Semua angka memakai Kilometer dan kategori masuk Klasifikasi sehingga rekap langsung cocok.",
+          },
+        ],
+        fallbackConsequence:
+          "Samakan unit ukur ke Kilometer dan pisahkan kategori kondisi ke kolom Klasifikasi.",
+      },
+      beat4Takeaway: {
+        headline:
+          "Satuan adalah alat ukur (Km, Orang); Klasifikasi adalah kelompok kategori (Baik, Rusak).",
+        cues: [
+          {
+            avoid: "Isi Satuan dengan label kondisi",
+            doInstead: "Isi Satuan dengan unit ukur tunggal",
+          },
+          {
+            avoid: "Gabung km dengan meter di satu kolom",
+            doInstead: "Samakan satu unit ukur sebelum rekap",
+          },
+        ],
+        toolCta: {
+          label: "Buka Formulir Standar Data di Alat Kerja",
+          jobAidCode: "JA-02",
+        },
+        nextBridge:
+          "Setelah satuan dan kategorinya seragam, di Langkah 3 kita tulis catatan rumus agar tidak hilang saat pegawai mutasi.",
       },
       coachReference: {
         epssIndicators: ["1.1.1", "1.2.1"],
@@ -301,7 +505,7 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
       masalahNyata: {
         headline: "Kolom Satuan Jalan Diisi 'Baik dan Rusak'",
         narrative:
-          "Saat Dinas PUPR Solok Selatan menyusun tabel jalan kabupaten, kolom Satuan diisi 'Baik/Sedang/Rusak' bukan 'Kilometer'. Akibatnya rekap panjang jalan tiap kecamatan keliru.",
+          "Saat Dinas PUPR Solok Selatan menyusun tabel jalan, kolom Satuan diisi kategori kondisi dan satuannya campur meter serta kilometer.",
       },
       contohTerpandu: {
         title: "Pisahkan Satuan Ukur dari Klasifikasi Kategori",
@@ -317,63 +521,71 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
         ],
       },
       terapanLab: {
-        title: "Kelompokkan Unsur Standar Data OPD",
+        title: "Draf Kartu Standar Data OPD",
         instruction:
-          "Pasangkan tiga isian rancangan indikator berikut ke unsur Standar Data yang tepat.",
+          "Pilih 2 baris draf Standar Data yang masih mencampur satuan ukur dengan kategori atau belum seragam.",
         embed: {
-          kind: "mini-role-sort",
-          sortSpec: {
-            kind: "mini-role-sort",
-            title: "Pilah Unsur Standar Data",
-            prompt: "Pilih kelompok unsur yang paling sesuai untuk tiap isian rancangan OPD berikut.",
-            buckets: [
-              {
-                id: "konsep-definisi",
-                label: "Konsep & Definisi",
-                hint: "Apa objeknya dan batas kriteria hitungannya",
-              },
-              {
-                id: "klasifikasi",
-                label: "Klasifikasi",
-                hint: "Pembagian kelompok atau kategori kondisi",
-              },
-              {
-                id: "ukuran-satuan",
-                label: "Ukuran & Satuan",
-                hint: "Besaran yang dihitung dan unit pengukurnya",
-              },
-            ],
+          kind: "artifact-spot",
+          spotSpec: {
+            kind: "artifact-spot",
+            artifactTitle: "Draf Kartu Standar Data OPD",
+            prompt:
+              "Pilih 2 baris draf Standar Data yang masih mencampur satuan ukur dengan kategori atau belum seragam.",
             items: [
               {
-                id: "u2-card-konsep",
-                text: "Batas resmi siswa putus sekolah di luar mutasi madrasah",
-                correctBucketId: "konsep-definisi",
+                id: "u2-spot-jalan",
+                tag: "Panjang Jalan",
+                text: "Satuan: Baik / Sedang / Rusak (campur km dan meter)",
+                subtext:
+                  "Kolom Satuan diisi kondisi jalan dan dua kecamatan memakai unit ukur berbeda",
+                isTarget: true,
+                fixedText:
+                  "Satuan: Kilometer (Km) | Klasifikasi: Kondisi Jalan (Baik, Sedang, Rusak)",
                 wrongHint:
-                  "Pikirkan lagi: bagian ini menetapkan batas arti objek agar dua bidang tidak beda tafsir.",
+                  "Periksa apakah kolom Satuan pada baris ini sudah berupa alat ukur tunggal.",
               },
               {
-                id: "u2-card-klas",
-                text: "Pengelompokan kondisi ruas jalan menjadi Baik, Sedang, dan Rusak",
-                correctBucketId: "klasifikasi",
+                id: "u2-spot-posyandu",
+                tag: "Balita Ditimbang",
+                text: "Satuan: Orang | Klasifikasi: Kelompok Umur dan Jenis Kelamin",
+                subtext:
+                  "Ukuran jumlah balita memakai unit Orang dan pengelompokan masuk Klasifikasi",
+                isTarget: false,
                 wrongHint:
-                  "Cek fungsinya: deretan label mutu jalan ini membagi data ke dalam kelompok, bukan angka ukur.",
+                  "Baris ini sudah rapi karena alat ukur Orang terpisah jelas dari pengelompokan kategori.",
               },
               {
-                id: "u2-card-satuan",
-                text: "Besaran panjang ruas jalan yang dinyatakan dalam Kilometer",
-                correctBucketId: "ukuran-satuan",
+                id: "u2-spot-sampah",
+                tag: "Volume Sampah",
+                text: "Satuan: Organik dan Anorganik (gabung Ton dan Kg)",
+                subtext:
+                  "Jenis sampah diletakkan di kolom Satuan dan unit beratnya belum seragam",
+                isTarget: true,
+                fixedText:
+                  "Satuan: Ton | Klasifikasi: Jenis Sampah (Organik, Anorganik)",
                 wrongHint:
-                  "Lihat intinya: panjang dan Kilometer menyatakan cara menghitung jumlah beserta unit pengukurnya.",
+                  "Lihat kembali pemisahan unit ukur berat dan jenis kategorinya pada baris ini.",
+              },
+              {
+                id: "u2-spot-irigasi",
+                tag: "Luas Irigasi",
+                text: "Satuan: Hektare (Ha) | Klasifikasi: Kewenangan Kabupaten dan Nagari",
+                subtext:
+                  "Alat ukur luas memakai Hektare dan pembagian kewenangan masuk Klasifikasi",
+                isTarget: false,
+                wrongHint:
+                  "Baris ini sudah benar: Hektare adalah alat ukur, sedangkan kewenangan masuk kolom Klasifikasi.",
               },
             ],
-            solvedFeedback:
-              "Tepat. Memisahkan batas arti objek, kategori kondisi, dan unit ukur membuat angka OPD seragam lintas bidang.",
+            solvedBanner: "Standar Data Siap Dipakai Lintas Bidang",
+            solvedSummary:
+              "Tepat. Memisahkan alat ukur (Satuan) dari kelompok (Klasifikasi) membuat angka tiap bidang langsung cocok saat direkap.",
           },
         },
       },
       aksiJa: {
         jobAidCode: "JA-02",
-        title: "Lengkapi 5 Komponen Standar Data Indikator Utama",
+        title: "Kartu Pegangan: Pisahkan Satuan dan Klasifikasi",
         checklistSteps: [
           "Isi Konsep, Definisi, Klasifikasi, Ukuran, dan Satuan untuk satu indikator prioritas OPD.",
           "Pastikan kolom Satuan hanya berisi unit ukur (misal Orang, Kilometer, atau Persen).",

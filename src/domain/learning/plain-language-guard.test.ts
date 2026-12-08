@@ -56,12 +56,16 @@ import {
   evaluateRomantikBranch,
 } from "@/domain/learning/simulators-ip04";
 import {
+  evaluateBigDataReadiness533,
   BIG_DATA_533_CRITERIA,
+  SURVEY_PRECISION_PRESETS,
   calculateYamaneSampleSize,
   classifyRseReliability,
-  evaluateBigDataReadiness533,
-  SURVEY_PRECISION_PRESETS,
 } from "@/domain/learning/survey-bigdata";
+import {
+  evaluateArtifactSpot,
+  resolveLiveRuleState,
+} from "@/domain/learning/visual-primitives";
 
 export interface JargonPatternRule {
   readonly label: string;
@@ -292,44 +296,113 @@ describe("MOD-01 & MOD-02 plain-language & visual cue audit (L-09)", () => {
     }
   });
 
-  it("wires MOD-01-U2 and MOD-02-U1 as non-spoiler mini-role-sort and balances MOD-01-U1 and MOD-02-U2 quick-check options", () => {
-    for (const unit of [
-      MOD_01_DEFINITION.units.find((u) => u.unitId === "MOD-01-U2"),
-      MOD_02_DEFINITION.units.find((u) => u.unitId === "MOD-02-U1"),
-    ]) {
-      expect(unit?.terapanLab.embed.kind, `${unit?.unitId} should be mini-role-sort`).toBe(
-        "mini-role-sort",
-      );
-      if (unit?.terapanLab.embed.kind === "mini-role-sort") {
-        const { buckets, items } = unit.terapanLab.embed.sortSpec;
-        expect(items).toHaveLength(3);
-        expect(buckets.length).toBeGreaterThanOrEqual(2);
-        for (const item of items) {
-          const targetBucket = buckets.find((b) => b.id === item.correctBucketId);
-          expect(targetBucket).toBeDefined();
-          if (targetBucket) {
-            expect(item.wrongHint.toLowerCase()).not.toContain(
-              targetBucket.label.toLowerCase(),
-            );
-          }
+  it("wires MOD-02-U1 as non-spoiler mini-role-sort and balances MOD-02-U2 quick-check options", () => {
+    const mod02U1 = MOD_02_DEFINITION.units.find((u) => u.unitId === "MOD-02-U1");
+    expect(mod02U1?.terapanLab.embed.kind, "MOD-02-U1 should be mini-role-sort").toBe(
+      "mini-role-sort",
+    );
+    if (mod02U1?.terapanLab.embed.kind === "mini-role-sort") {
+      const { buckets, items } = mod02U1.terapanLab.embed.sortSpec;
+      expect(items).toHaveLength(3);
+      expect(buckets.length).toBeGreaterThanOrEqual(2);
+      for (const item of items) {
+        const targetBucket = buckets.find((b) => b.id === item.correctBucketId);
+        expect(targetBucket).toBeDefined();
+        if (targetBucket) {
+          expect(item.wrongHint.toLowerCase()).not.toContain(
+            targetBucket.label.toLowerCase(),
+          );
         }
       }
     }
 
-    for (const unit of [
-      MOD_01_DEFINITION.units.find((u) => u.unitId === "MOD-01-U1"),
-      MOD_02_DEFINITION.units.find((u) => u.unitId === "MOD-02-U2"),
-    ]) {
-      expect(unit?.terapanLab.embed.kind, `${unit?.unitId} should be quick-check`).toBe(
-        "quick-check",
-      );
-      if (unit?.terapanLab.embed.kind === "quick-check") {
-        const lengths = unit.terapanLab.embed.options.map((opt) => opt.label.length);
-        const minLen = Math.min(...lengths);
-        const maxLen = Math.max(...lengths);
-        expect(unit.terapanLab.embed.options).toHaveLength(3);
-        expect(maxLen / minLen).toBeLessThanOrEqual(1.5);
+    const mod02U2 = MOD_02_DEFINITION.units.find((u) => u.unitId === "MOD-02-U2");
+    expect(mod02U2?.terapanLab.embed.kind, "MOD-02-U2 should be quick-check").toBe(
+      "quick-check",
+    );
+    if (mod02U2?.terapanLab.embed.kind === "quick-check") {
+      const lengths = mod02U2.terapanLab.embed.options.map((opt) => opt.label.length);
+      const minLen = Math.min(...lengths);
+      const maxLen = Math.max(...lengths);
+      expect(mod02U2.terapanLab.embed.options).toHaveLength(3);
+      expect(maxLen / minLen).toBeLessThanOrEqual(1.5);
+    }
+  });
+
+  it("upgrades MOD-01-U1 and MOD-01-U2 to Active 4-Beat specs with tight word-density ceilings (L-16)", () => {
+    const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
+
+    for (const unitId of ["MOD-01-U1", "MOD-01-U2"] as const) {
+      const unit = MOD_01_DEFINITION.units.find((u) => u.unitId === unitId);
+      expect(unit, `${unitId} must exist`).toBeDefined();
+      if (!unit) continue;
+
+      expect(unit.beat1Hook, `${unitId} must have beat1Hook`).toBeDefined();
+      if (unit.beat1Hook) {
+        expect(unit.beat1Hook.kind).toBe("visual-hook");
+        expect(unit.beat1Hook.rows).toHaveLength(3);
+        expect(countWords(unit.beat1Hook.question)).toBeLessThanOrEqual(22);
+        expect(unit.beat1Hook.choices).toHaveLength(3);
+        expect(unit.beat1Hook.choices.filter((c) => c.isExpected)).toHaveLength(1);
+        const choiceLengths = unit.beat1Hook.choices.map((c) => c.label.length);
+        expect(Math.max(...choiceLengths) / Math.min(...choiceLengths)).toBeLessThanOrEqual(1.5);
+        for (const choice of unit.beat1Hook.choices) {
+          expect(countWords(choice.reaction)).toBeLessThanOrEqual(30);
+        }
+        expect(unit.beat1Hook.inlineTerm).toBeDefined();
       }
+
+      expect(unit.visualCue?.kind, `${unitId} visualCue must be live-rule-toggle`).toBe(
+        "live-rule-toggle",
+      );
+      if (unit.visualCue?.kind === "live-rule-toggle") {
+        expect(unit.visualCue.rules).toHaveLength(2);
+        expect(unit.visualCue.states).toHaveLength(4);
+        expect(countWords(unit.visualCue.prompt)).toBeLessThanOrEqual(25);
+        for (const state of unit.visualCue.states) {
+          expect(countWords(state.consequence)).toBeLessThanOrEqual(30);
+        }
+        const allRuleIds = unit.visualCue.rules.map((r) => r.id);
+        expect(resolveLiveRuleState(unit.visualCue, []).status).toBe("bermasalah");
+        expect(resolveLiveRuleState(unit.visualCue, allRuleIds).status).toBe("rapi");
+      }
+
+      expect(unit.terapanLab.embed.kind, `${unitId} embed must be artifact-spot`).toBe(
+        "artifact-spot",
+      );
+      if (unit.terapanLab.embed.kind === "artifact-spot") {
+        const { spotSpec } = unit.terapanLab.embed;
+        expect(countWords(spotSpec.prompt)).toBeLessThanOrEqual(25);
+        expect(spotSpec.items).toHaveLength(4);
+        const targets = spotSpec.items.filter((i) => i.isTarget);
+        const nonTargets = spotSpec.items.filter((i) => !i.isTarget);
+        expect(targets).toHaveLength(2);
+        expect(nonTargets).toHaveLength(2);
+        for (const target of targets) {
+          expect(target.fixedText?.trim().length).toBeGreaterThan(0);
+          expect(countWords(target.wrongHint)).toBeLessThanOrEqual(30);
+        }
+        for (const item of nonTargets) {
+          expect(countWords(item.wrongHint)).toBeLessThanOrEqual(30);
+        }
+        expect(countWords(spotSpec.solvedSummary)).toBeLessThanOrEqual(30);
+        expect(
+          evaluateArtifactSpot(
+            spotSpec,
+            targets.map((t) => t.id),
+          ).solved,
+        ).toBe(true);
+      }
+
+      expect(unit.beat4Takeaway, `${unitId} must have beat4Takeaway`).toBeDefined();
+      if (unit.beat4Takeaway) {
+        expect(unit.beat4Takeaway.cues).toHaveLength(2);
+        expect(unit.beat4Takeaway.toolCta?.jobAidCode).toBe("JA-02");
+        expect(unit.beat4Takeaway.nextBridge.trim().length).toBeGreaterThan(0);
+      }
+
+      expect(unit.coachReference).toBeDefined();
+      expect(unit.coachReference?.epssIndicators.length).toBeGreaterThan(0);
     }
   });
 });
