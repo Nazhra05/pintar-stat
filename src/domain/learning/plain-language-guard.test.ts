@@ -809,3 +809,54 @@ describe("Diagnostic, Spaced Retrieval, and Capstone Audit plain-language covera
     assertCleanLearnerCopy(evaluateCapstone3A([]), "evaluateCapstone3A.fail0");
   });
 });
+
+describe("All 6 modules (MOD-01..MOD-06) micro-bite, text-density, anti-spoiler & plain-language guard (L-14)", () => {
+  const allModules: ReadonlyArray<InteractiveModuleDefinition | Stage56ModuleDefinition> = [
+    MOD_01_DEFINITION,
+    MOD_02_DEFINITION,
+    MOD_03_DEFINITION,
+    MOD_04_DEFINITION,
+    MOD_05_DEFINITION,
+    MOD_06_DEFINITION,
+  ];
+
+  it("enforces micro-bite duration (2-4 min), concise Beat 1 narrative (<= 45 words), anti-spoiler MiniRoleSort hints, and zero banned jargon across all 25 units", () => {
+    const allUnits = allModules.flatMap((mod) => mod.units);
+    expect(allUnits).toHaveLength(25);
+
+    for (const mod of allModules) {
+      assertCleanLearnerCopy(mod, mod.moduleId);
+
+      for (const unit of mod.units) {
+        expect(
+          unit.estMinutes,
+          `${unit.unitId} estMinutes must be within 2..4 min`,
+        ).toBeGreaterThanOrEqual(2);
+        expect(
+          unit.estMinutes,
+          `${unit.unitId} estMinutes must be within 2..4 min`,
+        ).toBeLessThanOrEqual(4);
+
+        const wordCount = unit.masalahNyata.narrative.trim().split(/\s+/).length;
+        expect(
+          wordCount,
+          `${unit.unitId} Beat 1 narrative has ${wordCount} words (max 45)`,
+        ).toBeLessThanOrEqual(45);
+
+        if (unit.terapanLab.embed.kind === "mini-role-sort") {
+          const { buckets, items } = unit.terapanLab.embed.sortSpec;
+          for (const item of items) {
+            const targetBucket = buckets.find((b) => b.id === item.correctBucketId);
+            expect(targetBucket, `${unit.unitId}/${item.id} targetBucket`).toBeDefined();
+            if (targetBucket) {
+              expect(
+                item.wrongHint.toLowerCase(),
+                `${unit.unitId}/${item.id} wrongHint must not spoil targetBucket.label`,
+              ).not.toContain(targetBucket.label.toLowerCase());
+            }
+          }
+        }
+      }
+    }
+  });
+});

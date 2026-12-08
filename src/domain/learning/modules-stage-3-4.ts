@@ -526,7 +526,7 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
       unitId: "MOD-04-U1",
       unitNumber: 1,
       title: "Pemeriksaan Walidata & Sinkronisasi Metadata Sebelum Tayang",
-      estMinutes: 12,
+      estMinutes: 3,
       sdiSubtask: "Gerbang Verifikasi Walidata & Penyelarasan Metadata Akhir",
       activeRail: "metadata",
       epssCodes: ["1.2.1", "1.3.1", "2.5.1", "3.4.1", "4.3.4"],
@@ -542,40 +542,30 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
         afterLabel: "Paket Lolos Tayang",
         beforeItems: [
           {
-            label: "Format File",
-            value: "Hanya PDF scan tanda tangan tanpa tabel CSV atau XLSX rapi",
-            issueNote: "Portal Satu Data tidak dapat membaca angka dari gambar pindai.",
+            label: "Format & Kode",
+            value: "Hanya PDF scan tanda tangan tanpa CSV dengan kode buatan KEC-PEM-09",
+            issueNote: "Portal gagal membaca tabel dan wilayah tidak bisa dipetakan.",
           },
           {
-            label: "Metadata & Kode",
-            value: "Metadata ditunda November dan memakai kode lokal KEC-PEM-09",
-            issueNote: "Angka rilis tidak punya catatan rumus dan gagal dipetakan.",
-          },
-          {
-            label: "Lonjakan Angka",
-            value: "Angka 8,1% naik jadi 14,6% tanpa keterangan perubahan definisi",
-            issueNote: "Pembaca salah mengira kondisi memburuk drastis dalam setahun.",
+            label: "Metadata & Jeda",
+            value: "Metadata ditunda dan lonjakan 8,1% ke 14,6% tanpa catatan perubahan",
+            issueNote: "Pembaca salah mengira kondisi berubah drastis karena definisi tak tercatat.",
           },
         ],
         afterItems: [
           {
-            label: "Tabel Terbuka",
+            label: "Tabel & Kode Resmi",
             value: "Lampirkan CSV atau XLSX satu baris judul plus kode Kemendagri sah",
             benefitNote: "Siap diimpor ke Portal Satu Data dan e-Walidata SIPD-RI.",
           },
           {
-            label: "Metadata Melekat",
-            value: "Isian Kegiatan, Variabel, dan Indikator persis cocok dengan tabel final",
-            benefitNote: "Pegawai baru pasca-mutasi langsung paham cara menghitungnya.",
-          },
-          {
-            label: "Catatan Jeda Seri",
-            value: "Cantumkan catatan 3 baris tentang tambahan syarat definisi baru",
-            benefitNote: "Walidata menyetujui rilis karena perubahan seri dijelaskan jujur.",
+            label: "Metadata & Jeda Seri",
+            value: "Selaraskan Kegiatan, Variabel, Indikator dan tulis catatan jeda 3 baris",
+            benefitNote: "Pegawai baru paham rumus indikator dan perubahan seri tercatat jujur.",
           },
         ],
         panduNote:
-          "Walidata Diskominfo tidak memperbaiki angka dinas secara diam-diam, tetapi mengembalikan berkas beserta daftar perbaikan jelas.",
+          "Walidata Diskominfo tidak mengedit angka dinas secara diam-diam, melainkan mengembalikan berkas disertai daftar perbaikan jelas.",
       },
       coachReference: {
         epssIndicators: ["1.2.1", "1.3.1", "2.5.1", "3.4.1", "4.3.4"],
@@ -585,26 +575,25 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
       masalahNyata: {
         headline: "Berkas PUPR Ditolak Walidata: PDF Scan, Kode Lokal, & Metadata Kosong",
         narrative:
-          "Dinas PUPR mengirim berkas Rekap_RTLH_AirMinum_2025.pdf hasil scan tanda tangan tanpa file CSV, menunda pengisian metadata variabel hingga November, memakai kode buatan KEC-PEM-09, dan menyembunyikan perubahan definisi yang membuat angka melonjak dari 8,1% ke 14,6%. Akibatnya, catatan di INDAH dan Portal Satu Data tidak sinkron dengan tabel rilis.",
+          "Dinas PUPR Solok Selatan mengirim berkas PDF scan tanpa CSV, menunda metadata, memakai kode lokal KEC-PEM-09, dan menyembunyikan perubahan definisi yang membuat angka melonjak dari 8,1% ke 14,6%.",
       },
       contohTerpandu: {
         title: "Gerbang Pemeriksaan Walidata & Penyelarasan Metadata",
         stateAHint:
-          "Bandingkan berkas ditolak dan paket lolos tayang pada kartu di atas sebelum mengaudit kasus Dinas PUPR di bawah.",
+          "Bandingkan berkas ditolak dan paket lolos tayang pada kartu di atas sebelum mengaudit kasus Dinas PUPR.",
         stateBHint:
-          "Pastikan tiga syarat masuk Walidata terpenuhi bersama: CSV rapi, metadata selaras dengan tabel final, dan kode wilayah resmi plus catatan jeda seri.",
+          "Pastikan tiga syarat masuk Walidata terpenuhi bersama: CSV rapi, metadata selaras tabel final, dan kode wilayah resmi.",
         stateCHint:
-          "Susun Nota Pengembalian Verifikasi Walidata secara mandiri agar produsen data tahu persis bagian mana yang wajib diperbaiki.",
+          "Susun Nota Pengembalian Verifikasi Walidata secara mandiri agar produsen data tahu perbaikan wajibnya.",
         keyPoints: [
-          "Sinkronisasi Akhir Data dan Metadata: Selaraskan catatan Kegiatan (9 isian), Variabel (12 isian), dan Indikator (14 isian) dengan tabel final sebelum diunggah ke INDAH, Portal Satu Data, dan e-Walidata SIPD-RI (Permendagri 5/2024).",
-          "Fungsi Anti-Mutasi Metadata: Metadata harus melekat bersama datanya saat tayang agar pegawai pengganti setelah mutasi langsung memahami definisi dan rumus indikator.",
-          "Batas Peran Walidata: Walidata Diskominfo tidak memperbaiki angka Produsen Data secara sepihak; Walidata mengembalikan berkas disertai catatan perbaikan jelas dan menawarkan sesi pendampingan.",
+          "Selaraskan metadata Kegiatan, Variabel, dan Indikator dengan tabel final di INDAH, Portal Satu Data, dan e-Walidata SIPD-RI agar konteks tetap terjaga saat mutasi.",
+          "Walidata Diskominfo tidak mengubah angka Produsen Data secara sepihak, melainkan mengembalikan berkas dengan catatan perbaikan jelas.",
         ],
       },
       terapanLab: {
         title: "Nota Pengembalian Verifikasi Walidata: Kasus Dinas PUPR",
         instruction:
-          "Dalam peran sebagai Walidata Diskominfo, identifikasi seluruh kekurangan pada berkas ajuan Dinas PUPR serta pilih langkah perbaikan wajib sebelum tabel boleh tayang ulang.",
+          "Sebagai Walidata Diskominfo, tandai kekurangan berkas ajuan Dinas PUPR dan pilih perbaikan wajib sebelum tayang ulang.",
         embed: {
           kind: "case-workbench",
           caseId: "CASE-04",
@@ -614,8 +603,8 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
         jobAidCode: "JA-03",
         title: "Sinkronkan Metadata Final Sebelum Serah Terima Walidata",
         checklistSteps: [
-          "Cocokkan cakupan wilayah, periode rujukan, dan rumus pada catatan Kegiatan, Variabel, serta Indikator terhadap tabel final.",
-          "Pastikan tautan metadata INDAH dan entri e-Walidata SIPD-RI sudah konsisten sebelum persetujuan tayang Portal Satu Data.",
+          "Cocokkan cakupan wilayah, periode rujukan, dan rumus pada metadata Kegiatan, Variabel, serta Indikator terhadap tabel final.",
+          "Pastikan tautan metadata INDAH dan entri e-Walidata SIPD-RI konsisten sebelum persetujuan tayang Portal Satu Data.",
         ],
         archiveNameTemplate: "[NamaOPD]_04_Sinkron_Metadata_611",
       },
@@ -624,7 +613,7 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
       unitId: "MOD-04-U2",
       unitNumber: 2,
       title: "Format Terbuka CSV/API, Klasifikasi Akses, & Arsip Terjaga",
-      estMinutes: 10,
+      estMinutes: 2,
       sdiSubtask: "Penyebarluasan Multi-Format, Tingkat Akses, & Pengarsipan Resmi",
       activeRail: "quality",
       epssCodes: ["1.3.1", "2.4.1", "2.4.2", "2.4.3", "3.4.1", "5.3.2"],
@@ -644,35 +633,25 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
             issueNote: "Angka tidak bisa disalin atau diolah ulang oleh Bappeda maupun peneliti.",
           },
           {
-            label: "Arsip Tahunan",
-            value: "File tahun lalu langsung ditimpa oleh file tahun berjalan",
-            issueNote: "Riwayat angka tahun sebelumnya hilang dan tidak bisa dibandingkan.",
-          },
-          {
-            label: "Layanan Tanya",
-            value: "Tidak ada katalog dataset maupun kontak bantuan pengguna",
-            issueNote: "Pengguna data bingung harus bertanya ke bidang mana saat ada kendala.",
+            label: "Arsip & Layanan",
+            value: "File tahun lalu ditimpa tanpa katalog dataset dan kontak bantuan",
+            issueNote: "Riwayat angka hilang dan pengguna bingung mencari jalur klarifikasi.",
           },
         ],
         afterItems: [
           {
-            label: "Multi-Format",
-            value: "Sediakan CSV, XLSX rapi, dan API selain ringkasan infografis/PDF",
-            benefitNote: "Langsung terbaca mesin, portal, maupun alat analisis data.",
+            label: "Multi-Format & Portal",
+            value: "Rilis CSV, XLSX rapi, dan API lewat Portal Satu Data sesuai tingkat akses",
+            benefitNote: "Data Terbuka terbaca mesin dan terpisah tegas dari Terbatas/Tertutup.",
           },
           {
-            label: "Pintu & Arsip",
-            value: "Rilis lewat Portal Satu Data dan simpan tiap versi tahunan di arsip",
-            benefitNote: "Data Terbuka terpisah dari Terbatas/Tertutup dan riwayat tetap utuh.",
-          },
-          {
-            label: "Layanan Resmi",
-            value: "Tampilkan katalog rilis, jam layanan bantuan, dan target waktu jawab",
-            benefitNote: "Pengguna data mendapat kepastian jalur bantuan saat butuh klarifikasi.",
+            label: "Arsip & Layanan Resmi",
+            value: "Simpan tiap versi tahunan di arsip serta tampilkan katalog dan jam bantuan",
+            benefitNote: "Riwayat historis tetap utuh dan pengguna mendapat kepastian layanan.",
           },
         ],
         panduNote:
-          "PDF bagus untuk dibaca sekilas, tetapi CSV atau API wajib ada agar data bisa dipakai ulang dan arsip tahun lalu tidak boleh ditimpa.",
+          "PDF hanya untuk baca sekilas; CSV atau API wajib tersedia dan arsip tahun lalu tidak boleh ditimpa.",
       },
       coachReference: {
         epssIndicators: ["1.3.1", "2.4.1", "2.4.2", "2.4.3", "3.4.1", "5.3.2"],
@@ -682,20 +661,19 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
       masalahNyata: {
         headline: "Hanya Merilis PDF Statis di Berita Web Tanpa Arsip & Layanan Bantuan",
         narrative:
-          "Sebuah dinas mengunggah tabel laporan hanya berupa berkas PDF statis di halaman berita situs web pribadi dinas tanpa versi CSV atau XLSX bersih, tanpa katalog dataset, tanpa kontak layanan bantuan pengguna, dan menimpa file tahun lalu sehingga seri historisnya hilang.",
+          "Sebuah dinas di Solok Selatan hanya merilis PDF statis di berita web pribadi tanpa CSV, menimpa file tahun lalu, serta tidak menyediakan katalog dataset maupun kontak bantuan.",
       },
       contohTerpandu: {
         title: "Standar Aksesibilitas & Penyebarluasan Multi-Format Portal Satu Data",
         stateAHint:
           "Bandingkan rilis PDF statis dengan standar paket multi-format pada kartu di atas.",
         stateBHint:
-          "Pastikan setiap paket rilis memiliki versi CSV/XLSX/API, catatan teknis, kontak layanan bantuan, dan penyimpanan arsip terpisah.",
+          "Pastikan setiap rilis menyediakan CSV/XLSX/API, label akses jelas, kontak bantuan, dan arsip terpisah.",
         stateCHint:
-          "Verifikasi kepatuhan format terbuka, pintu tunggal Portal Satu Data, tiga tingkat akses, serta kelengkapan arsip historis sebelum rilis.",
+          "Verifikasi format terbuka, pintu tunggal Portal Satu Data, tiga tingkat akses, dan arsip historis sebelum rilis.",
         keyPoints: [
-          "Multi-Format Terbuka: Rilis tabel olahan dalam format terbuka terbaca mesin seperti CSV, XLSX rapi, dan layanan API (JSON) di samping ringkasan infografis atau PDF.",
-          "Tingkat Akses & Pintu Tunggal Portal Satu Data: Publikasikan dataset Terbuka lewat Portal Satu Data dan e-Walidata dengan metadata melekat; simpan berkas Terbatas (ber-perjanjian) dan Tertutup (internal ber-NIK) secara terpisah.",
-          "Pengarsipan & Layanan Pengguna: Simpan versi historis tahun lalu di arsip resmi agar tidak tertimpa, tampilkan katalog publikasi, serta cantumkan jam layanan bantuan dan batas waktu jawaban secara terbuka.",
+          "Rilis tabel olahan dalam format terbuka CSV, XLSX rapi, dan API lewat Portal Satu Data, serta pisahkan akses Terbuka, Terbatas (ber-perjanjian), dan Tertutup (ber-NIK).",
+          "Simpan versi historis tahun lalu di arsip resmi tanpa menimpa file lama, lengkap dengan katalog publikasi dan kontak layanan pengguna.",
         ],
       },
       terapanLab: {
@@ -732,21 +710,21 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
                 text: "Tabel kemiskinan hanya tersedia sebagai foto atau PDF scan tanda tangan",
                 correctBucketId: "format-terbuka",
                 wrongHint:
-                  "PDF scan tidak dapat dibaca mesin; wajib sertakan berkas CSV, XLSX rapi, atau endpoint API.",
+                  "Foto atau PDF pindai tidak bisa diolah ulang; pikirkan jenis berkas yang langsung terbaca mesin dan aplikasi.",
               },
               {
                 id: "item-2",
                 text: "Data ber-NIK ikut tercampur pada tautan unduhan umum di situs web pribadi dinas",
                 correctBucketId: "kanal-akses",
                 wrongHint:
-                  "Data Terbuka harus melewati Portal Satu Data dan dipisahkan tegas dari berkas Terbatas atau Tertutup.",
+                  "Cek dua hal sekaligus: jalur terbit resmi daerah dan pemisahan dokumen ber-NIK dari tautan unduhan umum.",
               },
               {
                 id: "item-3",
                 text: "File tahun 2024 dihapus setiap kali tabel tahun 2025 diunggah ke folder publik",
                 correctBucketId: "arsip-layanan",
                 wrongHint:
-                  "Riwayat tahun sebelumnya tidak boleh ditimpa dan harus tersimpan rapi dalam arsip resmi OPD.",
+                  "Menghapus file lama memutus riwayat angka; pikirkan penyimpanan seri tahunan beserta kontak bantuan pengguna.",
               },
             ],
             solvedFeedback:
@@ -758,8 +736,7 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
         jobAidCode: "JA-06",
         title: "Siapkan Paket Rilis Multi-Format, Label Akses, & Arsip",
         checklistSteps: [
-          "Ekspor tabel final menjadi format terbuka CSV dan XLSX rapi (atau endpoint API) bersama ringkasan PDF bila perlu.",
-          "Cantumkan label akses (Terbuka, Terbatas, atau Tertutup), catatan teknis, dan kontak unit layanan bantuan pengguna.",
+          "Ekspor tabel final menjadi CSV/XLSX rapi atau endpoint API dengan label akses (Terbuka, Terbatas, atau Tertutup) dan kontak layanan bantuan.",
           "Simpan versi tahunan ke folder arsip resmi tanpa menimpa rilis tahun sebelumnya.",
         ],
         archiveNameTemplate: "[NamaOPD]_04_Paket_Rilis_MultiFormat",
@@ -769,7 +746,7 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
       unitId: "MOD-04-U3",
       unitNumber: 3,
       title: "Kalender Rilis Terjadwal (ARC) & Alur Balik Jika Unit Belum Setor",
-      estMinutes: 10,
+      estMinutes: 2,
       sdiSubtask: "Ketepatan Jadwal Rilis (ARC) & Pengulangan Tahap 2 Saat Data Kurang",
       activeRail: "quality",
       epssCodes: ["2.3.1", "2.3.2", "3.2.1", "3.4.1"],
@@ -802,7 +779,7 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Tanpa ARC & unit kurang lolos",
             status: "bermasalah",
             consequence:
-              "Publik tidak tahu kapan data rutin terbit, sementara angka parsial tanpa 2 kecamatan membuat total kabupaten salah baca.",
+              "Publik tidak tahu jadwal rilis rutin dan angka parsial tanpa 2 kecamatan membuat total kabupaten keliru.",
           },
           {
             activeRuleIds: ["umumkan-arc"],
@@ -811,7 +788,7 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "ARC ada, kelengkapan unit belum aman",
             status: "perlu-perbaikan",
             consequence:
-              "Tanggal target sudah diumumkan di ARC, namun memaksakan rilis saat 2 kecamatan belum setor tetap merusak akurasi.",
+              "Tanggal target sudah diumumkan di ARC, namun memaksakan rilis parsial tetap merusak akurasi.",
           },
           {
             activeRuleIds: ["putar-tahap-2"],
@@ -820,7 +797,7 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Unit lengkap, tanpa kepastian ARC",
             status: "perlu-perbaikan",
             consequence:
-              "Rilis parsial berhasil ditahan, tetapi pengguna luar tetap harus menebak-nebak kapan dinas akan menerbitkan tabelnya.",
+              "Rilis parsial tertahan, tetapi pengguna luar tetap harus menebak jadwal terbit dinas.",
           },
           {
             activeRuleIds: ["umumkan-arc", "putar-tahap-2"],
@@ -829,11 +806,11 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "ARC aktif & penundaan resmi",
             status: "rapi",
             consequence:
-              "Tanggal target dan aktual tercatat di ARC; saat ada unit terlambat, proses diputar ke Tahap 2 disertai pengumuman penundaan resmi.",
+              "Target dan aktual tercatat di ARC; bila unit kurang, proses kembali ke Tahap 2 disertai pengumuman tunda resmi.",
           },
         ],
         fallbackConsequence:
-          "Kunci jadwal rilis rutin di ARC sejak awal tahun dan tahan angka parsial dengan memutar alur ke Tahap 2 bila ada unit tertinggal.",
+          "Kunci jadwal di ARC sejak awal tahun dan putar alur ke Tahap 2 bila ada unit belum lengkap.",
       },
       coachReference: {
         epssIndicators: ["2.3.1", "2.3.2", "3.2.1", "3.4.1"],
@@ -843,20 +820,19 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
       masalahNyata: {
         headline: "Rilis Dadakan Tanpa ARC & Unit Tertinggal Terbaca Saat Hendak Tayang",
         narrative:
-          "Sebuah dinas mengklaim selalu tepat waktu karena langsung menyetor data setiap kali diminta pimpinan, padahal publik tidak pernah tahu tanggal terbit rutinnya. Selain itu, saat meninjau tabel final menjelang rilis, ditemukan 2 kecamatan belum setor data: staf bingung apakah langsung menerbitkan angka parsial atau memutar alur kembali ke Tahap 2.",
+          "Dinas menyetor data hanya saat diminta pimpinan tanpa jadwal rutin publik, lalu menjelang rilis ditemukan 2 kecamatan belum melapor sehingga staf bingung antara tayang parsial atau kembali ke Tahap 2.",
       },
       contohTerpandu: {
         title: "Kalender Rilis Publik (ARC) & Alur Putar Balik ke Tahap 2",
         stateAHint:
-          "Nyalakan dua sakelar aturan pada simulasi di atas untuk melihat fungsi pengumuman ARC dan penahanan tabel setengah jadi.",
+          "Nyalakan dua sakelar pada simulasi di atas untuk melihat fungsi ARC dan penahanan tabel setengah jadi.",
         stateBHint:
-          "Pastikan penundaan rilis diumumkan resmi sebelum tanggal target tiba, bukan dibiarkan lewat tenggat tanpa kabar.",
+          "Umumkan penundaan resmi sebelum tanggal target tiba beserta tanggal terbit barunya.",
         stateCHint:
-          "Catat tanggal target vs tanggal terbit aktual dan segera putar alur kembali ke Tahap 2 bila ada unit pelapor yang belum lengkap.",
+          "Catat tanggal target vs aktual dan putar alur ke Tahap 2 bila ada unit pelapor yang belum lengkap.",
         keyPoints: [
-          "Advanced Release Calendar (ARC): Terbitkan jadwal rencana rilis (triwulanan atau tahunan) di muka pada Portal Satu Data atau halaman OPD, lalu catat tanggal target vs aktual serta rasio ketepatannya.",
-          "Pemberitahuan Penundaan Resmi: Bila jadwal terpaksa mundur (misal menunggu rekonsiliasi izin baru), pasang pengumuman penundaan sebelum tanggal target beserta tanggal rilis baru.",
-          "Alur Balik ke Tahap 2 Saat Unit Kurang: Alur pengolahan data bersifat berulang, bukan satu arah. Jika menjelang rilis ditemukan unit pelapor yang belum masuk atau masih tertunda, hentikan penayangan parsial dan putar kembali ke Tahap 2 untuk menagih kelengkapan 100% unit sesuai tenggat.",
+          "Terbitkan Advanced Release Calendar (ARC) di muka, catat tanggal target vs aktual, dan pasang pemberitahuan resmi sebelum tanggal target bila jadwal mundur.",
+          "Alur kerja data bersifat berulang: bila ada unit belum setor menjelang rilis, hentikan penayangan parsial dan putar kembali ke Tahap 2.",
         ],
       },
       terapanLab: {
@@ -893,21 +869,21 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
                 text: "Menetapkan tanggal terbit rutin tabel tahunan sejak Januari agar Bappeda dan publik tahu kapan mengunduh",
                 correctBucketId: "kunci-arc",
                 wrongHint:
-                  "Kepastian tanggal terbit rutin sejak awal tahun dicatat dan dipublikasikan melalui kalender ARC.",
+                  "Pengguna data butuh kepastian tanggal terbit rutin sejak awal tahun melalui kalender rilis resmi.",
               },
               {
                 id: "item-2",
                 text: "Jadwal terbit lusa, namun rekonsiliasi izin baru belum selesai sehingga rilis mundur seminggu",
                 correctBucketId: "tunda-resmi",
                 wrongHint:
-                  "Perubahan jadwal harus diumumkan secara resmi sebelum tanggal target tiba beserta tanggal terbit barunya.",
+                  "Saat tenggat terbit mundur, beri tahu pengguna sebelum tanggal target tiba lengkap dengan tanggal barunya.",
               },
               {
                 id: "item-3",
                 text: "Saat pra-rilis ditemukan 2 dari 7 kecamatan masih berstatus belum melapor di lembar rekap",
                 correctBucketId: "kembali-tahap-2",
                 wrongHint:
-                  "Jangan menayangkan angka parsial; tahan rilis dan putar proses kembali ke Tahap 2 untuk menagih unit tertinggal.",
+                  "Angka kabupaten belum utuh bila 2 kecamatan belum setor; tahan tayang dan ulangi penagihan kelengkapan unit.",
               },
             ],
             solvedFeedback:
@@ -929,7 +905,7 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
       unitId: "MOD-04-U4",
       unitNumber: 4,
       title: "Rapat Reviu Tahunan & Pembaruan Nyata untuk Naik Tingkat",
-      estMinutes: 12,
+      estMinutes: 3,
       sdiSubtask: "Reviu Tahunan Minimal 1 Kali Setahun & Pemutakhiran Siklus Berikutnya",
       activeRail: "both",
       epssCodes: ["2.1.1", "2.1.2", "2.2.1", "2.4.3", "3.4.1"],
@@ -962,7 +938,7 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Tertahan di tingkat dasar-menengah",
             status: "bermasalah",
             consequence:
-              "Meskipun SOP sudah lengkap sejak 2 tahun lalu, tanpa bukti reviu tahunan dan pembaruan nyata, capaian penilaian dinas tidak dapat naik.",
+              "SOP lengkap dua tahun lalu tetap tertahan nilainya tanpa bukti reviu tahunan dan pembaruan nyata.",
           },
           {
             activeRuleIds: ["reviu-tahunan"],
@@ -971,7 +947,7 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Masuk tahap reviu formal",
             status: "perlu-perbaikan",
             consequence:
-              "Berita acara reviu tahunan sudah lengkap, namun tanpa perubahan nyata pada templat atau aturan kerja, tingkat tertinggi belum terbuka.",
+              "Berita acara reviu lengkap, namun tingkat tertinggi belum terbuka tanpa perubahan nyata templat atau SOP.",
           },
           {
             activeRuleIds: ["pemutakhiran-nyata"],
@@ -980,7 +956,7 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Pembaruan tanpa berita acara",
             status: "perlu-perbaikan",
             consequence:
-              "Perubahan SOP atau templat tidak terbaca sebagai siklus evaluasi resmi jika tidak didahului undangan, daftar hadir, dan notulen reviu tahunan.",
+              "Perubahan templat tidak diakui sebagai siklus evaluasi tanpa undangan, daftar hadir, dan notulen reviu.",
           },
           {
             activeRuleIds: ["reviu-tahunan", "pemutakhiran-nyata"],
@@ -989,11 +965,11 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
             metricValue: "Siap ke tingkat tertinggi",
             status: "rapi",
             consequence:
-              "Empat berkas reviu tahunan 45 menit lengkap dan langsung menghasilkan pembaruan nyata seperti templat v2.0 atau penambahan format CSV/API.",
+              "Empat berkas reviu 45 menit lengkap dan langsung menghasilkan pembaruan nyata templat v2.0 atau CSV/API.",
           },
         ],
         fallbackConsequence:
-          "Gabungkan rapat reviu formal minimal 1 kali setahun dengan minimal satu pembaruan nyata untuk siklus tahun berikutnya.",
+          "Gabungkan rapat reviu formal minimal 1 kali setahun dengan satu pembaruan nyata untuk siklus tahun berikutnya.",
       },
       coachReference: {
         epssIndicators: ["2.1.1", "2.1.2", "2.2.1", "2.4.3", "3.4.1"],
@@ -1003,26 +979,25 @@ export const MOD_04_DEFINITION: InteractiveModuleDefinition = {
       masalahNyata: {
         headline: "SOP Bagus Sejak 2 Tahun Lalu, Tapi Penilaian Kematangan Data Mandek",
         narrative:
-          "Pada penilaian tata kelola data tahunan, sebuah dinas sudah memiliki SOP kualitas data yang lengkap, tetapi nilainya diturunkan karena tidak ada bukti pertemuan evaluasi akhir tahun untuk menilai kesesuaian kebutuhan pengguna dan format data, serta tidak ada pembaruan SOP atau templat tabel pada tahun berikutnya.",
+          "Sebuah dinas sudah memiliki SOP kualitas data selama dua tahun, namun capaian kematangannya tertahan karena tidak ada rapat evaluasi akhir tahun maupun pembaruan templat untuk siklus berikutnya.",
       },
       contohTerpandu: {
         title: "Aturan Reviu Tahunan & Empat Dokumen Rapat 45 Menit",
         stateAHint:
-          "Nyalakan kedua sakelar di atas untuk melihat mengapa SOP statis tetap mandek tanpa reviu tahunan dan pembaruan nyata.",
+          "Nyalakan kedua sakelar di atas untuk melihat mengapa SOP statis tetap mandek tanpa reviu dan pembaruan.",
         stateBHint:
-          "Cocokkan masukan pengguna tahun berjalan (seperti permintaan Bappeda dan catatan keterlambatan ARC) dengan rencana pembaruan tahun depan.",
+          "Cocokkan masukan pengguna tahun berjalan dengan rencana pembaruan templat atau jadwal setor tahun depan.",
         stateCHint:
-          "Pastikan keempat dokumen bukti rapat evaluasi 45 menit dan bukti pembaruan templat tersimpan rapi sebelum masa penilaian.",
+          "Pastikan empat dokumen rapat evaluasi 45 menit dan bukti pembaruan templat tersimpan sebelum masa penilaian.",
         keyPoints: [
-          "Aturan Wajib Reviu Tahunan: Pada seluruh kegiatan kualitas data, pengelolaan wajib menjalani reviu dan evaluasi minimal 1 (satu) kali dalam setahun, lalu diikuti pemutakhiran berdasarkan hasil evaluasi tersebut.",
-          "Empat Dokumen Rapat Reviu (~45 menit/tahun): (1) Undangan resmi kepada Produsen Data, pengelola data, Diskominfo, dan pengguna seperti Bappeda; (2) Daftar hadir; (3) Notulen evaluasi masukan pengguna, ketepatan ARC, dan temuan pemeriksaan; serta (4) Matriks Rencana Aksi berisi pembaruan nyata (misal templat tabel v2.0, revisi tanggal batas setor, atau penambahan format CSV/API).",
-          "Hindari Jebakan SOP Statis: Dokumen SOP lama tanpa berita acara reviu minimal 1 (satu) kali dalam setahun dan tanpa tindak lanjut pembaruan akan menahan capaian dinas di tingkat menengah.",
+          "Seluruh pengelolaan kualitas data wajib menjalani reviu dan evaluasi minimal 1 (satu) kali dalam setahun, lalu diikuti pemutakhiran nyata dari hasil evaluasi tersebut.",
+          "Lengkapi 4 berkas rapat 45 menit: Undangan resmi, Daftar Hadir, Notulen evaluasi (masukan pengguna, ketepatan ARC, temuan mutu), dan Matriks Rencana Pembaruan (templat v2.0 atau CSV/API).",
         ],
       },
       terapanLab: {
         title: "Pilih Paket Bukti Reviu & Pembaruan Tahunan yang Sah",
         instruction:
-          "Dinas Perhubungan sudah memiliki SOP kualitas data yang berjalan baik, namun belum pernah membuat rapat evaluasi tahunan maupun pembaruan instrumen sejak dua tahun lalu. Paket dokumen apa yang melengkapi siklus reviu dan pembaruan tahun ini?",
+          "Dinas Perhubungan sudah punya SOP kualitas data, tetapi belum pernah menggelar evaluasi tahunan atau memperbarui instrumen sejak dua tahun lalu. Pilih paket bukti yang melengkapinya:",
         embed: {
           kind: "quick-check",
           question:

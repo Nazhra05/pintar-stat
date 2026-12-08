@@ -90,7 +90,7 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
       unitId: "MOD-05-U1",
       unitNumber: 1,
       title: "Izin Survei Resmi, Daftar Populasi, & Pemilihan Responden Acak",
-      estMinutes: 10,
+      estMinutes: 2,
       sdiSubtask: "Cabang Survei: Pengajuan Rekomendasi Survei & Rancangan Daftar Populasi",
       activeRail: "metadata",
       epssCodes: ["3.1.2", "5.2.1"],
@@ -105,31 +105,21 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
         afterLabel: "Cara Rapi & Sah",
         beforeItems: [
           {
-            label: "Izin Survei",
-            value: "Langsung turun ke pasar tanpa mendaftar ke ROMANTIK",
-            issueNote: "Survei lapangan tanpa rekomendasi resmi melanggar aturan statistik nasional.",
-          },
-          {
-            label: "Daftar Responden",
-            value: "Tanya 50 pedagang yang kebetulan datang ke loket dinas",
-            issueNote: "Pedagang di nagari jauh tidak punya peluang terpilih sama sekali.",
+            label: "Izin & Daftar",
+            value: "Turun lapangan tanpa izin ROMANTIK dan hanya tanya 50 pedagang di loket",
+            issueNote: "Melanggar aturan statistik nasional dan pedagang nagari jauh tidak terwakili.",
           },
           {
             label: "Klaim Hasil",
-            value: "Menyatakan angka 50 orang mewakili seluruh 2.400 UMKM kabupaten",
+            value: "Mengklaim 50 orang di loket mewakili seluruh 2.400 UMKM kabupaten",
             issueNote: "Rata-rata meleset karena tidak memakai penarikan acak terukur.",
           },
         ],
         afterItems: [
           {
-            label: "Izin Survei",
-            value: "Cek portal INDAH dulu lalu ajukan rekomendasi ROMANTIK",
-            benefitNote: "Nomor rekomendasi terbit resmi dan tercantum di kuesioner.",
-          },
-          {
-            label: "Daftar Populasi",
-            value: "Gunakan direktori resmi 2.400 UMKM aktif atau peta blok wilayah",
-            benefitNote: "Seluruh wilayah di Solok Selatan terwakili dengan jelas.",
+            label: "Izin & Daftar",
+            value: "Cek INDAH, ajukan ROMANTIK, dan siapkan direktori 2.400 UMKM aktif",
+            benefitNote: "Nomor rekomendasi tercantum di kuesioner dan seluruh wilayah tercakup.",
           },
           {
             label: "Cara Pilih",
@@ -148,26 +138,25 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
       masalahNyata: {
         headline: "Survei Omzet UMKM di Loket Dinas Tanpa Izin Survei dan Daftar Populasi",
         narrative:
-          "Dinas Koperasi dan UMKM Solok Selatan hendak menaksir rata-rata omzet bulanan dari 2.400 UMKM terdaftar karena izin usaha tidak mencatat nilai omzet. Staf mewawancarai 50 pedagang yang kebetulan datang ke loket dinas tanpa mendaftar ke ROMANTIK, lalu mengklaim angkanya mewakili seluruh kabupaten.",
+          "Dinas Koperasi dan UMKM Solok Selatan mewawancarai 50 pedagang di loket dinas tanpa izin ROMANTIK dan daftar populasi resmi, lalu mengklaim hasilnya mewakili 2.400 UMKM kabupaten.",
       },
       contohTerpandu: {
         title: "Tiga Aturan Wajib Saat OPD Menjalankan Survei Sampel",
         stateAHint:
-          "Bandingkan kolom Bermasalah dan Rapi pada kartu di atas: periksa mengapa wawancara di loket dinas tidak sah mewakili seluruh kabupaten.",
+          "Bandingkan kolom Bermasalah dan Rapi pada kartu di atas untuk melihat mengapa wawancara di loket tidak sah.",
         stateBHint:
-          "Pastikan survei memiliki daftar populasi lengkap dan memakai metode pemilihan acak sebelum kuesioner dicetak.",
+          "Pastikan survei memiliki daftar populasi lengkap dan memakai penarikan acak sebelum kuesioner dicetak.",
         stateCHint:
-          "Verifikasi surat rekomendasi ROMANTIK, kecukupan daftar populasi, dan kesiapan serah hasil ke BPS sebelum pencacahan.",
+          "Verifikasi surat rekomendasi ROMANTIK, daftar populasi, dan rencana serah hasil ke BPS sebelum pencacahan.",
         keyPoints: [
-          "Wajib Izin ROMANTIK (PP 51/1999 Pasal 26): Ajukan pendaftaran melalui romantik.web.bps.go.id sebelum turun lapangan, tunggu Surat Rekomendasi BPS, cantumkan nomornya di kuesioner, dan serahkan hasil kegiatan ke BPS.",
-          "Daftar Populasi Mutakhir: Siapkan daftar lengkap seluruh unit sasaran (misal direktori 2.400 UMKM aktif) atau peta blok sensus; daftar yang bolong membuat sebagian kecamatan terlewat.",
-          "Acak Terukur vs Asal Temui: Hanya cara acak terukur (SRS, Sistematis, atau PPS) yang sah menghitung batas kesalahan dan mewakili kabupaten; wawancara kebetulan di loket atau grup pesan hanya gambaran sementara.",
+          "Cek INDAH dulu lalu ajukan rekomendasi ROMANTIK (PP 51/1999 Ps. 26) dan cantumkan nomornya di kuesioner sebelum turun lapangan.",
+          "Siapkan daftar populasi mutakhir dan tarik sampel secara acak terukur (SRS, Sistematis, atau PPS) agar hasilnya sah mewakili kabupaten.",
         ],
       },
       terapanLab: {
         title: "Pilah Langkah Sah Sebelum Turun Lapangan Survei Wisatawan",
         instruction:
-          "Staf berencana mewawancarai 200 pengunjung pertama di pintu gerbang objek wisata hari Minggu agar tidak perlu menyusun daftar populasi. Pasangkan tiga temuan rencana tersebut ke kelompok langkah yang tepat.",
+          "Staf berencana mewawancarai 200 pengunjung pertama di gerbang wisata hari Minggu agar tidak menyusun daftar populasi. Pasangkan tiga temuan ke kelompok langkah yang tepat.",
         embed: {
           kind: "mini-role-sort",
           sortSpec: {
@@ -198,21 +187,21 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
                 text: "Wawancara 200 pengunjung pertama di gerbang wisata hari Minggu lalu mengklaim hasil berlaku setahun penuh",
                 correctBucketId: "tidak-sah-generalisasi",
                 wrongHint:
-                  "Memilih orang yang kebetulan lewat di hari Minggu bukan cara acak dan tidak punya peluang terpilih yang terukur, sehingga tidak sah diklaim mewakili setahun.",
+                  "Mewawancarai pengunjung yang kebetulan lewat di satu hari libur tidak memakai penarikan acak sehingga peluang terpilihnya tidak terukur.",
               },
               {
                 id: "item-2",
                 text: "Mengecek portal INDAH terlebih dahulu lalu mendaftarkan rancangan survei APBD ke ROMANTIK sebelum lapangan",
                 correctBucketId: "wajib-romantik-acak",
                 wrongHint:
-                  "Setiap survei instansi termasuk yang didanai APBD tetap wajib mengecek INDAH dan mengajukan rekomendasi ROMANTIK sebelum turun lapangan.",
+                  "Kegiatan pengumpulan sampel berdana APBD tetap harus mengecek INDAH dan mengantongi rekomendasi resmi sebelum petugas turun lapangan.",
               },
               {
                 id: "item-3",
                 text: "Menyiapkan daftar seluruh pengelola objek wisata aktif dan menjadwalkan kunjungan acak hari kerja serta akhir pekan",
                 correctBucketId: "cek-daftar-populasi",
                 wrongHint:
-                  "Daftar unit sasaran resmi dan jadwal seimbang hari kerja-akhir pekan memastikan populasi terwakili tanpa bias hari libur.",
+                  "Sebelum memilih responden, lengkapi dulu direktori seluruh unit sasaran dan atur jadwal kunjungan yang seimbang.",
               },
             ],
             solvedFeedback:
@@ -225,7 +214,7 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
         title: "Siapkan Daftar Populasi & Pengajuan Rekomendasi Survei",
         checklistSteps: [
           "Periksa portal INDAH terlebih dahulu agar kegiatan survei dinas tidak mengulang data yang sudah dirilis BPS.",
-          "Susun daftar populasi resmi, tetapkan cara pemilihan acak, dan ajukan rekomendasi ROMANTIK minimal 3 sampai 4 minggu sebelum turun lapangan.",
+          "Susun daftar populasi resmi, tetapkan cara pemilihan acak, dan ajukan rekomendasi ROMANTIK 3 sampai 4 minggu sebelum turun lapangan.",
         ],
         archiveNameTemplate: "[NamaOPD]_05_Rancangan_Sampel_ROMANTIK",
       },
@@ -234,7 +223,7 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
       unitId: "MOD-05-U2",
       unitNumber: 2,
       title: "Hitung Jumlah Sampel, Kuesioner Jelas, Penimbang, & Batas Ketelitian",
-      estMinutes: 12,
+      estMinutes: 3,
       sdiSubtask: "Cabang Survei: Hitung Sampel Yamane, Kuesioner Bebas Bias, Penimbang & RSE",
       activeRail: "quality",
       epssCodes: ["2.2.1", "3.1.3", "3.2.1", "3.3.1"],
@@ -267,7 +256,7 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
             metricValue: "RSE > 50% (Tidak Andal)",
             status: "bermasalah",
             consequence:
-              "Tiga kecamatan kekurangan responden dan rata-rata dihitung langsung tanpa bobot sehingga angka tidak bisa dipertanggungjawabkan.",
+              "Tiga kecamatan kekurangan responden dan rata-rata tanpa bobot tidak dapat dipertanggungjawabkan.",
           },
           {
             activeRuleIds: ["hitung-yamane"],
@@ -276,7 +265,7 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
             metricValue: "382 responden siap, ketelitian belum teruji",
             status: "perlu-perbaikan",
             consequence:
-              "Jumlah sampel sudah memperhitungkan cadangan 10% yang menolak wawancara, namun tanpa bobot penimbang dan catatan RSE pembaca tidak tahu seberapa teliti hasilnya.",
+              "Cadangan penolakan 10% sudah masuk, tetapi pembaca tidak tahu ketelitiannya tanpa bobot dan RSE.",
           },
           {
             activeRuleIds: ["lapor-penimbang-rse"],
@@ -285,7 +274,7 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
             metricValue: "25% < RSE <= 50% (Hati-hati)",
             status: "perlu-perbaikan",
             consequence:
-              "Uji RSE berhasil memperingatkan variasi yang lebar, tetapi ukuran sampel yang ditebak sejak awal memaksa angka kecamatan harus digabung.",
+              "Uji RSE memperingatkan variasi lebar, sehingga rincian kecamatan terpaksa digabung karena sampel kurang.",
           },
           {
             activeRuleIds: ["hitung-yamane", "lapor-penimbang-rse"],
@@ -294,11 +283,11 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
             metricValue: "RSE <= 25% (Aman / Andal)",
             status: "rapi",
             consequence:
-              "Rumus Yamane menghasilkan 382 unit sampel, bobot penimbang menjaga keterwakilan tiap wilayah, dan nilai SE serta RSE dicatat jujur di metadata kegiatan.",
+              "Rumus Yamane menghasilkan 382 sampel, penimbang menjaga keterwakilan, dan SE/RSE dicatat di metadata.",
           },
         ],
         fallbackConsequence:
-          "Gabungkan perhitungan jumlah sampel sebelum turun lapangan dan pelaporan bobot serta RSE saat hasil diterbitkan.",
+          "Gabungkan perhitungan jumlah sampel sebelum lapangan dengan pelaporan penimbang dan RSE saat rilis.",
       },
       coachReference: {
         epssIndicators: ["2.2.1", "3.1.3", "3.2.1", "3.3.1", "3.3.3"],
@@ -308,26 +297,25 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
       masalahNyata: {
         headline: "Jumlah Sampel Asal Tebak, Pertanyaan Ganda, & Angka Kecamatan Tanpa Batas Ketelitian",
         narrative:
-          "Tanpa menghitung ukuran sampel baku dan cadangan responden yang menolak diwawancara, survei UMKM kekurangan responden di tiga kecamatan. Pertanyaan kuesioner menggabungkan dua hal sekaligus tanpa batas waktu yang jelas, dan staf langsung merata-ratakan hasil mentah tanpa penimbang maupun catatan ketelitian (SE dan RSE).",
+          "Survei UMKM Solok Selatan kekurangan responden di tiga kecamatan karena jumlah sampel asal tebak, kuesioner memuat pertanyaan ganda, dan rata-rata dihitung tanpa penimbang maupun batas ketelitian RSE.",
       },
       contohTerpandu: {
         title: "Rumus Sampel Yamane, 6 Aturan Pertanyaan Kuesioner, & Batas Ketelitian RSE",
         stateAHint:
-          "Nyalakan dua sakelar aturan pada simulasi di atas, lalu uji angka UMKM (2.400 usaha, toleransi 5%, respons 90% menghasilkan 382 responden) pada kalkulator di bawah.",
+          "Nyalakan dua sakelar aturan di atas, lalu uji contoh UMKM (2.400 usaha, toleransi 5%, respons 90%) pada kalkulator.",
         stateBHint:
-          "Amati bagaimana perubahan batas toleransi kesalahan dan ukuran penyebaran memengaruhi status ketelitian: Aman, Hati-hati, atau Tidak Andal.",
+          "Amati bagaimana perubahan toleransi kesalahan dan penyebaran memengaruhi status Aman, Hati-hati, atau Tidak Andal.",
         stateCHint:
-          "Pastikan rumus sampel, catatan bobot penimbang, serta nilai SE, RSE, dan selang kepercayaan 95% terdokumentasi rapi pada metadata kegiatan.",
+          "Pastikan rumus sampel, penimbang, serta nilai SE, RSE, dan selang kepercayaan 95% tercatat di metadata kegiatan.",
         keyPoints: [
-          "Hitung Sampel Yamane (1967): Gunakan n0 = N / (1 + N * e^2) dengan batas kesalahan lazim 5% sampai 10%, lalu bagi perkiraan tingkat respons (misal 0,90) agar jumlah responden tetap cukup jika ada yang menolak.",
-          "6 Aturan Pertanyaan Jelas & Uji Coba: Hindari pertanyaan ganda dalam satu kalimat, pertanyaan yang mengarahkan jawaban, kata sensitif tanpa pengantar netral, kalimat menekan, lupa batas waktu (misal sebulan terakhir), dan tanpa alur loncat; uji coba kuesioner dan latih petugas.",
-          "Penimbang & Batas Ketelitian (RSE): Hitung RSE = (SE / perkiraan) x 100%. Nilai <= 25% berarti Aman (Andal), 25% sampai 50% berarti Hati-hati (beri catatan peringatan), dan > 50% berarti Tidak Andal (tahan rilis rincian atau gabungkan wilayah).",
+          "Hitung sampel Yamane dengan cadangan respons (misal 90%) dan hindari 6 cacat pertanyaan kuesioner (ganda, mengarahkan, sensitif, menekan, tanpa batas waktu, tanpa alur loncat).",
+          "Gunakan bobot penimbang dan uji RSE: <= 25% Aman, 25% sampai 50% Hati-hati (beri catatan), dan > 50% Tidak Andal (tahan atau gabung wilayah).",
         ],
       },
       terapanLab: {
         title: "Kalkulator Sampel Yamane & Pemeriksa Ketelitian RSE",
         instruction:
-          "Uji contoh bawaan Survei UMKM (2.400 usaha) maupun angka kegiatan dinas Anda sendiri pada kalkulator di bawah ini untuk memastikan jumlah sampel dan keandalan angkanya.",
+          "Uji contoh bawaan Survei UMKM (2.400 usaha) maupun angka kegiatan dinas Anda pada kalkulator di bawah untuk mengecek ukuran sampel dan keandalan angkanya.",
         embed: {
           kind: "survey-precision-lab",
           initialTab: "yamane-rse",
@@ -337,8 +325,8 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
         jobAidCode: "JA-03",
         title: "Catat Ukuran Sampel, Penimbang, & Ketelitian di Metadata Kegiatan",
         checklistSteps: [
-          "Catat jumlah populasi sasaran, batas kesalahan yang dipilih, perkiraan tingkat respons, dan hasil hitungan sampel Yamane di dokumen rancangan.",
-          "Laporkan nilai bobot penimbang, Standard Error (SE), RSE, dan selang kepercayaan 95% pada formulir Metadata Kegiatan di portal INDAH.",
+          "Catat populasi sasaran, batas kesalahan, perkiraan tingkat respons, dan hasil hitungan sampel Yamane di dokumen rancangan.",
+          "Laporkan nilai bobot penimbang, Standard Error (SE), RSE, dan selang kepercayaan 95% pada Metadata Kegiatan di portal INDAH.",
         ],
         archiveNameTemplate: "[NamaOPD]_05_Yamane_Penimbang_RSE",
       },
@@ -347,7 +335,7 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
       unitId: "MOD-05-U3",
       unitNumber: 3,
       title: "Kasus Gabungan Dinas Pertanian: Rekap Kios Pupuk & Survei Panen Padi",
-      estMinutes: 12,
+      estMinutes: 3,
       sdiSubtask: "Cabang Survei: Memisahkan Aturan Rekap Rutin & Survei Lapangan",
       activeRail: "both",
       epssCodes: ["1.3.1", "2.2.1", "3.1.2", "3.1.3", "3.2.1", "3.3.1", "5.2.1"],
@@ -368,13 +356,8 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
           },
           {
             label: "Survei 160 Petani",
-            value: "Penyuluh pilih petani terdekat jalan raya tanpa izin ROMANTIK",
-            issueNote: "Melanggar aturan survei dan hasilnya bias terhadap sawah jauh dari jalan.",
-          },
-          {
-            label: "Hitungan Panen",
-            value: "Langsung merata-ratakan angka mentah tanpa bobot dan tanpa nilai RSE",
-            issueNote: "Angka produksi padi tidak diketahui batas ketelitiannya.",
+            value: "Pilih petani pinggir jalan tanpa ROMANTIK, penimbang, dan nilai RSE",
+            issueNote: "Melanggar aturan survei dan ketelitian produksi padi tidak terukur.",
           },
         ],
         afterItems: [
@@ -385,17 +368,12 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
           },
           {
             label: "Survei 160 Petani",
-            value: "Cek data panen BPS di INDAH, ajukan ROMANTIK, pakai daftar RDKK resmi",
-            benefitNote: "Setiap petani punya peluang terpilih yang terukur.",
-          },
-          {
-            label: "Hitungan Panen",
-            value: "Samakan konversi GKP/GKG, pakai bobot penimbang, dan lapor RSE",
-            benefitNote: "Angka panen akurat dan batas ketelitian tercatat terbuka.",
+            value: "Cek INDAH, ajukan ROMANTIK, pakai daftar RDKK, penimbang, dan RSE",
+            benefitNote: "Peluang terpilih terukur dan angka panen tercatat akurat.",
           },
         ],
         panduNote:
-          "Saat satu dinas menjalankan rekap administrasi dan survei sekaligus, pisahkan daftar periksa tabel rapi untuk rekap dari aturan sampel acak dan ROMANTIK untuk survei.",
+          "Saat dinas menjalankan rekap administrasi dan survei sekaligus, pisahkan daftar periksa tabel rapi dari aturan sampel acak dan ROMANTIK.",
       },
       coachReference: {
         epssIndicators: ["1.3.1", "2.2.1", "3.1.2", "3.1.3", "3.2.1", "3.3.1", "5.2.1"],
@@ -405,26 +383,25 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
       masalahNyata: {
         headline: "Dinas Pertanian Mencampur Aturan Rekap Kios Pupuk dengan Survei Petani Padi",
         narrative:
-          "Dinas Pertanian menyusun rekap 42 kios pupuk dengan judul 2 baris yang digabung serta baris subtotal kuning. Pada bulan yang sama, penyuluh diminta mewawancarai 160 petani dekat jalan raya tanpa mendaftar ke ROMANTIK, tanpa daftar populasi kelompok tani, tanpa penimbang, dan tanpa menghitung batas ketelitian angka panen.",
+          "Dinas Pertanian menggabung judul tabel rekap 42 kios pupuk dengan subtotal kuning, sekaligus mewawancarai 160 petani pinggir jalan tanpa izin ROMANTIK, daftar RDKK, penimbang, maupun hitungan RSE.",
       },
       contohTerpandu: {
         title: "Memilah Tugas Rekap Kios dan Survei Petani (Latihan Pelengkapan)",
         stateAHint:
-          "Bandingkan kartu Sebelum dan Sesudah di atas untuk memisahkan langkah perbaikan berkas kios pupuk dari rancangan survei petani.",
+          "Bandingkan kartu Sebelum dan Sesudah di atas untuk memisahkan perbaikan berkas kios dari rancangan survei petani.",
         stateBHint:
-          "Sebagian informasi awal (3.800 rumah tangga tani dan daftar 42 kios) sudah terisi; lengkapi 5 perbaikan pada papan kasus di bawah.",
+          "Sebagian fakta awal (3.800 rumah tangga tani dan 42 kios) sudah terisi; lengkapi 5 perbaikan pada papan kasus.",
         stateCHint:
-          "Pastikan kewajiban hukum survei, pendaftaran sukarela rekap kios, kerapian tabel angka murni, daftar kelompok tani, serta bobot dan RSE semuanya terverifikasi.",
+          "Pastikan izin survei, kerapian tabel angka murni, daftar RDKK, serta penimbang dan RSE terverifikasi.",
         keyPoints: [
-          "Beda Aturan Izin Survei vs Rekap: Survei 160 petani berdana APBD tetap wajib mengantongi rekomendasi ROMANTIK (PP 51/1999 Pasal 26), sedangkan rekap rutin 42 kios sangat dianjurkan didaftarkan sukarela untuk mendapat pendampingan.",
-          "Rapikan Berkas Rekap Kios: Hapus sel digabung dan baris subtotal kuning, pisahkan teks satuan dari angka, dan ubah tabel menjadi susunan memanjang satu baris judul kolom.",
-          "Perbaiki Survei Petani: Cek data panen BPS di INDAH dulu, hentikan memilih petani pinggir jalan, susun daftar resmi dari RDKK/Simluhtan dengan pemilihan acak berstrata, samakan hitungan GKP/GKG, pakai bobot penimbang, serta laporkan SE dan RSE.",
+          "Pisahkan aturan: survei 160 petani berdana APBD wajib mengantongi rekomendasi ROMANTIK, sedangkan rekap rutin 42 kios cukup merapikan tabel memanjang tanpa sel gabungan atau subtotal.",
+          "Untuk survei petani, cek INDAH dulu, pakai daftar RDKK/Simluhtan acak berstrata, samakan konversi GKP/GKG, gunakan penimbang, dan laporkan SE/RSE.",
         ],
       },
       terapanLab: {
         title: "Papan Latihan Kasus Gabungan Dinas Pertanian",
         instruction:
-          "Tinjau cuplikan berkas Dinas Pertanian di bawah ini lalu lengkapi seluruh 5 perbaikan agar rekap kios dan survei panen berjalan sesuai standar.",
+          "Tinjau cuplikan berkas Dinas Pertanian di bawah ini lalu lengkapi 5 perbaikan agar rekap kios dan survei panen memenuhi standar.",
         embed: {
           kind: "case-workbench",
           caseId: "CASE-03",
@@ -444,7 +421,7 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
       unitId: "MOD-05-U4",
       unitNumber: 4,
       title: "Memanfaatkan Data Modern (Big Data): 5 Syarat Mutlak Sebelum Klaim",
-      estMinutes: 10,
+      estMinutes: 2,
       sdiSubtask: "Cabang Survei: Uji Kesiapan 5 Syarat Resmi Pemanfaatan Data Modern",
       activeRail: "quality",
       epssCodes: ["5.3.3"],
@@ -456,7 +433,7 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
         kind: "live-rule-toggle",
         title: "Simulasi Kesiapan Memakai Sumber Data Modern (Big Data)",
         prompt:
-          "Uji apakah dasbor komentar media sosial atau pemantauan harga pasar daring sudah layak diklaim matang atau baru sebatas uji coba internal.",
+          "Uji apakah dasbor komentar media sosial atau pemantauan harga pasar daring sudah layak diklaim matang atau baru uji coba internal.",
         rules: [
           {
             id: "sk-sop-tim",
@@ -477,7 +454,7 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
             metricValue: "Belum layak klaim Level 3 ke atas",
             status: "bermasalah",
             consequence:
-              "Tangkapan layar dasbor media sosial tanpa aturan, tanpa tim khusus, dan tanpa pemeriksaan bias hanya dinilai tahap awal (Level 1 sampai 2).",
+              "Tangkapan layar dasbor tanpa aturan, tim, dan uji bias hanya diakui pada tahap awal.",
           },
           {
             activeRuleIds: ["sk-sop-tim"],
@@ -486,7 +463,7 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
             metricValue: "3 dari 5 syarat terpenuhi",
             status: "perlu-perbaikan",
             consequence:
-              "Kebijakan, SOP, dan tim sudah disahkan, namun tanpa laporan uji bias pengguna internet dan rilis publik yang direviu berkala, skor tetap tertahan.",
+              "Kebijakan, SOP, dan tim sudah sah, tetapi tanpa laporan uji bias dan rilis berkala skor tetap tertahan.",
           },
           {
             activeRuleIds: ["qa-dan-rilis"],
@@ -495,7 +472,7 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
             metricValue: "2 dari 5 syarat terpenuhi",
             status: "perlu-perbaikan",
             consequence:
-              "Produk statistik dan uji QA sudah dibuat staf, namun belum mengikat karena belum ada kebijakan resmi Pemda, SOP baku, dan tim pengelola.",
+              "Produk dan uji kualitas belum mengikat tanpa kebijakan Pemda, SOP baku, dan SK tim pengelola.",
           },
           {
             activeRuleIds: ["sk-sop-tim", "qa-dan-rilis"],
@@ -504,11 +481,11 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
             metricValue: "5 dari 5 syarat lengkap",
             status: "rapi",
             consequence:
-              "Kebijakan resmi, SOP metodologi, tim khusus, laporan penjaminan kualitas bias, dan rilis publik disertai evaluasi berkala siap diverifikasi.",
+              "Kebijakan, SOP, tim khusus, laporan uji bias, dan rilis publik berevaluasi berkala siap diverifikasi.",
           },
         ],
         fallbackConsequence:
-          "Semua 5 syarat harus dipenuhi sekaligus; jika belum lengkap, prioritaskan dulu kerapian data rutin OPD.",
+          "Semua 5 syarat harus terpenuhi sekaligus; jika belum lengkap, prioritaskan dulu kerapian data rutin OPD.",
       },
       coachReference: {
         epssIndicators: ["5.3.3"],
@@ -518,26 +495,25 @@ export const MOD_05_DEFINITION: Stage56ModuleDefinition = {
       masalahNyata: {
         headline: "Klaim Tinggi Pemanfaatan Big Data Bermodal Tangkapan Layar Dasbor Media Sosial",
         narrative:
-          "Saat pengisian penilaian mandiri, sebuah dinas mengklaim capaian tinggi pada pemanfaatan data modern hanya dengan melampirkan tangkapan layar dasbor sentimen komentar warga buatan vendor gratis dan foto rapat peluncuran. Padahal belum ada aturan resmi Pemda, belum ada SOP pengolahan, belum ada tim khusus, dan tidak pernah ada pemeriksaan bias pengguna media sosial.",
+          "Sebuah dinas mengklaim capaian tinggi Big Data hanya bermodal tangkapan layar dasbor media sosial vendor gratis, tanpa aturan resmi Pemda, SOP, tim khusus, maupun uji bias pengguna.",
       },
       contohTerpandu: {
         title: "Lima Syarat Kumulatif Pemanfaatan Big Data & Prioritas Kerja Pemda",
         stateAHint:
-          "Nyalakan dua sakelar kesiapan pada kartu di atas untuk melihat mengapa kurang satu syarat saja menahan nilai di tingkat awal.",
+          "Nyalakan dua sakelar kesiapan di atas untuk melihat mengapa kurang satu syarat menahan skor.",
         stateBHint:
-          "Gunakan daftar periksa 5 syarat pada simulator di bawah ini untuk melihat seberapa banyak bukti nyata yang sudah dimiliki instansi.",
+          "Centang bukti nyata yang dimiliki instansi pada daftar periksa 5 syarat di bawah.",
         stateCHint:
-          "Bandingkan tenaga dan anggaran yang dibutuhkan untuk melengkapi 5 syarat data modern dengan pengamanan mutu data rutin OPD terlebih dahulu.",
+          "Bandingkan biaya memenuhi 5 syarat data modern dengan penguatan mutu data rutin OPD lebih dulu.",
         keyPoints: [
-          "5 Syarat Wajib Sekaligus: (1) Kebijakan resmi Pemda pemanfaatan Big Data, (2) SOP atau pedoman teknis metodologi, (3) Unit atau tim khusus pengelola, (4) Laporan evaluasi dan penjaminan kualitas (QA) atas bias platform, serta (5) Produk statistik terbuka untuk publik disertai reviu berkala dan tindak lanjut.",
-          "Waspadai Bias Pengguna Internet: Komentar media sosial atau data toko daring hanya merekam pengguna aplikasi yang aktif, bukan seluruh warga Solok Selatan, sehingga wajib ada uji kualitas tertulis.",
-          "Dahulukan Fondasi Data Rutin: Jika kelima syarat belum terpenuhi utuh, lebih bijak membenahi standar data, metadata, tabel rapi, dan kelengkapan data rutin dinas terlebih dahulu sebelum mengklaim kematangan data modern.",
+          "5 syarat wajib sekaligus: Kebijakan Pemda, SOP metodologi, Tim khusus, Laporan QA uji bias pengguna internet, serta Produk terbuka dengan reviu berkala.",
+          "Bila kelima syarat belum lengkap utuh, prioritaskan lebih dulu standar data, metadata, tabel rapi, dan kelengkapan data rutin OPD.",
         ],
       },
       terapanLab: {
         title: "Pemeriksa 5 Syarat Kesiapan Big Data",
         instruction:
-          "Centang bukti yang benar-benar dimiliki dinas pada panel di bawah ini untuk menguji apakah klaim pemanfaatan data modern sudah layak diajukan atau masih tertahan.",
+          "Centang bukti yang benar-benar dimiliki dinas di bawah untuk menguji apakah klaim pemanfaatan data modern sudah layak diajukan.",
         embed: {
           kind: "survey-precision-lab",
           initialTab: "bigdata",
@@ -591,7 +567,7 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
       unitId: "MOD-06-U1",
       unitNumber: 1,
       title: "Mandat Walidata Diskominfo, Kesiapan SDM, & Pelacakan Mutasi",
-      estMinutes: 10,
+      estMinutes: 2,
       sdiSubtask: "Tata Kelola: Peran Walidata, Forum Satu Data, & Pengelolaan SDM",
       activeRail: "both",
       epssCodes: [
@@ -618,40 +594,30 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
         afterLabel: "Tata Kelola Berjalan",
         beforeItems: [
           {
-            label: "Sikap Walidata",
+            label: "Mandat Walidata",
             value: "Ragu menolak Excel rusak dinas lain karena segan jabatan setara",
             issueNote: "Berkas bermasalah lolos ke portal atau diedit diam-diam oleh Diskominfo.",
           },
           {
-            label: "Staf Terlatih",
-            value: "Pakai sertifikat pelatihan 3 tahun lalu milik pegawai yang sudah pindah",
-            issueNote: "Dinilai tidak punya kapasitas aktif karena tanpa pelacakan mutasi.",
-          },
-          {
-            label: "Kelembagaan",
-            value: "Belum ada survei kepuasan pengguna dan audit keamanan data",
-            issueNote: "Klaim nilai tinggi gugur seketika saat diperiksa bukti fisiknya.",
+            label: "SDM & Layanan",
+            value: "Pakai sertifikat staf yang sudah mutasi tanpa survei kepuasan maupun audit keamanan",
+            issueNote: "Klaim nilai tinggi gugur saat diperiksa bukti staf aktif dan layanan.",
           },
         ],
         afterItems: [
           {
-            label: "Mandat Resmi",
+            label: "Mandat Walidata",
             value: "Perkada Satu Data memberi wewenang mengembalikan berkas tidak baku",
             benefitNote: "Diskominfo mengembalikan berkas ke Walidata Pendukung OPD plus pembinaan.",
           },
           {
-            label: "Kelola SDM",
-            value: "Catat serah terima saat mutasi, petakan 8 keahlian data, usul JF Statistisi",
-            benefitNote: "Kapasitas pengolahan data di setiap dinas tetap terjaga saat staf berganti.",
-          },
-          {
-            label: "Layanan & Aman",
-            value: "Pasang form kepuasan pengguna, SK Tim QA, dan pemeriksaan keamanan TI",
-            benefitNote: "Bukti kelembagaan Pemda lengkap dan sah dipertahankan.",
+            label: "SDM & Layanan",
+            value: "Catat mutasi staf, usul JF Statistisi, serta pasang survei kepuasan dan audit TI",
+            benefitNote: "Kapasitas data terjaga dan bukti kelembagaan sah dipertahankan.",
           },
         ],
         panduNote:
-          "Kewenangan Walidata bersumber dari Perkada Satu Data dan keputusan Forum Satu Data, bukan kedudukan jabatan pribadi.",
+          "Kewenangan Walidata bersumber dari Perkada Satu Data dan Forum Satu Data, bukan kedudukan jabatan pribadi.",
       },
       coachReference: {
         epssIndicators: [
@@ -672,26 +638,25 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
       masalahNyata: {
         headline: "Nilai Kelembagaan Anjlok & Staf Diskominfo Ragu Menolak Berkas Rusak OPD Lain",
         narrative:
-          "Pemda mengklaim nilai tinggi pada kesiapan kelembagaan, padahal belum memiliki survei kepuasan pengguna, SK Tim penjamin mutu, audit keamanan sistem, maupun daftar staf aktif pasca-mutasi. Di sisi lain, staf Diskominfo ragu mengembalikan tabel Excel rusak milik Dinas Pendidikan karena segan dengan kepala dinas yang setara Eselon II.",
+          "Pemda mengklaim skor kelembagaan tinggi tanpa survei kepuasan dan pelacakan mutasi staf, sementara staf Diskominfo ragu mengembalikan Excel rusak Dinas Pendidikan karena segan jabatan setara.",
       },
       contohTerpandu: {
         title: "Tiga Pilar Kelembagaan Pemda & Tiga Pengungkit Kewenangan Walidata",
         stateAHint:
-          "Bandingkan kolom Kebuntuan dan Tata Kelola pada kartu di atas untuk melihat bagaimana Perkada dan Forum Satu Data memecahkan rasa segan antar-OPD.",
+          "Bandingkan kolom Kebuntuan dan Tata Kelola pada kartu di atas untuk melihat cara memecah rasa segan antar-OPD.",
         stateBHint:
-          "Fokus pada titik rawan penurunan nilai: survei kepuasan pengguna, keamanan data, pelacakan mutasi pegawai, pemetaan 8 keahlian data, serta notulen Forum Satu Data.",
+          "Fokus pada titik rawan penurunan skor: survei kepuasan, keamanan data, pelacakan mutasi, dan notulen Forum.",
         stateCHint:
-          "Pastikan tiga pengungkit Walidata berjalan serentak: Perkada Satu Data, gerbang Forum Satu Data atau SIPD-RI, serta peran Walidata Pendukung di setiap dinas.",
+          "Pastikan tiga pengungkit Walidata berjalan bersama: Perkada, gerbang Forum/SIPD-RI, dan Walidata Pendukung OPD.",
         keyPoints: [
-          "Profesionalitas & Keamanan Layanan: Pastikan ada prosedur keterbukaan data, survei kepuasan pengguna, kebijakan respons berita keliru, SK Tim penjamin mutu, serta pemeriksaan keamanan TI dan kerahasiaan data.",
-          "SDM Cukup & Tahan Mutasi: Pantau formasi JF Statistisi dan catat serah terima staf terlatih saat mutasi, serta petakan 8 keahlian pengelolaan data (arsitektur, pemodelan, basis data, integrasi, analitik, kualitas, keamanan, dan tata kelola).",
-          "Tiga Pengungkit Mandat Walidata: Pengesahan Perkada Satu Data, penyaringan di Forum Satu Data dan SIPD-RI sebelum masuk perencanaan anggaran, serta keberadaan Walidata Pendukung di tiap OPD membuat Diskominfo sah mengembalikan berkas cacat sambil membina OPD.",
+          "Lengkapi prosedur keterbukaan, survei kepuasan pengguna, SK Tim QA, audit keamanan data, pelacakan mutasi staf, pemetaan 8 keahlian, dan usulan JF Statistisi.",
+          "Tiga pengungkit mandat Walidata: Perkada Satu Data, gerbang Forum Satu Data dan SIPD-RI, serta Walidata Pendukung di setiap dinas.",
         ],
       },
       terapanLab: {
         title: "Pilah Jalur Kewenangan Walidata Mengatasi Berkas Rusak Lintas OPD",
         instruction:
-          "Staf Diskominfo ragu mengembalikan tabel Excel rusak milik Dinas Pendidikan karena merasa jabatannya setara. Pasangkan tiga komponen solusi berikut ke peran resminya.",
+          "Staf Diskominfo ragu mengembalikan Excel rusak Dinas Pendidikan karena merasa jabatannya setara. Pasangkan tiga solusi berikut ke peran resminya.",
         embed: {
           kind: "mini-role-sort",
           sortSpec: {
@@ -722,21 +687,21 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
                 text: "Perkada Satu Data Daerah memberi hak dan tugas kepada Diskominfo untuk menerbitkan Nota Pengembalian Verifikasi resmi",
                 correctBucketId: "payung-perkada",
                 wrongHint:
-                  "Kewenangan resmi mengembalikan berkas berasal dari Perkada Satu Data yang ditandatangani Kepala Daerah, bukan kemauan pribadi staf.",
+                  "Kewenangan Diskominfo mengembalikan berkas cacat berasal dari aturan tertulis yang mengikat seluruh dinas, bukan kemauan pribadi staf.",
               },
               {
                 id: "item-2",
                 text: "Menjadikan pemeriksaan kelengkapan data di Forum Satu Data dan e-Walidata SIPD-RI sebagai syarat masuk dokumen perencanaan Bappeda",
                 correctBucketId: "gerbang-forum-sdi",
                 wrongHint:
-                  "Forum Satu Data bersama Bappeda dan Sekda berperan sebagai gerbang kesepakatan sebelum usulan program dan data berjalan.",
+                  "Pemeriksaan kelengkapan data bersama Bappeda menjadi syarat kesepakatan lintas dinas sebelum usulan program masuk dokumen perencanaan.",
               },
               {
                 id: "item-3",
                 text: "Subbag Program di Dinas Pendidikan meninjau tabel bersama Diskominfo lewat klinik pendampingan sebelum dikirim ulang",
                 correctBucketId: "walidata-pendukung-opd",
                 wrongHint:
-                  "Walidata Pendukung di internal Dinas Pendidikan bertugas memeriksa mutu data bidang sekaligus menjadi mitra pembinaan Diskominfo.",
+                  "Sekretariat atau Subbag Program dinas bertugas menapis mutu tabel bidang sekaligus menjadi mitra pembinaan Diskominfo.",
               },
             ],
             solvedFeedback:
@@ -758,7 +723,7 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
       unitId: "MOD-06-U2",
       unitNumber: 2,
       title: "Pemanfaatan Data & Memilih 2 Kegiatan Unggulan Dua Tahun Terakhir",
-      estMinutes: 10,
+      estMinutes: 2,
       sdiSubtask: "Tata Kelola: Pemanfaatan Data & Kurasi 2 Kegiatan Tuntas (N-2)",
       activeRail: "metadata",
       epssCodes: ["5.1.1", "5.1.2", "5.1.3", "5.2.1", "5.3.1", "5.3.2"],
@@ -773,14 +738,9 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
         afterLabel: "Portofolio Sah & Kuat",
         beforeItems: [
           {
-            label: "Survei Tahun Ini",
-            value: "Survei baru berjalan bulan ini dipilih karena proyek unggulan baru",
-            issueNote: "Belum selesai diseminasi sehingga ditolak aturan PerBPS 3/2022.",
-          },
-          {
-            label: "Dampak Nilai",
-            value: "Seluruh indikator pengolahan, mutu, dan rilis kehilangan bukti sah",
-            issueNote: "Penilaian belasan indikator langsung jatuh karena tidak ada bukti kegiatan.",
+            label: "Pilihan Kegiatan",
+            value: "Survei tahun berjalan dipilih karena dianggap proyek unggulan baru",
+            issueNote: "Belum tuntas publikasi sehingga ditolak dan belasan indikator kehilangan bukti.",
           },
           {
             label: "Pemanfaatan Data",
@@ -790,14 +750,9 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
         ],
         afterItems: [
           {
-            label: "Pilih Jendela N-2",
-            value: "Pilih maksimal 2 kegiatan t-2 atau t-1 yang tuntas 100% sampai terbit",
-            benefitNote: "Semua bukti dari standar data, metadata, mutu, hingga rilis tersedia.",
-          },
-          {
-            label: "Aturan Skor Lalu",
-            value: "Skor < 2,60 boleh perbaiki judul lama; skor >= 2,60 dorong judul OPD baru",
-            benefitNote: "Sejalan dengan pedoman perluasan pembinaan OPD.",
+            label: "Pilihan Kegiatan",
+            value: "Pilih maksimal 2 kegiatan 1-2 tahun lalu yang tuntas 100% sampai terbit",
+            benefitNote: "Skor < 2,60 boleh perbaiki judul lama; >= 2,60 dorong OPD baru.",
           },
           {
             label: "Pemanfaatan Data",
@@ -806,7 +761,7 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
           },
         ],
         panduNote:
-          "Jangan pernah mengajukan kegiatan yang masih berjalan pada tahun evaluasi; pilih tepat 2 kegiatan dari 1 sampai 2 tahun sebelumnya yang sudah tuntas 100%.",
+          "Jangan mengajukan kegiatan yang masih berjalan tahun ini; pilih tepat 2 kegiatan 1-2 tahun lalu yang sudah tuntas 100%.",
       },
       coachReference: {
         epssIndicators: ["5.1.1", "5.1.2", "5.1.3", "5.2.1", "5.3.1", "5.3.2"],
@@ -816,26 +771,25 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
       masalahNyata: {
         headline: "Memilih Survei Tahun Berjalan Membuat Belasan Indikator Kehilangan Bukti Sah",
         narrative:
-          "Menjelang pengisian aplikasi penilaian, tim daerah memilih satu survei yang baru berjalan pada tahun ini karena dianggap proyek terbaru kepala daerah. Saat diverifikasi tim penilai BPS, kegiatan tahun berjalan dinyatakan gugur karena belum tuntas sampai publikasi, sehingga belasan indikator penjaminan mutu dan pengolahan kehilangan bukti pelaksanaan.",
+          "Tim daerah memilih survei yang baru berjalan tahun ini sebagai kegiatan unggulan evaluasi. Tim penilai BPS menggugurkannya karena belum tuntas terbit, sehingga belasan indikator kehilangan bukti sah.",
       },
       contohTerpandu: {
         title: "Pemanfaatan Data Pemda & Aturan Emas Pemilihan 2 Kegiatan Tuntas (N-2)",
         stateAHint:
-          "Pelajari perbandingan pada kartu di atas: pahami batas waktu pelaksanaan 1 sampai 2 tahun sebelum evaluasi serta perbedaan aturan skor < 2,60 dan >= 2,60.",
+          "Pelajari perbandingan di atas untuk memahami batas waktu 1-2 tahun sebelum evaluasi serta aturan skor < 2,60 dan >= 2,60.",
         stateBHint:
-          "Uji ketiga kandidat kegiatan pada simulator di bawah ini dan amati dampak perubahan rentang skor daerah tahun lalu.",
+          "Uji ketiga kandidat kegiatan pada simulator di bawah dan amati dampak rentang skor daerah tahun lalu.",
         stateCHint:
-          "Kunci 2 kegiatan dengan kelengkapan dokumen terbaik dari tahap standar data hingga rilis portal dan pastikan pemanfaatannya masuk dokumen perencanaan.",
+          "Kunci 2 kegiatan dengan dokumen terlengkap hingga terbit dan pastikan datanya dipakai di dokumen perencanaan.",
         keyPoints: [
-          "Pemanfaatan Data Daerah: Pastikan data dipakai nyata dalam dokumen perencanaan (RPJMD, RKPD, SAKIP), tersedia prosedur layanan permintaan data beserta survei kepuasan pengguna, rekomendasi ROMANTIK lengkap, rencana aksi SDI, dan rilis satu pintu (Terbuka, Terbatas, Tertutup).",
-          "Aturan Waktu N-2 (PerBPS 3/2022): Maksimal 2 kegiatan yang diajukan HARUS sudah selesai 100% sampai tahap publikasi pada rentang 1 atau 2 tahun sebelum tahun evaluasi. Kegiatan yang baru berjalan tahun ini gugur mutlak.",
-          "Aturan Kontinuitas (< 2,60 vs >= 2,60): Daerah dengan nilai IPS tahun lalu di bawah 2,60 boleh mengajukan ulang judul yang sama pada pelaksanaan terbaru untuk membuktikan perbaikan; daerah bernilai >= 2,60 diarahkan memilih kegiatan dari OPD baru agar pembinaan meluas.",
+          "Pilih maksimal 2 kegiatan yang tuntas 100% sampai terbit dalam 1-2 tahun terakhir; skor daerah < 2,60 boleh memperbaiki judul lama, sedangkan >= 2,60 diarahkan ke OPD baru.",
+          "Buktikan pemanfaatan data di RPJMD/RKPD/SAKIP beserta prosedur layanan permintaan data, survei kepuasan, ROMANTIK, rencana aksi, dan rilis satu pintu.",
         ],
       },
       terapanLab: {
         title: "Simulator Kurasi 2 Kegiatan Tuntas (N-2)",
         instruction:
-          "Periksa tiga kandidat kegiatan daerah (survei yang masih berjalan tahun ini, kompilasi stunting dua tahun lalu, dan kompilasi perdagangan tahun lalu), lalu pilih tepat 2 kegiatan yang sah sesuai aturan.",
+          "Periksa tiga kandidat kegiatan daerah di bawah lalu pilih tepat 2 kegiatan yang sah sesuai aturan kurasi.",
         embed: {
           kind: "simbatik-adjudicator-lab",
           initialPart: "n2",
@@ -855,7 +809,7 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
       unitId: "MOD-06-U3",
       unitNumber: 3,
       title: "Uji 3 Lapis Bukti Dukung SIMBATIK & Latihan Wawancara Tim Penilai",
-      estMinutes: 12,
+      estMinutes: 3,
       sdiSubtask: "Tata Kelola: Pemeriksaan Bukti Dukung & Persiapan Wawancara TPB",
       activeRail: "quality",
       epssCodes: ["2.2.1", "4.2.1", "4.3.2", "4.3.4", "5.2.1", "5.3.3"],
@@ -893,7 +847,7 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
             metricValue: "Level 1 sampai Level 2",
             status: "bermasalah",
             consequence:
-              "Foto rapat atau draf yang belum disahkan untuk seluruh OPD langsung ditahan di Level 1 sampai Level 2 oleh tim penilai.",
+              "Foto rapat atau draf yang belum disahkan untuk semua OPD langsung ditahan di Level 1-2.",
           },
           {
             activeRuleIds: ["gate-a-aturan"],
@@ -902,7 +856,7 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
             metricValue: "Maksimal Level 2",
             status: "perlu-perbaikan",
             consequence:
-              "Peraturan atau SOP hanya di atas kertas tanpa log pengerjaan pada 2 kegiatan terpilih gagal mencapai Level 3.",
+              "SOP hanya di atas kertas tanpa log pengerjaan pada 2 kegiatan terpilih gagal naik ke Level 3.",
           },
           {
             activeRuleIds: ["gate-a-aturan", "gate-b-pelaksanaan"],
@@ -911,7 +865,7 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
             metricValue: "Realistis di Level 3",
             status: "perlu-perbaikan",
             consequence:
-              "Klaim Level 4 akan diturunkan ke Level 3 apabila rapat evaluasi kualitas data belum dilengkapi undangan, daftar hadir, dan berita acara minimal 1 (satu) kali dalam setahun.",
+              "Klaim Level 4 turun ke Level 3 bila rapat evaluasi belum berberita acara minimal 1 (satu) kali dalam setahun.",
           },
           {
             activeRuleIds: ["gate-a-aturan", "gate-b-pelaksanaan", "gate-c-reviu"],
@@ -920,11 +874,11 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
             metricValue: "Layak Level 4 (atau Level 5 dengan revisi)",
             status: "rapi",
             consequence:
-              "Aturan lintas dinas, bukti pelaksanaan kegiatan terpilih, berita acara reviu minimal 1 (satu) kali dalam setahun, serta bukti perbaikan berkelanjutan lengkap.",
+              "Aturan lintas dinas, bukti kegiatan terpilih, berita acara reviu minimal 1 (satu) kali dalam setahun, dan revisi nyata lengkap.",
           },
         ],
         fallbackConsequence:
-          "Klaim nilai mandiri secara jujur sesuai gerbang bukti yang benar-benar ada agar kredibilitas tim terjaga saat wawancara.",
+          "Klaim nilai mandiri secara jujur sesuai gerbang bukti yang benar-benar ada agar kredibilitas terjaga saat wawancara.",
       },
       coachReference: {
         epssIndicators: ["2.2.1", "4.2.1", "4.3.2", "4.3.4", "5.2.1", "5.3.3"],
@@ -934,26 +888,25 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
       masalahNyata: {
         headline: "Klaim Tinggi Level 4-5 di SIMBATIK Runtuh Saat Pleno & Wawancara Penilai",
         narrative:
-          "Banyak tim penilai internal menganggap adanya peraturan umum atau foto rapat koordinasi sudah cukup untuk mengklaim Level 4 atau 5. Akibatnya, saat tim penilai BPS memeriksa berkas dukung keakuratan data, pelacakan mutasi pegawai, rekomendasi survei, dan data modern secara berantai, nilai mandiri Pemda turun drastis.",
+          "Tim penilai internal mengklaim skor tinggi bermodal peraturan umum dan foto rapat. Saat bukti keakuratan, mutasi staf, ROMANTIK, dan Big Data diperiksa berantai, nilai daerah langsung turun.",
       },
       contohTerpandu: {
         title: "Tiga Gerbang Pemeriksaan Bukti: Aturan, Pelaksanaan, & Reviu Tahunan",
         stateAHint:
-          "Uji sakelar tiga gerbang pada kartu di atas: perhatikan bahwa gugurnya Berita Acara evaluasi tahunan langsung menahan skor di Level 3.",
+          "Uji sakelar tiga gerbang di atas: gugurnya Berita Acara evaluasi tahunan langsung menahan skor di Level 3.",
         stateBHint:
-          "Pilih tiap berkas klaim daerah pada tab Audit Klaim Eviden di bawah, lalu latih jawaban juru bicara pada tab Kartu Interviu TPB.",
+          "Periksa tiap berkas klaim daerah pada tab Audit Klaim Eviden, lalu latih jawaban pada tab Kartu Interviu TPB.",
         stateCHint:
-          "Kunci aturan tegas: reviu formal minimal 1 (satu) kali dalam setahun untuk Domain Kualitas, bukti 3 langkah berantai untuk ROMANTIK, dan pengisian jujur sesuai bukti.",
+          "Kunci aturan tegas: reviu minimal 1 (satu) kali dalam setahun, rantai 3 bukti ROMANTIK, dan klaim jujur sesuai bukti.",
         keyPoints: [
-          "Gerbang A (Aturan Lintas Dinas untuk Level 3): Peraturan atau SOP baku harus berlaku seragam bagi seluruh Produsen Data dan Walidata, bukan surat keputusan untuk satu bidang saja.",
-          "Gerbang B (Pelaksanaan Nyata): Harus terlihat pada 2 kegiatan tuntas terpilih, termasuk catatan staf aktif pasca-mutasi, rantai 3 bukti ROMANTIK (surat terbit, kode terpasang, serah hasil ke BPS), serta seluruh 5 syarat Big Data.",
-          "Gerbang C (Reviu Tahunan & Pemutakhiran): Level 4 mewajibkan Berita Acara, Daftar Hadir, dan Notulen evaluasi minimal 1 (satu) kali dalam setahun, sedangkan Level 5 menuntut bukti tindak lanjut atau pembaruan nyata dari hasil evaluasi itu.",
+          "Gerbang A & B (Level 3): SOP harus mengikat seluruh OPD dan terbukti dipakai di 2 kegiatan terpilih (termasuk staf aktif, 3 bukti ROMANTIK, dan 5 syarat Big Data).",
+          "Gerbang C (Level 4-5): Wajib ada Berita Acara, Daftar Hadir, dan Notulen evaluasi minimal 1 (satu) kali dalam setahun untuk Level 4 serta tindak lanjut pembaruan nyata untuk Level 5.",
         ],
       },
       terapanLab: {
         title: "Simulator Pemeriksa Bukti SIMBATIK & Kartu Wawancara Penilai",
         instruction:
-          "Periksa empat berkas klaim daerah melalui Gerbang A, B, dan C, tentukan prediksi nilai yang realistis, lalu latih jawaban juru bicara pada tab Kartu Interviu TPB.",
+          "Periksa empat berkas klaim melalui Gerbang A, B, dan C, tentukan prediksi nilai realistisnya, lalu latih jawaban di tab Kartu Interviu TPB.",
         embed: {
           kind: "simbatik-adjudicator-lab",
           initialPart: "eviden",
@@ -973,7 +926,7 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
       unitId: "MOD-06-U4",
       unitNumber: 4,
       title: "Latihan Audit Mandiri TPI & Diskominfo: Kasus Kabupaten Q",
-      estMinutes: 12,
+      estMinutes: 3,
       sdiSubtask: "Tata Kelola: Audit Mandiri Menyeluruh Sebelum Wawancara Penilai",
       activeRail: "both",
       epssCodes: ["2.2.1", "3.1.2", "4.2.1", "4.3.2", "4.3.4", "5.2.1", "5.3.3"],
@@ -988,40 +941,30 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
         afterLabel: "Langkah Perbaikan Cepat",
         beforeItems: [
           {
-            label: "Pilihan Kegiatan",
-            value: "Mengajukan survei tahun berjalan yang belum selesai pencacahan",
-            issueNote: "Gugur otomatis oleh aturan batas waktu N-2.",
+            label: "Kegiatan & Mutu",
+            value: "Ajukan survei tahun berjalan dan klaim Level 4 tanpa berita acara evaluasi",
+            issueNote: "Gugur batas waktu N-2 dan langsung turun nilai karena tanpa bukti evaluasi.",
           },
           {
-            label: "Akurasi & SDM",
-            value: "Klaim Level 4 tanpa berita acara rapat dan 8 dari 12 staf sudah mutasi",
-            issueNote: "Turun nilai karena tidak ada bukti evaluasi tahunan dan staf aktif.",
-          },
-          {
-            label: "ROMANTIK & Big Data",
-            value: "Hanya lampirkan draf formulir dan dasbor cabai buatan 1 staf IT",
-            issueNote: "Belum ada surat rekomendasi terbit maupun 5 syarat kumulatif Big Data.",
+            label: "SDM, Izin & Big Data",
+            value: "8 dari 12 staf mutasi, hanya draf ROMANTIK, dan dasbor cabai tanpa aturan",
+            issueNote: "Gagal verifikasi karena staf tak aktif, tanpa surat terbit, dan kurang 5 syarat.",
           },
         ],
         afterItems: [
           {
-            label: "Pilihan Kegiatan",
-            value: "Ganti dengan kegiatan 1 sampai 2 tahun lalu yang sudah tuntas 100%",
-            benefitNote: "Seluruh bukti tahapan kegiatan sah dan lengkap.",
+            label: "Kegiatan & Mutu",
+            value: "Ganti kegiatan 1-2 tahun lalu yang tuntas dan gelar rapat evaluasi berberita acara",
+            benefitNote: "Bukti kegiatan lengkap dan skor terjaga dari penurunan mendadak.",
           },
           {
-            label: "Akurasi & SDM",
-            value: "Gelar rapat evaluasi berberita acara (atau klaim jujur Level 3) & data staf aktif",
-            benefitNote: "Skor terjaga dari penurunan mendadak dan usulan formasi JF Statistisi siap.",
-          },
-          {
-            label: "ROMANTIK & Big Data",
-            value: "Selesaikan surat terbit + serah hasil; dahulukan kelengkapan data rutin OPD",
+            label: "SDM, Izin & Big Data",
+            value: "Data staf aktif, lengkapi surat terbit + serah hasil, dan utamakan data rutin",
             benefitNote: "Paket bukti siap diaudit empat minggu sebelum penutupan unggah.",
           },
         ],
         panduNote:
-          "Pra-audit jujur empat minggu sebelum batas unggah memberi cukup waktu untuk mengganti kegiatan gugur dan menggelar rapat evaluasi yang sah.",
+          "Pra-audit jujur empat minggu sebelum batas unggah memberi waktu mengganti kegiatan gugur dan menggelar rapat evaluasi sah.",
       },
       coachReference: {
         epssIndicators: ["2.2.1", "3.1.2", "4.2.1", "4.3.2", "4.3.4", "5.2.1", "5.3.3"],
@@ -1031,26 +974,25 @@ export const MOD_06_DEFINITION: Stage56ModuleDefinition = {
       masalahNyata: {
         headline: "Kabupaten Q (IPS 2,18) Menumpuk 5 Klaim Rapuh Menjelang Wawancara Penilai",
         narrative:
-          "Kabupaten Q meraih nilai IPS 2,18 tahun lalu dan berharap menembus 2,60 tahun ini. Dalam paket draf unggahan ditemukan pengajuan survei tahun berjalan yang belum selesai, klaim tinggi keakuratan tanpa berita acara tahunan, daftar sertifikat milik 8 dari 12 staf yang sudah pindah tugas, draf ROMANTIK tanpa surat terbit, dan dasbor pemantau harga cabai internal tanpa kebijakan resmi.",
+          "Kabupaten Q menumpuk lima klaim rapuh dalam draf evaluasi: survei tahun berjalan, klaim tinggi tanpa rapat tahunan, sertifikat staf mutasi, draf ROMANTIK tanpa surat terbit, dan dasbor cabai tanpa aturan.",
       },
       contohTerpandu: {
         title: "Audit Mandiri Menyeluruh Tanpa Petunjuk Awal: Kasus Kabupaten Q",
         stateAHint:
-          "Periksa kelima celah pada kartu Sebelum dan Sesudah di atas satu per satu sebelum memulai papan audit kasus di bawah.",
+          "Periksa kelima celah pada kartu Sebelum dan Sesudah di atas sebelum memulai papan audit kasus.",
         stateBHint:
-          "Tandai seluruh pelanggaran nyata pada paket draf Kabupaten Q dan pisahkan dari butir pengalih kerahasiaan mikro yang tidak relevan dengan kasus ini.",
+          "Tandai pelanggaran nyata pada paket Kabupaten Q dan pisahkan butir pengalih kerahasiaan mikro.",
         stateCHint:
-          "Susun rencana perbaikan cepat 4 minggu sebelum batas penutupan unggah bersama tim penilai internal, Diskominfo, dan Bappeda.",
+          "Susun rencana perbaikan cepat 4 minggu sebelum batas unggah bersama TPI, Diskominfo, dan Bappeda.",
         keyPoints: [
-          "Benahi Kegiatan, Evaluasi, & SDM: Ganti survei tahun berjalan dengan kegiatan tuntas dua tahun terakhir, gelar rapat evaluasi kualitas data berberita acara atau sesuaikan klaim di Level 3, serta perbarui daftar staf aktif pasca-mutasi dan ajukan formasi JF Statistisi.",
-          "Lengkapi Rantai Izin & Data Modern: Pastikan surat rekomendasi ROMANTIK benar-benar terbit dengan nomor terpasang di kuesioner dan bukti serah hasil ke BPS; dahulukan pembenahan data rutin sebelum mengklaim Big Data.",
-          "Gerak Bersama Lintas Peran: Tim penilai internal, Walidata Diskominfo, dan Bappeda menyelaraskan seluruh berkas bukti minimal 4 minggu sebelum batas penutupan unggah.",
+          "Ganti survei tahun berjalan dengan kegiatan tuntas 1-2 tahun lalu, gelar rapat evaluasi berberita acara (atau klaim jujur Level 3), dan perbarui daftar staf aktif plus usulan JF Statistisi.",
+          "Lengkapi surat terbit ROMANTIK, nomor di kuesioner, dan serah hasil ke BPS, serta dahulukan data rutin sebelum mengklaim Big Data.",
         ],
       },
       terapanLab: {
         title: "Papan Audit Mandiri Tim Penilai & Diskominfo",
         instruction:
-          "Tanpa petunjuk awal, pilih seluruh kelemahan klaim penilaian pada berkas Kabupaten Q di bawah ini, lalu tetapkan langkah perbaikan cepat sebelum wawancara penilai.",
+          "Tanpa petunjuk awal, pilih kelemahan klaim pada berkas Kabupaten Q di bawah dan tetapkan langkah perbaikan cepat sebelum wawancara penilai.",
         embed: {
           kind: "case-workbench",
           caseId: "CASE-06",

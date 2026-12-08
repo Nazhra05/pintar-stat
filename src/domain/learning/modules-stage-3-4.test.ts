@@ -124,7 +124,7 @@ describe("MOD-03 (SDI Tahap 3 Pemeriksaan Kualitas & Privasi)", () => {
 });
 
 describe("MOD-04 (SDI Tahap 4 Penyebarluasan & Reviu Tahunan)", () => {
-  it("defines 4 Merrill 4-beat micro-sessions (5-12 min each) with authoritative EPSS & LO coverage", () => {
+  it("defines 4 micro-bite units (2-3 min each) with authoritative EPSS & LO coverage", () => {
     expect(MOD_04_DEFINITION.moduleId).toBe("MOD-04");
     expect(MOD_04_DEFINITION.sdiStageTag).toBe("Stage 4");
     expect(MOD_04_DEFINITION.estJp).toBe(1.0);
@@ -135,8 +135,8 @@ describe("MOD-04 (SDI Tahap 4 Penyebarluasan & Reviu Tahunan)", () => {
     expect(MOD_04_DEFINITION.units).toHaveLength(4);
 
     for (const unit of MOD_04_DEFINITION.units) {
-      expect(unit.estMinutes).toBeGreaterThanOrEqual(5);
-      expect(unit.estMinutes).toBeLessThanOrEqual(12);
+      expect(unit.estMinutes).toBeGreaterThanOrEqual(2);
+      expect(unit.estMinutes).toBeLessThanOrEqual(3);
     }
   });
 

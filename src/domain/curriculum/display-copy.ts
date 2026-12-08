@@ -81,7 +81,7 @@ export const MODULE_DISPLAY_MAP: Readonly<Record<ModuleId, ModuleDisplayCopy>> =
     shortTitle: "Publikasi, Jadwal Rilis & Evaluasi Tahunan",
     pillLabel: "TAHAP 4",
     accent: "magenta",
-    durationLabel: "20 menit",
+    durationLabel: "±10 menit",
     summary:
       "Menyelaraskan data dan metadata dalam format terbuka, menetapkan jadwal rilis, serta melakukan reviu tahunan.",
   },
@@ -90,7 +90,7 @@ export const MODULE_DISPLAY_MAP: Readonly<Record<ModuleId, ModuleDisplayCopy>> =
     shortTitle: "Survei & Big Data",
     pillLabel: "TOPIK TAMBAHAN",
     accent: "orange",
-    durationLabel: "20 menit",
+    durationLabel: "±10 menit",
     summary:
       "Panduan praktis desain sampel, uji instrumen, ketepatan estimasi survei, dan syarat pemanfaatan data besar.",
   },
@@ -99,7 +99,7 @@ export const MODULE_DISPLAY_MAP: Readonly<Record<ModuleId, ModuleDisplayCopy>> =
     shortTitle: "Tata Kelola Walidata & Bukti EPSS",
     pillLabel: "TATA KELOLA",
     accent: "magenta",
-    durationLabel: "30 menit",
+    durationLabel: "±10 menit",
     summary:
       "Pembinaan lintas OPD, pemeriksaan kualitas bukti dukung EPSS, dan persiapan verifikasi evaluasi tahunan.",
   },
