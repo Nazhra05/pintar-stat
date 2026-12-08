@@ -6,6 +6,11 @@ import type {
   SDIStageTag,
 } from "@/domain/curriculum/types";
 import type { CaseId } from "@/domain/learning/case-bank";
+import type {
+  DataShelfBeat1Spec,
+  DataShelfBeat2Spec,
+  DataShelfBeat3Spec,
+} from "@/domain/learning/data-shelf-engine";
 import type { UnitMasteryConfig } from "@/domain/learning/mastery-loop";
 import type {
   ArtifactSpotPracticeSpec,
@@ -45,6 +50,10 @@ export type MicroSessionEmbed =
       spotSpec: ArtifactSpotPracticeSpec;
     }
   | {
+      kind: "data-shelf-matcher";
+      shelfSpec: DataShelfBeat3Spec;
+    }
+  | {
       kind: "quick-check";
       question: string;
       options: ReadonlyArray<{
@@ -72,6 +81,9 @@ export interface MicroSessionUnit {
   glossaryTerms: readonly GlossaryReference[];
   beat1Hook?: VisualHookSpec;
   visualCue?: UnitVisualCue;
+  dataShelfBeat1?: DataShelfBeat1Spec;
+  dataShelfBeat2?: DataShelfBeat2Spec;
+  dataShelfBeat3?: DataShelfBeat3Spec;
   beat4Mastery?: UnitMasteryConfig;
   beat4Takeaway?: TakeawayCardSpec;
   coachReference?: UnitCoachReference;
@@ -113,6 +125,102 @@ export interface InteractiveModuleDefinition {
   units: readonly MicroSessionUnit[];
 }
 
+const MOD_01_U1_BEAT3_SPEC: DataShelfBeat3Spec = {
+  kind: "data-shelf-matcher",
+  shelfTitle: "Rak Data Resmi",
+  shelfItems: [
+    {
+      id: "shelf-miskin",
+      title: "Penduduk Miskin per Kecamatan",
+      source: "BPS",
+      scope: "Per Kecamatan",
+      period: "Tahun Ini",
+    },
+    {
+      id: "shelf-ekonomi",
+      title: "Laju Pertumbuhan Ekonomi Daerah",
+      source: "BPS",
+      scope: "Kabupaten",
+      period: "Tahun Lalu",
+    },
+    {
+      id: "shelf-puskesmas",
+      title: "Jumlah Puskesmas per Kecamatan",
+      source: "Dinkes / Forum SDI",
+      scope: "Per Kecamatan",
+      period: "Tahun Ini",
+    },
+  ],
+  newCollectionButtonLabel: "Buat Pendataan Baru",
+  cases: [
+    {
+      id: "u1-case-ekonomi",
+      office: "Bagian Ekonomi",
+      proposalText:
+        "Butuh angka pertumbuhan ekonomi Solok Selatan tahun lalu untuk bahan paparan Bupati.",
+      scopeNote: "Bahan paparan pimpinan",
+      expectedAction: "use-official",
+      expectedShelfItemId: "shelf-ekonomi",
+      estimatedCostJuta: 35,
+      estimatedWeeks: 2,
+      correctFeedback:
+        "Tepat! Angka pertumbuhan ekonomi tahun lalu sudah tersedia di rak nomor 2.",
+      wrongActionFeedback:
+        "Periksa rak nomor 2: laju pertumbuhan ekonomi tahun lalu sudah terbit resmi.",
+      wrongShelfFeedback: {
+        "shelf-miskin":
+          "Rak nomor 1 memuat angka kemiskinan, bukan pertumbuhan ekonomi.",
+        "shelf-puskesmas":
+          "Rak nomor 3 memuat jumlah puskesmas, bukan pertumbuhan ekonomi.",
+      },
+    },
+    {
+      id: "u1-case-pupr",
+      office: "Dinas PUPR",
+      proposalText:
+        "Butuh daftar titik saluran irigasi rusak minggu ini untuk jadwal perbaikan alat berat.",
+      scopeNote: "Jadwal kerja mingguan",
+      expectedAction: "new-collection",
+      expectedShelfItemId: null,
+      estimatedCostJuta: 28,
+      estimatedWeeks: 2,
+      correctFeedback:
+        "Tepat! Titik kerusakan irigasi minggu ini belum ada di rak, jadi perlu pendataan baru.",
+      wrongActionFeedback:
+        "Daftar titik saluran irigasi rusak minggu ini tidak tersedia di rak resmi.",
+      wrongShelfFeedback: {
+        "shelf-miskin":
+          "Data penduduk miskin di rak tidak memuat kondisi saluran irigasi.",
+        "shelf-ekonomi":
+          "Data pertumbuhan ekonomi tidak memuat daftar titik irigasi rusak.",
+        "shelf-puskesmas":
+          "Data jumlah puskesmas tidak memuat titik saluran irigasi.",
+      },
+    },
+    {
+      id: "u1-case-bappeda",
+      office: "Bappeda",
+      proposalText:
+        "Butuh sebaran jumlah puskesmas tiap kecamatan sebagai dasar pemetaan layanan.",
+      scopeNote: "Pemetaan wilayah kecamatan",
+      expectedAction: "use-official",
+      expectedShelfItemId: "shelf-puskesmas",
+      estimatedCostJuta: 30,
+      estimatedWeeks: 2,
+      correctFeedback:
+        "Tepat! Sebaran jumlah puskesmas per kecamatan sudah tersedia di rak nomor 3.",
+      wrongActionFeedback:
+        "Lihat rak nomor 3: jumlah puskesmas per kecamatan sudah tersedia resmi.",
+      wrongShelfFeedback: {
+        "shelf-miskin":
+          "Rak nomor 1 memuat penduduk miskin, bukan sebaran puskesmas.",
+        "shelf-ekonomi":
+          "Rak nomor 2 memuat pertumbuhan ekonomi, bukan sebaran puskesmas.",
+      },
+    },
+  ],
+};
+
 export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
   moduleId: "MOD-01",
   title: "Perencanaan Data & Kesiapan Sebelum Turun Lapangan",
@@ -129,140 +237,127 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
     {
       unitId: "MOD-01-U1",
       unitNumber: 1,
-      title: "Cek Data Lama Sebelum Mendata Ulang",
-      estMinutes: 2,
+      title: "Cek Data yang Sudah Ada",
+      estMinutes: 3,
       sdiSubtask: "Tahap Perencanaan: Cek Portal INDAH & Daftar Data",
       activeRail: "metadata",
       epssCodes: ["1.1.1", "1.2.1"],
       glossaryTerms: [
         { termId: "GLOSS-15", term: "INDAH" },
       ],
-      beat1Hook: {
-        kind: "visual-hook",
-        officeLabel: "Dinas Sosial Solok Selatan",
-        visualTitle: "Rencana Survei Kemiskinan Baru (7 Kecamatan)",
-        rows: [
-          {
-            label: "Rencana Tim",
-            value: "Cetak 700 formulir turun lapangan",
-            tone: "warn",
-          },
-          {
-            label: "Di Portal INDAH",
-            value: "Data kemiskinan terbaru sudah tersedia",
-            tone: "accent",
-          },
-          {
-            label: "Risiko",
-            value: "Waktu & biaya lapangan terbuang",
-            tone: "neutral",
-          },
-        ],
-        question:
-          "Sebelum formulir dicetak, langkah tercepat apa yang seharusnya dilakukan dulu?",
-        choices: [
-          {
-            id: "cek-portal",
-            label: "Cek portal data resmi dulu",
-            reaction:
-              "Tepat. Memeriksa portal resmi langsung memastikan data yang sudah ada cukup dipakai ulang tanpa survei ganda.",
-            isExpected: true,
-          },
-          {
-            id: "bagi-formulir",
-            label: "Langsung bagi formulir ke nagari",
-            reaction:
-              "Formulir tetap menyebar ke lapangan, padahal angka kemiskinan yang sama sudah tersedia di portal resmi.",
-          },
-          {
-            id: "tambah-petugas",
-            label: "Tambah jumlah petugas lapangan",
-            reaction:
-              "Petugas bertambah, tetapi tenaga dan anggaran tetap habis untuk mendata ulang angka yang sudah rilis.",
-          },
-        ],
+      dataShelfBeat1: {
+        kind: "data-shelf-collision",
+        office: "Dinas Sosial Solok Selatan",
+        planTitle: "Survei Jumlah Penduduk Miskin per Kecamatan",
+        costLabel: "Rp 42 juta",
+        timeLabel: "3 minggu",
+        actionLabel: "Jalankan Rencana",
+        collisionSource: "Rak Data BPS / INDAH",
+        collisionTitle:
+          "Data Penduduk Miskin Kabupaten sudah terbit gratis bulan lalu!",
+        wasteSummary: "Rp 42 jt terbuang",
         inlineTerm: {
           term: "Portal INDAH",
           meaning:
-            "Katalog resmi tempat mengecek apakah data statistik dasar atau sektoral sudah tersedia sebelum OPD mendata ulang.",
+            "Katalog resmi BPS tempat memeriksa apakah data statistik dasar atau sektoral sudah tersedia sebelum OPD membuat survei baru.",
         },
       },
-      visualCue: {
-        kind: "live-rule-toggle",
-        title: "Saring Rencana Pendataan dengan 2 Cek Wajib",
-        prompt:
-          "Nyalakan dua pemeriksaan awal ini untuk melihat dampaknya pada rencana pendataan OPD.",
-        rules: [
+      dataShelfBeat2: {
+        kind: "data-shelf-guided",
+        prompt: "Ketuk data di rak yang menjawab kebutuhan rapat bidang ini.",
+        shelfItems: [
           {
-            id: "cek-indah",
-            label: "Cek Portal INDAH dulu",
-            defaultOn: false,
+            id: "shelf-kemiskinan",
+            title: "Jumlah Penduduk Miskin per Kecamatan",
+            source: "BPS",
+            scope: "Per Kecamatan",
+            period: "Tahun Ini",
           },
           {
-            id: "cek-daftar-data",
-            label: "Cek Daftar Data Forum Satu Data",
-            defaultOn: false,
-          },
-        ],
-        states: [
-          {
-            activeRuleIds: [],
-            headline: "Kerja Ganda & Boros Anggaran",
-            metricLabel: "Risiko Pendataan Ulang",
-            metricValue: "Tinggi (700 formulir cetak ulang)",
-            status: "bermasalah",
-            consequence:
-              "Tanpa cek portal dan Daftar Data, dua bidang bisa mendata ulang angka yang sudah terbit.",
-          },
-          {
-            activeRuleIds: ["cek-indah"],
-            headline: "Sebagian Masih Berisiko Ganda",
-            metricLabel: "Risiko Pendataan Ulang",
-            metricValue: "Sedang (data lintas OPD belum tercek)",
-            status: "perlu-perbaikan",
-            consequence:
-              "Angka di INDAH sudah tercek, tetapi rencana bidang lain di Daftar Data belum tersaring.",
-          },
-          {
-            activeRuleIds: ["cek-daftar-data"],
-            headline: "Sebagian Masih Berisiko Ganda",
-            metricLabel: "Risiko Pendataan Ulang",
-            metricValue: "Sedang (katalog INDAH belum tercek)",
-            status: "perlu-perbaikan",
-            consequence:
-              "Rencana internal sudah tersaring, tetapi angka resmi di Portal INDAH bisa saja sudah tersedia.",
-          },
-          {
-            activeRuleIds: ["cek-indah", "cek-daftar-data"],
-            headline: "Hemat Waktu, Pakai Data Resmi",
-            metricLabel: "Risiko Pendataan Ulang",
-            metricValue: "Nol duplikasi (siap fokus data baru)",
-            status: "rapi",
-            consequence:
-              "Dua saringan aktif: data yang sudah terbit dipakai ulang, tim fokus ke catatan baru.",
+            id: "shelf-sekolah",
+            title: "Jumlah Sekolah SD-SMP Negeri per Kecamatan",
+            source: "Disdik / Forum SDI",
+            scope: "Per Kecamatan",
+            period: "Tahun Ini",
           },
         ],
-        fallbackConsequence:
-          "Aktifkan kedua pengecekan awal agar rencana pendataan terbebas dari kerja ganda.",
+        requestOffice: "Bidang Sosial",
+        requestTitle: "Data angka kemiskinan kecamatan untuk rapat anggaran",
+        expectedChoiceId: "shelf-kemiskinan",
+        newCollectionLabel: "Tidak ada di rak -> Data baru",
+        matchedMessage: "Cocok! Pakai data resmi, hemat Rp 42 jt.",
+        savingsBadge: "Hemat Rp 42 jt",
+        mismatchFeedbackByChoice: {
+          "shelf-sekolah":
+            "Data sekolah tidak menjawab kebutuhan angka kemiskinan kecamatan.",
+          "new-collection":
+            "Padahal data angka kemiskinan kecamatan sudah ada di rak nomor 1.",
+        },
+        inlineTerm: {
+          term: "Daftar Data Satu Data",
+          meaning:
+            "Daftar data resmi lintas OPD yang disepakati Forum Satu Data agar instansi saling memanfaatkan data yang sudah tersedia.",
+        },
+      },
+      dataShelfBeat3: MOD_01_U1_BEAT3_SPEC,
+      beat4Mastery: {
+        transferCheck: {
+          kind: "transfer-choice",
+          context:
+            "Dinas Pertanian membutuhkan data luas panen padi tingkat nagari minggu ini, sedangkan di Portal INDAH hanya ada total kabupaten tahun lalu.",
+          question: "Langkah mana yang paling tepat untuk Dinas Pertanian?",
+          options: [
+            {
+              id: "pakai-indah-saja",
+              label: "Pakai data total kabupaten tahun lalu di INDAH saja",
+              isCorrect: false,
+              feedback:
+                "Total kabupaten tahun lalu tidak menjawab rincian luas panen tingkat nagari minggu ini.",
+            },
+            {
+              id: "kumpul-nagari",
+              label:
+                "Kumpulkan di tingkat nagari minggu ini, pakai data kabupaten sebagai pembanding",
+              isCorrect: true,
+              feedback:
+                "Tepat! Cek kesesuaian topik, wilayah, dan waktu di katalog resmi sebelum memutuskan pendataan baru.",
+            },
+          ],
+        },
+        mistakeRequeue: {
+          kind: "transfer-choice",
+          context:
+            "Bagian Hukum membutuhkan daftar peraturan daerah yang aktif tahun ini, sementara data tersebut belum ada di katalog resmi maupun daftar data antar-OPD.",
+          question: "Apa keputusan yang tepat sebelum menyusun formulir?",
+          options: [
+            {
+              id: "buat-baru",
+              label:
+                "Buat pendataan baru karena topik dan rinciannya belum tersedia di rak resmi",
+              isCorrect: true,
+              feedback:
+                "Tepat! Pendataan baru dibuat ketika data yang dibutuhkan memang belum tersedia di katalog resmi.",
+            },
+            {
+              id: "ambil-lain",
+              label:
+                "Ambil data OPD lain di rak resmi meskipun topiknya berbeda",
+              isCorrect: false,
+              feedback:
+                "Data resmi hanya dipakai ulang bila topik, wilayah, dan periodenya memang menjawab kebutuhan.",
+            },
+          ],
+        },
       },
       beat4Takeaway: {
-        headline: "Cek INDAH dan Daftar Data dulu sebelum membuat formulir baru.",
-        cues: [
-          {
-            avoid: "Langsung cetak formulir baru",
-            doInstead: "Cek INDAH dan Daftar Data dulu",
-          },
-          {
-            avoid: "Mendata ulang angka resmi",
-            doInstead: "Fokus catat data operasional yang belum ada",
-          },
-        ],
+        headline:
+          "Cek kecocokan topik, wilayah, dan tahun di INDAH & Daftar Data sebelum membuat pendataan baru.",
+        cues: [],
         toolCta: {
           label: "Buka Panduan Perencanaan di Alat Kerja",
           jobAidCode: "JA-02",
         },
-        nextBridge:
-          "Setelah yakin data memang belum ada, di Langkah 2 kita samakan satuan dan kategorinya agar angka bisa dijumlah.",
+        nextBridge: "",
       },
       coachReference: {
         epssIndicators: ["1.1.1", "1.2.1"],
@@ -270,92 +365,38 @@ export const MOD_01_DEFINITION: InteractiveModuleDefinition = {
           "Pembina mendampingi pengecekan INDAH (GSBPM 3.1.5) dan penyusunan Daftar Data Forum SDI (Okt T-1 s.d. Jan T) untuk mencegah duplikasi kegiatan.",
       },
       masalahNyata: {
-        headline: "Dinas Sosial Hendak Survei Ulang Kemiskinan",
+        headline: "Cek Rak Data Sebelum Cetak Formulir",
         narrative:
-          "Tim Dinas Sosial Solok Selatan siap mencetak 700 formulir survei kemiskinan, padahal angka dasarnya sudah tersedia resmi di Portal INDAH.",
+          "Jalankan rencana survei Dinas Sosial di bawah ini untuk melihat apa yang terjadi saat data resmi ternyata sudah terbit.",
       },
       contohTerpandu: {
-        title: "Saring Rencana Pendataan dengan 2 Cek Wajib",
+        title: "Cocokkan Kebutuhan dengan Rak Data Resmi",
         stateAHint:
-          "Bandingkan langkah awal pada kartu di atas agar tim OPD tidak mendata ulang angka yang sudah ada.",
+          "Periksa kesesuaian topik, wilayah, dan waktu antara kebutuhan OPD dan daftar data resmi.",
         stateBHint:
-          "Periksa portal INDAH dan Daftar Data Satu Data sebelum menyusun jadwal pengumpulan.",
+          "Cocokkan kebutuhan rapat bidang dengan data yang tersedia di rak resmi sebelum menyusun rencana baru.",
         stateCHint:
-          "Verifikasi status ketersediaan indikator di INDAH sebelum mengajukan kegiatan baru.",
+          "Verifikasi cakupan topik, wilayah, dan periode pada rak data resmi sebelum membuat pendataan baru.",
         keyPoints: [
-          "Periksa portal INDAH dan Daftar Data Forum Satu Data lebih dulu agar tidak terjadi pendataan ganda.",
-          "Fokuskan pengumpulan baru hanya pada indikator yang belum tersedia atau perlu pembaruan periode.",
+          "Periksa kesesuaian topik, wilayah, dan periode pada katalog resmi lebih dulu.",
+          "Buat pendataan baru hanya jika data dengan cakupan tersebut memang belum tersedia.",
         ],
       },
       terapanLab: {
-        title: "Rencana Pendataan OPD Bulan Ini",
+        title: "Cek Usulan OPD pada Rak Data Resmi",
         instruction:
-          "Pilih 2 rencana pendataan yang sebaiknya dihentikan karena datanya sudah tersedia di portal resmi.",
+          "Cocokkan tiap usulan dengan Rak Data Resmi, atau pilih pendataan baru jika belum tersedia.",
         embed: {
-          kind: "artifact-spot",
-          spotSpec: {
-            kind: "artifact-spot",
-            artifactTitle: "Rencana Pendataan OPD Bulan Ini",
-            prompt:
-              "Pilih 2 rencana pendataan yang sebaiknya dihentikan karena datanya sudah tersedia di portal resmi.",
-            items: [
-              {
-                id: "u1-spot-kemiskinan",
-                tag: "Dinas Sosial",
-                text: "Survei ulang angka penduduk miskin kabupaten per kecamatan",
-                subtext:
-                  "Angka kemiskinan kabupaten tahun berjalan sudah terbit di Portal INDAH",
-                isTarget: true,
-                fixedText:
-                  "Pakai ulang data resmi Portal INDAH untuk profil kemiskinan kabupaten",
-                wrongHint:
-                  "Periksa lagi apakah indikator kemiskinan kabupaten sudah terbit di portal resmi.",
-              },
-              {
-                id: "u1-spot-irigasi",
-                tag: "Dinas PUPR",
-                text: "Jadwal perbaikan saluran irigasi rusak per nagari minggu ini",
-                subtext:
-                  "Catatan harian petugas lapangan untuk giliran perbaikan fisik",
-                isTarget: false,
-                wrongHint:
-                  "Jadwal perbaikan harian ini belum tersedia di portal resmi mana pun, jadi memang perlu dicatat tim.",
-              },
-              {
-                id: "u1-spot-pdrb",
-                tag: "Bagian Ekonomi",
-                text: "Pengumpulan ulang angka laju pertumbuhan ekonomi daerah tahunan",
-                subtext:
-                  "Indikator strategis ini sudah masuk rilis resmi di Portal INDAH",
-                isTarget: true,
-                fixedText:
-                  "Gunakan rilis resmi pertumbuhan ekonomi daerah dari Portal INDAH",
-                wrongHint:
-                  "Cek kembali ketersediaan indikator ekonomi makro ini di katalog portal resmi.",
-              },
-              {
-                id: "u1-spot-posyandu",
-                tag: "Dinas Kesehatan",
-                text: "Daftar antrean kunjungan posyandu dan jadwal imunisasi minggu ini",
-                subtext:
-                  "Data operasional layanan berjalan yang dicatat langsung tiap kader",
-                isTarget: false,
-                wrongHint:
-                  "Antrean layanan mingguan ini bersifat operasional baru dan belum tersedia di portal data resmi.",
-              },
-            ],
-            solvedBanner: "Rencana Kerja Rapi, Bebas Pendataan Ganda",
-            solvedSummary:
-              "Tepat. Data yang sudah ada di INDAH atau Forum Satu Data cukup dipakai ulang, jadi tenaga OPD fokus ke data baru.",
-          },
+          kind: "data-shelf-matcher",
+          shelfSpec: MOD_01_U1_BEAT3_SPEC,
         },
       },
       aksiJa: {
-        jobAidCode: "JA-01",
+        jobAidCode: "JA-02",
         title: "Kartu Pegangan: Cek Data Resmi Sebelum Mendata",
         checklistSteps: [
-          "Periksa katalog portal INDAH dan Daftar Data Satu Data untuk indikator yang diusulkan.",
-          "Simpan bukti pengecekan di folder perencanaan agar tidak terjadi pendataan ulang.",
+          "Periksa kecocokan topik, wilayah, dan tahun di Portal INDAH serta Daftar Data.",
+          "Simpan bukti pengecekan pada berkas perencanaan kegiatan OPD.",
         ],
         archiveNameTemplate: "[NamaOPD]_01_Cek_INDAH_DaftarData",
       },

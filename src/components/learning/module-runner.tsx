@@ -6,6 +6,11 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { saveModuleUnitProgressAction } from "@/app/belajar/[moduleId]/actions";
 import { CaseWorkbench } from "@/components/learning/case-workbench";
+import {
+  DataShelfCollisionBeat1,
+  DataShelfGuidedBeat2,
+  DataShelfPracticeBeat3,
+} from "@/components/learning/data-shelf-matcher";
 import { DefectSpotterLab } from "@/components/learning/defect-spotter-lab";
 import { FtFpFrFeedbackCard } from "@/components/learning/ft-fp-fr-feedback";
 import { GlossaryTermTrigger } from "@/components/learning/glossary-term";
@@ -211,6 +216,9 @@ export function ModuleRunner({
   const [hookInteractedByUnit, setHookInteractedByUnit] = useState<
     Record<string, boolean>
   >({});
+  const [beat2SolvedByUnit, setBeat2SolvedByUnit] = useState<
+    Record<string, boolean>
+  >({});
   const [checkedDeskSteps, setCheckedDeskSteps] = useState<
     Record<string, boolean>
   >({});
@@ -270,9 +278,18 @@ export function ModuleRunner({
     moduleDef.epssCodes.length > 0;
 
   const isCurrentUnitDone = completedUnitIds.includes(activeUnit.unitId);
+  const unitDataShelfBeat1 =
+    "dataShelfBeat1" in activeUnit ? activeUnit.dataShelfBeat1 : undefined;
+  const unitDataShelfBeat2 =
+    "dataShelfBeat2" in activeUnit ? activeUnit.dataShelfBeat2 : undefined;
+
   const isHookSatisfied =
-    !activeUnit.beat1Hook ||
+    (!activeUnit.beat1Hook && !unitDataShelfBeat1) ||
     Boolean(hookInteractedByUnit[activeUnit.unitId]) ||
+    isCurrentUnitDone;
+  const isBeat2Satisfied =
+    !unitDataShelfBeat2 ||
+    Boolean(beat2SolvedByUnit[activeUnit.unitId]) ||
     isCurrentUnitDone;
 
   const practiceEmbed = activeUnit.terapanLab.embed;
@@ -374,6 +391,9 @@ export function ModuleRunner({
     setSaveError(null);
     setSaveMessage(null);
     if (activeBeat === 0 && !isHookSatisfied) {
+      return;
+    }
+    if (activeBeat === 1 && !isBeat2Satisfied) {
       return;
     }
     if (!canAdvanceModuleBeat(activeBeat, practiceGate)) {
@@ -513,6 +533,25 @@ export function ModuleRunner({
           spec={embed.spotSpec}
           hideHeader
           onSolved={() => markUnitLabSolved(unit.unitId)}
+        />
+      );
+    }
+
+    if (embed.kind === "data-shelf-matcher") {
+      const shelfSpec =
+        "dataShelfBeat3" in unit && unit.dataShelfBeat3
+          ? unit.dataShelfBeat3
+          : embed.shelfSpec;
+      return (
+        <DataShelfPracticeBeat3
+          key={unit.unitId}
+          spec={shelfSpec}
+          alreadySolved={
+            Boolean(labSolved[unit.unitId]) ||
+            completedUnitIds.includes(unit.unitId)
+          }
+          onSolved={() => markUnitLabSolved(unit.unitId)}
+          onMistake={() => recordUnitMistake(unit.unitId)}
         />
       );
     }
@@ -755,7 +794,30 @@ export function ModuleRunner({
                       {activeUnit.masalahNyata.headline}
                     </h1>
 
-                    {activeUnit.beat1Hook ? (
+                    {unitDataShelfBeat1 ? (
+                      <>
+                        <DataShelfCollisionBeat1
+                          key={activeUnit.unitId}
+                          spec={unitDataShelfBeat1}
+                          alreadyTriggered={
+                            Boolean(hookInteractedByUnit[activeUnit.unitId]) ||
+                            isCurrentUnitDone
+                          }
+                          onTriggered={() =>
+                            setHookInteractedByUnit((prev) =>
+                              prev[activeUnit.unitId]
+                                ? prev
+                                : { ...prev, [activeUnit.unitId]: true },
+                            )
+                          }
+                        />
+                        {!isHookSatisfied ? (
+                          <p className="ps-gate-hint is-locked" role="status">
+                            Ketuk {unitDataShelfBeat1.actionLabel} di atas untuk melihat dampaknya sebelum lanjut.
+                          </p>
+                        ) : null}
+                      </>
+                    ) : activeUnit.beat1Hook ? (
                       <>
                         <VisualHookCard
                           key={activeUnit.unitId}
@@ -811,7 +873,31 @@ export function ModuleRunner({
                       {activeUnit.contohTerpandu.title}
                     </h1>
 
-                    {activeUnit.visualCue ? (
+                    {unitDataShelfBeat2 ? (
+                      <>
+                        <DataShelfGuidedBeat2
+                          key={activeUnit.unitId}
+                          spec={unitDataShelfBeat2}
+                          alreadySolved={
+                            Boolean(beat2SolvedByUnit[activeUnit.unitId]) ||
+                            isCurrentUnitDone
+                          }
+                          onSolved={() =>
+                            setBeat2SolvedByUnit((prev) =>
+                              prev[activeUnit.unitId]
+                                ? prev
+                                : { ...prev, [activeUnit.unitId]: true },
+                            )
+                          }
+                          onMistake={() => recordUnitMistake(activeUnit.unitId)}
+                        />
+                        {!isBeat2Satisfied ? (
+                          <p className="ps-gate-hint is-locked" role="status">
+                            Ketuk data yang cocok di rak resmi di atas untuk melanjutkan.
+                          </p>
+                        ) : null}
+                      </>
+                    ) : activeUnit.visualCue ? (
                       activeUnit.visualCue.kind === "before-after" ? (
                         <BeforeAfterCard
                           key={activeUnit.unitId}
@@ -894,10 +980,40 @@ export function ModuleRunner({
                     {isBeat4MasteryUnlocked ? (
                       <>
                         {activeUnit.beat4Takeaway ? (
-                          <TakeawayPeganganCard
-                            key={activeUnit.unitId}
-                            spec={activeUnit.beat4Takeaway}
-                          />
+                          activeUnit.beat4Takeaway.cues.length === 0 ? (
+                            <section
+                              className="ps-compact-pegangan"
+                              aria-label={activeUnit.beat4Takeaway.headline}
+                            >
+                              <p className="ps-compact-pegangan-line">
+                                <strong>Pegangan:</strong>{" "}
+                                {activeUnit.beat4Takeaway.headline}
+                              </p>
+                              {activeUnit.beat4Takeaway.toolCta ? (
+                                <div className="ps-takeaway-cta">
+                                  <Link
+                                    className="ps-btn ps-btn--secondary ps-btn--sm"
+                                    href={`/alat-bantu?alat=${activeUnit.beat4Takeaway.toolCta.jobAidCode}`}
+                                  >
+                                    <span>
+                                      {activeUnit.beat4Takeaway.toolCta.label}
+                                    </span>
+                                    <span
+                                      className="ps-btn-arrow"
+                                      aria-hidden="true"
+                                    >
+                                      ↗
+                                    </span>
+                                  </Link>
+                                </div>
+                              ) : null}
+                            </section>
+                          ) : (
+                            <TakeawayPeganganCard
+                              key={activeUnit.unitId}
+                              spec={activeUnit.beat4Takeaway}
+                            />
+                          )
                         ) : (
                           <>
                             <p className="ps-beat-instruction">
@@ -1028,7 +1144,8 @@ export function ModuleRunner({
                     className="ps-btn"
                     disabled={
                       !canAdvanceModuleBeat(activeBeat, practiceGate) ||
-                      (activeBeat === 0 && !isHookSatisfied)
+                      (activeBeat === 0 && !isHookSatisfied) ||
+                      (activeBeat === 1 && !isBeat2Satisfied)
                     }
                     onClick={handleStepForward}
                   >
@@ -1045,7 +1162,9 @@ export function ModuleRunner({
                       {isPending
                         ? "Menyimpan..."
                         : hasNextUnit
-                          ? "Simpan & Lanjut Langkah Berikutnya →"
+                          ? activeUnit.beat4Mastery
+                            ? `Selesai Langkah ${activeUnit.unitNumber} →`
+                            : "Simpan & Lanjut Langkah Berikutnya →"
                           : "Selesaikan Tahap Ini →"}
                     </span>
                   </button>

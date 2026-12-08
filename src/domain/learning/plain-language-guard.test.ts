@@ -259,7 +259,7 @@ describe("MOD-01 & MOD-02 plain-language & visual cue audit (L-09)", () => {
     assertCleanLearnerCopy(MOD_02_DEFINITION, "MOD_02_DEFINITION");
   });
 
-  it("attaches a valid visualCue and populated coachReference to all 9 micro-bite units of MOD-01 (5) and MOD-02 (4)", () => {
+  it("attaches a valid visualCue or dataShelfBeat2 and populated coachReference to all 9 micro-bite units of MOD-01 (5) and MOD-02 (4)", () => {
     expect(MOD_01_DEFINITION.units).toHaveLength(5);
     expect(MOD_02_DEFINITION.units).toHaveLength(4);
 
@@ -267,7 +267,12 @@ describe("MOD-01 & MOD-02 plain-language & visual cue audit (L-09)", () => {
       for (const unit of mod.units) {
         expect(unit.estMinutes).toBeGreaterThanOrEqual(2);
         expect(unit.estMinutes).toBeLessThanOrEqual(3);
-        expect(unit.visualCue, `${unit.unitId} must have visualCue`).toBeDefined();
+        const hasInteractiveBeat2 =
+          Boolean(unit.visualCue) || Boolean(unit.dataShelfBeat2);
+        expect(
+          hasInteractiveBeat2,
+          `${unit.unitId} must have visualCue or dataShelfBeat2`,
+        ).toBe(true);
         if (unit.visualCue?.kind === "before-after") {
           expect(unit.visualCue.beforeItems.length).toBeGreaterThanOrEqual(2);
           expect(unit.visualCue.afterItems.length).toBeGreaterThanOrEqual(2);
@@ -329,10 +334,10 @@ describe("MOD-01 & MOD-02 plain-language & visual cue audit (L-09)", () => {
     }
   });
 
-  it("upgrades MOD-01-U1 and MOD-01-U2 to Active 4-Beat specs with tight word-density ceilings (L-16)", () => {
+  it("keeps MOD-01-U2 on Active 4-Beat specs with tight word-density ceilings (L-16)", () => {
     const countWords = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
 
-    for (const unitId of ["MOD-01-U1", "MOD-01-U2"] as const) {
+    for (const unitId of ["MOD-01-U2"] as const) {
       const unit = MOD_01_DEFINITION.units.find((u) => u.unitId === unitId);
       expect(unit, `${unitId} must exist`).toBeDefined();
       if (!unit) continue;
@@ -403,6 +408,45 @@ describe("MOD-01 & MOD-02 plain-language & visual cue audit (L-09)", () => {
 
       expect(unit.coachReference).toBeDefined();
       expect(unit.coachReference?.epssIndicators.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("rebuilds MOD-01-U1 on DataShelfMatcher with zero Beat 3 keyword giveaways and clean Beat 1-4 mastery copy (L-18)", () => {
+    const u1 = MOD_01_DEFINITION.units.find((u) => u.unitId === "MOD-01-U1");
+    expect(u1, "MOD-01-U1 must exist").toBeDefined();
+    if (!u1) return;
+
+    expect(u1.dataShelfBeat1?.kind).toBe("data-shelf-collision");
+    expect(u1.dataShelfBeat2?.kind).toBe("data-shelf-guided");
+    expect(u1.dataShelfBeat2?.shelfItems).toHaveLength(2);
+    expect(u1.dataShelfBeat3?.kind).toBe("data-shelf-matcher");
+    expect(u1.dataShelfBeat3?.shelfItems).toHaveLength(3);
+    expect(u1.dataShelfBeat3?.cases).toHaveLength(3);
+    expect(u1.terapanLab.embed.kind).toBe("data-shelf-matcher");
+    expect(u1.beat4Mastery?.transferCheck).toBeDefined();
+    expect(u1.beat4Mastery?.mistakeRequeue).toBeDefined();
+
+    const beat3Cases = u1.dataShelfBeat3?.cases ?? [];
+    for (const caseItem of beat3Cases) {
+      const cardStrings = collectLearnerFacingStrings(caseItem, `MOD-01-U1.beat3.${caseItem.id}`);
+      for (const entry of cardStrings) {
+        expect(entry.value, `${entry.path} must not leak 'ulang'`).not.toMatch(/ulang/i);
+        expect(entry.value, `${entry.path} must not leak 'INDAH'`).not.toMatch(/indah/i);
+      }
+    }
+
+    const targetsToAudit = [
+      { label: "MOD-01-U1.dataShelfBeat1", value: u1.dataShelfBeat1 },
+      { label: "MOD-01-U1.dataShelfBeat2", value: u1.dataShelfBeat2 },
+      { label: "MOD-01-U1.dataShelfBeat3", value: u1.dataShelfBeat3 },
+      { label: "MOD-01-U1.beat4Mastery", value: u1.beat4Mastery },
+    ];
+    for (const target of targetsToAudit) {
+      assertCleanLearnerCopy(target.value, target.label);
+      const allStrings = collectLearnerFacingStrings(target.value, target.label);
+      for (const entry of allStrings) {
+        expect(entry.value, `${entry.path} must not contain em/en dashes`).not.toMatch(/[—–]/);
+      }
     }
   });
 });

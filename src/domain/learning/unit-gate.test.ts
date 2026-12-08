@@ -14,6 +14,7 @@ const INTERACTIVE_LAB_KINDS = [
   "simbatik-adjudicator-lab",
   "mini-role-sort",
   "artifact-spot",
+  "data-shelf-matcher",
 ] as const;
 
 const PUNITIVE_WORDING_PATTERN =
@@ -65,7 +66,7 @@ describe("Unit Practice Gate Engine (L-07)", () => {
     expect(canCompleteUnit(gate)).toBe(true);
   });
 
-  it("enforces explicit solved signal across all 8 interactive lab kinds", () => {
+  it("enforces explicit solved signal across all interactive lab kinds", () => {
     for (const practiceKind of INTERACTIVE_LAB_KINDS) {
       const lockedGate = evaluateUnitPracticeGate({
         practiceKind,
@@ -184,6 +185,32 @@ describe("Unit Practice Gate Engine (L-07)", () => {
 
     const solved = evaluateUnitPracticeGate({
       practiceKind: "artifact-spot",
+      alreadyCompleted: false,
+      selectedOptionIsCorrect: null,
+      labSolved: true,
+    });
+
+    expect(solved.unlocked).toBe(true);
+    expect(solved.status).toBe("unlocked-solved");
+    expect(canAdvanceModuleBeat(2, solved)).toBe(true);
+    expect(canCompleteUnit(solved)).toBe(true);
+  });
+
+  it("blocks Beat 4 and unit completion for data-shelf-matcher until solved", () => {
+    const locked = evaluateUnitPracticeGate({
+      practiceKind: "data-shelf-matcher",
+      alreadyCompleted: false,
+      selectedOptionIsCorrect: null,
+      labSolved: false,
+    });
+
+    expect(locked.unlocked).toBe(false);
+    expect(locked.status).toBe("locked-unanswered");
+    expect(canAdvanceModuleBeat(2, locked)).toBe(false);
+    expect(canCompleteUnit(locked)).toBe(false);
+
+    const solved = evaluateUnitPracticeGate({
+      practiceKind: "data-shelf-matcher",
       alreadyCompleted: false,
       selectedOptionIsCorrect: null,
       labSolved: true,

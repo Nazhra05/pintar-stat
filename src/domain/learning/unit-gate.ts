@@ -7,7 +7,8 @@ export type UnitPracticeKind =
   | "survey-precision-lab"
   | "simbatik-adjudicator-lab"
   | "mini-role-sort"
-  | "artifact-spot";
+  | "artifact-spot"
+  | "data-shelf-matcher";
 
 export type UnitPracticeGateStatus =
   | "locked-unanswered"
